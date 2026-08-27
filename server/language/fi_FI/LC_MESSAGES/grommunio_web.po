@@ -3320,6 +3320,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Ulkoinen sisältö estetty. Sen lataaminen voi kertoa lähettäjälle tai kolmannelle osapuolelle, että avasit tämän viestin, ja mistä IP-osoitteesta. Klikkaa tästä ladataksesi kuvat."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Tämä viesti näytetään pelkkänä tekstinä. Klikkaa tästä näyttääksesi alkuperäisen viestin."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Tällaiset elementit kertovat lähettäjälle tai kolmannelle osapuolelle, milloin avaat viestin."
 
@@ -5188,6 +5192,9 @@ msgstr "{A}Merkitse luetuksi automaattisesti {B} sekunnin kuluttua"
 
 msgid "View mail in this format"
 msgstr "Näytä posti tässä muodossa"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Näytä Roskaposti-kansion viestit pelkkänä tekstinä"
 
 msgid "Block potential tracking elements"
 msgstr "Estä mahdolliset seurantaelementit"

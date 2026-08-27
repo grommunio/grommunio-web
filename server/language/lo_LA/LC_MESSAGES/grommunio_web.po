@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "ເນື້ອຫາພາຍນອກຖືກປິດກັ້ນ. ການໂຫຼດເນື້ອຫານີ້ສາມາດບອກຜູ້ສົ່ງ ຫຼື ບຸກຄົນທີສາມວ່າທ່ານໄດ້ເປີດຂໍ້ຄວາມນີ້ ແລະ ເປີດຈາກທີ່ຢູ່ IP ໃດ. ຄລິກທີ່ນີ້ເພື່ອດາວໂຫຼດຮູບພາບ."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "ຂໍ້ຄວາມນີ້ສະແດງເປັນຂໍ້ຄວາມທຳມະດາ. ຄລິກທີ່ນີ້ເພື່ອສະແດງຂໍ້ຄວາມຕົ້ນສະບັບ."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "ອົງປະກອບດັ່ງກ່າວບອກຜູ້ສົ່ງ ຫຼື ບຸກຄົນທີສາມວ່າທ່ານເປີດຂໍ້ຄວາມເມື່ອໃດ."
 
@@ -5185,6 +5189,9 @@ msgstr "{A}ໝາຍອີເມວວ່າອ່ານແລ້ວອັດຕ
 
 msgid "View mail in this format"
 msgstr "ເບິ່ງອີເມວໃນຮູບແບບນີ້"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "ສະແດງຂໍ້ຄວາມໃນອີເມວຂີ້ເຫຍື້ອເປັນຂໍ້ຄວາມທຳມະດາ"
 
 msgid "Block potential tracking elements"
 msgstr "ປິດກັ້ນອົງປະກອບທີ່ອາດໃຊ້ຕິດຕາມ"

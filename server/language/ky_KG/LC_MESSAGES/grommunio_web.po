@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Сырткы мазмун бөгөттөлдү. Аны жүктөсөңүз, жөнөтүүчү же үчүнчү тарап бул билдирүүнү ачканыңызды жана кайсы IP-даректен ачканыңызды билип калышы мүмкүн. Сүрөттөрдү жүктөп алуу үчүн бул жерди басыңыз."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Бул кат жөнөкөй текст катары көрсөтүлдү. Баштапкы катты көрсөтүү үчүн бул жерди басыңыз."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Мындай элементтер билдирүүнү качан ачканыңызды жөнөтүүчүгө же үчүнчү тарапка билдирет."
 
@@ -5185,6 +5189,9 @@ msgstr "{A} {B} секунддан кийин катты автоматтык т
 
 msgid "View mail in this format"
 msgstr "Бул форматта катты көрүү"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "«Спам каттар» папкасындагы каттарды жөнөкөй текст катары көрсөтүү"
 
 msgid "Block potential tracking elements"
 msgstr "Мүмкүн болгон көзөмөлдөө элементтерин бөгөттөө"

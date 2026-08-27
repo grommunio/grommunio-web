@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "გარე კონტენტი დაბლოკილია. მისმა ჩატვირთვამ შეიძლება გამგზავნს ან მესამე მხარეს შეატყობინოს, რომ ეს შეტყობინება გახსენით და რომელი IP მისამართიდან. სურათების ჩამოსატვირთად დააწკაპუნეთ აქ."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "ეს შეტყობინება ნაჩვენებია უბრალო ტექსტად. ორიგინალი შეტყობინების საჩვენებლად დააწკაპუნეთ აქ."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "ასეთი ელემენტები გამგზავნს ან მესამე მხარეს ატყობინებს, როდის გახსნით შეტყობინებას."
 
@@ -5185,6 +5189,9 @@ msgstr "{A}ელფოსტა ავტომატურად მოინ�
 
 msgid "View mail in this format"
 msgstr "წერილის ნახვა ამ ფორმატში"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "სპამის საქაღალდის შეტყობინებების ჩვენება უბრალო ტექსტად"
 
 msgid "Block potential tracking elements"
 msgstr "დაბლოკეთ პოტენციური თვალთვალის ელემენტები"

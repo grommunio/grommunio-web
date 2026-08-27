@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Kanpoko edukia blokeatuta dago. Kargatzeak bidaltzaileari edo hirugarren bati jakinarazi diezaioke mezu hau ireki duzula eta zein IP helbidetik egin duzun. Irudiak deskargatzeko, egin klik hemen."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Mezu hau testu arrunt gisa erakusten da. Jatorrizko mezua erakusteko, egin klik hemen."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Halako elementuek bidaltzaileari edo hirugarren bati jakinarazten diote noiz irekitzen duzun mezu bat."
 
@@ -5185,6 +5189,9 @@ msgstr "{A} {B} segundoren ondoren, posta automatikoki irakurritzat markatu"
 
 msgid "View mail in this format"
 msgstr "Ikusi posta formatu honetan"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Erakutsi Zabor-posta karpetako mezuak testu arrunt gisa"
 
 msgid "Block potential tracking elements"
 msgstr "Blokeatu jarraipen-elementu potentzialak"

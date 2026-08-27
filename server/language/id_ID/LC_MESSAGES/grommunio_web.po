@@ -3320,6 +3320,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Konten eksternal diblokir. Memuatnya dapat memberi tahu pengirim atau pihak ketiga bahwa Anda membuka pesan ini, dan dari alamat IP mana. Klik di sini untuk mengunduh gambar."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Pesan ini ditampilkan sebagai teks biasa. Klik di sini untuk menampilkan pesan asli."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Elemen semacam ini memberi tahu pengirim atau pihak ketiga kapan Anda membuka pesan."
 
@@ -5188,6 +5192,9 @@ msgstr "{A}Tandai email secara otomatis sebagai sudah dibaca setelah {B} detik"
 
 msgid "View mail in this format"
 msgstr "Tampilkan email dalam format ini"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Tampilkan pesan di Email Sampah sebagai teks biasa"
 
 msgid "Block potential tracking elements"
 msgstr "Blokir elemen pelacak potensial"

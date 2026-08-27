@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "வெளிப்புற உள்ளடக்கம் தடுக்கப்பட்டது. அதை ஏற்றினால், நீங்கள் இந்தச் செய்தியைத் திறந்ததையும், எந்த IP முகவரியிலிருந்து திறந்தீர்கள் என்பதையும் அனுப்புநர் அல்லது மூன்றாம் தரப்பினர் அறியக்கூடும். படங்களைப் பதிவிறக்க இங்கே கிளிக் செய்யவும்."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "இந்தச் செய்தி எளிய உரையாகக் காட்டப்படுகிறது. அசல் செய்தியைக் காட்ட இங்கே கிளிக் செய்யவும்."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "செய்தியை நீங்கள் எப்போது திறக்கிறீர்கள் என்பதை இது போன்ற கூறுகள் அனுப்புநருக்கோ அல்லது மூன்றாம் தரப்பினருக்கோ தெரிவிக்கின்றன."
 
@@ -5185,6 +5189,9 @@ msgstr "{A} {B} வினாடிகளுக்குப் பிறகு �
 
 msgid "View mail in this format"
 msgstr "இந்த வடிவத்தில் மின்னஞ்சலைப் பார்க்கவும்"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "குப்பை மின்னஞ்சலில் உள்ள செய்திகளை எளிய உரையாகக் காட்டு"
 
 msgid "Block potential tracking elements"
 msgstr "சாத்தியமான கண்காணிப்பு கூறுகளைத் தடுக்கவும்"

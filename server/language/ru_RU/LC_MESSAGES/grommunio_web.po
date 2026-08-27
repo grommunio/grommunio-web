@@ -3345,6 +3345,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Внешнее содержимое заблокировано. Его загрузка может сообщить отправителю или третьей стороне, что вы открыли это сообщение, и с какого IP-адреса. Нажмите здесь, чтобы загрузить изображения."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Это сообщение показано как простой текст. Нажмите здесь, чтобы показать исходное сообщение."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Такие элементы сообщают отправителю или третьей стороне, когда вы открываете сообщение."
 
@@ -5221,6 +5225,9 @@ msgstr "{A}Автоматически отмечаит письмо прочит
 
 msgid "View mail in this format"
 msgstr "Просмотр почты в этом формате"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Показывать сообщения в папке «Нежелательная почта» как простой текст"
 
 msgid "Block potential tracking elements"
 msgstr "Блокировать возможные элементы отслеживания"

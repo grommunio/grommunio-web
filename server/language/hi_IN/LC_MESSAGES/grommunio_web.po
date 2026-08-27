@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "बाहरी सामग्री अवरुद्ध की गई। इसे लोड करने से प्रेषक या किसी तीसरे पक्ष को पता चल सकता है कि आपने यह संदेश खोला है, और किस IP पते से। चित्र डाउनलोड करने के लिए यहाँ क्लिक करें।"
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "यह संदेश सादे पाठ के रूप में दिखाया गया है। मूल संदेश दिखाने के लिए यहाँ क्लिक करें।"
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "ऐसे तत्व प्रेषक या किसी तीसरे पक्ष को बताते हैं कि आप संदेश कब खोलते हैं।"
 
@@ -5185,6 +5189,9 @@ msgstr "{A} {B} सेकंड के बाद मेल को स्वच�
 
 msgid "View mail in this format"
 msgstr "इस प्रारूप में मेल देखें"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "जंक ईमेल के संदेश सादे पाठ के रूप में दिखाएँ"
 
 msgid "Block potential tracking elements"
 msgstr "संभावित ट्रैकिंग तत्वों को ब्लॉक करें"

@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "බාහිර අන්තර්ගතය අවහිර කර ඇත. එය පූරණය කිරීමෙන්, ඔබ මෙම පණිවිඩය විවෘත කළ බව සහ කුමන IP ලිපිනයකින්ද යන්න යවන්නාට හෝ තෙවන පාර්ශවයකට දැනගත හැක. පින්තූර බාගැනීමට මෙතන ක්ලික් කරන්න."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "මෙම පණිවිඩය සරල පෙළ ලෙස පෙන්වයි. මුල් පණිවිඩය පෙන්වීමට මෙතන ක්ලික් කරන්න."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "එවැනි මූලාංග, ඔබ පණිවිඩයක් විවෘත කරන විට එය යවන්නාට හෝ තෙවන පාර්ශවයකට දන්වයි."
 
@@ -5185,6 +5189,9 @@ msgstr "{A}තත්පර {B} කට පසු තැපෑල ස්වයං�
 
 msgid "View mail in this format"
 msgstr "මෙම ආකෘතියෙන් තැපෑල බලන්න"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "අයාචිත ඊ-තැපැල් හි පණිවිඩ සරල පෙළ ලෙස පෙන්වන්න"
 
 msgid "Block potential tracking elements"
 msgstr "විය හැකි ලුහුබැඳීමේ මූලාංග අවහිර කරන්න"

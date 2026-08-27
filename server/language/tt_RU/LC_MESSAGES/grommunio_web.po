@@ -3295,6 +3295,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Тышкы эчтәлек блокланды. Аны йөкләү җибәрүчегә яки өченче якка сезнең бу хатны ачуыгызны һәм кайсы IP-адрестан ачуыгызны белдерергә мөмкин. Рәсемнәрне йөкләү өчен монда басыгыз."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Бу хәбәр гади текст буларак күрсәтелә. Төп хәбәрне күрсәтү өчен монда басыгыз."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Мондый элементлар сез хатны ачканда җибәрүчегә яки өченче якка хәбәр итә."
 
@@ -5155,6 +5159,9 @@ msgstr "{A} {B} секунд үткәч хатны автоматик рәвеш
 
 msgid "View mail in this format"
 msgstr "Хатны бу форматта карау"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "«Спам» папкасындагы хәбәрләрне гади текст буларак күрсәтү"
 
 msgid "Block potential tracking elements"
 msgstr "Мөмкин булган күзәтү элементларын блоклау"

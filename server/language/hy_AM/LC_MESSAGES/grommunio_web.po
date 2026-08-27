@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Արտաքին բովանդակությունն արգելափակված է։ Այն բեռնելը կարող է ուղարկողին կամ երրորդ կողմին հայտնել, որ դուք բացել եք այս նամակը, և թե որ IP հասցեից։ Սեղմեք այստեղ՝ պատկերները ներբեռնելու համար։"
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Այս հաղորդագրությունը ցուցադրվում է որպես պարզ տեքստ։ Սեղմեք այստեղ՝ բնօրինակ հաղորդագրությունը ցուցադրելու համար։"
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Նման տարրերը ուղարկողին կամ երրորդ կողմին հայտնում են, թե երբ եք բացում նամակը։"
 
@@ -5185,6 +5189,9 @@ msgstr "{A}Ավտոմատ կերպով նշեք նամակը որպես կարդ
 
 msgid "View mail in this format"
 msgstr "Դիտել նամակը այս ձևաչափով"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Ցուցադրել «Անցանկալի նամակներ» պանակի հաղորդագրությունները որպես պարզ տեքստ"
 
 msgid "Block potential tracking elements"
 msgstr "արգելափակեք հնարավոր հետևման տարրերը"

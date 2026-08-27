@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "មាតិកាខាងក្រៅត្រូវបានទប់ស្កាត់។ ការផ្ទុកវាអាចប្រាប់អ្នកផ្ញើ ឬភាគីទីបីថាអ្នកបានបើកសារនេះ និងពីអាសយដ្ឋាន IP ណា។ ចុចទីនេះដើម្បីទាញយករូបភាព។"
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "សារនេះត្រូវបានបង្ហាញជាអត្ថបទធម្មតា។ ចុចទីនេះដើម្បីបង្ហាញសារដើម។"
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "ធាតុបែបនេះប្រាប់អ្នកផ្ញើ ឬភាគីទីបីនៅពេលអ្នកបើកសារ។"
 
@@ -5185,6 +5189,9 @@ msgstr "{A}សម្គាល់សំបុត្រថាបានអានដ
 
 msgid "View mail in this format"
 msgstr "មើលសំបុត្រក្នុងទម្រង់នេះ"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "បង្ហាញសារក្នុងអ៊ីមែលឥតបានការជាអត្ថបទធម្មតា"
 
 msgid "Block potential tracking elements"
 msgstr "ទប់ស្កាត់ធាតុតាមដានដែលអាចមាន"

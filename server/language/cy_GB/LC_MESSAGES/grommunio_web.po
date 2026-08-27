@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Cynnwys allanol wedi'i rwystro. Gall llwytho'r cynnwys ddweud wrth yr anfonwr neu drydydd parti eich bod wedi agor y neges hon, ac o ba gyfeiriad IP. Cliciwch yma i lwytho'r lluniau i lawr."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Dangosir y neges hon fel testun plaen. Cliciwch yma i ddangos y neges wreiddiol."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Mae elfennau o'r fath yn dweud wrth yr anfonwr neu drydydd parti pan fyddwch yn agor neges."
 
@@ -5185,6 +5189,9 @@ msgstr "{A}Marciau neges yn awtomatig fel darllen ar ôl {B} eiliad(au)"
 
 msgid "View mail in this format"
 msgstr "Gweld post yn y fformat hwn"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Dangos negeseuon yn E-bost sothach fel testun plaen"
 
 msgid "Block potential tracking elements"
 msgstr "Blocio elfennau olrhain posibl"

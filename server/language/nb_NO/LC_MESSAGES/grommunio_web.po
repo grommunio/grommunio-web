@@ -3320,6 +3320,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Eksternt innhold blokkert. Innlasting kan fortelle avsenderen eller en tredjepart at du har åpnet denne meldingen, og fra hvilken IP-adresse. Klikk her for å laste ned bilder."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Denne meldingen vises som ren tekst. Klikk her for å vise den opprinnelige meldingen."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Slike elementer forteller avsenderen eller en tredjepart når du åpner en melding."
 
@@ -5188,6 +5192,9 @@ msgstr "{A}Automatisk marker e-post som lest etter {B} sekund(er)"
 
 msgid "View mail in this format"
 msgstr "Vis e-post i dette formatet"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Vis meldinger i Søppelpost som ren tekst"
 
 msgid "Block potential tracking elements"
 msgstr "Blokker mulige sporingselementer"

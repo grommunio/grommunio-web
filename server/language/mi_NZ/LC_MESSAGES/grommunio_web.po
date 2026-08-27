@@ -3320,6 +3320,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Kua aukatia te ihirangi o waho. Mā te uta i taua ihirangi e mōhio ai te kaituku, tētahi atu rānei, kua whakatuwherahia e koe tēnei karere, me te wāhitau IP i whakatuwherahia ai. Pāwhiria konei hei tikiake i ngā whakaahua."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "E whakaaturia ana tēnei karere hei kuputuhi noa. Pāwhiria konei hei whakaatu i te karere taketake."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Ka whakamōhio ēnei huānga ki te kaituku, ki tētahi atu rānei, ina whakatuwhera koe i tētahi karere."
 
@@ -5188,6 +5192,9 @@ msgstr "{A}Tohua aunoa te īmēra hei pānuitia i muri i te {B} hēkona"
 
 msgid "View mail in this format"
 msgstr "Tirohia ngā īmēra i tēnei hōputu"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Whakaaturia ngā karere i Īmēra Para hei kuputuhi noa"
 
 msgid "Block potential tracking elements"
 msgstr "Aukati i ngā āhuatanga whaiwhai pea"

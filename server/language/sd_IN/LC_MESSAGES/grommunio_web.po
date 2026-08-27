@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "ٻاهريون مواد بلاڪ ٿيل آهي. ان کي لوڊ ڪرڻ سان موڪليندڙ يا ڪنهن ٽئين ڌر کي خبر پئجي سگهي ٿي ته توهان هي پيغام کوليو آهي، ۽ ڪهڙي IP پتي تان. تصويرون ڊائونلوڊ ڪرڻ لاءِ هتي ڪلڪ ڪريو."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "هي پيغام سادي متن طور ڏيکاريو ويو آهي. اصل پيغام ڏيکارڻ لاءِ هتي ڪلڪ ڪريو."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "اهڙا عنصر موڪليندڙ يا ڪنهن ٽئين ڌر کي ٻڌائين ٿا ته توهان پيغام ڪڏهن کوليو."
 
@@ -5185,6 +5189,9 @@ msgstr "{A}{B} سيڪنڊن کان پوءِ ميل کي پاڻمرادو پڙه�
 
 msgid "View mail in this format"
 msgstr "ميل هن فارميٽ ۾ ڏسو"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "فضول اي ميل جا پيغام سادي متن طور ڏيکاريو"
 
 msgid "Block potential tracking elements"
 msgstr "ممڪن نگراني ڪندڙ عنصر بلاڪ ڪريو"

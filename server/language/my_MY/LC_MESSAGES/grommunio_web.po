@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "ပြင်ပ အကြောင်းအရာကို ပိတ်ဆို့ထားသည်။ ၎င်းကို ဖွင့်ပါက သင် ဤမက်ဆေ့ဂျ်ကို ဖွင့်ခဲ့ကြောင်းနှင့် မည်သည့် IP လိပ်စာမှ ဖွင့်ခဲ့ကြောင်းကို ပို့သူ သို့မဟုတ် တတိယပါတီထံ အသိပေးနိုင်သည်။ ပုံများ ဒေါင်းလုဒ်လုပ်ရန် ဤနေရာကို နှိပ်ပါ။"
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "ဤမက်ဆေ့ဂျ်ကို စာသားသက်သက်အဖြစ် ပြထားသည်။ မူရင်းမက်ဆေ့ဂျ်ကို ပြရန် ဤနေရာကို နှိပ်ပါ။"
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "ထိုအစိတ်အပိုင်းများသည် သင် မက်ဆေ့ဂျ်ကို ဖွင့်သည့်အခါ ပို့သူ သို့မဟုတ် တတိယပါတီထံ အသိပေးသည်။"
 
@@ -5185,6 +5189,9 @@ msgstr "{A} {B} စက္ကန့်ပြီးနောက် အီးမေ
 
 msgid "View mail in this format"
 msgstr "ဒီဖော်မတ်ဖြင့် အီးမေးလ်ကြည့်ရန်"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "စပမ်း အီးမေးလ်ရှိ မက်ဆေ့ဂျ်များကို စာသားသက်သက်အဖြစ် ပြရန်"
 
 msgid "Block potential tracking elements"
 msgstr "ဖြစ်နိုင်သော လိုက်လံစောင့်ကြည့်မှု အစိတ်အပိုင်းများကို ပိတ်ဆို့ပါ။"
