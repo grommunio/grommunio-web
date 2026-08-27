@@ -218,6 +218,90 @@ Grommunio.core.data.MessageRecord = Ext.extend(Grommunio.core.data.IPMRecord, {
 	},
 
 	/**
+	 * The entryids of the messages which the user wants to see in their original format,
+	 * although they are {@link #isShownAsText shown as text}. Shared by all records, as the same
+	 * message has another record in the reading pane than in a tab.
+	 * @property
+	 * @type Object
+	 * @private
+	 */
+	shownInOriginalFormat: {},
+
+	/**
+	 * Matches the HTML which gromox generates for plain text, no other tag may be in there.
+	 * @property
+	 * @type RegExp
+	 * @private
+	 */
+	generatedHtmlPattern: /^\s*<html><head><meta name="Generator" content="gromox-texttohtml">\s*<\/head>\s*<body>\s*<pre>[^<]*<\/pre>\s*<\/body>\s*<\/html>\s*$/,
+
+	/**
+	 * Check if only the text of this HTML message is shown, which is the case in the Junk Email folder.
+	 * @return {Boolean} True if the text must be shown instead of the HTML body.
+	 */
+	isShownAsText: function()
+	{
+		if (this.get('isHTML') !== true && Ext.isEmpty(this.get('html_body'))) {
+			return false;
+		}
+
+		if (this.isUnsent() || this.shownInOriginalFormat[this.get('entryid')] === true) {
+			return false;
+		}
+
+		// gromox wraps a message which was sent as plain text, there is nothing to hide in it
+		if (this.generatedHtmlPattern.test(this.get('html_body') || '')) {
+			return false;
+		}
+
+		return container.getSettingsModel().get('grommunio/v1/contexts/mail/junk_as_plain_text') === true && this.isInJunkFolder();
+	},
+
+	/**
+	 * @return {Boolean} True if this message is in a Junk Email folder, or in a folder below it.
+	 * @private
+	 */
+	isInJunkFolder: function()
+	{
+		var parentEntryid = this.get('parent_entryid');
+		var folder = Ext.isEmpty(parentEntryid) ? undefined : container.getHierarchyStore().getFolder(parentEntryid);
+		while (folder) {
+			if (folder.isSpecialFolder('junk')) {
+				return true;
+			}
+			folder = folder.getParentFolder();
+		}
+
+		return false;
+	},
+
+	/**
+	 * Show this message in its original format until grommunio Web is reloaded.
+	 */
+	showInOriginalFormat: function()
+	{
+		this.shownInOriginalFormat[this.get('entryid')] = true;
+
+		// Let the components showing this record render it again
+		if (this.store) {
+			this.store.fireEvent('update', this.store, this, Ext.data.Record.EDIT);
+		}
+	},
+
+	/**
+	 * @return {String} The text part of the message, or the text of its HTML body when there is none.
+	 */
+	getTextBody: function()
+	{
+		var body = this.get('body') || '';
+		if (Ext.isEmpty(body.trim())) {
+			body = Grommunio.core.HTMLParser.convertHTMLToPlain(this.get('html_body')) || '';
+		}
+
+		return body;
+	},
+
+	/**
 	 * Removes some weird styling that Outlook adds to html mails.
 	 *
 	 * @param {String} body The text that should be cleaned up

@@ -1052,6 +1052,14 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 								'use_html_email_preview': true,
 
 								/**
+								 * grommunio/v1/contexts/mail/junk_as_plain_text
+								 * Show only the text of HTML messages in the Junk Email folder
+								 * @property
+								 * @type Boolean
+								 */
+								'junk_as_plain_text': true,
+
+								/**
 								 * grommunio/v1/contexts/mail/attachment_reminder_enable
 								 * @property
 								 * @type Boolean

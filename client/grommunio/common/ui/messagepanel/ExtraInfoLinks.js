@@ -50,6 +50,12 @@ Grommunio.common.ui.messagepanel.ExtraInfoLinks = Ext.extend(Ext.Container, {
 	blockStatusInfoString: pgettext('mail.previewpanel', 'External content blocked. Loading it can tell the sender or a third party that you opened this message, and from which IP address. Click here to download pictures.'),
 
 	/**
+	 * @cfg {String} shownAsTextInfoString The string which must be shown when only the text of a message in the
+	 * Junk Email folder is shown.
+	 */
+	shownAsTextInfoString: pgettext('mail.previewpanel', 'This message is shown as plain text. Click here to show the original message.'),
+
+	/**
 	 * @cfg {String} trackingInfoString string which is displayed in the {@link #header} after
 	 * the count of blocked tracking elements when no other external content is blocked.
 	 */
@@ -413,11 +419,29 @@ Grommunio.common.ui.messagepanel.ExtraInfoLinks = Ext.extend(Ext.Container, {
 		}
 
 		if(this.record instanceof Grommunio.core.data.MessageRecord) {
-			var trackers = record.shouldBlockTrackingElements() ? record.getTrackingElementCount() : 0;
+			// Pictures and tracking elements only matter once the HTML is shown
+			var shownAsText = record.isShownAsText();
+			if (shownAsText) {
+				var textElement = el.createChild({tag: 'div', html: this.shownAsTextInfoString, cls: this.itemCls});
+				textElement.set({ 'role': 'button', 'tabindex': '0' });
+
+				this.mon(textElement, 'click', this.onExtraInfoShownAsTextClick, this);
+				this.mon(textElement, 'keydown', function(e) {
+					if (e.getKey() === e.ENTER || e.getKey() === e.SPACE) {
+						e.stopEvent();
+						this.onExtraInfoShownAsTextClick();
+					}
+				}, this);
+				textElement.addClassOnOver('preview-header-extrainfobox-item-over');
+
+				isVisible = true;
+			}
+
+			var trackers = !shownAsText && record.shouldBlockTrackingElements() ? record.getTrackingElementCount() : 0;
 			var trackingHtml = trackers > 0 ? '<span class="k-extrainfo-tracking">' + String.format(npgettext('mail.previewpanel',
 				'{0} potential tracking element blocked.', '{0} potential tracking elements blocked.', trackers), trackers) + '</span> ' : '';
 
-			if(record.isExternalContentBlocked()) {
+			if(!shownAsText && record.isExternalContentBlocked()) {
 				var blockElement = el.createChild({tag: 'div', html: trackingHtml + this.blockStatusInfoString, cls: this.itemCls});
 				blockElement.set({ 'role': 'button', 'tabindex': '0' });
 
@@ -505,6 +529,15 @@ Grommunio.common.ui.messagepanel.ExtraInfoLinks = Ext.extend(Ext.Container, {
 	onExtraInfoBlockClick: function(evtObject)
 	{
 		Grommunio.core.data.UIFactory.openContextMenu(Grommunio.core.data.SharedComponentType['common.contextmenu.previewpanel.extrainfo'], this.record, { position: evtObject.getXY() });
+	},
+
+	/**
+	 * Event handler which is called when the user clicks on the notice that the message is shown as text.
+	 * @private
+	 */
+	onExtraInfoShownAsTextClick: function()
+	{
+		this.record.showInOriginalFormat();
 	},
 
 	/**
