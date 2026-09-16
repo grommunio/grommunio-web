@@ -99,19 +99,6 @@ Grommunio.common.attachment.ui.AttachmentBox = Ext.extend(Grommunio.common.ui.Bo
 			this.el.removeClass(this.invalidCls);
 			this.el.removeClass(this.validCls);
 		}
-	},
-
-	/**
-	 * Called when the user has clicked on the remove button.
-	 * @private
-	 */
-	onClickRemove: function()
-	{
-		// Don't allow user to remove attachment where it is still uploading and
-		// the browser is IE/Edge.
-		if (this.record.isUploaded() || !(Ext.isIE || Ext.isEdge)) {
-			Grommunio.common.attachment.ui.AttachmentBox.superclass.onClickRemove.apply(this, arguments);
-		}
 	}
 });
 

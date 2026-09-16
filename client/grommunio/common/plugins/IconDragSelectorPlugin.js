@@ -191,9 +191,7 @@ Grommunio.common.plugins.IconDragSelectorPlugin = Ext.extend(Object, {
 	 */
 	onEnd: function(e)
 	{
-		if (!Ext.isIE) {
-			this.view.un('containerclick', this.cancelClick, this, { single: true });
-		}
+		this.view.un('containerclick', this.cancelClick, this, { single: true });
 		if (this.proxy) {
 			this.proxy.setDisplayed(false);
 		}

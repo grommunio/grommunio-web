@@ -382,8 +382,7 @@ Grommunio.common.freebusy.ui.FreebusyPanel = Ext.extend(Ext.Panel, {
 			 * We only need to scroll to the current day or selection once at startup. We have to
 			 * look for the first afterlayout event with a container that has a width larger than 0.
 			 */
-			 // @TODO every time on layout we must need to scroll timeline to current selection as "scroll" event is not working properly in IE.
-			if (!Ext.isIE && (this.initialScrollDone || this.timelineView.getWidth() === 0)) {
+			if (this.initialScrollDone || this.timelineView.getWidth() === 0) {
 				return;
 			} else {
 				this.initialScrollDone = true;

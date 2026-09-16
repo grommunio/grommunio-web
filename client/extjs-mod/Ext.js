@@ -8,42 +8,11 @@
 (function() {
 	/**
 	 * @class Ext
-	 * Overridden to add checks for identifying Internet Explorer and it's latest versions
 	 * @singleton
 	 */
-	var userAgentString = navigator.userAgent.toLowerCase();
-	var isIE = !Ext.isOpera && (((/msie/).test(userAgentString)) || ((/trident/).test(userAgentString)));
 	var orig_getDom = Ext.getDom;
 
 	Ext.apply(Ext, {
-		/**
-		 * True if the detected browser is Internet Explorer.
-		 * @type Boolean
-		 * @property
-		 */
-		isIE: isIE,
-
-		/**
-		 * True if the detected browser is Internet Explorer 10.
-		 * @type Boolean
-		 * @property
-		 */
-		isIE10: isIE && ((/msie 10/).test(userAgentString)),
-
-		/**
-		 * True if the detected browser is Internet Explorer 11.
-		 * @type Boolean
-		 * @property
-		 */
-		isIE11: isIE && ((/rv:11/).test(userAgentString)),
-
-		/**
-		 * True if the detected browser is Microsoft Edge.
-		 * @type Boolean
-		 * @property
-		 */
-		isEdge: (/Edge\/\d./i).test(navigator.userAgent),
-
 		/**
 		 * Clone almost any type of variable including array, object, DOM nodes and Date without keeping the old reference
 		 * @param {Mixed} item The variable to clone

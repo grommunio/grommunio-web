@@ -1018,15 +1018,6 @@ Ext.apply(Grommunio, {
 	 */
 	startIdleTimeChecker: function(clientTimeout)
 	{
-		if ( !document.addEventListener ) {
-			// User is using a browser that does not support addEventListener.
-			// Probably IE<9 which we don't support.
-			// However there is no reason to create errors for IE<9
-			// Client timeout will still be handled by the backend though,
-			// but the message will only be shown to the user when he tries to
-			// connect to the backend after the session has timed out.
-			return;
-		}
 		var me = this;
 
 		var clickHandler = function(){
@@ -1442,7 +1433,6 @@ Ext.apply(Grommunio, {
 	 */
 	supportsPopOut: function()
 	{
-		// Currently, we do not support the popout in case of IE/Edge.
-		return (!(Ext.isIE || Ext.isEdge || navigator.userAgent.includes('grommunio')));
+		return !navigator.userAgent.includes('grommunio');
 	}
 });

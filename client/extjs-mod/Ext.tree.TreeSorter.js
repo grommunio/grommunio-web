@@ -21,7 +21,7 @@
 				node.sort(this.sortFn);
 				// If the former active element still exist, give it the focus again.
 				// Except when the active element is an iframe, because that could
-				// cause strange behaviour in IE and EDGE. (i.e if the focus was
+				// cause strange behaviour. (i.e if the focus was
 				// inside the tinymce editor, after focussing the iframe the SPACE and
 				// ENTER keys would not work anymore)
 				if ( activeElement  && activeElement.tagName!=='IFRAME' ){

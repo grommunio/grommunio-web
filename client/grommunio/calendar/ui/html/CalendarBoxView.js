@@ -177,8 +177,7 @@ Grommunio.calendar.ui.html.CalendarBoxView = Ext.extend(Grommunio.calendar.ui.Ab
 			gridTemplateColumns += (100/this.numDaysInWeek) + '% ';
 		}
 		this.headerBackgroundLayer.setStyle({
-			'grid-template-columns': gridTemplateColumns,
-			'msGridColumns': gridTemplateColumns
+			'grid-template-columns': gridTemplateColumns
 		});
 
 		// Create a new div (column) for every day
@@ -187,7 +186,6 @@ Grommunio.calendar.ui.html.CalendarBoxView = Ext.extend(Grommunio.calendar.ui.Ab
 			var text = this.getDayHeaderTitle(date, width/this.numDaysInWeek);
 			this.headerBackgroundLayer.createChild({
 				cls: 'k-day-' + i,
-				style: '-ms-grid-column: ' + (i + 1),
 				html: '<div class="k-cal-header-title">' + text + '</div>'
 			});
 		}
@@ -216,9 +214,7 @@ Grommunio.calendar.ui.html.CalendarBoxView = Ext.extend(Grommunio.calendar.ui.Ab
 		}
 		this.bodyBackgroundLayer.setStyle({
 			'grid-template-rows': rowColumns,
-			'grid-template-columns': templateColumns,
-			'msGridRows': rowColumns,
-			'msGridColumns': templateColumns
+			'grid-template-columns': templateColumns
 		});
 
 		var headerBgColor = Grommunio.core.ColorSchemes.createLightColor(this.calendarColorScheme.base, 1.6);
@@ -268,11 +264,7 @@ Grommunio.calendar.ui.html.CalendarBoxView = Ext.extend(Grommunio.calendar.ui.Ab
 				cls: className,
 				html: '',
 				style: 'grid-column:' + (d+1) + ' / ' + (d+1) + ';' +
-						'-ms-grid-column:' + (d+1) + ';' +
-						'-ms-grid-column-span: 1;' +
 						'grid-row:' + (w+1) + ' / ' + (w+1) + ';' +
-						'-ms-grid-row:' + (w+1) + ';' +
-						'-ms-grid-row-span: 1;' +
 						'border-color:' + this.calendarColorScheme.header + ';' +
 						'background-color:' + bgColor
 			});

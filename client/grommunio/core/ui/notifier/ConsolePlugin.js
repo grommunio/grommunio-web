@@ -44,14 +44,6 @@ Grommunio.core.ui.notifier.ConsolePlugin = Ext.extend(Grommunio.core.ui.notifier
 	 */
 	notify: function(category, title, message, config)
 	{
-		// Internet Explorer only defines 'console' when the browser's
-		// debugger is opened, and the console on which is going to be
-		// printed is visible. Hence we have to check if the console
-		// exists before using it.
-		if (!console) {
-			return;
-		}
-
 		// The console renders plain text, so decode the HTML entities
 		// which were encoded for the HTML based notifiers.
 		var str = title + ': ' + Ext.util.Format.htmlDecode(message);

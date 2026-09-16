@@ -461,14 +461,6 @@ Grommunio.common.ui.HtmlEditor = Ext.extend(Ext.ux.form.TinyMCETextArea, {
 	setIdleTimeEventListeners: function()
 	{
 		var doc = this.getEditorDocument();
-		if (!doc.addEventListener) {
-			/**
-			 * Client timeout will still be handled by the backend though,
-			 * but the message will only be shown to the user when he tries to
-			 * connect to the backend after the session has timed out.
-			*/
-			return;
-		}
 		var clickHandler = (function() {
 			Grommunio.idleTime = 0;
 		});
