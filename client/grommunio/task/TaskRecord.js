@@ -21,7 +21,25 @@ Grommunio.task.TaskRecordFields = [
 	{name: 'importance', type: 'int', defaultValue: Grommunio.core.mapi.Importance.NORMAL},
 	{name: 'message_flags', type: 'int', defaultValue: Grommunio.core.mapi.MessageFlags.MSGFLAG_READ},
 	{name: 'last_modification_time', type: 'date', dateFormat: 'timestamp', defaultValue: null},
-	{name: 'recurring', type: 'boolean'},
+	{name: 'recurring', type: 'boolean', defaultValue: false},
+	{name: 'recurring_reset', type: 'boolean', defaultValue: false},
+	// TODO: Move all Recurrence properties into a single object
+	{name: 'recurrence_type', mapping: 'type', type: 'int', forceProtocol: true},
+	{name: 'recurrence_subtype', mapping: 'subtype', type: 'int', forceProtocol: true},
+	{name: 'recurrence_everyn', mapping: 'everyn', type: 'int', forceProtocol: true},
+	{name: 'recurrence_regen', mapping: 'regen', type: 'int', forceProtocol: true},
+	{name: 'recurrence_weekdays', mapping: 'weekdays', type: 'int', forceProtocol: true},
+	{name: 'recurrence_month', mapping: 'month', type: 'int', forceProtocol: true},
+	{name: 'recurrence_monthday', mapping: 'monthday', type: 'int', forceProtocol: true},
+	{name: 'recurrence_nday', mapping: 'nday', type: 'int', forceProtocol: true},
+	{name: 'recurrence_term', mapping: 'term', type: 'int', forceProtocol: true},
+	{name: 'recurrence_numoccur', mapping: 'numoccur', type: 'int', forceProtocol: true},
+	{name: 'recurrence_numexcept', mapping: 'numexcept', type: 'int', forceProtocol: true},
+	{name: 'recurrence_numexceptmod', mapping: 'numexceptmod', type: 'int', forceProtocol: true},
+	{name: 'recurrence_start', mapping: 'start', type: 'date', dateFormat: 'timestamp', forceProtocol: true, defaultValue: null},
+	{name: 'recurrence_end', mapping: 'end', type: 'date', dateFormat: 'timestamp', forceProtocol: true, defaultValue: null},
+	{name: 'recurrence_startocc', mapping: 'startocc', type: 'int', forceProtocol: true},
+	{name: 'recurrence_endocc', mapping: 'endocc', type: 'int', forceProtocol: true},
 	{name: 'startdate', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'duedate', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'commonstart', type: 'date', dateFormat: 'timestamp', defaultValue: null},
@@ -93,6 +111,14 @@ Grommunio.core.data.RecordFactory.addListenerToMessageClass('IPM.Task', 'createp
  * An extension to the {@link Grommunio.core.data.MessageRecord MessageRecord} specific to Task Request/Response Messages.
  */
 Grommunio.task.TaskRecord = Ext.extend(Grommunio.core.data.MessageRecord, {
+	/**
+	 * @return {Boolean} true when this task carries a recurrence pattern
+	 */
+	isRecurring: function()
+	{
+		return this.get('recurring') === true;
+	},
+
 	/**
 	 * @return {Boolean} true if the {@link Grommunio.core.data.TaskRecord TaskRecord} is task request or
 	 * task is not normal task else false.
