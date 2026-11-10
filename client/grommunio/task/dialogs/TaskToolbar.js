@@ -194,6 +194,15 @@ Grommunio.task.dialogs.TaskToolbar = Ext.extend(Grommunio.core.ui.ContentPanelTo
 	{
 		return [{
 			xtype: 'button',
+			text: _('Recurrence'),
+			overflowText: _('Recurrence'),
+			cls: 'tb-task-btn-recurrence',
+			iconCls: 'icon_recurrence',
+			ref: 'recurrenceBtn',
+			handler: this.onRecurrence,
+			scope: this
+		},{
+			xtype: 'button',
 			text: _('Assign Task'),
 			overflowText: _('Assign Task'),
 			iconCls: 'icon_invite_attendees',
@@ -268,7 +277,7 @@ Grommunio.task.dialogs.TaskToolbar = Ext.extend(Grommunio.core.ui.ContentPanelTo
 	 */
 	onRecurrence: function(button)
 	{
-		Grommunio.common.Actions.openRecurrenceContent(this.record, false);
+		Grommunio.common.Actions.openRecurrenceContent(this.record, { autoSave: false });
 	},
 
 	/**
@@ -447,6 +456,7 @@ Grommunio.task.dialogs.TaskToolbar = Ext.extend(Grommunio.core.ui.ContentPanelTo
 			this.checkNamesBtn.setVisible(false);
 			this.addressbookBtn.setVisible(false);
 			this.restoreToTaskList.setVisible(false);
+			this.recurrenceBtn.setVisible(false);
 			this.assignTask.setVisible(false);
 			this.cancelAssignmetBtn.setVisible(false);
 			this.markCompleteBtn.setVisible(false);
@@ -454,6 +464,7 @@ Grommunio.task.dialogs.TaskToolbar = Ext.extend(Grommunio.core.ui.ContentPanelTo
 
 			layout = true;
 		} else {
+			this.recurrenceBtn.setVisible(true);
 			// Task which received by assignee and currently not accepted or decline the task.
 			var isReceivedTask = record.isTaskReceived() && record.isTaskOwner() && !record.isTaskAccepted() && !record.isTaskUpdated();
 			// isTaskDecline gets true if task state is Grommunio.core.mapi.TaskState.DECLINE;
