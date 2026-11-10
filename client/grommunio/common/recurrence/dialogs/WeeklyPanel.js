@@ -27,8 +27,8 @@ Grommunio.common.recurrence.dialogs.WeeklyPanel = Ext.extend(Grommunio.common.re
 			xtype: 'grommunio.recurrenceweeklypanel',
 			recurrenceType: Grommunio.common.recurrence.data.RecurrenceType.WEEKLY,
 			recurrenceSubtypes: [
-				Grommunio.common.recurrence.data.RecurrenceSubtype.WEEKLY_REGENERATE,
-				Grommunio.common.recurrence.data.RecurrenceSubtype.WEEKLY
+				Grommunio.common.recurrence.data.RecurrenceSubtype.WEEKLY,
+				Grommunio.common.recurrence.data.RecurrenceSubtype.WEEKLY_REGENERATE
 			],
 			defaults: {
 				border: false,
@@ -324,8 +324,7 @@ Grommunio.common.recurrence.dialogs.WeeklyPanel = Ext.extend(Grommunio.common.re
 	 */
 	updateRegenerateValues: function(record, useDefaultValues)
 	{
-		// Convert everyn value from minutes, to weeks
-		var everyn = useDefaultValues ? 1: Math.floor(record.get('recurrence_everyn') / (7 * 24 * 60));
+		var everyn = useDefaultValues ? 1: record.get('recurrence_everyn');
 		this.regenNWeeksSpinner.setValue(everyn);
 	},
 
@@ -341,7 +340,7 @@ Grommunio.common.recurrence.dialogs.WeeklyPanel = Ext.extend(Grommunio.common.re
 		var layout = false;
 
 		if (contentReset === true || record.isModifiedSinceLastUpdate('message_class')) {
-			if (record.isMessageClass('IPM.TaskRequest', true)) {
+			if (record.isMessageClass('IPM.Task', true)) {
 				this.regeneratePanel.show();
 			} else {
 				this.regeneratePanel.hide();
@@ -374,6 +373,7 @@ Grommunio.common.recurrence.dialogs.WeeklyPanel = Ext.extend(Grommunio.common.re
 			this.updateDaySelectionValues(record, useDefaultValues);
 		} else if (this.isSubtype(subTypes.WEEKLY_REGENERATE, pattern)) {
 			this.updateRegenerateValues(record, useDefaultValues);
+			this.updateDaySelectionValues(record, false);
 		}
 	},
 

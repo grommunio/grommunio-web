@@ -97,6 +97,10 @@ Grommunio.common.recurrence.dialogs.RecurrenceSubPanel = Ext.extend(Ext.Panel, {
 			// the meaning of the recurrence properties like 'everyn', 'nday', 'weekdays', etc. also changes.
 			if (!this.isRecordSubtype(this.record, pattern)) {
 				this.updateRecord(this.record);
+				var recurrencePanel = this.findParentByType('grommunio.recurrencepanel');
+				if (recurrencePanel) {
+					recurrencePanel.updateRegenerationState(this.record);
+				}
 			}
 		}
 	},

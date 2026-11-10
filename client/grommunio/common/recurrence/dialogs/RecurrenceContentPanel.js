@@ -100,12 +100,17 @@ Grommunio.common.recurrence.dialogs.RecurrenceContentPanel = Ext.extend(Grommuni
 	onBeforeSetRecord: function(contentpanel, record, oldrecord)
 	{
 		if (!record.get('recurring')) {
-			var startDate = record.get('startdate') || new Date();
+			var isTask = this.isTaskRecord(record);
+			var startDate = record.get('startdate') || (isTask && record.get('duedate')) || new Date();
 			var dueDate = record.get('duedate');
 			var startOcc;
 			var endOcc;
 
-			if (!Ext.isDate(dueDate)) {
+			if (isTask) {
+				// Task recurrence is date based and has no occurrence time block.
+				startOcc = 0;
+				endOcc = 0;
+			} else if (!Ext.isDate(dueDate)) {
 				if (record.get('alldayevent')) {
 					dueDate = startDate.add(Date.DAY, 1);
 				} else {
@@ -117,7 +122,7 @@ Grommunio.common.recurrence.dialogs.RecurrenceContentPanel = Ext.extend(Grommuni
 			// which means for allday events, that we might think the appointment should start
 			// at 01:00, but that might be because that is the start of the actual day. Hence
 			// we need to correct the startOcc here for that.
-			if (record.get('alldayevent')) {
+			if (!isTask && record.get('alldayevent')) {
 				var offset = 0;
 
 				startOcc = (startDate.getHours() * 60) + startDate.getMinutes();
@@ -127,7 +132,7 @@ Grommunio.common.recurrence.dialogs.RecurrenceContentPanel = Ext.extend(Grommuni
 				}
 
 				endOcc = startOcc + offset + Date.diff(Date.MINUTE, dueDate, startDate);
-			} else {
+			} else if (!isTask) {
 				startOcc = (startDate.getHours() * 60) + startDate.getMinutes();
 				endOcc = startOcc + Date.diff(Date.MINUTE, dueDate, startDate);
 			}
@@ -164,7 +169,8 @@ Grommunio.common.recurrence.dialogs.RecurrenceContentPanel = Ext.extend(Grommuni
 		// When this was already an existing recurring series, then we must warn the user that all previously
 		// created exceptions will be discarded. When this is a new series, then we can directly start
 		// creating the new recurrence.
-		if (this.record.phantom !== true && this.editRecurrence === true && this.record.hasRecurringExceptions()) {
+		if (this.record.phantom !== true && this.editRecurrence === true &&
+			Ext.isFunction(this.record.hasRecurringExceptions) && this.record.hasRecurringExceptions()) {
 			Ext.MessageBox.show({
 				title: _('Reset recurring'),
 				msg: _('This will reset every exception. Do you want to continue?'),
@@ -234,12 +240,14 @@ Grommunio.common.recurrence.dialogs.RecurrenceContentPanel = Ext.extend(Grommuni
 			return;
 		}
 
-		// When applying a recurrence, update the timezone information
-		// to ensure that the PHP can convert everything correctly.
-		record.updateTimezoneInformation();
-
-		// generate recurring pattern and save in the record
-		record.set('recurring_pattern', record.generateRecurringPattern());
+		// Appointments carry timezone and human-readable pattern properties. Task
+		// recurrence is date based and is stored solely in PidLidTaskRecurrence.
+		if (Ext.isFunction(record.updateTimezoneInformation)) {
+			record.updateTimezoneInformation();
+		}
+		if (Ext.isFunction(record.generateRecurringPattern)) {
+			record.set('recurring_pattern', record.generateRecurringPattern());
+		}
 	},
 
 	/**
@@ -275,7 +283,7 @@ Grommunio.common.recurrence.dialogs.RecurrenceContentPanel = Ext.extend(Grommuni
 	{
 		if (!Ext.isDefined(record)) {
 			this.setTitle(this.initialConfig.title);
-		} else if (record.isMessageClass('IPM.TaskRequest', true)) {
+		} else if (this.isTaskRecord(record)) {
 			this.setTitle(_('Task Recurrence'));
 		} else {
 			this.setTitle(_('Appointment Recurrence'));
@@ -295,6 +303,18 @@ Grommunio.common.recurrence.dialogs.RecurrenceContentPanel = Ext.extend(Grommuni
 	{
 		Grommunio.common.recurrence.dialogs.RecurrenceContentPanel.superclass.onSetRecord.call(this, contentpanel, record, oldrecord);
 		this.updateTitleFromRecord(record);
+	},
+
+	/**
+	 * Whether the record is a task or one of the task request message classes.
+	 *
+	 * @param {Grommunio.core.data.IPMRecord} record record to inspect
+	 * @return {Boolean} true for task records
+	 * @private
+	 */
+	isTaskRecord: function(record)
+	{
+		return record && record.isMessageClass('IPM.Task', true);
 	},
 
 	/**
