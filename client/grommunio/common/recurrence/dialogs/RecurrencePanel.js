@@ -136,7 +136,7 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 			},
 			title: _('Recurrence pattern'),
 			anchor: '100%',
-			height: 170,
+			height: 190,
 			items: [{
 				xtype: 'radiogroup',
 				ref: '../recurrencePatternSelect',
