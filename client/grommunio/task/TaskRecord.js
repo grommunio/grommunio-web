@@ -44,7 +44,7 @@ Grommunio.task.TaskRecordFields = [
 	{name: 'duedate', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'commonstart', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'commonend', type: 'date', dateFormat: 'timestamp', defaultValue: null},
-	{name: 'taskstate', type: 'int', defaultValue: Grommunio.core.mapi.TaskState.NORMAL},
+	{name: 'taskstate', type: 'int', defaultValue: Grommunio.core.mapi.TaskState.OWNER_NEW},
 	{name: 'taskmode', type: 'int', defaultValue: Grommunio.core.mapi.TaskMode.NOTHING},
 	{name: 'tasksoc', type: 'boolean', defaultValue: true},
 	{name: 'taskupdates', type: 'boolean', defaultValue: true},
