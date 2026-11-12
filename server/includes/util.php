@@ -276,22 +276,14 @@ function dechex_32($dec) {
 }
 
 /**
- * This function will encode the input string for the header based on the browser that makes the
- * HTTP request. MSIE and Edge has an issue with unicode filenames. All browsers do not seem to follow
- * the RFC specification. Firefox requires an unencoded string in the HTTP header. MSIE and Edge will
- * break on this and requires encoding.
+ * Prepare a string, usually a filename, for use in an HTTP response header.
  *
- * @param string $input Unencoded string
+ * @param string $input
  *
- * @return string Encoded string
+ * @return string
  */
 function browserDependingHTTPHeaderEncode($input) {
-	$input = removeHTTPControlCharacters($input);
-	if (!isEdge()) {
-		return $input;
-	}
-
-	return rawurlencode((string) $input);
+	return removeHTTPControlCharacters($input);
 }
 
 /**
@@ -382,15 +374,6 @@ function getDownloadContentDisposition($requestedDisposition, $contentType) {
 function sendDownloadSecurityHeaders() {
 	header('X-Content-Type-Options: nosniff');
 	header("Content-Security-Policy: sandbox; default-src 'none'");
-}
-
-/**
- * Helps to detect if the request came from Edge or not.
- *
- * @return bool true if Edge is the requester, position of the word otherwise
- */
-function isEdge() {
-	return str_contains((string) $_SERVER['HTTP_USER_AGENT'], 'Edge');
 }
 
 /**

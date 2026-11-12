@@ -170,9 +170,8 @@ class UploadAttachment {
 						$fileType = 'application/octet-stream';
 					}
 
-					// Don't go to extract attachID as passing it from client end is not
-					// possible with IE/Edge.
-					if (!isEdge() && $this->ignoreExtractAttachid === false) {
+					// The client appends the attachment id to the filename
+					if ($this->ignoreExtractAttachid === false) {
 						$attachID = substr($filename, -8);
 						$filename = substr($filename, 0, -8);
 					}
