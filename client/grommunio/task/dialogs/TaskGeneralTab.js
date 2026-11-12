@@ -574,7 +574,7 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 			}
 
 			if (startDateUpdate || dueDateUpdate) {
-				this.dateField.getValue().set(startDate, dueDate);
+				this.dateField.getValue().set(startDate, dueDate, true);
 			}
 
 			if (contentReset === true || record.isModifiedSinceLastUpdate('taskmode')) {
