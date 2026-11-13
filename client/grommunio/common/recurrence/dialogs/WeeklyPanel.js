@@ -399,7 +399,7 @@ Grommunio.common.recurrence.dialogs.WeeklyPanel = Ext.extend(Grommunio.common.re
 			});
 			record.set('recurrence_weekdays', weekdays);
 		} else if (this.isSubtype(subTypes.WEEKLY_REGENERATE, pattern)) {
-			record.set('recurrence_everyn', this.regenNWeeksSpinner.getValue() * (7 * 24 * 60));
+			record.set('recurrence_everyn', this.regenNWeeksSpinner.getValue());
 		}
 
 		// Unset all unused properties for this recurrence type.
