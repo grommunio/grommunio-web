@@ -43,6 +43,9 @@ Fixes:
   for x alone
 
 Enhancements:
+* Refresh: the Refresh button and F5 also update the folder tree of all opened
+  mailboxes: folders created, renamed, moved or deleted elsewhere, unread
+  counters, and shared mailboxes opened, closed or no longer accessible
 * Settings: ISO 8601 dates like 2026-09-16 07:36 can be chosen as date format
   under Settings > General; they are used for all dates of the client
 * Recipient suggestions: the user's own distribution lists are offered by name

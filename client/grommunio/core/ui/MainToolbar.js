@@ -687,7 +687,8 @@ Grommunio.core.ui.MainToolbar = Ext.extend(Grommunio.core.ui.Toolbar, {
 	},
 
 	/**
-	 * This will Refresh the view and fire {@link Grommunio.core.data.ListModuleStore#reload}
+	 * This will Refresh the view and fire {@link Grommunio.core.data.ListModuleStore#reload}.
+	 * Folders which were changed elsewhere are updated as well.
 	 * @private
 	 */
 	onRefresh: function()
@@ -696,6 +697,8 @@ Grommunio.core.ui.MainToolbar = Ext.extend(Grommunio.core.ui.Toolbar, {
 		if (model) {
 			model.reload();
 		}
+
+		container.getHierarchyStore().refresh();
 	},
 
 	/**
