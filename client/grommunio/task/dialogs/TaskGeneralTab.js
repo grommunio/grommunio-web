@@ -17,6 +17,12 @@ Ext.namespace('Grommunio.task.dialogs');
  */
 Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	/**
+	 * Warning shown when either task date is before today.
+	 * @cfg {String}
+	 */
+	pastDateWarningString: pgettext('task.dialog', 'This task occurs in the past.'),
+
+	/**
 	 * @constructor
 	 * @param {Object} config configuration object.
 	 */
@@ -37,6 +43,7 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 			},
 			border: false,
 			items: [
+				this.createPastDateWarningPanel(),
 				this.createExtraInfoPanel(),
 				this.createTaskInfoPanel(),
 				this.createAttachmentInfoPanel(),
@@ -50,6 +57,23 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 		});
 
 		Grommunio.task.dialogs.TaskGeneralTab.superclass.constructor.call(this, config);
+	},
+
+	/**
+	 * Create the notice shown for tasks with a start or due date in the past.
+	 * @return {Object} Configuration object for the warning panel
+	 * @private
+	 */
+	createPastDateWarningPanel: function()
+	{
+		return {
+			xtype: 'container',
+			cls: 'grommunio-calendar-appointment-extrainfo',
+			ref: 'pastDateWarningPanel',
+			autoHeight: true,
+			hidden: true,
+			html: '<div>' + this.pastDateWarningString + '</div>'
+		};
 	},
 
 	/**
@@ -625,6 +649,7 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	{
 		this.record = record;
 		this.updateUI(record, contentReset);
+		this.updatePastDateWarning(record);
 
 		if (contentReset && record.isOpened()) {
 			this.editorField.setValue(record.getBody(this.editorField.isHtmlEditor()));
@@ -861,6 +886,28 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	onDateRangeFieldChange: function(field, newRange, oldRange)
 	{
 		this.updateStartDueDate(this.record, newRange);
+		this.updatePastDateWarning(this.record);
+	},
+
+	/**
+	 * Show inline notice when either task start or due date is in the past.
+	 * Today is not considered to be in the past.
+	 * @param {Grommunio.core.data.MAPIRecord} record task record to inspect
+	 * @private
+	 */
+	updatePastDateWarning: function(record)
+	{
+		var today = new Date().clearTime(true).getTime();
+		var startDate = record.get('startdate');
+		var dueDate = record.get('duedate');
+		var isPast = function(date) {
+			return Ext.isDate(date) && date.toUTC().clearTime(true).getTime() < today;
+		};
+
+		this.pastDateWarningPanel.setVisible(isPast(startDate) || isPast(dueDate));
+		if (this.rendered) {
+			this.doLayout();
+		}
 	},
 
 	/**
