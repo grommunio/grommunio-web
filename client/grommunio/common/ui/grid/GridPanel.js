@@ -317,15 +317,18 @@ Grommunio.common.ui.grid.GridPanel = Ext.extend(Ext.grid.GridPanel, {
 			if (oldStore) {
 				this.mun(oldStore, 'beforeload', this.onStoreBeforeLoad, this);
 				this.mun(oldStore, 'load', this.onStoreLoad, this);
+				this.mun(oldStore, 'exception', this.onStoreException, this);
 			}
 
 			if (store) {
 				this.mon(store, 'beforeload', this.onStoreBeforeLoad, this);
 				this.mon(store, 'load', this.onStoreLoad, this);
-				// In case the store was already loaded, just call the
-				// event handler directly.
+				this.mon(store, 'exception', this.onStoreException, this);
+				// In case the store was already loaded, just call the event handler
+				// directly, as for a list: another view of the store may have loaded
+				// a live scroll block, whose row mask this grid has not rendered.
 				if (store.lastOptions) {
-					this.onStoreBeforeLoad(store, store.lastOptions);
+					this.onStoreBeforeLoad(store, Ext.apply({}, { actionType: Grommunio.core.Actions['list'] }, store.lastOptions));
 				}
 			}
 		}
@@ -365,7 +368,8 @@ Grommunio.common.ui.grid.GridPanel = Ext.extend(Ext.grid.GridPanel, {
 		 * show load mask on whole grid.
 		 */
 		if(options && (options.actionType === Grommunio.core.Actions['updatelist'])) {
-			if(!this.isLoading) {
+			// another view of the store (e.g. the contact cards) may be the one scrolling
+			if(!this.isLoading && this.rendered && this.getEl().isVisible(true)) {
 				this.getView().showGridRowLoadMask(this.loadMask.msg);
 				this.isLoading = true;
 			}
@@ -425,6 +429,27 @@ Grommunio.common.ui.grid.GridPanel = Ext.extend(Ext.grid.GridPanel, {
 				this.isLoading = false;
 			}
 			return;
+		}
+
+		// A list load can replace a cancelled live scroll block, whose row mask
+		// would otherwise stay and block further live scrolling. Other loads, like the
+		// updates of a running search, can complete while the block is still pending.
+		if (this.isLoading && !store.isExecuting(Grommunio.core.Actions['updatelist'])) {
+			this.getView().removeGridRowLoadMask();
+			this.isLoading = false;
+		}
+	},
+
+	/**
+	 * Called when loading the {@link Ext.grid.GridPanel#store store} failed. Removes the
+	 * row mask of a live scroll block, so the next scroll can try again.
+	 * @private
+	 */
+	onStoreException: function(proxy, type, action, options)
+	{
+		if (this.isLoading && options && options.actionType === Grommunio.core.Actions['updatelist']) {
+			this.getView().removeGridRowLoadMask();
+			this.isLoading = false;
 		}
 	},
 

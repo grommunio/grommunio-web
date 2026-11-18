@@ -181,8 +181,7 @@ Grommunio.mail.MailStore = Ext.extend(Grommunio.core.data.ListModuleStore, {
 		}
 
 		// Check if the user is using infinite scroll
-		var infiniteScrollEnabled = container.getSettingsModel().get('grommunio/v1/contexts/mail/enable_live_scroll');
-		if (!infiniteScrollEnabled) {
+		if (!container.isLiveScrollEnabled()) {
 			return false;
 		}
 

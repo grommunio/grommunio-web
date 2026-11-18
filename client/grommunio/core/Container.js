@@ -879,5 +879,15 @@ Grommunio.core.Container = Ext.extend(Ext.util.Observable, {
 	{
 		return this.getServerConfig().isConversationViewEnabled() &&
 			this.getSettingsModel().get("grommunio/v1/contexts/mail/enable_conversation_view", false);
+	},
+
+	/**
+	 * Whether lists load further items when scrolled down instead of offering pages.
+	 * The setting lives under mail for historical reasons but applies to every list.
+	 * @return {Boolean} True if infinite scroll is enabled
+	 */
+	isLiveScrollEnabled: function()
+	{
+		return !!this.getSettingsModel().get('grommunio/v1/contexts/mail/enable_live_scroll');
 	}
 });

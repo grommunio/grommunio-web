@@ -50,7 +50,8 @@ Grommunio.mail.MailContext = Ext.extend(Grommunio.core.Context, {
 
 		Ext.applyIf(config, {
 			current_view: Grommunio.mail.data.Views.LIST,
-			current_view_mode: Grommunio.mail.data.ViewModes.RIGHT_PREVIEW
+			current_view_mode: Grommunio.mail.data.ViewModes.RIGHT_PREVIEW,
+			liveScrollViewSwitch: true
 		});
 
 		Grommunio.mail.MailContext.superclass.constructor.call(this, config);

@@ -63,6 +63,12 @@ Grommunio.core.Context = Ext.extend(Grommunio.core.Plugin, {
 	groupViewBtns: true,
 
 	/**
+	 * @cfg {Boolean} liveScrollViewSwitch True if this context switches to a dedicated
+	 * view while live scrolling, whose previous view {@link #getState} must persist.
+	 */
+	liveScrollViewSwitch: false,
+
+	/**
 	 * @constructor
 	 * @param {Object} config Configuration object
 	 */
@@ -391,7 +397,8 @@ Grommunio.core.Context = Ext.extend(Grommunio.core.Plugin, {
 		var state = Grommunio.core.Context.superclass.getState.call(this) || {};
 		var model = this.getModel();
 		var searching = model && model.isSearching();
-		var scrolling = model && model.isLiveScrolling();
+		// Only contexts that switch views for live scrolling keep the old view meanwhile
+		var scrolling = this.liveScrollViewSwitch && model && model.isLiveScrolling();
 
 		/*
 		 * True when live scroll is performed and the current view mode should not be
