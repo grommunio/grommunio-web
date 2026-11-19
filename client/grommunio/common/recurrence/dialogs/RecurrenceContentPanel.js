@@ -234,10 +234,10 @@ Grommunio.common.recurrence.dialogs.RecurrenceContentPanel = Ext.extend(Grommuni
 			record.set('recurring_reset', true);
 		}
 
-		// The recurring non-regenerating task require a due date. Set it to the
-		// current day if the due date wasn't set before creating a recurrence.
+		// Set a due date to the current day to the recurring tasks in case the due
+		// date wasn't set before creating a recurrence.
 		if (this.isTaskRecord(record) && !this.editRecurrence && record.get('recurring') &&
-			!record.get('recurrence_regen') && !Ext.isDate(record.get('duedate'))) {
+			!Ext.isDate(record.get('duedate'))) {
 			var taskDueDate = new Date().clearTime(true);
 			var taskDueDateProperty = taskDueDate.fromUTC();
 
