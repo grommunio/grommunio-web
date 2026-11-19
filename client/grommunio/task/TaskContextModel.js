@@ -89,6 +89,9 @@ Grommunio.task.TaskContextModel = Ext.extend(Grommunio.core.ContextModel, {
 	{
 		Grommunio.task.TaskContextModel.superclass.onDataModeChange.call(this, model, newMode, oldMode);
 
+		// the list starts over, and stopSearch() would drop the live scroll state silently
+		this.stopLiveScroll();
+
 		if (newMode !== oldMode && oldMode === Grommunio.task.data.DataModes.SEARCH) {
 			this.stopSearch();
 		}
@@ -172,6 +175,22 @@ Grommunio.task.TaskContextModel = Ext.extend(Grommunio.core.ContextModel, {
 	{
 		var store = this.getStore();
 		return store.getFilterRestriction(datamode);
+	},
+
+	/**
+	 * Every live scroll block carries the restriction of the task filter in use.
+	 * @param {Ext.data.Store} store The store on which live scroll is performed
+	 * @return {Object} restriction properties
+	 * @protected
+	 */
+	getLiveScrollRestriction: function(store)
+	{
+		var mode = this.current_data_mode;
+		// these modes have no filter, and asking for one clears the store's filter state
+		if (mode === Grommunio.task.data.DataModes.ALL || mode === Grommunio.task.data.DataModes.SEARCH) {
+			return {};
+		}
+		return { filter: this.getFilterRestriction(mode) };
 	},
 
 	/**

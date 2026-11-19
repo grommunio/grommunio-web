@@ -44,6 +44,7 @@ Grommunio.task.ui.TaskGridView = Ext.extend(Grommunio.common.ui.grid.MapiMessage
 		config.plugins.push('grommunio.taskgridrowactions');
 
 		Ext.applyIf(config, {
+			supportLiveScroll: true,
 			xtype: 'grommunio.taskgrid',
 			ariaLabel: _('Tasks list'),
 			border: false,
@@ -113,12 +114,36 @@ Grommunio.task.ui.TaskGridView = Ext.extend(Grommunio.common.ui.grid.MapiMessage
 	},
 
 	/**
+	 * Event handler for the livescrollstart event of the {@link #view}, fired when
+	 * the grid is scrolled near its end. Loads the next block of items.
+	 * @param {Number} cursor The number of items loaded so far
+	 * @private
+	 */
+	onLiveScrollStart: function(cursor)
+	{
+		this.model.startLiveScroll(cursor);
+	},
+
+	/**
+	 * Event handler for the beforesort event of the {@link #view}. Sorting loads the
+	 * list from the start, so a running live scroll is stopped first.
+	 * @private
+	 */
+	onBeforeSort: function()
+	{
+		this.model.stopLiveScroll();
+	},
+
+	/**
 	 * initialize events for the grid panel
 	 * @private
 	 */
 	initEvents: function()
 	{
 		Grommunio.task.ui.TaskGridView.superclass.initEvents.call(this);
+
+		this.mon(this.getView(), 'livescrollstart', this.onLiveScrollStart, this);
+		this.mon(this.getView(), 'beforesort', this.onBeforeSort, this);
 
 		this.on({
 			'cellclick': this.onCellClick,

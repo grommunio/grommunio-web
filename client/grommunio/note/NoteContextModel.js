@@ -79,6 +79,10 @@ Grommunio.note.NoteContextModel = Ext.extend(Grommunio.core.ContextModel, {
 	{
 		Grommunio.note.NoteContextModel.superclass.onDataModeChange.call(this, model, newMode, oldMode);
 
+		// the list starts over, and stopSearch() would drop the live scroll state silently
+		this.stopLiveScroll();
+		delete this.lastSevenDaysRestriction;
+
 		if (newMode !== oldMode && oldMode === Grommunio.note.data.DataModes.SEARCH) {
 			this.stopSearch();
 		}
@@ -99,19 +103,51 @@ Grommunio.note.NoteContextModel = Ext.extend(Grommunio.core.ContextModel, {
 				now.setHours(12);
 				var lastSevenDay = (now.add(Date.DAY, -7).clearTime()).getTime() / 1000;
 
+				// kept for the live scroll blocks, so all of them use the same cut-off
+				this.lastSevenDaysRestriction = Grommunio.core.data.RestrictionFactory.dataResProperty(
+					'last_modification_time',
+					Grommunio.core.mapi.Restrictions.RELOP_GT,
+					lastSevenDay
+				);
 				this.load({
 					params: {
 						restriction: {
-							note: Grommunio.core.data.RestrictionFactory.dataResProperty(
-								'last_modification_time',
-								Grommunio.core.mapi.Restrictions.RELOP_GT,
-								lastSevenDay
-							)
+							note: this.lastSevenDaysRestriction
 						}
 					}
 				});
 				break;
 		}
+	},
+
+	/**
+	 * Loads the store with the given options. In the last seven days mode every list,
+	 * also the one of another folder, carries that restriction like its live scroll blocks.
+	 * @param {Object} options Options for the load
+	 */
+	load: function(options)
+	{
+		if (this.current_data_mode === Grommunio.note.data.DataModes.LAST_7_DAYS && this.lastSevenDaysRestriction) {
+			options = options || {};
+			options.params = options.params || {};
+			options.params.restriction = Ext.apply({ note: this.lastSevenDaysRestriction }, options.params.restriction);
+		}
+		Grommunio.note.NoteContextModel.superclass.load.call(this, options);
+	},
+
+	/**
+	 * Every live scroll block of the last seven days carries that restriction.
+	 * @param {Ext.data.Store} store The store on which live scroll is performed
+	 * @return {Object} restriction properties
+	 * @protected
+	 */
+	getLiveScrollRestriction: function(store)
+	{
+		var restriction = Grommunio.note.NoteContextModel.superclass.getLiveScrollRestriction.call(this, store);
+		if (this.current_data_mode === Grommunio.note.data.DataModes.LAST_7_DAYS && this.lastSevenDaysRestriction) {
+			restriction.note = this.lastSevenDaysRestriction;
+		}
+		return restriction;
 	},
 
 	/**
