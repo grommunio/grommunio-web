@@ -649,6 +649,15 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	{
 		this.record = record;
 		this.updateUI(record, contentReset);
+
+		// Existing recurring tasks might not yet carry the required due date.
+		// Update both the bound field and the client record when opening or
+		// refreshing such a task.
+		var dateRange = this.dateField.getValue();
+		if (this.ensureRecurringTaskDueDate(record, dateRange)) {
+			this.updateStartDueDate(record, dateRange);
+		}
+
 		this.updatePastDateWarning(record);
 
 		if (contentReset && record.isOpened()) {
@@ -906,7 +915,10 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	 */
 	ensureRecurringTaskDueDate: function(record, daterange)
 	{
-		if (!record.get('recurring') || record.get('recurrence_regen') ||
+		// Recurrence details can be absent on the task-list record before the
+		// task is opened. Only an explicit zero identifies a non-regenerating
+		// recurrence.
+		if (!record.get('recurring') || record.get('recurrence_regen') !== 0 ||
 			Ext.isDate(daterange.getDueDate())) {
 			return false;
 		}
