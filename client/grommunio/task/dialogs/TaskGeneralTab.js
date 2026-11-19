@@ -686,7 +686,9 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 		this.getForm().updateRecord(record);
 
 		// Update the start & due date
-		this.updateStartDueDate(record, this.dateField.getValue());
+		var dateRange = this.dateField.getValue();
+		this.ensureRecurringTaskDueDate(record, dateRange);
+		this.updateStartDueDate(record, dateRange);
 
 		// Update the body
 		this.onBodyChange(this.editorField.getEditor(), this.editorField.getValue());
@@ -885,8 +887,41 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	 */
 	onDateRangeFieldChange: function(field, newRange, oldRange)
 	{
+		var dateRange = field.getValue();
+		this.ensureRecurringTaskDueDate(this.record, dateRange);
+		newRange = dateRange.clone();
+
 		this.updateStartDueDate(this.record, newRange);
 		this.updatePastDateWarning(this.record);
+	},
+
+	/**
+	 * Restore the required due date when it was cleared from a recurring,
+	 * non-regenerating task.
+	 *
+	 * @param {Grommunio.core.data.MAPIRecord} record task record to inspect
+	 * @param {Grommunio.core.DateRange} daterange task date range to update
+	 * @return {Boolean} true when the date range was changed
+	 * @private
+	 */
+	ensureRecurringTaskDueDate: function(record, daterange)
+	{
+		if (!record.get('recurring') || record.get('recurrence_regen') ||
+			Ext.isDate(daterange.getDueDate())) {
+			return false;
+		}
+
+		var dueDate = new Date().clearTime(true);
+		var startDate = daterange.getStartDate();
+
+		// Keep the range valid if an inconsistent start-only value reaches this
+		// safeguard. Clearing the visible due date normally clears the start too.
+		if (Ext.isDate(startDate) && startDate.getTime() > dueDate.getTime()) {
+			startDate = dueDate.clone();
+		}
+
+		daterange.set(startDate, dueDate, true);
+		return true;
 	},
 
 	/**
