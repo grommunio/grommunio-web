@@ -234,6 +234,26 @@ Grommunio.common.recurrence.dialogs.RecurrenceContentPanel = Ext.extend(Grommuni
 			record.set('recurring_reset', true);
 		}
 
+		// The recurring non-regenerating task require a due date. Set it to the
+		// current day if the due date wasn't set before creating a recurrence.
+		if (this.isTaskRecord(record) && !this.editRecurrence && record.get('recurring') &&
+			!record.get('recurrence_regen') && !Ext.isDate(record.get('duedate'))) {
+			var taskDueDate = new Date().clearTime(true);
+			var taskDueDateProperty = taskDueDate.fromUTC();
+
+			record.beginEdit();
+			record.set('duedate', taskDueDateProperty);
+			record.set('commonend', taskDueDate);
+			record.endEdit();
+
+			if (this.modalRecord && !Ext.isDate(this.modalRecord.get('duedate'))) {
+				this.modalRecord.beginEdit();
+				this.modalRecord.set('duedate', taskDueDateProperty.clone());
+				this.modalRecord.set('commonend', taskDueDate.clone());
+				this.modalRecord.endEdit();
+			}
+		}
+
 		// This is not a recurring message, clear the recurring pattern
 		if (!record.get('recurring')) {
 			record.set('recurring_pattern', '');
