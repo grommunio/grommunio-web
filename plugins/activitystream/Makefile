@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright 2026 WISE Group
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+include ../shared.mk
+
+JSFILES = js/ActivityStreamPlugin.js
+
+COPYFILES = manifest.xml \
+	$(wildcard php/*.php)
+
+COPYFILESDEST = $(addprefix $(DESTDIR)/, $(COPYFILES))
+
+all: $(COPYFILESDEST) $(JSDEPLOY)/activitystream.js
+
+$(JSDEPLOY)/activitystream.js: $(JSFILES)
+	mkdir -p $(DESTDIR)/js
+	cat $(JSFILES) > $(@:.js=-debug.js)
+	$(JSCOMPILER) $(@:.js=-debug.js) --output $@ \
+		--source-map "base='$(@D)',url='$(@F).map'" \
+	        $(JSOPTIONS)
