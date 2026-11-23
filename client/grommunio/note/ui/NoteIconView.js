@@ -60,7 +60,10 @@ Grommunio.note.ui.NoteIconView = Ext.extend(Grommunio.common.ui.DraggableDataVie
 			selectedClass:'grommunio-note-iconview-selected',
 			itemSelector:'div.grommunio-note-iconview-thumb',
 			enableDrag: true,
-			ddGroup: 'dd.mapiitem'
+			ddGroup: 'dd.mapiitem',
+			// the notes would be cut off below the view otherwise
+			autoScroll: true,
+			supportLiveScroll: true
 		});
 
 		Grommunio.note.ui.NoteIconView.superclass.constructor.call(this, config);
@@ -75,7 +78,7 @@ Grommunio.note.ui.NoteIconView = Ext.extend(Grommunio.common.ui.DraggableDataVie
 	initTemplate: function()
 	{
 		return new Ext.XTemplate(
-			'<div style="height: 100%; width: 100%; overflow: auto;">',
+			'<div style="width: 100%; display: flow-root;">',
 				'<tpl for=".">',
 					'<div class="grommunio-note-iconview-thumb">',
 						'<div class="grommunio-note-iconview-icon {icon_index:this.getTheme}"></div>',
@@ -133,11 +136,31 @@ Grommunio.note.ui.NoteIconView = Ext.extend(Grommunio.common.ui.DraggableDataVie
 	 */
 	onAfterRender: function()
 	{
-		this.getEl().on({
-			'mouseenter': this.onMouseEnter,
-			'mouseleave': this.onMouseLeave,
+		// The pager is shown in the container, so the pointer must be able to reach
+		// it without leaving the hovered element. The container also holds the grid.
+		var sliderEl = this.getSliderEl();
+		this.mon(sliderEl, {
+			'mouseenter': function(e, node) {
+				if (this.isVisible()) {
+					this.onMouseEnter(e, node, undefined, sliderEl);
+				}
+			},
+			'mouseleave': function() {
+				if (this.isVisible()) {
+					this.onMouseLeave();
+				}
+			},
 			scope: this
 		});
+	},
+
+	/**
+	 * The view scrolls itself, so the live scroll slider is shown in its container.
+	 * @return {Ext.Element} the element for the slider
+	 */
+	getSliderEl: function()
+	{
+		return this.ownerCt ? this.ownerCt.getEl() : this.getEl();
 	},
 
 	/**
