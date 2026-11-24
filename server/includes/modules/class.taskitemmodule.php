@@ -238,7 +238,7 @@ class TaskItemModule extends ItemModule {
 			if ($message) {
 				if ($messageAction == 'occurrence') {
 					$recur = new TaskRecurrence($store, $message);
-					$occurrenceDeleted = $recur->deleteOccurrence($action);
+					$occurrenceDeleted = $recur->deleteOccurrence($action['props'] ?? []);
 				}
 				elseif ($messageAction == 'declineAndDelete' || $messageAction == 'completeAndDelete') {
 					$taskReq = new TaskRequest($store, $message, $GLOBALS["mapisession"]->getSession());
