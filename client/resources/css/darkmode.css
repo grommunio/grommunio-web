@@ -980,38 +980,10 @@ body.dark-mode .grommunio-freebusy-panel .x-panel.suggestionlist .x-btn.grommuni
 /*=============================================================================
   Contacts
 =============================================================================*/
-body.dark-mode div.grommunio-contact-cardview-card {
-	border-color: transparent;
-	background-color: transparent !important;
-}
-
-body.dark-mode #contact-cardview .x-panel-header {
-	background-color: var(--dm-bg-paper) !important;
-}
-
-body.dark-mode #contact-cardview .x-panel-header-text {
-	color: var(--dm-fg) !important;
-}
-
-body.dark-mode #contact-cardview .x-panel-body {
-	background-color: var(--dm-bg-paper) !important;
-}
-
-body.dark-mode #contact-cardview .grommunio-card-body {
-	color: var(--dm-fg) !important;
-}
-
-body.dark-mode #contact-cardview .contact-card-label {
-	color: var(--dm-fg-muted) !important;
-}
-
-body.dark-mode #contact-cardview .grommunio-contact-cardview-card:hover .x-panel-header,
-body.dark-mode #contact-cardview .grommunio-contact-cardview-card:hover .x-panel-body {
-	background-color: var(--dm-hover) !important;
-}
-
-body.dark-mode #contact-cardview .grommunio-contact-cardview-selected .x-panel-body {
-	background-color: var(--dm-selected) !important;
+/* The business cards use the --ui-* tokens, which dark mode redefines. */
+body.dark-mode .k-ccard-avatar {
+	background: hsl(var(--k-ccard-hue, 211) 32% 27%);
+	color: hsl(var(--k-ccard-hue, 211) 80% 84%);
 }
 
 /*=============================================================================

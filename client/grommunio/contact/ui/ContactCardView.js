@@ -165,111 +165,154 @@ Grommunio.contact.ui.ContactCardView = Ext.extend(Grommunio.common.ui.DraggableD
 	 */
 	initTemplate: function(store)
 	{
-		var templateStrArr = [
+		return new Ext.XTemplate(
 			'<div class="grommunio-contact-cardview">',
 				'<tpl for=".">',
-					'<div class="grommunio-contact-cardview-card">',
-						'<div class="x-panel">',
-							'<div class="x-panel-tl">',
-								'<div class="x-panel-tr">',
-									'<div class="x-panel-tc">',
-										'<div class="x-panel-header">',
-											'<span class="x-panel-header-text">',
-												'<tpl if="values.message_class==\'IPM.DistList\'">' + _('[Group]') + " " +'</tpl>{fileas:htmlEncodeUndef}',
-											'</span>',
-										'</div>',
-									'</div>',
-								'</div>',
-							'</div>',
-							'<div class="x-panel-bwrap">',
-								'<div class="x-panel-body grommunio-card-body">',
-									// content
-									'<p class="grommunio-contact-cardview-card-title">{display_name:htmlEncode}</p>',
-									'<p>{company_name:htmlEncodeUndef}</p>',
-									'<table>',
-										'<tpl if="!Ext.isEmpty(values.title)"><td><p>{title:htmlEncodeUndef}</p></td></tpl>',
-										'<tpl if="!Ext.isEmpty(values.department_name) && Ext.isEmpty(values.title)">',
-											'<td><p>{department_name:htmlEncodeUndef}</p></td>',
-										'</tpl>',
-										'<tpl if="!Ext.isEmpty(values.business_telephone_number)">',
-											'<tr><td class="contact-card-label">' + _('Work:') + ' {business_telephone_number:htmlEncode}</td></tr>',
-										'</tpl>',
-										'<tpl if="!Ext.isEmpty(values.business2_telephone_number) && Ext.isEmpty(values.business_telephone_number)">',
-											'<tr><td class="contact-card-label">' + _('Work:') + ' {business2_telephone_number:htmlEncode}</td></tr>',
-										'</tpl>',
-										'<tpl if="!Ext.isEmpty(values.primary_telephone_number) && Ext.isEmpty(values.business_telephone_number)',
-											'&& Ext.isEmpty(values.business2_telephone_number)">',
-											'<tr><td class="contact-card-label">' + _('Primary:') + ' {primary_telephone_number:htmlEncode}</td></tr>',
-										'</tpl>',
-										'<tpl if="!Ext.isEmpty(values.cellular_telephone_number)">',
-											'<tr><td class="contact-card-label">' + _('Mobile:') + ' {cellular_telephone_number:htmlEncode}</td></tr>',
-										'</tpl>',
-										'<tpl if="!Ext.isEmpty(values.email_address_1)"><tr><td>{email_address_1:htmlEncode}</td></tr></tpl>',
-										'<tpl if="!Ext.isEmpty(values.email_address_2) && Ext.isEmpty(values.email_address_1)">',
-											'<tr><td>{email_address_2:htmlEncode}</td></tr>',
-										'</tpl>',
-										'<tpl if="!Ext.isEmpty(values.email_address_3) && Ext.isEmpty(values.email_address_2) && Ext.isEmpty(values.email_address_1)">',
-											'<tr><td>{email_address_3:htmlEncode}</td></tr>',
-										'</tpl>',
-										'<tr><td>{[this.getCategories(values)]}</td></tr>',
-									'</table>',
-								'</div>',
-								'{[this.getInitials(values)]}',
-							'</div>',
-						'</div>',
-					'</div>',
+					'{[this.renderCard(values)]}',
 				'</tpl>',
-			'</div>'
-		];
-
-		return new Ext.XTemplate(templateStrArr.join(''), {
-			compiled: true, // compile immediately
-
-			store: store,
-
-			getInitials: function(values)
+			'</div>',
 			{
-				var record = this.store.getById(values.entryid);
-				if (record.isOpened() && record.get('has_picture')){
-					var attachmentStore = record.getAttachmentStore();
-					var index = attachmentStore.findBy(function(item) {
-						return item.get('attachment_contactphoto') === true && item.get('hidden') === true;
-					});
-					var contactPhoto = attachmentStore.getAt(index);
+				compiled: true, // compile immediately
 
-					return `<div class="k-contact_cardview_photo">
-						<img src=${contactPhoto.getInlineImageUrl()} alt="${Ext.util.Format.htmlEncode(values.display_name || '')}">
-					</div>`;
-				} else if (values.contact_photo_attach_num !== -1){
-					var url = container.getBaseURL();
-					url = Ext.urlAppend(url, 'store=' + values.store_entryid);
-					url = Ext.urlAppend(url, 'entryid=' + values.entryid);
-					url = Ext.urlAppend(url, 'load=download_attachment');
-					url = Ext.urlAppend(url, 'attachNum[]=' + encodeURIComponent(values.contact_photo_attach_num));
-					url = Ext.urlAppend(url, 'contentDispositionType=inline');
+				store: store,
 
-					return `<div class="k-contact_cardview_photo">
-						<img src=${url} alt="${Ext.util.Format.htmlEncode(values.display_name || '')}">
-					</div>`;
-				} else {
-					// Contacts can have empty display names. Fall back to question mark.
-					var contactInitials = "?";
-					var displayName = `${values.given_name} ${values.surname}`;
-					if (!Ext.isEmpty(displayName)) {
-						 displayName = displayName.replace(/\(.*?\)/g, '').trim().split(' ');
-						contactInitials = displayName.length > 1 ? displayName.shift().charAt(0) + displayName.pop().charAt(0) : displayName.shift().charAt(0);
+				/**
+				 * Hues for the avatars of contacts without a photo, picked by name so a
+				 * contact keeps its colour.
+				 */
+				avatarHues: [ 211, 262, 328, 12, 32, 152, 178, 196 ],
+
+				renderCard: function(values)
+				{
+					var encode = Ext.util.Format.htmlEncode;
+					var isGroup = values.message_class === 'IPM.DistList';
+					var name = values.display_name || values.fileas || values.company_name || '';
+
+					var subtitle;
+					if (isGroup) {
+						subtitle = [ _('Distribution list') ];
+					} else {
+						// a contact without a name is shown by its company already
+						subtitle = [ values.title || values.department_name, values.company_name ].filter(function(part) {
+							return !Ext.isEmpty(part) && part !== name;
+						});
 					}
-					return `<div class="k-contact-cardview-initials"> ${contactInitials.toUpperCase()} </div>`;
-				}
-			},
 
-			getCategories: function(values)
-			{
-				var record = this.store.getById(values.entryid);
-				var categories = Grommunio.common.categories.Util.getCategories(record);
-				return Grommunio.common.categories.Util.getCategoriesHtml(categories);
+					var rows = [];
+					var email = values.email_address_1 || values.email_address_2 || values.email_address_3;
+					if (!Ext.isEmpty(email)) {
+						rows.push(this.renderRow('mail', _('Email'), email));
+					}
+					var workPhone = values.business_telephone_number || values.business2_telephone_number;
+					if (!Ext.isEmpty(workPhone)) {
+						rows.push(this.renderRow('phone', _('Work'), workPhone));
+					} else if (!Ext.isEmpty(values.primary_telephone_number)) {
+						rows.push(this.renderRow('phone', _('Primary:'), values.primary_telephone_number));
+					}
+					if (!Ext.isEmpty(values.cellular_telephone_number)) {
+						rows.push(this.renderRow('mobile', _('Mobile'), values.cellular_telephone_number));
+					}
+
+					return '<div class="grommunio-contact-cardview-card' + (isGroup ? ' k-ccard-group' : '') + '">' +
+						'<div class="k-ccard-head">' +
+							this.renderAvatar(values, isGroup) +
+							'<div class="k-ccard-ident">' +
+								'<div class="k-ccard-name" title="' + encode(name) + '">' + encode(name) + '</div>' +
+								(subtitle.length ? '<div class="k-ccard-sub" title="' + encode(subtitle.join(' · ')) + '">' +
+									encode(subtitle.join(' · ')) + '</div>' : '') +
+							'</div>' +
+						'</div>' +
+						(rows.length ? '<div class="k-ccard-rows">' + rows.join('') + '</div>' : '') +
+						'<div class="k-ccard-categories">' + this.getCategories(values) + '</div>' +
+					'</div>';
+				},
+
+				renderRow: function(icon, label, value)
+				{
+					var encode = Ext.util.Format.htmlEncode;
+					return '<div class="k-ccard-row" title="' + encode(label) + '">' +
+						this.icons[icon] +
+						'<span class="k-ccard-value">' + encode(value) + '</span>' +
+					'</div>';
+				},
+
+				icons: {
+					mail: '<svg class="k-ccard-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+					phone: '<svg class="k-ccard-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2.1-2.2z"/></svg>',
+					mobile: '<svg class="k-ccard-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.3h2"/></svg>',
+					group: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.6 14.4A5 5 0 0 1 21 19.5"/></svg>'
+				},
+
+				renderAvatar: function(values, isGroup)
+				{
+					var url = this.getPhotoUrl(values);
+					if (url) {
+						return '<div class="k-ccard-avatar k-ccard-photo"><img src="' + Ext.util.Format.htmlEncode(url) + '" alt="" loading="lazy" decoding="async"></div>';
+					}
+
+					var key = values.display_name || values.fileas || values.company_name || '';
+					var hash = 0;
+					for (var i = 0; i < key.length; i++) {
+						hash = (hash * 31 + key.charCodeAt(i)) % 9973;
+					}
+					var hue = this.avatarHues[hash % this.avatarHues.length];
+					var content = isGroup ? this.icons.group : Ext.util.Format.htmlEncode(this.getInitials(values));
+
+					return '<div class="k-ccard-avatar" style="--k-ccard-hue: ' + hue + ';" aria-hidden="true">' + content + '</div>';
+				},
+
+				getPhotoUrl: function(values)
+				{
+					var record = this.store.getById(values.entryid);
+					if (record && record.isOpened() && record.get('has_picture')) {
+						var attachmentStore = record.getAttachmentStore();
+						var photo = attachmentStore.getAt(attachmentStore.findBy(function(item) {
+							return item.get('attachment_contactphoto') === true && item.get('hidden') === true;
+						}));
+						if (photo) {
+							return photo.getInlineImageUrl();
+						}
+					}
+					if (Ext.isDefined(values.contact_photo_attach_num) && values.contact_photo_attach_num !== -1) {
+						var url = container.getBaseURL();
+						url = Ext.urlAppend(url, 'store=' + values.store_entryid);
+						url = Ext.urlAppend(url, 'entryid=' + values.entryid);
+						url = Ext.urlAppend(url, 'load=download_attachment');
+						url = Ext.urlAppend(url, 'attachNum[]=' + encodeURIComponent(values.contact_photo_attach_num));
+						return Ext.urlAppend(url, 'contentDispositionType=inline');
+					}
+					return null;
+				},
+
+				/**
+				 * The first letters of the given name and the surname, or of the first and
+				 * last word of the name. Digits and punctuation are skipped.
+				 */
+				getInitials: function(values)
+				{
+					var first = function(text) {
+						var match = String(text || '').match(/\p{L}/u);
+						return match ? match[0] : '';
+					};
+					var initials = first(values.given_name) + first(values.surname);
+					if (initials.length < 2) {
+						var words = String(values.display_name || values.fileas || values.company_name || '')
+							.replace(/\(.*?\)/g, '').split(/\s+/).filter(function(word) {
+								return (/\p{L}/u).test(word);
+							});
+						initials = words.length > 1 ? first(words[0]) + first(words[words.length - 1]) : first(words[0]);
+					}
+					return initials ? initials.toUpperCase() : '?';
+				},
+
+				getCategories: function(values)
+				{
+					var record = this.store.getById(values.entryid);
+					var categories = Grommunio.common.categories.Util.getCategories(record);
+					return Grommunio.common.categories.Util.getCategoriesHtml(categories);
+				}
 			}
-		});
+		);
 	}
 });
 

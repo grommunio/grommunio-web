@@ -4619,59 +4619,141 @@ span.preview-header-sender-image {
   border-top-color: var(--theme-primary-color); }
 
 /* Business card view */
-div.grommunio-contact-cardview-selected {
-  background-color: #d5e8f7; }
-
 .grommunio-contact-cardview {
-  height: 100%;
-  width: 100%; }
-
-.grommunio-card-body table {
-  border-collapse: collapse; }
-
-.grommunio-card-body table tr td.contact-card-label {
-  font-style: italic;
-  padding-right: 3px; }
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(264px, 1fr));
+  gap: 14px;
+  padding: 16px;
+  box-sizing: border-box; }
 
 .grommunio-contact-cardview-card {
-  border: 1px solid transparent;
-  padding: 5px;
-  width: 300px;
-  float: left;
-  background-color: transparent; }
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 132px;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  box-shadow: var(--ui-shadow-1);
+  cursor: default;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
 
-.grommunio-contact-cardview-card .x-panel {
-  box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.4);
-  overflow: hidden; }
+.grommunio-contact-cardview-card:hover {
+  border-color: var(--ui-border-strong);
+  box-shadow: var(--ui-shadow-2);
+  transform: translateY(-1px); }
 
-.grommunio-contact-cardview-card .x-panel .x-panel-tl {
-  background-color: var(--ui-surface-3); }
+.grommunio-contact-cardview-card.grommunio-contact-cardview-card-selected {
+  border-color: var(--theme-primary-color);
+  background: var(--ui-accent-soft);
+  box-shadow: 0 0 0 3px var(--ui-accent-ring); }
 
-.grommunio-contact-cardview-contact-card {
-  width: 45px;
-  height: 125px;
-  float: left; }
+.k-ccard-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0; }
 
-.grommunio-contact-cardview-card .x-panel-header {
-  background-color: transparent;
-  border-color: transparent; }
+.k-ccard-avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: hsl(var(--k-ccard-hue, 211) 75% 92%);
+  color: hsl(var(--k-ccard-hue, 211) 55% 32%); }
 
-.grommunio-contact-cardview-card .x-panel-header-text {
-  font-size: 1.1em; }
+.k-ccard-avatar svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round; }
 
-.grommunio-contact-cardview-card-title {
-  padding: 5px; }
+.k-ccard-avatar.k-ccard-photo {
+  background: var(--ui-surface-3); }
 
-.grommunio-contact-cardview-distlist-card {
-  width: 80px;
-  height: 125px;
-  float: left; }
+.k-ccard-avatar.k-ccard-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; }
 
-/* Body of contact cardview */
-.grommunio-card-body {
-  background-color: var(--ui-surface) !important;
-  border: none;
-  font-weight: normal; }
+.k-ccard-ident {
+  min-width: 0;
+  flex: 1; }
+
+.k-ccard-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ui-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; }
+
+.k-ccard-sub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ui-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; }
+
+.k-ccard-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ui-border); }
+
+.k-ccard-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ui-text-2); }
+
+.k-ccard-icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--ui-text-3);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round; }
+
+.k-ccard-value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; }
+
+.k-ccard-categories:empty {
+  display: none; }
+
+.k-ccard-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: auto; }
+
+.k-ccard-categories .k-category-block {
+  margin: 0; }
 
 .k-recipient-card-view .x-window-footer {
   border-top: 1px solid var(--ui-border); }
@@ -7930,7 +8012,6 @@ body.k-keyboard .k-nav-rail-item:focus-visible {
 .x-tree-node .grommunio-hierarchy-node.x-tree-selected,
 .x-grommunio-boxfield ul .x-grommunio-boxfield-item-focus,
 .x-grommunio-boxfield ul .x-grommunio-boxfield-recipient-item.x-grommunio-boxfield-item-focus,
-div.grommunio-contact-cardview-selected,
 .grommunio-note-iconview-selected,
 #grommunio-mainpanel-contentpanel-settings .grommunio-settings-category-panel .grommunio-settings-category-tab-active,
 .x-date-picker .x-date-inner td.x-date-selected:not(.x-date-today) a,

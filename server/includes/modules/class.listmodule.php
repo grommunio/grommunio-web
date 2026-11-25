@@ -214,6 +214,7 @@ class ListModule extends Module {
 		}
 
 		$data = $this->filterPrivateItems($data);
+		$data = $this->addListItemData($store, $data, $action);
 
 		// Allowing to hook in just before the data sent away to be sent to the client
 		$GLOBALS['PluginManager']->triggerHook('server.module.listmodule.list.after', [
@@ -980,6 +981,19 @@ class ListModule extends Module {
 			$this->localFreeBusyMessage = false;
 			$this->storeProviderGuid = false;
 		}
+	}
+
+	/**
+	 * Lets list modules add data to the listed items before they are sent.
+	 *
+	 * @param mixed $store  MAPI message store of the listed folder
+	 * @param array $data   the list data with its items
+	 * @param array $action the action data sent by the client
+	 *
+	 * @return array the list data
+	 */
+	protected function addListItemData($store, $data, $action = []) {
+		return $data;
 	}
 
 	/**
