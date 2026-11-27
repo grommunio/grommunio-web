@@ -4755,6 +4755,61 @@ span.preview-header-sender-image {
 .k-ccard-categories .k-category-block {
   margin: 0; }
 
+/* The card a letter of the index jumped to */
+.grommunio-contact-cardview-card.k-ccard-sought {
+  animation: k-ccard-sought 1.2s ease-out; }
+
+@keyframes k-ccard-sought {
+  0%, 35% {
+    border-color: var(--theme-primary-color);
+    box-shadow: 0 0 0 4px var(--ui-accent-ring); } }
+
+/* Letter index of the business cards */
+.contact-characterstrip {
+  background: transparent; }
+
+.contact-characterstrip .x-btn {
+  border: 0 !important;
+  border-radius: 8px;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer; }
+
+.contact-characterstrip .x-btn .x-btn-small,
+.contact-characterstrip .x-btn em {
+  display: block !important;
+  width: 100% !important;
+  height: 100%;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important; }
+
+.contact-characterstrip .x-btn button.x-btn-text {
+  display: block;
+  height: 100%;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ui-text-3) !important;
+  cursor: pointer; }
+
+.contact-characterstrip .x-btn.x-btn-over {
+  background: var(--ui-surface-3) !important; }
+
+.contact-characterstrip .x-btn.x-btn-over button.x-btn-text {
+  color: var(--ui-text) !important; }
+
+.contact-characterstrip .x-btn.x-btn-pressed {
+  background: var(--theme-primary-color) !important; }
+
+.contact-characterstrip .x-btn.x-btn-pressed button.x-btn-text {
+  color: #ffffff !important; }
+
 .k-recipient-card-view .x-window-footer {
   border-top: 1px solid var(--ui-border); }
 .k-recipient-card-view .x-panel-btns {
@@ -4770,8 +4825,7 @@ span.preview-header-sender-image {
   min-height:55px;
   width:55px }
 
-.contact-characterstrip .x-btn-pressed .x-btn-small {
-  background-color: #d5e8f7; }
+
 
 .ext-el-mask {
   background-color: #ffffff; }
@@ -8147,11 +8201,7 @@ input.x-form-text.x-form-field.x-form-focus {
   border-color: var(--theme-primary-color) !important;
 }
 
-/* Contact filter */
-.contact-characterstrip .x-btn-pressed .x-btn-small {
-  background-color: var(--theme-selection-bg);
-  border-color: var(--theme-selection-bg);
-}
+
 
 .k-selection {
   background-color: var(--theme-selection-bg) !important;

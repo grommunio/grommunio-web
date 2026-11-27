@@ -153,6 +153,20 @@ Grommunio.contact.ContactContextModel = Ext.extend(Grommunio.core.ContextModel, 
 	},
 
 	/**
+	 * The business cards show all contacts and their letters seek instead of filter,
+	 * so the letter mode a user may still have saved shows all contacts as well.
+	 * @param {Grommunio.contact.data.DataModes} mode The data mode
+	 * @param {Boolean} init (optional) True when called during initialization
+	 */
+	setDataMode: function(mode, init)
+	{
+		if (mode === Grommunio.contact.data.DataModes.CHARACTER_RESTRICT) {
+			mode = Grommunio.contact.data.DataModes.ALL;
+		}
+		Grommunio.contact.ContactContextModel.superclass.setDataMode.call(this, mode, init);
+	},
+
+	/**
 	 * Sets the current character for the {@link Grommunio.contact.data.DataModes#CHARACTER_RESTRICT} datamode.
 	 * Fires the {@link #characterchange} event.
 	 * @param {String} character The character by which the contacts should be restricted.

@@ -1016,8 +1016,9 @@ Grommunio.core.ContextModel = Ext.extend(Grommunio.core.data.StatefulObservable,
 	 * Fire the {@link #livescrollstart} event and set {@link #isBusyScrolling} to true.
 	 * @param {Number} cursor the cursor contains the last index of record in grid.
 	 * @param {Ext.data.Store} store The store on which live scroll is going to perform.
+	 * @param {Number} limit (optional) The number of items to load, by default the page size
 	 */
-	startLiveScroll: function(cursor, store)
+	startLiveScroll: function(cursor, store, limit)
 	{
 		/*
 		 * don't do anything if live scroll is not enabled just simply return.
@@ -1039,7 +1040,7 @@ Grommunio.core.ContextModel = Ext.extend(Grommunio.core.data.StatefulObservable,
 				var options = {
 					restriction: Ext.apply({}, {
 						start: cursor,
-						limit: container.getSettingsModel().get('grommunio/v1/main/page_size')
+						limit: limit || container.getSettingsModel().get('grommunio/v1/main/page_size')
 					}, restriction)
 				};
 				store.liveScroll({
