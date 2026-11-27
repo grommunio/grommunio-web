@@ -27,7 +27,8 @@ Grommunio.task.TaskRecordFields = [
 	{name: 'recurrence_type', mapping: 'type', type: 'int', forceProtocol: true},
 	{name: 'recurrence_subtype', mapping: 'subtype', type: 'int', forceProtocol: true},
 	{name: 'recurrence_everyn', mapping: 'everyn', type: 'int', forceProtocol: true},
-	{name: 'recurrence_regen', mapping: 'regen', type: 'int', forceProtocol: true},
+	// null until the task is opened, task list rows have no recurrence details
+	{name: 'recurrence_regen', mapping: 'regen', type: 'int', useNull: true, forceProtocol: true},
 	{name: 'recurrence_weekdays', mapping: 'weekdays', type: 'int', forceProtocol: true},
 	{name: 'recurrence_month', mapping: 'month', type: 'int', forceProtocol: true},
 	{name: 'recurrence_monthday', mapping: 'monthday', type: 'int', forceProtocol: true},
