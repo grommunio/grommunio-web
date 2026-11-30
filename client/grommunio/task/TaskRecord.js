@@ -63,6 +63,8 @@ Grommunio.task.TaskRecordFields = [
 	{name: 'billing_information'},
 	{name: 'companies'},
 	{name: 'date_completed', type: 'date', dateFormat: 'timestamp', defaultValue: null},
+	// local day of date_completed as UTC midnight, regenerating tasks start from it
+	{name: 'completed_day', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'reminder', type: 'boolean', defaultValue: false},
 	{name: 'reminder_time', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'hide_attachments', type: 'boolean', defaultValue: false},
@@ -112,6 +114,22 @@ Grommunio.core.data.RecordFactory.addListenerToMessageClass('IPM.Task', 'createp
  * An extension to the {@link Grommunio.core.data.MessageRecord MessageRecord} specific to Task Request/Response Messages.
  */
 Grommunio.task.TaskRecord = Ext.extend(Grommunio.core.data.MessageRecord, {
+	/**
+	 * Sets completed_day along with date_completed, the server does not know
+	 * the timezone of the user to derive the local day itself.
+	 * @param {String} name The name of the field to set
+	 * @param {Mixed} value The value to set
+	 * @param {Boolean} force Force the field to be set
+	 */
+	set: function(name, value, force)
+	{
+		Grommunio.task.TaskRecord.superclass.set.apply(this, arguments);
+		if (name === 'date_completed') {
+			Grommunio.task.TaskRecord.superclass.set.call(this, 'completed_day',
+				Ext.isDate(value) ? value.clone().clearTime().fromUTC() : null, force);
+		}
+	},
+
 	/**
 	 * @return {Boolean} true when this task carries a recurrence pattern
 	 */
