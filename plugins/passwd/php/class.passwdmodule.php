@@ -136,16 +136,19 @@ class PasswdModule extends Module {
 						"old" => $data['current_password'],
 						"new" => $newPassword,
 					]),
-					// read the response body on 4xx too, so policy messages reach the user
+					// read the response body on 4xx too, so the reason reaches the user
 					'ignore_errors' => true,
 				],
 			]));
 			$headers = function_exists('http_get_last_response_headers') ?
 				(http_get_last_response_headers() ?? []) :
 				($http_response_header ?? []);
+			// after a redirect the last status line is the final response
 			$status = 0;
-			if (isset($headers[0]) && preg_match('#^HTTP/\S+\s+(\d{3})#', $headers[0], $m)) {
-				$status = (int) $m[1];
+			foreach ($headers as $header) {
+				if (preg_match('#^HTTP/\S+\s+(\d{3})#', $header, $m)) {
+					$status = (int) $m[1];
+				}
 			}
 
 			if ($result === false || $status < 200 || $status >= 300) {
