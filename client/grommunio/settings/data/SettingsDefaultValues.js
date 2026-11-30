@@ -707,6 +707,14 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 								'enable_conversation_view': false,
 
 								/**
+								 * grommunio/v1/contexts/mail/quick_move_folders
+								 * Entryids of the folders the context menu offers to move to, separated by ';'
+								 * @property
+								 * @type String
+								 */
+								'quick_move_folders': '',
+
+								/**
 								 * grommunio/v1/contexts/mail/hover_actions
 								 * Show quick actions over the hovered message
 								 * @property
