@@ -1047,16 +1047,29 @@ Grommunio.common.Actions = {
 	openRecurringTaskBeforeDelete: function(record, softDelete)
 	{
 		var store = record.getStore();
-		var openHandler = function(openStore, openedRecord) {
+		var openHandler, exceptionHandler;
+		var unregister = function() {
+			store.un('open', openHandler, this);
+			store.un('exception', exceptionHandler, this);
+		};
+		openHandler = function(openStore, openedRecord) {
 			if (openedRecord !== record) {
 				return;
 			}
 
-			openStore.un('open', openHandler, this);
+			unregister.call(this);
 			Grommunio.common.Actions.deleteRecords(record, true, softDelete);
+		};
+		// the task could not be opened, nothing is deleted
+		exceptionHandler = function(proxy, type, action, options, response, args) {
+			var records = args && args.sendRecords;
+			if (action === 'open' && [].concat(records).indexOf(record) !== -1) {
+				unregister.call(this);
+			}
 		};
 
 		store.on('open', openHandler, this);
+		store.on('exception', exceptionHandler, this);
 		record.open();
 	},
 
