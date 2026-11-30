@@ -288,7 +288,7 @@ class CategoryList {
 			$colorIndex = isset($node['color']) && $node['color'] !== '' ? (int) $node['color'] : -1;
 			$hex = self::colorIndexToHex($colorIndex);
 			$categories[] = [
-				'name' => isset($node['name']) ? $node['name'] : '',
+				'name' => isset($node['name']) ? _($node['name']) : '',
 				'color' => $hex,
 				'standardIndex' => isset($node['x-standardindex']) && $node['x-standardindex'] !== '' ?
 					(int) $node['x-standardindex'] : self::hexToStandardIndex($hex),
