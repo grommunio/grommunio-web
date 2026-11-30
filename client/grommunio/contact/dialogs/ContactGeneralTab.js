@@ -1235,7 +1235,7 @@ Grommunio.contact.dialogs.ContactGeneralTab = Ext.extend(Ext.form.FormPanel, {
 			// if no data is populated in combobox then clear the fileas value
 			this.record.set('fileas', '');
 		} else {
-			if(oldSelectedIndex === -1 || oldSelectedIndex > comboStore.getCount()) {
+			if(oldSelectedIndex === -1 || oldSelectedIndex >= comboStore.getCount()) {
 				// if no selection is present then select first item by default
 				this.record.set('fileas', comboStore.getAt(0).get(this.fileAsField.displayField));
 			} else {
