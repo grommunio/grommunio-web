@@ -1307,3 +1307,19 @@ function parsePhpIniValue(string $name): int {
 		default => $number,
 	};
 }
+
+/**
+ * Translate default definitions.
+ *
+ * @param array $target array containing color schemes
+ *
+ * @return array
+ */
+function applyTranslation(array $target): array {
+	foreach ($target as &$value) {
+		if (isset($value->displayName)) { // color schemes
+			$value->displayName = _($value->displayName);
+		}
+	}
+	return $target;
+}
