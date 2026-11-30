@@ -184,9 +184,10 @@ class HierarchyNotifier extends Notifier {
 
 				// Send notification for any changes in store's properties
 				if ($store) {
-					$storeProps = mapi_getprops($store, [PR_ENTRYID, PR_STORE_ENTRYID, PR_MDB_PROVIDER, PR_OBJECT_TYPE, PR_PROHIBIT_SEND_QUOTA, PR_QUOTA_WARNING_THRESHOLD, PR_PROHIBIT_RECEIVE_QUOTA, PR_MESSAGE_SIZE_EXTENDED]);
+					$storeProps = mapi_getprops($store, [PR_ENTRYID, PR_STORE_ENTRYID, PR_MDB_PROVIDER, PR_OBJECT_TYPE, ...Operations::getStoreQuotaProps()]);
+					$quota = Operations::getStoreQuota($storeProps);
 
-					$storeSize = round($storeProps[PR_MESSAGE_SIZE_EXTENDED] / 1024);
+					$storeSize = $quota['store_size'];
 
 					// Check whether size of the store is changed, if it is changed then
 					// send latest store size and quota information to client-side.
@@ -195,10 +196,7 @@ class HierarchyNotifier extends Notifier {
 						$data["props"] = [];
 						$data["store_entryid"] = bin2hex((string) $storeProps[PR_STORE_ENTRYID]);
 						$data["props"]["object_type"] = $storeProps[PR_OBJECT_TYPE];
-						$data["props"]["store_size"] = $storeSize;
-						$data["props"]["quota_warning"] = $storeProps[PR_QUOTA_WARNING_THRESHOLD] ?? 0;
-						$data["props"]["quota_soft"] = $storeProps[PR_PROHIBIT_SEND_QUOTA] ?? 0;
-						$data["props"]["quota_hard"] = $storeProps[PR_PROHIBIT_RECEIVE_QUOTA] ?? 0;
+						$data["props"] += $quota;
 
 						$this->addNotificationActionData("stores", ["item" => [$data]]);
 						$GLOBALS["bus"]->addData($this->createNotificationResponseData());

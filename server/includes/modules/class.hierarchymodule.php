@@ -636,7 +636,7 @@ class HierarchyModule extends Module {
 		$store_props = mapi_getprops($store, [PR_IPM_SUBTREE_ENTRYID]);
 		if ($data["entryid"] == bin2hex((string) $store_props[PR_IPM_SUBTREE_ENTRYID])) {
 			$store_props = mapi_getprops($store, [PR_MDB_PROVIDER, PR_MAILBOX_OWNER_ENTRYID, PR_DISPLAY_NAME, PR_MESSAGE_SIZE_EXTENDED,
-				PR_CONTENT_COUNT, PR_QUOTA_WARNING_THRESHOLD, PR_PROHIBIT_SEND_QUOTA, PR_PROHIBIT_RECEIVE_QUOTA, PR_ENTRYID]);
+				PR_CONTENT_COUNT, PR_QUOTA_WARNING_THRESHOLD, PR_PROHIBIT_SEND_QUOTA, PR_PROHIBIT_RECEIVE_QUOTA, PR_STORAGE_QUOTA_LIMIT, PR_ENTRYID]);
 			if (!$GLOBALS['entryid']->compareEntryIds($store_props[PR_MAILBOX_OWNER_ENTRYID], $GLOBALS['mapisession']->getUserEntryID())) {
 				$permissions = $this->getStoreGrants($permissions);
 				if (($store_props[PR_MDB_PROVIDER] ?? null) !== ZARAFA_STORE_PUBLIC_GUID) {
@@ -648,14 +648,9 @@ class HierarchyModule extends Module {
 			$data["props"]["content_count"] = $this->showStoreDetails ? $store_props[PR_CONTENT_COUNT] : 0;
 			$data["props"]["store_size"] = $this->showStoreDetails ? round($store_props[PR_MESSAGE_SIZE_EXTENDED]) : 0;
 
-			if (isset($store_props[PR_QUOTA_WARNING_THRESHOLD])) {
-				$data["props"]["quota_warning"] = $this->showStoreDetails ? round($store_props[PR_QUOTA_WARNING_THRESHOLD]) : 0;
-			}
-			if (isset($store_props[PR_PROHIBIT_SEND_QUOTA])) {
-				$data["props"]["quota_soft"] = $this->showStoreDetails ? round($store_props[PR_PROHIBIT_SEND_QUOTA]) : 0;
-			}
-			if (isset($store_props[PR_PROHIBIT_RECEIVE_QUOTA])) {
-				$data["props"]["quota_hard"] = $this->showStoreDetails ? round($store_props[PR_PROHIBIT_RECEIVE_QUOTA]) : 0;
+			$quota = Operations::getStoreQuota($store_props);
+			foreach (['quota_warning', 'quota_soft', 'quota_hard'] as $key) {
+				$data["props"][$key] = $this->showStoreDetails ? $quota[$key] : 0;
 			}
 			
 		}

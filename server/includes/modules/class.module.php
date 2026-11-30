@@ -223,22 +223,15 @@ class Module {
 			$store = $GLOBALS['mapisession']->getDefaultMessageStore();
 		}
 
-		$storeProps = mapi_getprops($store, [PR_QUOTA_WARNING_THRESHOLD, PR_QUOTA_SEND_THRESHOLD, PR_QUOTA_RECEIVE_THRESHOLD, PR_MESSAGE_SIZE_EXTENDED]);
+		$quota = Operations::getStoreQuota(mapi_getprops($store, Operations::getStoreQuotaProps()));
 
-		$quotaDetails = [
-			'store_size' => round($storeProps[PR_MESSAGE_SIZE_EXTENDED] / 1024),
-			'quota_warning' => $storeProps[PR_QUOTA_WARNING_THRESHOLD],
-			'quota_soft' => $storeProps[PR_QUOTA_SEND_THRESHOLD],
-			'quota_hard' => $storeProps[PR_QUOTA_RECEIVE_THRESHOLD],
-		];
-
-		if ($quotaDetails['quota_hard'] !== 0 && $quotaDetails['store_size'] > $quotaDetails['quota_hard']) {
+		if ($quota['quota_hard'] && $quota['store_size'] >= $quota['quota_hard']) {
 			return _('The message store has exceeded its hard quota limit.') . '<br/>' .
 					_('To reduce the amount of data in this message store, select some items that you no longer need, delete them and cleanup your Deleted Items folder.');
 		}
 
 		// if hard quota limit doesn't restrict the operation then check for soft qouta limit
-		if ($quotaDetails['quota_soft'] !== 0 && $quotaDetails['store_size'] > $quotaDetails['quota_soft']) {
+		if ($quota['quota_soft'] && $quota['store_size'] >= $quota['quota_soft']) {
 			return _('The message store has exceeded its soft quota limit.') . '<br/> ' .
 					_('To reduce the amount of data in this message store, select some items that you no longer need, delete them and cleanup your Deleted Items folder.');
 		}

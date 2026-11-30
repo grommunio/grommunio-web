@@ -27,6 +27,34 @@ class Operations {
 	private const MULTI_INSTANCE_CHUNK = 512;
 
 	/**
+	 * Store properties read by getStoreQuota().
+	 *
+	 * @return array
+	 */
+	public static function getStoreQuotaProps(): array {
+		return [PR_QUOTA_WARNING_THRESHOLD, PR_PROHIBIT_SEND_QUOTA, PR_PROHIBIT_RECEIVE_QUOTA, PR_STORAGE_QUOTA_LIMIT, PR_MESSAGE_SIZE_EXTENDED];
+	}
+
+	/**
+	 * Returns the store size and quota limits in KiB, 0 meaning no limit.
+	 * The hard quota is the lower of the receive quota and the storage limit.
+	 *
+	 * @param array $props store properties, see getStoreQuotaProps()
+	 *
+	 * @return array
+	 */
+	public static function getStoreQuota(array $props): array {
+		$hard = array_filter([$props[PR_PROHIBIT_RECEIVE_QUOTA] ?? 0, $props[PR_STORAGE_QUOTA_LIMIT] ?? 0]);
+
+		return [
+			'store_size' => round(($props[PR_MESSAGE_SIZE_EXTENDED] ?? 0) / 1024),
+			'quota_warning' => $props[PR_QUOTA_WARNING_THRESHOLD] ?? 0,
+			'quota_soft' => $props[PR_PROHIBIT_SEND_QUOTA] ?? 0,
+			'quota_hard' => $hard ? min($hard) : 0,
+		];
+	}
+
+	/**
 	 * Gets the hierarchy list of all required stores.
 	 *
 	 * getHierarchyList builds an entire hierarchy list of all folders that should be shown in various places. Most importantly,
@@ -83,7 +111,7 @@ class Operations {
 		}
 
 		foreach ($storelist as $store) {
-			$msgstore_props = mapi_getprops($store, [PR_ENTRYID, PR_DISPLAY_NAME, PR_IPM_SUBTREE_ENTRYID, PR_IPM_OUTBOX_ENTRYID, PR_IPM_SENTMAIL_ENTRYID, PR_IPM_WASTEBASKET_ENTRYID, PR_MDB_PROVIDER, PR_IPM_PUBLIC_FOLDERS_ENTRYID, PR_IPM_FAVORITES_ENTRYID, PR_OBJECT_TYPE, PR_STORE_SUPPORT_MASK, PR_MAILBOX_OWNER_ENTRYID, PR_MAILBOX_OWNER_NAME, PR_USER_ENTRYID, PR_USER_NAME, PR_QUOTA_WARNING_THRESHOLD, PR_QUOTA_SEND_THRESHOLD, PR_QUOTA_RECEIVE_THRESHOLD, PR_MESSAGE_SIZE_EXTENDED, PR_COMMON_VIEWS_ENTRYID, PR_FINDER_ENTRYID]);
+			$msgstore_props = mapi_getprops($store, [PR_ENTRYID, PR_DISPLAY_NAME, PR_IPM_SUBTREE_ENTRYID, PR_IPM_OUTBOX_ENTRYID, PR_IPM_SENTMAIL_ENTRYID, PR_IPM_WASTEBASKET_ENTRYID, PR_MDB_PROVIDER, PR_IPM_PUBLIC_FOLDERS_ENTRYID, PR_IPM_FAVORITES_ENTRYID, PR_OBJECT_TYPE, PR_STORE_SUPPORT_MASK, PR_MAILBOX_OWNER_ENTRYID, PR_MAILBOX_OWNER_NAME, PR_USER_ENTRYID, PR_USER_NAME, PR_COMMON_VIEWS_ENTRYID, PR_FINDER_ENTRYID, ...self::getStoreQuotaProps()]);
 
 			$inboxProps = [];
 			$storeType = $msgstore_props[PR_MDB_PROVIDER];
@@ -115,10 +143,7 @@ class Operations {
 					"object_type" => $msgstore_props[PR_OBJECT_TYPE],
 					"store_support_mask" => $msgstore_props[PR_STORE_SUPPORT_MASK],
 					"user_name" => $storeUserName,
-					"store_size" => round($msgstore_props[PR_MESSAGE_SIZE_EXTENDED] / 1024),
-					"quota_warning" => $msgstore_props[PR_QUOTA_WARNING_THRESHOLD] ?? 0,
-					"quota_soft" => $msgstore_props[PR_QUOTA_SEND_THRESHOLD] ?? 0,
-					"quota_hard" => $msgstore_props[PR_QUOTA_RECEIVE_THRESHOLD] ?? 0,
+					...self::getStoreQuota($msgstore_props),
 					"common_view_entryid" => isset($msgstore_props[PR_COMMON_VIEWS_ENTRYID]) ? bin2hex((string) $msgstore_props[PR_COMMON_VIEWS_ENTRYID]) : "",
 					"finder_entryid" => isset($msgstore_props[PR_FINDER_ENTRYID]) ? bin2hex((string) $msgstore_props[PR_FINDER_ENTRYID]) : "",
 					"todolist_entryid" => $todoListEntryId === false ? "" : bin2hex($todoListEntryId),
