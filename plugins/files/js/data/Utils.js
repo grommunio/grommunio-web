@@ -487,7 +487,7 @@ Grommunio.plugins.files.data.Utils = {
 		 * root-level "/remote.php/webdav" gives "".
 		 *
 		 * @param {Grommunio.plugins.files.data.AccountRecord} account The files account
-		 * @return {Object|Boolean} { origin, app } with app ending in "/index.php/apps/onlyoffice/",
+		 * @return {Object|Boolean} { origin, app } with app ending in "/index.php/apps/<office app>/",
 		 * false when the account does not point at a Nextcloud.
 		 */
 		getOfficeUrls: function (account) {
