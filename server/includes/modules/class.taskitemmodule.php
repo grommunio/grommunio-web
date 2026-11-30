@@ -105,7 +105,7 @@ class TaskItemModule extends ItemModule {
 	 * @param resource $message task message
 	 */
 	private function addRecurrenceData(array &$item, $store, $message): void {
-		if (!empty($item['props']['recurring']) && $item['props']['recurring'] === true) {
+		if (($item['props']['recurring'] ?? false) === true) {
 			$recurrence = (new TaskRecurrence($store, $message))->getRecurrence();
 			if (is_array($recurrence)) {
 				$item['props'] += $recurrence;
