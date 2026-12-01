@@ -18,7 +18,6 @@ require_once dirname(__DIR__) . '/includes/exceptions/class.GrommunioException.p
 require_once dirname(__DIR__) . '/includes/modules/class.module.php';
 require_once dirname(__DIR__) . '/includes/modules/class.listmodule.php';
 require_once dirname(__DIR__) . '/includes/modules/class.appointmentlistmodule.php';
-defined('DEBUG_FULLTEXT_SEARCH') || define('DEBUG_FULLTEXT_SEARCH', false);
 require_once dirname(__DIR__) . '/includes/modules/class.advancedsearchlistmodule.php';
 require_once dirname(__DIR__) . '/includes/modules/class.itemmodule.php';
 require_once dirname(__DIR__) . '/includes/modules/class.hierarchymodule.php';

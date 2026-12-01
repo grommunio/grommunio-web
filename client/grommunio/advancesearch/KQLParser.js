@@ -802,7 +802,8 @@ Grommunio.advancesearch.KQLParser = Ext.extend(Object, {
 	createStringRestriction: function(prop, value) {
 		return Grommunio.core.data.RestrictionFactory.dataResContent(
 			prop,
-			Grommunio.core.mapi.Restrictions.FL_SUBSTRING | Grommunio.core.mapi.Restrictions.FL_IGNORECASE,
+			Grommunio.core.mapi.Restrictions.FL_SUBSTRING | Grommunio.core.mapi.Restrictions.FL_IGNORECASE |
+			Grommunio.core.mapi.Restrictions.FL_IGNORENONSPACE,
 			value
 		);
 	},

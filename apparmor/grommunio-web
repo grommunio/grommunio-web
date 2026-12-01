@@ -21,7 +21,6 @@
   /run/grommunio-brand/** r,
 
   /var/lib/grommunio-web/tmp/** rwk,
-  /var/lib/grommunio-web/sqlite-index/** rwk,
   /var/lib/grommunio-web/session/** rwk,
 
   # Useful when in debugging mode
