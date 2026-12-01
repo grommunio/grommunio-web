@@ -60,6 +60,20 @@ Grommunio.common.printer.renderers.RecordRenderer = Ext.extend(Grommunio.common.
 	},
 
 	/**
+	 * Returns the record's HTML body for inclusion in the template source.
+	 * @param {Grommunio.core.data.MAPIRecord} record The record to print
+	 * @return {String} The sanitized body with XTemplate tags neutralized
+	 */
+	getTemplateBody: function(record) {
+		var body = record.getBody(true) || '';
+		if (!Ext.isEmpty(body) && container.getServerConfig().getDOMPurifyEnabled()) {
+			body = DOMPurify.sanitize(body);
+		}
+		// U+2028/U+2029 break the string literal XTemplate compiles
+		return body.replace(/{/g, '&#123;').replace(/}/g, '&#125;').replace(/\u2028/g, '').replace(/\u2029/g, '');
+	},
+
+	/**
 	 * Prepares data for any record for use in the XTemplate
 	 * @param {Grommunio.core.data.MAPIRecord} record The mapi record to print
 	 * @return {Array} Data suitable for use in the XTemplate

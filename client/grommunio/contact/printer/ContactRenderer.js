@@ -68,7 +68,7 @@ Grommunio.contact.printer.ContactRenderer = Ext.extend(Grommunio.common.printer.
 		html += this.optionalRow(_('Categories'), 'categories', '{categories}');
 		html += this.optionalRow(_('Attachments'), 'attachment_names', '{attachment_names}');
 		html += '</table><br><p>\n';
-		html += record.getBody(true);
+		html += this.getTemplateBody(record);
 		html += '</p>\n';
 		return html;
 	}

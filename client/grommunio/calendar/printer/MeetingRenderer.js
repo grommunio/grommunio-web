@@ -58,7 +58,7 @@ Grommunio.calendar.printer.MeetingRenderer = Ext.extend(Grommunio.common.printer
 		html += this.optionalRow(_('Attachments'), 'attachment_names', '{attachment_names}');
 		html += '</table><br><p>\n';
 		// outlook strips until the ~*~*~... marker.. that's a bit of a hassle
-		html += record.getBody(true);
+		html += this.getTemplateBody(record);
 		html += '</p>\n';
 		return html;
 	},
