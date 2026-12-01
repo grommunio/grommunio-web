@@ -44,7 +44,7 @@ Grommunio.common.rules.ui.RulesContextMenu = Ext.extend(Grommunio.core.ui.menu.C
 				senderName = record.get('sent_representing_name');
 			}
 
-			senderName = senderName.bold();
+			senderName = Ext.util.Format.htmlEncode(senderName).bold();
 			subject = record.get('subject');
 		} else {
 			mailStore = config.records.getStore();

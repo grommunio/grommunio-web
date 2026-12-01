@@ -988,8 +988,8 @@ Grommunio.common.Actions = {
 					Ext.MessageBox.show({
 						title: _("Notify sender"),
 						msg: String.format(_("{0} has requested a notification be sent when message \"{1}\" is deleted without having been read. Do you want to send a receipt?"),
-						     record.get("sender_name") || record.get("sender_email_address"),
-						     record.get("subject")),
+						     Ext.util.Format.htmlEncode(record.get("sender_name") || record.get("sender_email_address")),
+						     Ext.util.Format.htmlEncode(record.get("subject"))),
 						buttons: Ext.MessageBox.YESNOCANCEL,
 						fn: this.deleteWithNonReadReceipt,
 						scope: record,
