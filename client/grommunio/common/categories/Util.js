@@ -152,6 +152,11 @@ Grommunio.common.categories.Util = {
 
 		Ext.each(records, function(record){
 			record.set('categories', categories);
+			// Notes remember whether categories or their color dropdown most recently
+			// controlled the background. A category change makes categories current.
+			if (record.fields && record.fields.get('use_category_color')) {
+				record.set('use_category_color', true);
+			}
 			if ( doSave && record.store && stores.indexOf(record.store)===-1 ){
 				stores.push(record.store);
 			}

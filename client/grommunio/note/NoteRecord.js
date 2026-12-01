@@ -20,6 +20,8 @@ Ext.namespace('Grommunio.note');
 Grommunio.note.NoteRecordFields = [
 	{name: 'icon_index', type: 'int', defaultValue:Grommunio.core.mapi.IconIndex['note_yellow']},
 	{name: 'color', type: 'int', defaultValue:Grommunio.core.mapi.NoteColor['note_yellow']},
+	// Persists whether the category selector or note-color dropdown last set the background.
+	{name: 'use_category_color', type: 'boolean', defaultValue: true},
 	// The mail this note annotates, empty when it is not linked to one.
 	// See Grommunio.note.ui.LinkedNoteLinks.
 	{name: 'note_link_id', type: 'string', defaultValue: ''},
