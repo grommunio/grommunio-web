@@ -6934,7 +6934,10 @@ body .k-category-block {
   font-size: 11px !important; }
 
 .x-grid3-cell-inner > .k-category-block {
-  margin-bottom: 0; }
+  margin-bottom: 0;
+  /* the cell's line height, or the chip makes the row taller than the others */
+  line-height: inherit;
+  vertical-align: top; }
 
 /* In the mail grid */
 .grid_compact_left {
