@@ -526,6 +526,8 @@ Grommunio.mail.MailStore = Ext.extend(Grommunio.core.data.ListModuleStore, {
 		var header = this.conversationHeaderRecords[conversationId];
 		if (header) {
 			Ext.apply(header.data, values);
+			// Rejoin header so renderers can still resolve the store and its expanded state.
+			header.join(this);
 			return header;
 		}
 
