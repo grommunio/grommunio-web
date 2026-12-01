@@ -150,6 +150,10 @@ class suggestEmailAddressModule extends Module {
 	 * @return array data holding recipients that matched the query
 	 */
 	public function getRecipientList($action, $recipient_history) {
+		// Users may want only directory entries, so a mistyped one-off address cannot come back
+		if (!$GLOBALS['settings']->get('grommunio/v1/contexts/mail/suggest_from_history', true)) {
+			$recipient_history = [];
+		}
 		$data = $this->getHistoryList($action, $recipient_history);
 		$data['directory_searched'] = false;
 

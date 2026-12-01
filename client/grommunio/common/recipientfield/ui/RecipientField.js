@@ -390,6 +390,13 @@ Grommunio.common.recipientfield.ui.RecipientField = Ext.extend(Grommunio.common.
 	{
 		Grommunio.common.recipientfield.ui.RecipientField.superclass.initEvents.apply(this, arguments);
 
+		// no dropdown when no suggestion source is left
+		this.on('beforequery', function(queryEvent) {
+			if (Ext.isFunction(this.store.canSuggest) && !this.store.canSuggest(queryEvent.query)) {
+				return false;
+			}
+		}, this);
+
 		if ((this.enableDrag || this.enableDragDrop) && !this.dragZone) {
 			this.dragZone = new Grommunio.common.ui.BoxFieldDragZone(this.container, {
 				ddGroup: 'dd.mapiitem',

@@ -212,6 +212,16 @@ Grommunio.mail.settings.SettingsComposeWidget = Ext.extend(Grommunio.settings.ui
 				}
 			},{
 				xtype: 'checkbox',
+				name: 'grommunio/v1/contexts/mail/suggest_from_history',
+				ref: 'historySuggestBox',
+				boxLabel: _('Suggest recipients I have sent mail to before'),
+				hideLabel: true,
+				listeners: {
+					check: this.onFieldChange,
+					scope: this
+				}
+			},{
+				xtype: 'checkbox',
 				name: 'grommunio/v1/contexts/mail/suggest_from_directory',
 				ref: 'directorySuggestBox',
 				boxLabel: _('Also suggest recipients from the address book and contacts'),
@@ -360,6 +370,7 @@ Grommunio.mail.settings.SettingsComposeWidget = Ext.extend(Grommunio.settings.ui
 
 		this.readBox.setValue(settingsModel.get(this.readBox.name));
 		this.attachmentReminderBox.setValue(settingsModel.get(this.attachmentReminderBox.name));
+		this.historySuggestBox.setValue(settingsModel.get(this.historySuggestBox.name));
 		this.directorySuggestBox.setValue(settingsModel.get(this.directorySuggestBox.name));
 
 		// Set values in autoSave checkbox and textfield.
@@ -392,6 +403,7 @@ Grommunio.mail.settings.SettingsComposeWidget = Ext.extend(Grommunio.settings.ui
 		settingsModel.set(this.composerCombo.name, this.composerCombo.getValue() === 'html');
 		settingsModel.set(this.editorCombo.name, this.editorCombo.getValue());
 		settingsModel.set(this.readBox.name, this.readBox.getValue());
+		settingsModel.set(this.historySuggestBox.name, this.historySuggestBox.getValue());
 		settingsModel.set(this.directorySuggestBox.name, this.directorySuggestBox.getValue());
 		settingsModel.set(this.autoSaveTimeSpinner.name, spinnerValue);
 		settingsModel.set(this.autoSaveEncryptedBox.name, this.autoSaveEncryptedBox.getValue());
