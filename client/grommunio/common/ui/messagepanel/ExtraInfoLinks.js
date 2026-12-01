@@ -521,7 +521,7 @@ Grommunio.common.ui.messagepanel.ExtraInfoLinks = Ext.extend(Ext.Container, {
 		var isVisible;
 		var taskHistory = this.record.get('taskhistory');
 		var infoMsg = '';
-		var taskLastUser = this.record.get('tasklastuser');
+		var taskLastUser = Ext.util.Format.htmlEncode(this.record.get('tasklastuser'));
 		var delegateResponse = false;
 		// check if delegate has responded
 		var delegateEntryid = this.record.get('sender_entryid');
@@ -532,12 +532,12 @@ Grommunio.common.ui.messagepanel.ExtraInfoLinks = Ext.extend(Ext.Container, {
 		if(delegatorEntryid && !Grommunio.core.EntryId.compareABEntryIds(delegateEntryid, delegatorEntryid)) {
 			delegateResponse = true;
 			// get assignee information
-			assigneeName = this.record.get('sent_representing_name') || this.record.get('sent_representing_email_address');
+			assigneeName = Ext.util.Format.htmlEncode(this.record.get('sent_representing_name') || this.record.get('sent_representing_email_address'));
 		}
 		switch (taskHistory) {
 			case Grommunio.core.mapi.TaskHistory.ASSIGNED:
 				if (this.record.isTaskReceived()) {
-					infoMsg = String.format(this.receivedTaskRequest, this.record.get('tasklastuser'), this.record.get('task_assigned_time').formatDefaultTime(_('d-m-Y {0}')));
+					infoMsg = String.format(this.receivedTaskRequest, taskLastUser, this.record.get('task_assigned_time').formatDefaultTime(_('d-m-Y {0}')));
 				} else {
 					infoMsg = this.sentTaskRequest;
 				}
@@ -624,7 +624,7 @@ Grommunio.common.ui.messagepanel.ExtraInfoLinks = Ext.extend(Ext.Container, {
 		var isVisible = false;
 
 		if(delegatedByRule) {
-			var delegatorName = this.record.get('received_representing_name') || this.record.get('received_representing_email_address');
+			var delegatorName = Ext.util.Format.htmlEncode(this.record.get('received_representing_name') || this.record.get('received_representing_email_address'));
 
 			el.createChild({tag: 'div', html: String.format(this.delegatorInfoString, delegatorName), cls: this.itemCls});
 			isVisible = true;
@@ -706,12 +706,12 @@ Grommunio.common.ui.messagepanel.ExtraInfoLinks = Ext.extend(Ext.Container, {
 		var delegatorEntryid = this.record.get('sent_representing_entryid');
 
 		// get attendee information
-		var attendeeName = this.record.get('sent_representing_name') || this.record.get('sent_representing_email_address');
+		var attendeeName = Ext.util.Format.htmlEncode(this.record.get('sent_representing_name') || this.record.get('sent_representing_email_address'));
 		var delegateName = '';
 
 		// check if sender and sent representing entryids are different
 		if(delegatorEntryid && !Grommunio.core.EntryId.compareABEntryIds(delegateEntryid, delegatorEntryid)) {
-			delegateName = this.record.get('sender_name') || this.record.get('sender_email_address');
+			delegateName = Ext.util.Format.htmlEncode(this.record.get('sender_name') || this.record.get('sender_email_address'));
 		}
 
 		if(!Ext.isEmpty(attendeeName)) {
