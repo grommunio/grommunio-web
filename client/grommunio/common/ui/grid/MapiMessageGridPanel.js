@@ -342,7 +342,7 @@ Grommunio.common.ui.grid.MapiMessageGrid = Ext.extend(Grommunio.common.ui.grid.G
 	 */
 	isPagingEnabled: function ()
 	{
-		return !container.getSettingsModel().get('grommunio/v1/contexts/mail/enable_live_scroll') || !this.supportLiveScroll;
+		return !container.isLiveScrollEnabled() || !this.supportLiveScroll;
 	},
 
 	/**

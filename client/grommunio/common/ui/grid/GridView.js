@@ -468,8 +468,12 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 	 */
 	showGridRowLoadMask: function(msg)
 	{
+		if (!this.mainBody) {
+			return;
+		}
 		this.isBuffering = true;
-		var height = this.getRow(1).offsetHeight;
+		var row = this.getRow(1) || this.getRow(0);
+		var height = (row && row.offsetHeight) || 22;
 		var width = this.getTotalWidth();
 
 		// add dummy row at bottom of the grid.

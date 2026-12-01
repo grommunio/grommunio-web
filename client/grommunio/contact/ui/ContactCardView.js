@@ -74,7 +74,8 @@ Grommunio.contact.ui.ContactCardView = Ext.extend(Grommunio.common.ui.DraggableD
 			multiSelect: true,
 			selectedClass: 'grommunio-contact-cardview-card-selected',
 			enableDrag: true,
-			ddGroup: 'dd.mapiitem'
+			ddGroup: 'dd.mapiitem',
+			supportLiveScroll: true
 		});
 
 		Grommunio.contact.ui.ContactCardView.superclass.constructor.call(this, config);
@@ -108,6 +109,24 @@ Grommunio.contact.ui.ContactCardView = Ext.extend(Grommunio.common.ui.DraggableD
 			'mouseleave': this.onMouseLeave,
 			scope: this
 		});
+	},
+
+	/**
+	 * The cards scroll in the container around the view.
+	 * @return {Ext.Element} the scrolling element
+	 */
+	getLiveScrollEl: function()
+	{
+		return this.ownerCt.getEl();
+	},
+
+	/**
+	 * The live scroll slider is shown in the card panel, which does not scroll.
+	 * @return {Ext.Element} the element for the slider
+	 */
+	getSliderEl: function()
+	{
+		return Ext.get('contact-cardview') || this.getEl();
 	},
 
 	/**

@@ -250,7 +250,10 @@ Grommunio.core.ui.notifier.PagingSliderPlugin = Ext.extend(Grommunio.core.ui.not
 	 */
 	onStoreLoad: function(store)
 	{
-		this.slider.dom.innerHTML = this.getUpdatedPaginationText(store);
+		// the slider may have faded out and been removed meanwhile
+		if (this.slider && this.slider.dom) {
+			this.slider.dom.innerHTML = this.getUpdatedPaginationText(store);
+		}
 	},
 
 	/**

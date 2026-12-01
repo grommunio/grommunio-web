@@ -951,6 +951,8 @@ Grommunio.core.ContextModel = Ext.extend(Grommunio.core.data.StatefulObservable,
 		// Only clear grouping, when grouping was applied
 		// in the first place.
 		if (!Ext.isEmpty(this.store.groupField)) {
+			// grouping reloads the store, which must not replay a live scroll block
+			this.stopLiveScroll();
 			this.store.clearGrouping();
 		}
 	},
@@ -961,6 +963,7 @@ Grommunio.core.ContextModel = Ext.extend(Grommunio.core.data.StatefulObservable,
 	 */
 	groupBy: function(property)
 	{
+		this.stopLiveScroll();
 		this.store.groupBy(property);
 	},
 
@@ -1019,8 +1022,7 @@ Grommunio.core.ContextModel = Ext.extend(Grommunio.core.data.StatefulObservable,
 		/*
 		 * don't do anything if live scroll is not enabled just simply return.
 		 */
-		var isEnableLiveScroll = container.getSettingsModel().get('grommunio/v1/contexts/mail/enable_live_scroll');
-		if(!isEnableLiveScroll) {
+		if (!container.isLiveScrollEnabled()) {
 			return;
 		}
 
@@ -1029,21 +1031,17 @@ Grommunio.core.ContextModel = Ext.extend(Grommunio.core.data.StatefulObservable,
 			store = Ext.isDefined(store) ? store : this.store;
 			store.on('exception', this.onLiveScrollException, this);
 			if(this.fireEvent('livescrollstart', this, cursor) !== false) {
+				// The next block must be restricted like the first one. Stores other than
+				// the model's own (e.g. restore items) do not share its data mode.
+				var restriction = store === this.store
+					? this.getLiveScrollRestriction(store)
+					: this.getDefaultLiveScrollRestriction(store);
 				var options = {
-					restriction: {
+					restriction: Ext.apply({}, {
 						start: cursor,
 						limit: container.getSettingsModel().get('grommunio/v1/main/page_size')
-					}
+					}, restriction)
 				};
-
-				// If filter was applied already then set the
-				// filter restriction in params.
-				if (store.hasFilterApplied) {
-					var filter = store.getFilterRestriction(Grommunio.common.data.Filters.UNREAD);
-					if (store.hasFilterApplied) {
-						options.restriction['filter'] = filter;
-					}
-				}
 				store.liveScroll({
 					folder: [this.getDefaultFolder()],
 					params: options,
@@ -1051,6 +1049,34 @@ Grommunio.core.ContextModel = Ext.extend(Grommunio.core.data.StatefulObservable,
 				});
 			}
 		}
+	},
+
+	/**
+	 * The restriction which every live scroll block of the given store carries,
+	 * apart from start and limit: the unread filter when it is applied.
+	 * @param {Ext.data.Store} store The store on which live scroll is performed
+	 * @return {Object} restriction properties
+	 * @protected
+	 */
+	getDefaultLiveScrollRestriction: function(store)
+	{
+		if (store.hasFilterApplied) {
+			return { filter: store.getFilterRestriction(Grommunio.common.data.Filters.UNREAD) };
+		}
+		return {};
+	},
+
+	/**
+	 * The restriction which every live scroll block of the {@link #store} carries,
+	 * apart from start and limit. Models whose data modes restrict the list
+	 * (a contact letter, a task filter) return that restriction here.
+	 * @param {Ext.data.Store} store The store on which live scroll is performed
+	 * @return {Object} restriction properties
+	 * @protected
+	 */
+	getLiveScrollRestriction: function(store)
+	{
+		return this.getDefaultLiveScrollRestriction(store);
 	},
 
 	/**

@@ -171,8 +171,9 @@ Grommunio.common.Actions = {
 					return;
 				}
 
-				var options = st.lastOptions ? Ext.apply({}, st.lastOptions) : undefined;
-				st.reload(options);
+				// reload() replays the last options itself, and refetches what was
+				// loaded when those were a live scroll block
+				st.reload();
 			}, 50);
 		};
 

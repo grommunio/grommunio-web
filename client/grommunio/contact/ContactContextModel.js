@@ -124,6 +124,9 @@ Grommunio.contact.ContactContextModel = Ext.extend(Grommunio.core.ContextModel, 
 	{
 		Grommunio.contact.ContactContextModel.superclass.onDataModeChange.call(this, model, newMode, oldMode);
 
+		// the list starts over, and stopSearch() would drop the live scroll state silently
+		this.stopLiveScroll();
+
 		if (newMode !== oldMode && oldMode === Grommunio.contact.data.DataModes.SEARCH) {
 			this.stopSearch();
 		}
@@ -189,6 +192,9 @@ Grommunio.contact.ContactContextModel = Ext.extend(Grommunio.core.ContextModel, 
 	onCharacterChange: function(mode, newCharacter, oldCharacter)
 	{
 		if (this.current_data_mode === Grommunio.contact.data.DataModes.CHARACTER_RESTRICT) {
+			// a pending block of the previous letter must not be appended
+			this.stopLiveScroll();
+
 			var params = {
 				start: 0
 			};
@@ -203,6 +209,21 @@ Grommunio.contact.ContactContextModel = Ext.extend(Grommunio.core.ContextModel, 
 				params: params
 			});
 		}
+	},
+
+	/**
+	 * Every live scroll block of a letter carries the letter's restriction.
+	 * @param {Ext.data.Store} store The store on which live scroll is performed
+	 * @return {Object} restriction properties
+	 * @protected
+	 */
+	getLiveScrollRestriction: function(store)
+	{
+		var restriction = Grommunio.contact.ContactContextModel.superclass.getLiveScrollRestriction.call(this, store);
+		if (this.current_data_mode === Grommunio.contact.data.DataModes.CHARACTER_RESTRICT) {
+			restriction.search = this.createCharacterRestriction();
+		}
+		return restriction;
 	},
 
 	/**

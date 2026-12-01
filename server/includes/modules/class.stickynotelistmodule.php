@@ -52,6 +52,7 @@ class StickyNoteListModule extends ListModule {
 
 					switch ($actionType) {
 						case "list":
+						case "updatelist":
 							$this->messageList($store, $entryid, $action, $actionType);
 							break;
 

@@ -66,6 +66,29 @@ Grommunio.common.ui.DraggableDataView = Ext.extend(Ext.DataView, {
 	templateEl: undefined,
 
 	/**
+	 * @cfg {Boolean} supportLiveScroll True if the view loads the next block of items
+	 * when it is scrolled near its end, while infinite scroll is enabled.
+	 */
+	supportLiveScroll: false,
+
+	/**
+	 * The live scroll loading indicator shown below the items.
+	 * @property
+	 * @type Ext.Element
+	 * @private
+	 */
+	liveScrollMask: undefined,
+
+	/**
+	 * The number of loaded items when the view last asked for more items because
+	 * it could not scroll. Stops asking again when that request added nothing.
+	 * @property
+	 * @type Number
+	 * @private
+	 */
+	liveScrollFillCursor: undefined,
+
+	/**
 	 * @constructor
 	 * @param {Object} config configuration object.
 	 */
@@ -101,6 +124,10 @@ Grommunio.common.ui.DraggableDataView = Ext.extend(Ext.DataView, {
 		 */
 		var element = this.getEl();
 		this.templateEl = element.createChild({ tag: this.autoEl });
+
+		if (this.supportLiveScroll) {
+			this.on('afterrender', this.initLiveScroll, this, { single: true });
+		}
 
 		if ((this.enableDragDrop || this.enableDrop) && !this.dropZone) {
 			this.dropZone = new Ext.dd.DropZone(this.getEl(), this.dropConfig || {
@@ -236,6 +263,9 @@ Grommunio.common.ui.DraggableDataView = Ext.extend(Ext.DataView, {
 	 */
 	onMouseEnter: function(EventObjImpl, node, eventObj ,parentCt)
 	{
+		if (!this.isPagingEnabled()) {
+			return;
+		}
 		container.getNotifier().notify('pagination.paging', undefined, undefined,{
 			parentEl: !Ext.isEmpty(parentCt) ? parentCt : this.getEl(),
 			model: this.model,
@@ -249,9 +279,228 @@ Grommunio.common.ui.DraggableDataView = Ext.extend(Ext.DataView, {
 	 */
 	onMouseLeave: function()
 	{
+		if (!this.isPagingEnabled()) {
+			return;
+		}
 		container.getNotifier().notify('pagination.paging', undefined, undefined,{
 			destroy: true
 		});
+	},
+
+	/**
+	 * @return {Boolean} true if the view offers pages instead of loading more items on scrolling
+	 */
+	isPagingEnabled: function()
+	{
+		return !container.isLiveScrollEnabled() || !this.supportLiveScroll;
+	},
+
+	/**
+	 * The element which scrolls the items. Views whose items scroll in a container
+	 * or in a wrapper of their template override this.
+	 * @return {Ext.Element} the scrolling element
+	 */
+	getLiveScrollEl: function()
+	{
+		return this.getEl();
+	},
+
+	/**
+	 * The element in which the live scroll slider is shown. It must not scroll itself.
+	 * @return {Ext.Element} the element for the slider
+	 */
+	getSliderEl: function()
+	{
+		return this.getEl();
+	},
+
+	/**
+	 * Starts listening for scrolling and for the loads of the {@link #store}.
+	 * @private
+	 */
+	initLiveScroll: function()
+	{
+		// Scroll events do not bubble, but they can be captured. The scrolling element
+		// may be a wrapper inside the template that is rendered again on every refresh,
+		// or a container around the view.
+		var scrollEl = this.getLiveScrollEl();
+		var bindEl = scrollEl.contains(this.getEl()) && scrollEl.dom !== this.getEl().dom ? scrollEl : this.getEl();
+		var onScroll = this.onLiveScrollElScroll.createDelegate(this);
+		bindEl.dom.addEventListener('scroll', onScroll, true);
+		this.on('beforedestroy', function() {
+			if (bindEl.dom) {
+				bindEl.dom.removeEventListener('scroll', onScroll, true);
+			}
+		}, this, { single: true });
+
+		this.mon(this.store, {
+			load: this.onLiveScrollStoreLoad,
+			exception: this.hideLiveScrollMask,
+			write: this.onLiveScrollStoreWrite,
+			scope: this
+		});
+
+		// The store may have been loaded before the view was shown, and a larger
+		// view may leave room for more items. Check whenever that can change.
+		var scrollOwner = this.ownerCt && scrollEl.dom === this.ownerCt.getEl().dom ? this.ownerCt : this;
+		this.mon(scrollOwner, 'resize', this.checkLiveScrollFill, this);
+		var card = this.findParentBy(function(c) {
+			return c.ownerCt && c.ownerCt.getLayout && c.ownerCt.getLayout() instanceof Ext.layout.CardLayout;
+		});
+		if (!card && this.ownerCt && this.ownerCt.getLayout && this.ownerCt.getLayout() instanceof Ext.layout.CardLayout) {
+			card = this;
+		}
+		if (card) {
+			this.mon(card, { activate: this.checkLiveScrollFill, show: this.checkLiveScrollFill, scope: this });
+		}
+		this.checkLiveScrollFill();
+	},
+
+	/**
+	 * Called when the {@link #getLiveScrollEl scrolling element} scrolls. Shows how many items
+	 * are loaded and loads the next block near the end.
+	 * @private
+	 */
+	onLiveScrollElScroll: function()
+	{
+		if (this.isPagingEnabled()) {
+			return;
+		}
+
+		var el = this.getLiveScrollEl().dom;
+		var max = el.scrollHeight - el.clientHeight;
+		if (max > 0 && el.scrollTop > max * 0.9) {
+			this.loadNextBlock();
+		}
+
+		container.getNotifier().notify('pagination.livescroll', undefined, undefined, {
+			parentEl: this.getSliderEl(),
+			model: this.model,
+			store: this.store
+		});
+	},
+
+	/**
+	 * Asks the model for the next block of items, unless everything is loaded or
+	 * a load is running.
+	 * @return {Boolean} true if a block was requested
+	 * @private
+	 */
+	loadNextBlock: function()
+	{
+		var store = this.store;
+		if (this.isPagingEnabled() || !this.model || store.isExecuting('list') || store.isExecuting('updatelist')) {
+			return false;
+		}
+
+		var cursor = store.getStoreLength();
+		if (cursor >= store.getTotalCount()) {
+			return false;
+		}
+
+		this.model.startLiveScroll(cursor);
+		return true;
+	},
+
+	/**
+	 * Loads further items while the loaded ones do not fill the view, as nothing
+	 * can be scrolled then. Also refills the view after items were deleted.
+	 * @private
+	 */
+	checkLiveScrollFill: function()
+	{
+		Ext.defer(function() {
+			if (this.isDestroyed || !this.rendered || this.isPagingEnabled() || !this.getEl().isVisible(true)) {
+				return;
+			}
+
+			var el = this.getLiveScrollEl().dom;
+			var cursor = this.store.getStoreLength();
+			if (el.clientHeight > 0 && el.scrollHeight <= el.clientHeight && cursor !== this.liveScrollFillCursor) {
+				if (this.loadNextBlock()) {
+					this.liveScrollFillCursor = cursor;
+				}
+			}
+		}, 1, this);
+	},
+
+	/**
+	 * Refills the view once deleted items are gone on the server as well. Asking
+	 * earlier would offset the next block by items that are about to disappear.
+	 * @param {Ext.data.Store} store The store
+	 * @param {String} action The write action
+	 * @private
+	 */
+	onLiveScrollStoreWrite: function(store, action)
+	{
+		if (action === 'destroy') {
+			// fewer items mean another offset for the next block
+			delete this.liveScrollFillCursor;
+			this.checkLiveScrollFill();
+		}
+	},
+
+	/**
+	 * Skips the loading text of the DataView for a live scroll block, which would
+	 * replace the items that are already shown. Shows a loading indicator below them instead.
+	 * @param {Ext.data.Store} store The store which is loading
+	 * @param {Object} options The load options
+	 * @private
+	 */
+	onBeforeLoad: function(store, options)
+	{
+		if (options && options.actionType === Grommunio.core.Actions['updatelist']) {
+			this.showLiveScrollMask();
+			return;
+		}
+		Grommunio.common.ui.DraggableDataView.superclass.onBeforeLoad.apply(this, arguments);
+	},
+
+	/**
+	 * Called when the {@link #store} has loaded.
+	 * @param {Ext.data.Store} store The store
+	 * @param {Ext.data.Record[]} records The loaded records
+	 * @param {Object} options The load options
+	 * @private
+	 */
+	onLiveScrollStoreLoad: function(store, records, options)
+	{
+		this.hideLiveScrollMask();
+
+		// A new list (another folder or letter) starts at the top. Otherwise the old
+		// scroll position could immediately ask for its next block.
+		if (options && options.actionType === Grommunio.core.Actions['list']) {
+			delete this.liveScrollFillCursor;
+			if (options.reload !== true && this.rendered) {
+				this.getLiveScrollEl().dom.scrollTop = 0;
+			}
+		}
+
+		this.checkLiveScrollFill();
+	},
+
+	/**
+	 * @private
+	 */
+	showLiveScrollMask: function()
+	{
+		if (this.rendered && !this.liveScrollMask) {
+			this.liveScrollMask = this.getTemplateTarget().createChild({
+				cls: 'k-dataview-livescroll-loading',
+				html: '<div class="loading-indicator">' + Ext.util.Format.htmlEncode(this.loadingText || _('Loading') + '...') + '</div>'
+			});
+		}
+	},
+
+	/**
+	 * @private
+	 */
+	hideLiveScrollMask: function()
+	{
+		if (this.liveScrollMask) {
+			this.liveScrollMask.remove();
+			delete this.liveScrollMask;
+		}
 	}
 });
 

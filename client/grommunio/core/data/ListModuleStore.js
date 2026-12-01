@@ -497,6 +497,27 @@ myStore.reload(lastOptions);
 			// but for updateSearch we have to do that here manually.
 			this.updateSearch(Ext.applyIf(options||{}, this.lastOptions));
 		} else {
+			// After live scrolling the last options load the last block with add, so a
+			// plain reload would append that block again and miss new items elsewhere.
+			// Fetch everything loaded so far in one request instead.
+			var last = this.lastOptions;
+			if (!(options && options.actionType) && last && last.actionType === Grommunio.core.Actions['updatelist'] &&
+			    last.params && last.params.restriction) {
+				var range = {
+					start: 0,
+					limit: Math.max(this.getStoreLength(), container.getSettingsModel().get('grommunio/v1/main/page_size'))
+				};
+				delete last.add;
+				Ext.apply(last.params.restriction, range);
+
+				// Params passed in (e.g. the unread filter of the mail store) replace the
+				// last params as a whole, so they need the range and the rest as well.
+				if (options && options.params) {
+					options.params.restriction = Ext.apply({}, range,
+						Ext.apply({}, options.params.restriction, last.params.restriction));
+					Ext.applyIf(options.params, last.params);
+				}
+			}
 			Grommunio.core.data.ListModuleStore.superclass.reload.apply(this, arguments);
 		}
 	},
@@ -739,7 +760,7 @@ myStore.reload(lastOptions);
 			var pageSize = container.getSettingsModel().get('grommunio/v1/main/page_size');
 			// update total loaded record
 			if (restriction) {
-				this.totalLoadedRecord = restriction.start ? restriction.start + restriction.limit : pageSize;
+				this.totalLoadedRecord = (restriction.start || 0) + (restriction.limit || pageSize);
 
 				// If store data is synchronized then update start and delete limit
 				if (this.syncStore) {
