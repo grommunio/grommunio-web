@@ -780,8 +780,8 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 		if (checked) {
 			if (!Ext.isDate(this.record.get('reminder_time'))) {
 				var reminderDate = this.record.get('duedate');
-				reminderDate = Ext.isDate(reminderDate) ? reminderDate.toUTC() : new Date().add(Date.DAY, 1);
-				var time = container.getSettingsModel().get('grommunio/v1/contexts/task/default_reminder_time');
+				reminderDate = Ext.isDate(reminderDate) ? reminderDate.toUTC() : new Date();
+				var time = container.getSettingsModel().get('grommunio/v1/main/start_working_hour');
 
 				this.record.set('reminder_time', reminderDate.clearTime(true).add(Date.MINUTE, time));
 			}
