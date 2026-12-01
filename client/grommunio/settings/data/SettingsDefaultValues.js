@@ -750,6 +750,14 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 								'always_request_readreceipt': false,
 
 								/**
+								 * grommunio/v1/contexts/mail/suggest_from_history
+								 * Suggest recipients from the addresses the user sent to before.
+								 * @property
+								 * @type Boolean
+								 */
+								'suggest_from_history': true,
+
+								/**
 								 * grommunio/v1/contexts/mail/suggest_from_directory
 								 * @property
 								 * @type Boolean

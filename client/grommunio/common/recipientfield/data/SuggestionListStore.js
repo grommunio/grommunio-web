@@ -93,11 +93,29 @@ Grommunio.common.recipientfield.data.SuggestionListStore = Ext.extend(Ext.data.S
 			return false;
 		}
 
+		// Do not clear the store when skipping: it saves automatically, so removed
+		// rows would be deleted from the recipient history as well.
+		if (!this.canSuggest(query)) {
+			return false;
+		}
+
 		if (!this.isDirectoryUseful(query)) {
 			options.params.directory = false;
 		}
 
 		Grommunio.common.recipientfield.data.SuggestionListStore.superclass.load.call(this, options);
+	},
+
+	/**
+	 * Whether the server can return anything for the query: the recipient history
+	 * may be switched off and the directory may have nothing to add.
+	 * @param {String} query The text to search for
+	 * @return {Boolean} false when no suggestion source is left
+	 */
+	canSuggest: function(query)
+	{
+		return container.getSettingsModel().get('grommunio/v1/contexts/mail/suggest_from_history') !== false ||
+			this.isDirectoryUseful(query);
 	},
 
 	/**
