@@ -30,7 +30,6 @@ Grommunio.settings.ui.SettingsKeyShortcutWidget = Ext.extend(Grommunio.settings.
 			items: [{
 				xtype: 'grommunio.compositefield',
 				hideLabel: true,
-				height: 75,
 				items: [{
 					xtype: 'radiogroup',
 					ref: '../keyShortcutGroup',
@@ -66,6 +65,16 @@ Grommunio.settings.ui.SettingsKeyShortcutWidget = Ext.extend(Grommunio.settings.
 					ref: '../keyShortcutWarning',
 					flex: 2
 				}]
+			},{
+				xtype: 'checkbox',
+				name: 'grommunio/v1/main/confirm_shortcut_send',
+				ref: 'confirmSendBox',
+				boxLabel: _('Ask before sending an item with Ctrl+Enter'),
+				hideLabel: true,
+				listeners: {
+					check: this.onConfirmSendCheck,
+					scope: this
+				}
 			}]
 		});
 
@@ -137,6 +146,7 @@ Grommunio.settings.ui.SettingsKeyShortcutWidget = Ext.extend(Grommunio.settings.
 		this.model = settingsModel;
 		this.keyShortcutGroup.setValue(settingsModel.get(this.keyShortcutGroup.name));
 		this.keyShortcutWarning.reset();
+		this.confirmSendBox.setValue(settingsModel.get(this.confirmSendBox.name));
 	},
 
 	/**
@@ -147,7 +157,23 @@ Grommunio.settings.ui.SettingsKeyShortcutWidget = Ext.extend(Grommunio.settings.
 	 */
 	updateSettings: function(settingsModel)
 	{
+		settingsModel.beginEdit();
 		settingsModel.set(this.keyShortcutGroup.name, this.keyShortcutGroup.getValue().inputValue);
+		settingsModel.set(this.confirmSendBox.name, this.confirmSendBox.getValue());
+		settingsModel.endEdit();
+	},
+
+	/**
+	 * Event handler for the check event of the Ctrl+Enter confirmation checkbox.
+	 * @param {Ext.form.Checkbox} checkbox The checkbox which fired the event
+	 * @param {Boolean} checked True if the checkbox is checked
+	 * @private
+	 */
+	onConfirmSendCheck: function(checkbox, checked)
+	{
+		if (this.model && this.model.get(checkbox.name) !== checked) {
+			this.model.set(checkbox.name, checked);
+		}
 	},
 
 	/**
@@ -165,8 +191,8 @@ Grommunio.settings.ui.SettingsKeyShortcutWidget = Ext.extend(Grommunio.settings.
 			this.model.set(group.name, radio.inputValue);
 		}
 
-		// If settingsmodel has been modified, display a warning
-		if(!Ext.isEmpty(this.model.modified)) {
+		// The shortcut level is only applied on reload; the other setting here is not
+		if (radio.inputValue !== container.getSettingsModel().get(group.name)) {
 			this.keyShortcutWarning.setValue(_('This change requires a reload of grommunio Web'));
 			this.model.requiresReload = true;
 		} else {
