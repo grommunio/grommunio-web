@@ -3124,6 +3124,38 @@ class Operations {
 	}
 
 	/**
+	 * Whether the representee's Sent Items already holds the message.
+	 *
+	 * @param resource    $origStore store of the representee
+	 * @param null|string $searchKey PR_SEARCH_KEY of the sent message
+	 */
+	private function representeeHasSentCopy($origStore, $searchKey): bool {
+		if (empty($searchKey)) {
+			return false;
+		}
+		try {
+			$storeProps = mapi_getprops($origStore, [PR_IPM_SENTMAIL_ENTRYID]);
+			if (!isset($storeProps[PR_IPM_SENTMAIL_ENTRYID])) {
+				return false;
+			}
+			$folder = mapi_msgstore_openentry($origStore, $storeProps[PR_IPM_SENTMAIL_ENTRYID]);
+			$table = mapi_folder_getcontentstable($folder, MAPI_DEFERRED_ERRORS);
+			mapi_table_restrict($table, [RES_PROPERTY, [
+				RELOP => RELOP_EQ,
+				ULPROPTAG => PR_SEARCH_KEY,
+				VALUE => $searchKey,
+			]]);
+
+			return mapi_table_getrowcount($table) > 0;
+		}
+		catch (MAPIException $e) {
+			$e->setHandled();
+
+			return false;
+		}
+	}
+
+	/**
 	 * Copy the outgoing message into the representee's Sent Items copy.
 	 *
 	 * @return bool|null true when copied, null when the copy failed and must be dropped
@@ -3788,6 +3820,10 @@ class Operations {
 		$tmp_props = mapi_getprops($message, [PR_PARENT_ENTRYID, PR_MESSAGE_DELIVERY_TIME, PR_CLIENT_SUBMIT_TIME, PR_SEARCH_KEY, PR_MESSAGE_FLAGS,
 			PR_SENDER_ENTRYID, PR_SENDER_NAME, PR_SENDER_EMAIL_ADDRESS, PR_SENDER_ADDRTYPE, PR_SENDER_SEARCH_KEY]);
 		$messageProps[PR_PARENT_ENTRYID] = $tmp_props[PR_PARENT_ENTRYID];
+		if ($reprMessage !== false && $this->representeeHasSentCopy($origStore, $tmp_props[PR_SEARCH_KEY] ?? null)) {
+			// The server's msgcopy setting already filed the copy
+			$reprMessage = false;
+		}
 		if ($reprMessage !== false) {
 			// The message is already submitted; a failing sent copy must not
 			// report the send as failed.
