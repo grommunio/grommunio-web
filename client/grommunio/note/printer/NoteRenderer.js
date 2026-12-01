@@ -30,7 +30,7 @@ Grommunio.note.printer.NoteRenderer = Ext.extend(Grommunio.common.printer.render
 		html += this.addRow(_('Modified'), '{last_modification_time:formatDefaultTimeString("' + _("l jS F Y {0}") + '")}');
 		html += this.optionalRow(_('Categories'), 'categories', '{categories}');
 		html += '</table><br><p>\n';
-		html += record.getBody(true);
+		html += this.getTemplateBody(record);
 		html += '</p>\n';
 		return html;
 	}

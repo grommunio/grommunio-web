@@ -88,7 +88,7 @@ Grommunio.common.printer.renderers.BaseRenderer = Ext.extend(Object, {
 				'<head>\n' +
 					'<meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />\n' +
 					this.generateHeadTemplate() +
-					'<title>' + this.getTitle(objectToPrint) + '</title>\n' +
+					'<title>' + Ext.util.Format.htmlEncode(this.getTitle(objectToPrint)).replace(/{/g, '&#123;').replace(/}/g, '&#125;') + '</title>\n' +
 				'</head>\n' +
 				'<body>\n' +
 					'<div id="pagemargin">\n' +

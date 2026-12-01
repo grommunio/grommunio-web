@@ -71,13 +71,7 @@ Grommunio.mail.printer.MailRenderer = Ext.extend(Grommunio.common.printer.render
 		html += '</tpl>';
 		html += this.optionalRow(_('Attachments'), 'attachment_names', '{attachment_names}');
 		html += '</table><br><p>\n';
-		// Strip tags such as {foo.bar}, otherwise they will be interpreted as XTemplate tag.
-		// Strip line separator and paragraph separator, since they break JavaScript strings which breaks XTemplate's eval().
-		var body = record.getBody(true) || '';
-		if (!Ext.isEmpty(body) && container.getServerConfig().getDOMPurifyEnabled()) {
-			body = DOMPurify.sanitize(body);
-		}
-		html += body.replace(/{/g, '&#123;').replace(/}/g, '&#125;').replace(/\u2028/g, '').replace(/\u2029/g, '');
+		html += this.getTemplateBody(record);
 		html += '</p>\n';
 		// Remove inline images when that are not downloaded.
 		return record.isExternalContentBlocked() ? html.replace(/<img[^>]*>/g,"") : html;

@@ -34,7 +34,7 @@ Grommunio.contact.printer.DistlistRenderer = Ext.extend(Grommunio.common.printer
 		html += this.addRow('', '{display_name:undef}', '{smtp_address:undef}');
 		html += '</tpl>\n';
 		html += '</table><br><p>\n';
-		html += record.getBody(true);
+		html += this.getTemplateBody(record);
 		html += '</p>\n';
 		return html;
 	},
