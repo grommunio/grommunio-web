@@ -569,9 +569,34 @@ Grommunio.common.KeyMapping = Ext.extend(Object, {
 	 */
 	onSendTabItem: function(key, event, component)
 	{
-		if(Ext.isFunction(component.sendRecord)) {
-			component.sendRecord();
+		if (!Ext.isFunction(component.sendRecord) || component.shortcutSendPending) {
+			return;
 		}
+
+		var settingsModel = container.getSettingsModel();
+		if (!settingsModel.get('grommunio/v1/main/confirm_shortcut_send')) {
+			component.sendRecord();
+			return;
+		}
+
+		// a slip of the keyboard should not send a half-written item
+		component.shortcutSendPending = true;
+		Grommunio.common.dialogs.MessageBox.show({
+			title: _('Send'),
+			msg: _('Ctrl+Enter sends this item now. Do you want to send it?'),
+			buttons: Ext.MessageBox.YESNO,
+			checkbox: true,
+			fn: function(buttonClicked, text, checked) {
+				component.shortcutSendPending = false;
+				if (buttonClicked !== 'yes') {
+					return;
+				}
+				if (checked) {
+					settingsModel.set('grommunio/v1/main/confirm_shortcut_send', false);
+				}
+				component.sendRecord();
+			}
+		});
 	},
 
 	/**

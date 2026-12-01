@@ -49,6 +49,13 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 							 */
 							'confirm_close_dialog': true,
 							/**
+							 * grommunio/v1/main/confirm_shortcut_send
+							 * Ask before Ctrl+Enter sends an item.
+							 * @property
+							 * @type Boolean
+							 */
+							'confirm_shortcut_send': true,
+							/**
 							 * grommunio/v1/main/week_start
 							 * @property
 							 * @type Number
