@@ -6148,9 +6148,6 @@ class Operations {
 				$compressedImg = ob_get_contents();
 				ob_end_clean();
 
-				// Free up memory space acquired by image.
-				imagedestroy($image);
-
 				return strlen($compressedImg) > 0 ? "data:image/jpg;base64," . base64_encode($compressedImg) : "";
 			}
 		}

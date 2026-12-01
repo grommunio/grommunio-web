@@ -199,14 +199,19 @@ class X509 extends Der {
 		  as well as the '1' prefix from above
 		 */
 
-		$unusedbits = ord(substr((string) $bitstring, 0, 1));
-		$ku = base_convert(bin2hex(chr(1) . substr((string) $bitstring, 1)), 16, 2);
+		$bitstring = (string) $bitstring;
+		if ($bitstring === '') {
+			return [];
+		}
+		$unusedbits = ord($bitstring[0]);
+		$ku = base_convert(bin2hex(chr(1) . substr($bitstring, 1)), 16, 2);
 		$ku = substr($ku, 1);
 		if ($unusedbits > 0) {
 			$ku = substr($ku, 0, -$unusedbits);
 		}
 		$res = [];
-		for ($c = 0; $c < strlen($ku); ++$c) {
+		// bits beyond the known key usages have no name
+		for ($c = 0, $n = min(strlen($ku), count($this->keyUsages)); $c < $n; ++$c) {
 			if ($ku[$c]) {
 				$res[$this->keyUsages[$c]] = 1;
 			}

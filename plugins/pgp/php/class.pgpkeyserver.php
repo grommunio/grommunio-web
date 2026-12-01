@@ -58,7 +58,6 @@ class PgpKeyserver {
 		]);
 		$ok = curl_exec($curl);
 		$status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-		curl_close($curl);
 		if (!$ok || $status !== 200 || !str_contains($body, '-----BEGIN PGP PUBLIC KEY BLOCK-----') || str_contains($body, 'PRIVATE KEY BLOCK')) {
 			throw new RuntimeException('The keyserver did not return a public key for this fingerprint.');
 		}

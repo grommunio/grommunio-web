@@ -201,7 +201,6 @@ abstract class AIProvider {
 		$errno = curl_errno($ch);
 		$err = curl_error($ch);
 		$code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-		curl_close($ch);
 
 		if ($errno !== 0 || $resp === false) {
 			throw new AIException($this->transportError($err));
@@ -280,7 +279,6 @@ abstract class AIProvider {
 		$errno = curl_errno($ch);
 		$err = curl_error($ch);
 		$code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-		curl_close($ch);
 
 		if ($code >= 400) {
 			$json = json_decode($raw, true);
