@@ -26,6 +26,45 @@ class ContactListModule extends ListModule {
 	}
 
 	/**
+	 * Adds the attachment number of the contact photo to the contacts that have one,
+	 * when the business cards ask for it: it costs opening each of those contacts.
+	 *
+	 * @param mixed $store  MAPI message store of the listed folder
+	 * @param array $data   the list data with its items
+	 * @param array $action the action data sent by the client
+	 *
+	 * @return array the list data
+	 */
+	#[Override]
+	protected function addListItemData($store, $data, $action = []) {
+		if (empty($action['contact_photos']) || empty($data['item']) || !is_array($data['item'])) {
+			return $data;
+		}
+		foreach ($data['item'] as &$item) {
+			if (empty($item['props']['has_picture']) || empty($item['entryid'])) {
+				continue;
+			}
+			try {
+				// The table lives only as long as its message, so keep that referenced.
+				$message = mapi_msgstore_openentry($store, hex2bin((string) $item['entryid']));
+				$table = mapi_message_getattachmenttable($message);
+				foreach (mapi_table_queryallrows($table, [PR_ATTACH_NUM, PR_ATTACHMENT_CONTACTPHOTO]) as $row) {
+					if (!empty($row[PR_ATTACHMENT_CONTACTPHOTO])) {
+						$item['props']['contact_photo_attach_num'] = $row[PR_ATTACH_NUM];
+						break;
+					}
+				}
+			}
+			catch (MAPIException $e) {
+				$e->setHandled();
+			}
+		}
+		unset($item);
+
+		return $data;
+	}
+
+	/**
 	 * Creates the notifiers for this module,
 	 * and register them to the Bus.
 	 */

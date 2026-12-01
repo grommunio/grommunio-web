@@ -386,7 +386,7 @@ Grommunio.contact.ContactContext = Ext.extend(Grommunio.core.Context, {
 			iconCls: 'icon_contact_card_view',
 			valueView: Grommunio.contact.data.Views.ICON,
 			valueViewMode: Grommunio.contact.data.ViewModes.BUSINESS,
-			valueDataMode: Grommunio.contact.data.DataModes.CHARACTER_RESTRICT,
+			valueDataMode: Grommunio.contact.data.DataModes.ALL,
 			handler: this.onContextSelectView,
 			scope: this
 		},{

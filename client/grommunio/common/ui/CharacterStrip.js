@@ -110,6 +110,23 @@ Grommunio.common.ui.CharacterStrip = Ext.extend(Ext.Container, {
 	},
 
 	/**
+	 * Marks the given character as the current one without firing an event,
+	 * e.g. to show where a list is scrolled to.
+	 * @param {String} character The character to mark
+	 */
+	setActiveCharacter: function(character)
+	{
+		if (character === this.selectedChar) {
+			return;
+		}
+		this.selectedChar = character;
+		this.items.each(function(button) {
+			// the toggle group listens to the toggle event, so mark every button
+			button.toggle(button.getText() === character, true);
+		});
+	},
+
+	/**
 	 * Function will be used to clear selection of any character.
 	 */
 	clearSelection: function()
