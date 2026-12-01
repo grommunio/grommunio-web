@@ -1125,6 +1125,7 @@ class Properties {
 			$properties["subject"] = PR_SUBJECT;
 			$properties["color"] = "PT_LONG:PSETID_Note:0x8B00";
 			$properties["categories"] = "PT_MV_STRING8:PS_PUBLIC_STRINGS:Keywords";
+			$properties["use_category_color"] = "PT_BOOLEAN:PS_PUBLIC_STRINGS:GrommunioWebUseCategoryColor";
 			$properties["deleted_on"] = PR_DELETED_ON;
 			// The mail this note annotates, empty when it is not linked to one.
 			// Named by string rather than dispid, since the id space is shared.
