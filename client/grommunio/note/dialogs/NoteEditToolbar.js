@@ -187,6 +187,12 @@ Grommunio.note.dialogs.NoteEditToolbar = Ext.extend(Grommunio.core.ui.ContentPan
 
 		var colorIndex = Grommunio.core.mapi.NoteColor.getColorValue(record.get('icon_index'));
 		this.record.set('color', colorIndex);
+		this.record.set('use_category_color', false);
+
+		var editPanel = this.getNoteEditPanel();
+		if (editPanel) {
+			editPanel.applyNoteColor();
+		}
 	},
 
 	/**
@@ -196,7 +202,33 @@ Grommunio.note.dialogs.NoteEditToolbar = Ext.extend(Grommunio.core.ui.ContentPan
 	 */
 	onOpenCategories: function()
 	{
-		Grommunio.common.Actions.openCategoriesContent(this.record, {autoSave: false});
+		Grommunio.common.Actions.openCategoriesContent(this.record, {
+			autoSave: false,
+			callback: this.onCategoriesApplied,
+			scope: this
+		});
+	},
+
+	/**
+	 * Applies the selected category after the categories dialog closes.
+	 * @private
+	 */
+	onCategoriesApplied: function()
+	{
+		var editPanel = this.getNoteEditPanel();
+		if (editPanel) {
+			editPanel.applyCategoryColor(this.record);
+		}
+	},
+
+	/**
+	 * Returns the note editor paired with this toolbar.
+	 * @private
+	 */
+	getNoteEditPanel: function()
+	{
+		var panels = this.dialog ? this.dialog.findByType('grommunio.noteeditpanel') : [];
+		return panels.length ? panels[0] : undefined;
 	},
 
 	/**

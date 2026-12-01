@@ -5,6 +5,10 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+/*
+ * #dependsFile client/grommunio/note/CategoryColor.js
+ */
+
 Ext.namespace('Grommunio.note.dialogs');
 
 /**
@@ -15,6 +19,14 @@ Ext.namespace('Grommunio.note.dialogs');
  * this class is used to provide ui for note dialog
  */
 Grommunio.note.dialogs.NoteEditPanel = Ext.extend(Ext.FormPanel, {
+	/**
+	 * The source currently controlling the editor background.
+	 * @property
+	 * @type String
+	 * @private
+	 */
+	backgroundColorSource: undefined,
+
 	/**
 	 * The current CSS class which is applied for
 	 * determining the background color for this panel.
@@ -206,25 +218,70 @@ Grommunio.note.dialogs.NoteEditPanel = Ext.extend(Ext.FormPanel, {
 	update: function(record, contentReset)
 	{
 		var textArea = this.noteText.getEditor();
+		var categoryChanged = record && record.isModifiedSinceLastUpdate('categories');
+		var noteColorChanged = record && record.isModifiedSinceLastUpdate('icon_index');
+		var colorSourceChanged = record && record.isModifiedSinceLastUpdate('use_category_color');
+		var recordChanged = record && this.record !== record;
 
 		this.updateLinkedMailBar(record);
 
 		if (record) {
 			this.record = record;
+			if (recordChanged) {
+				this.backgroundColorSource = record.get('use_category_color') === false ? 'note' : 'category';
+			}
 			if (contentReset || record.isModifiedSinceLastUpdate('body')) {
 				this.noteText.setValue(record.get('body') || '');
 			}
 
-			if (contentReset || record.isModifiedSinceLastUpdate('icon_index')) {
+			if (contentReset || noteColorChanged) {
 				textArea.removeClass(this.currentColorCss);
 				var currentColor = this.getTextAreaColor(record.get('icon_index'));
 				this.currentColorCss = currentColor;
 				textArea.addClass(currentColor);
 			}
+
+			// The most recently changed color source controls the background.
+			if (categoryChanged) {
+				this.applyCategoryColor(record);
+			} else if (noteColorChanged) {
+				this.applyNoteColor();
+			} else if (colorSourceChanged) {
+				if (record.get('use_category_color') === false) {
+					this.applyNoteColor();
+				} else {
+					this.applyCategoryColor(record);
+				}
+			} else if (contentReset) {
+				if (this.backgroundColorSource === 'note') {
+					this.applyNoteColor();
+				} else {
+					this.applyCategoryColor(record);
+				}
+			}
 		} else {
 			this.noteText.setValue('');
 			textArea.removeClass(this.currentColorCss);
+			this.applyNoteColor();
 		}
+	},
+
+	/**
+	 * Uses the latest assigned category for the editor background.
+	 */
+	applyCategoryColor: function(record)
+	{
+		this.backgroundColorSource = 'category';
+		Grommunio.note.CategoryColor.apply(this.noteText.getEditor(), record || this.record);
+	},
+
+	/**
+	 * Removes the category override so the dropdown color class is visible.
+	 */
+	applyNoteColor: function()
+	{
+		this.backgroundColorSource = 'note';
+		Grommunio.note.CategoryColor.apply(this.noteText.getEditor());
 	},
 
 	/**
