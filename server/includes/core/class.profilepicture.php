@@ -45,8 +45,6 @@ class ProfilePicture {
 		$isJpeg = strcasecmp($matches['extension'], 'jpeg') == 0 || strcasecmp($matches['extension'], 'jpg') == 0;
 
 		if ($isJpeg && $width === $height && $width <= PROFILE_PICTURE_MAX_EDGE) {
-			imagedestroy($source);
-
 			return $image;
 		}
 
@@ -59,7 +57,6 @@ class ProfilePicture {
 			$square,
 			min($square, PROFILE_PICTURE_MAX_EDGE)
 		);
-		imagedestroy($source);
 
 		return $result;
 	}
@@ -103,7 +100,6 @@ class ProfilePicture {
 				break;
 			}
 		}
-		imagedestroy($target);
 
 		if ($result === false || strlen($result) <= PROFILE_PICTURE_MAX_BYTES) {
 			return $result;

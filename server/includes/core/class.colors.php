@@ -110,15 +110,15 @@ class Colors {
 	 * @return string A hexstring or color object (array with r, g, b keys)
 	 */
 	public static function colorObject2string($color) {
-		$r = dechex($color['r']);
+		$r = dechex((int) $color['r']);
 		if (strlen($r) === 1) {
 			$r = '0' . $r;
 		}
-		$g = dechex($color['g']);
+		$g = dechex((int) $color['g']);
 		if (strlen($g) === 1) {
 			$g = '0' . $g;
 		}
-		$b = dechex($color['b']);
+		$b = dechex((int) $color['b']);
 		if (strlen($b) === 1) {
 			$b = '0' . $b;
 		}

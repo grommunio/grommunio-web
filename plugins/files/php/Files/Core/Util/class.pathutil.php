@@ -41,7 +41,6 @@ class PathUtil {
 		if (function_exists('finfo_open') && is_file($filename)) {
 			$finfo = finfo_open(FILEINFO_MIME_TYPE);
 			$mimetype = finfo_file($finfo, $filename);
-			finfo_close($finfo);
 
 			if (is_string($mimetype) && $mimetype !== '') {
 				return $mimetype;

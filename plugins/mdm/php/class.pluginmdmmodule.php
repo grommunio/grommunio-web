@@ -67,10 +67,14 @@ class PluginMDMModule extends Module {
 						$unserializedState = json_decode($state);
 						// fallback for "old-style" states
 						if (isset($unserializedState->data->devices)) {
-							$devices[$unserializedState->data->devices->{$username}->data->deviceid] = $unserializedState->data->devices->{$username}->data;
+							$data = $unserializedState->data->devices->{$username}->data ?? null;
 						}
 						else {
-							$devices[$unserializedState->data->deviceid] = $unserializedState->data;
+							$data = $unserializedState->data ?? null;
+						}
+						// a state without a device id cannot be listed
+						if (isset($data->deviceid)) {
+							$devices[$data->deviceid] = $data;
 						}
 					}
 				}
@@ -216,6 +220,10 @@ class PluginMDMModule extends Module {
 	 * @return array contains device props
 	 */
 	public function getDeviceDetails($deviceid) {
+		if (!isset($this->devices[$deviceid])) {
+			// shown as the error code of the plugin's generic message
+			throw new Exception('unknown device');
+		}
 		$device = [];
 		$device['props'] = $this->getDeviceProps($this->devices[$deviceid]);
 		$device['sharedfolders'] = ['item' => $this->getAdditionalFolderList($deviceid)];

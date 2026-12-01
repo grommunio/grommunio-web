@@ -84,7 +84,8 @@ class OCSP extends X509 {
 		];
 
 		$status = $this->next(10);
-		if (!isset($responsestatus[$status])) {
+		// a malformed response can yield no status at all
+		if (!is_string($status) || !isset($responsestatus[$status])) {
 			throw new \UnexpectedValueException("Unknown OCSP response status {$status}");
 		}
 
@@ -177,7 +178,7 @@ class OCSP extends X509 {
 			$srres['certID'] = $this->certID();
 			$certstatuses = ['good', 'revoked', 'unknown'];
 			$status = $this->xtns->peek();
-			if (!isset($certstatuses[$status])) {
+			if (!is_int($status) || !isset($certstatuses[$status])) {
 				throw new \UnexpectedValueException("Unknown OCSP certificate status {$status}");
 			}
 			$srres['certStatus'] = $certstatuses[$status];
