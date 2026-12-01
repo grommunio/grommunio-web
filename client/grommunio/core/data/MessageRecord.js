@@ -260,10 +260,15 @@ Grommunio.core.data.MessageRecord = Ext.extend(Grommunio.core.data.IPMRecord, {
 				});
 			}
 
-			// Remove generic browser margins from paragraphs, exclude 'MsoListParagraph' and 'MsoListNumber'
-			if (!p.getStyle('margin') && !p.hasClass('MsoListParagraph') && !p.hasClass('MsoListNumber')) {
-				p.setStyle({
-					margin: 0
+			// Remove the browser's default paragraph spacing, exclude 'MsoListParagraph' and 'MsoListNumber'.
+			// Only the sides the paragraph does not set itself: Word puts indents inline as
+			// margin-left, for hanging indents together with a negative text-indent.
+			if (!p.hasClass('MsoListParagraph') && !p.hasClass('MsoListNumber')) {
+				const style = paragraphs[i].style;
+				['margin-top', 'margin-bottom'].forEach(function(side) {
+					if (!style.getPropertyValue(side)) {
+						style.setProperty(side, '0');
+					}
 				});
 			}
 
