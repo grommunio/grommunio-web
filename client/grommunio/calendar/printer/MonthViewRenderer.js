@@ -252,7 +252,7 @@ Grommunio.calendar.printer.MonthViewRenderer = Ext.extend(Grommunio.calendar.pri
 			'<td align="center">' +_('An overview of') + ' {fullname} ' 		+
 			'<tpl for="folderList">'				+
 			'<span class="circle" style="background-color: {values.folderColor};"></span>'				+
-			'<span>{values.folderName}</span>'			+
+			'<span>{values.folderName:htmlEncode}</span>'			+
 			'</tpl>' 	+
 			'</td>'		+
 			'<td align="center" valign="top" width="10%"><div id="datepicker_left"></div></td>'		+
@@ -275,7 +275,7 @@ Grommunio.calendar.printer.MonthViewRenderer = Ext.extend(Grommunio.calendar.pri
 			'<div class="k-appointment" style="top:{values.appointment.top}px; border:1px solid {values.appointment.color};">'						+
 			'{values.appointment.busyStatus}'						+
 			'<p style="padding-left: 10px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; ">'							+
-			'{values.appointment.text}'						+
+			'{values.appointment.text:htmlEncode}'						+
 			'</p>'					+
 			'</div>'				+
 			'</tpl>'			+

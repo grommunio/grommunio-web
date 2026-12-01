@@ -74,7 +74,7 @@ Grommunio.calendar.printer.WeekViewRenderer = Ext.extend(Grommunio.calendar.prin
 		return '<table class="print-calendar" cellpadding=0 cellspacing=0>\n'	+
 			'<tr style="height:10%;"><td colspan=2>'		+
 			'<table id="top">\n'			+
-			'<tr><td align="center">' +_('An overview of') + ' {fullname} {foldernames}</td>'			+
+			'<tr><td align="center">' +_('An overview of') + ' {fullname} {foldernames:htmlEncode}</td>'			+
 			'<td align="center" rowspan="2"valign="top" width="10%"><div id="datepicker_left"></div></td>'			+
 			'<td align="center" rowspan="2" valign="top" width="10%"><div id="datepicker_right"></div></td></tr>\n'			+
 			'<tr><td align="left" valign="top" style="font-size: large;">'				+

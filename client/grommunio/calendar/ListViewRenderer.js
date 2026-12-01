@@ -42,7 +42,7 @@ Grommunio.calendar.printer.ListViewRenderer = Ext.extend(Grommunio.common.printe
 
 			// Div with calendar name
 			'<div id="k-name">'	+
-			'<tr><td>' + _('An overview of') + ': ' + '{foldernames} </td><tr>' +
+			'<tr><td>' + _('An overview of') + ': ' + '{foldernames:htmlEncode} </td><tr>' +
 			'</div>' +
 			'<table id="k-printlist" cellpadding=0 cellspacing=0>' 	+
 			'<tr>'		+
@@ -73,7 +73,7 @@ Grommunio.calendar.printer.ListViewRenderer = Ext.extend(Grommunio.common.printe
 			'<tr>'		+
 					// # TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 					// TRANSLATORS: {0} is the name of the user printing, {1} the current date and time
-		'<td class="nowrap" align="left">' + String.format(_('Printed by {0} at {1}'), '{fullname}', '{currenttime:formatDefaultTimeString("' + _("l jS F Y {0}") + '")}') + '</td>'	+
+		'<td class="nowrap" align="left">' + String.format(_('Printed by {0} at {1}'), '{fullname:htmlEncode}', '{currenttime:formatDefaultTimeString("' + _("l jS F Y {0}") + '")}') + '</td>'	+
 			'</tr>' +
 			'</table>' +
 		'</div>';
