@@ -71,6 +71,8 @@ Grommunio.mail.settings.SettingsMailCategory = Ext.extend(Grommunio.settings.ui.
 				xtype: 'grommunio.settingsincomingmailwidget'
 			},{
 				xtype: 'grommunio.settingsnewmailfolderswidget'
+			},{
+				xtype: 'grommunio.settingsquickmovewidget'
 			}
 		];
 
