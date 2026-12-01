@@ -5,6 +5,10 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+/*
+ * #dependsFile client/grommunio/note/CategoryColor.js
+ */
+
 Ext.namespace('Grommunio.note.ui');
 
 /**
@@ -80,13 +84,17 @@ Grommunio.note.ui.NoteIconView = Ext.extend(Grommunio.common.ui.DraggableDataVie
 		return new Ext.XTemplate(
 			'<div style="width: 100%; display: flow-root;">',
 				'<tpl for=".">',
-					'<div class="grommunio-note-iconview-thumb">',
+					'<div class="grommunio-note-iconview-thumb" style="{[this.categoryStyle(values)]}">',
 						'<div class="grommunio-note-iconview-icon {icon_index:this.getTheme}"></div>',
 						'<div class="grommunio-note-iconview-subject">{subject:this.encodeSubject}</div>',
 					'</div>',
 				'</tpl>',
 			'</div>',
 			{
+				categoryStyle: function(values)
+				{
+					return Grommunio.note.CategoryColor.getStyle(values);
+				},
 				getTheme: function(iconIndex)
 				{
 					switch (iconIndex) {

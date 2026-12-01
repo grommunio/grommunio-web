@@ -123,6 +123,9 @@ Grommunio.common.categories.dialogs.CategoriesContentPanel = Ext.extend(Grommuni
 
 		Ext.each(this.record, function(record) {
 			record.set('categories', categoryString);
+			if (record.fields && record.fields.get('use_category_color')) {
+				record.set('use_category_color', true);
+			}
 			// Since the new implementation of categories, labels are deprecated and will
 			// also be displayed as categories. So if a label was set, we will need to remove it
 			// otherwise it will be added again.

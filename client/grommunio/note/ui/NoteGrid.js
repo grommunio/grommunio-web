@@ -7,6 +7,7 @@
 
 /*
  * #dependsFile client/grommunio/note/ui/NoteGridColumnModel.js
+ * #dependsFile client/grommunio/note/CategoryColor.js
  */
 Ext.namespace('Grommunio.note.ui');
 
@@ -75,7 +76,18 @@ Grommunio.note.ui.NoteGrid = Ext.extend(Grommunio.common.ui.grid.MapiMessageGrid
 	initViewConfig: function()
 	{
 		return {
+			getRowClass: this.viewConfigGetRowClass.createDelegate(this)
 		};
+	},
+
+	/**
+	 * Adds the category color to a note row.
+	 * @private
+	 */
+	viewConfigGetRowClass: function(record, rowIndex, rowParams)
+	{
+		rowParams.tstyle += Grommunio.note.CategoryColor.getStyle(record);
+		return '';
 	},
 
 	/**
