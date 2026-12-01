@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!DOCTYPE plugin SYSTEM "manifest.dtd">
+<plugin version="2">
+	<info>
+		<version>1.0</version>
+		<name>parentnotification</name>
+		<title>Parent Notification</title>
+		<description>Forwards selected notifications to the parent window.</description>
+	</info>
+	<config>
+		<configfile>config.php</configfile>
+	</config>
+	<optional/>
+	<components>
+		<component>
+			<files>
+				<server>
+					<serverfile>php/plugin.parentnotification.php</serverfile>
+				</server>
+				<client>
+					<clientfile load="release">js/parentnotification.js</clientfile>
+					<clientfile load="debug">js/parentnotification-debug.js</clientfile>
+					<clientfile load="source">js/ParentNotificationPlugin.js</clientfile>
+				</client>
+			</files>
+		</component>
+	</components>
+</plugin>
