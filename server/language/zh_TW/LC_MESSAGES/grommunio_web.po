@@ -4946,6 +4946,9 @@ msgstr "顯示密送欄位"
 msgid "Show From field"
 msgstr "顯示「從」欄位"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "上傳附件時無法儲存"
 

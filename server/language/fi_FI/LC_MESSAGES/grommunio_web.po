@@ -4980,6 +4980,9 @@ msgstr "Näytä Bcc-kenttä"
 msgid "Show From field"
 msgstr "Näytä From-kenttä"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Ei voi tallentaa, kun liitetiedostoa ladataan"
 

@@ -5020,6 +5020,9 @@ msgstr "Zobrazit pole Bcc"
 msgid "Show From field"
 msgstr "Zobrazit pole Od"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Nelze uložit při nahrávání přílohy"
 

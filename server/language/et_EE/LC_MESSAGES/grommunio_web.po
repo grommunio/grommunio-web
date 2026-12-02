@@ -4990,6 +4990,9 @@ msgstr "Näita Bcc-välja"
 msgid "Show From field"
 msgstr "Näita väljalt"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Manuse üleslaadimise ajal ei saa salvestada"
 

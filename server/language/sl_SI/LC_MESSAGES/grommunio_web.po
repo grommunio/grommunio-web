@@ -5046,6 +5046,9 @@ msgstr "Prikaži polje Bcc"
 msgid "Show From field"
 msgstr "Prikaži polje Iz"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Ni mogoče shraniti med nalaganjem priponke"
 

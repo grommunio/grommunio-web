@@ -4946,6 +4946,9 @@ msgstr "숨은 참조 필드 표시"
 msgid "Show From field"
 msgstr "필드에서 표시"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "첨부 파일을 업로드하는 동안에는 저장할 수 없습니다."
 

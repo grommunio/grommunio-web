@@ -4956,6 +4956,9 @@ msgstr "Bcc フィールドを表示"
 msgid "Show From field"
 msgstr "送信元フィールドの表示"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "添付ファイルのアップロード中に保存できない"
 

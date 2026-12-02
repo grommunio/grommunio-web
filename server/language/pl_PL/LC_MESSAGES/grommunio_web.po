@@ -5016,6 +5016,9 @@ msgstr "Pokaż UDW"
 msgid "Show From field"
 msgstr "Pokaż Od"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Nie można go zapisać podczas ładowania załącznika"
 

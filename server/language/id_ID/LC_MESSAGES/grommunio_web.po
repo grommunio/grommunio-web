@@ -4980,6 +4980,9 @@ msgstr "Tampilkan bidang Bcc"
 msgid "Show From field"
 msgstr "Tampilkan bidang Dari"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Tidak dapat menyimpan saat lampiran sedang diunggah"
 

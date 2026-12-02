@@ -4987,6 +4987,9 @@ msgstr "Mostrar campo CCO"
 msgid "Show From field"
 msgstr "Mostrar campo De"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "No se puede guardar mientras se carga el archivo adjunto"
 

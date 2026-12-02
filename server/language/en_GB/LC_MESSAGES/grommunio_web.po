@@ -4980,6 +4980,9 @@ msgstr "Show Bcc field"
 msgid "Show From field"
 msgstr "Show From field"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Cannot save while attachment is being uploaded"
 
