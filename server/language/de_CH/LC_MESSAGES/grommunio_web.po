@@ -1525,7 +1525,7 @@ msgid "Export as"
 msgstr "Exportieren als"
 
 msgid "Occurrence"
-msgstr "Wiederholung"
+msgstr "Serienelement"
 
 msgid "Series"
 msgstr "Serie"
