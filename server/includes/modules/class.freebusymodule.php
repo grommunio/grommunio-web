@@ -89,6 +89,7 @@ class FreeBusyModule extends Module {
 					'start' => $event['start'],
 					'end' => $event['end'],
 					'status' => $event['busystatus'],
+					'subject' => $event['subject'] ?? '',
 				];
 			}
 		}
