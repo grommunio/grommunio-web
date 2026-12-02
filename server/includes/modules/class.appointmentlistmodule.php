@@ -696,6 +696,9 @@ class AppointmentListModule extends ListModule {
 		if (empty($item["props"]["commonend"]) && isset($item["props"]["duedate"])) {
 			$item["props"]["commonend"] = $item["props"]["duedate"];
 		}
+		if (!isset($item["props"]["duration"]) && isset($item["props"]["startdate"], $item["props"]["duedate"])) {
+			$item["props"]["duration"] = intdiv($item["props"]["duedate"] - $item["props"]["startdate"], 60);
+		}
 		if (isset($item["props"]["alldayevent"]) && $item["props"]["alldayevent"]) {
 			$this->processAllDayItem($store, $item, $openedMessages);
 		}
