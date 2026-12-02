@@ -750,6 +750,14 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 								'always_request_readreceipt': false,
 
 								/**
+								 * grommunio/v1/contexts/mail/always_show_from_email
+								 * Fill the From field with the user's own address when no sender is selected.
+								 * @property
+								 * @type Boolean
+								 */
+								'always_show_from_email': false,
+
+								/**
 								 * grommunio/v1/contexts/mail/suggest_from_history
 								 * Suggest recipients from the addresses the user sent to before.
 								 * @property
