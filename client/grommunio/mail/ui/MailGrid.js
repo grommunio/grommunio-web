@@ -149,7 +149,6 @@ Grommunio.mail.ui.MailGrid = Ext.extend(Grommunio.common.ui.grid.MapiMessageGrid
 		this.mon(this.getView(), 'livescrollstart', this.onLiveScrollStart, this);
 		this.mon(this.getView(), 'beforesort', this.onBeforeSort, this);
 
-		this.mon(this.getSelectionModel(), 'beforerowselect', this.onBeforeRowSelect, this);
 		// Add a buffer to the following 2 event handlers. These are influenced by Extjs when a record
 		// is removed from the store. However removing of records isn't performed in batches. This means
 		// that we need to offload the event handlers attached to removing of records in case that
@@ -512,11 +511,11 @@ Grommunio.mail.ui.MailGrid = Ext.extend(Grommunio.common.ui.grid.MapiMessageGrid
 		}
 
 		// Toggle the conversation when the arrow (icon) column of a header row
-		// is clicked. The icon column prevents row selection, so this click is
-		// not handled by onBeforeRowSelect and must be handled here.
+		// is clicked. The rest of the header row can be selected normally, for
+		// example to drag the entire conversation to another folder.
 		if (record.isConversationHeaderRecord()) {
 			if (columnIndex === 0) {
-				this.toggleConversation(record, grid.selModel, rowIndex);
+				this.toggleConversation(record);
 			}
 			return false;
 		}
@@ -552,9 +551,8 @@ Grommunio.mail.ui.MailGrid = Ext.extend(Grommunio.common.ui.grid.MapiMessageGrid
 			return;
 		}
 
-		// Conversation header rows are toggled by onBeforeRowSelect (mousedown
-		// anywhere on the row) or onCellClick (arrow column). Handling them
-		// here as well would toggle the conversation twice per click.
+		// Conversation header rows are selectable but have no row-click action;
+		// their arrow is handled by onCellClick.
 		if (record.isConversationHeaderRecord()) {
 			return;
 		}
@@ -660,69 +658,18 @@ Grommunio.mail.ui.MailGrid = Ext.extend(Grommunio.common.ui.grid.MapiMessageGrid
 	},
 
 	/**
-	 * Event handler before the row selection performs. If selected record is
-	 * conversation header then cancel the selection.
-	 *
-	 * @param {Grommunio.mail.ui.MailRowSelectionModel} selectionModel The selectionModel
-	 * @param {Number} rowIndex Then index to be selected.
-	 * @param {Boolean} keepExisting False if other selections will be cleared
-	 * @param {Grommunio.core.data.IPMRecord} record The record to be selected
-	 */
-	onBeforeRowSelect: function(selectionModel, rowIndex, keepExisting, record)
-	{
-		if (record.isConversationHeaderRecord()) {
-			if (keepExisting === true) {
-				// Range or multi selections may only ever expand a conversation:
-				// collapsing would remove rows from the selection range.
-				this.openConversation(record, selectionModel, rowIndex, keepExisting);
-			} else {
-				// A plain click on a header row toggles the conversation.
-				this.toggleConversation(record, selectionModel, rowIndex);
-			}
-			return false;
-		}
-	},
-
-	/**
 	 * Function will toggle the conversation: expand it when it is collapsed and
-	 * select its first item, collapse it when it is expanded.
+	 * collapse it when it is expanded.
 	 *
 	 * @param {Grommunio.core.data.IPMRecord} record The header record of the conversation.
-	 * @param {Grommunio.mail.ui.MailRowSelectionModel} selectionModel The selectionModel
-	 * @param {Number} rowIndex The index of the header row.
 	 */
-	toggleConversation: function(record, selectionModel, rowIndex)
+	toggleConversation: function(record)
 	{
 		var store = this.getStore();
 		var wasOpened = store.isConversationOpened(record);
 		store.toggleConversation(record);
 
 		if (!wasOpened) {
-			if (selectionModel) {
-				selectionModel.selectRow(rowIndex + 1, false);
-			}
-			if (this.expandSingleConversation) {
-				store.collapseAllConversation(record);
-			}
-		}
-	},
-
-	/**
-	 * Function will expand the conversation if closed and select the first item of it.
-	 *
-	 * @param {Grommunio.core.data.IPMRecord} record The record needs to expand.
-	 * @param {Grommunio.mail.ui.MailRowSelectionModel} selectionModel The selectionModel
-	 * @param {Number} rowIndex Then index to be selected.
-	 * @param {Boolean} keepExisting False if other selections will be cleared
-	 */
-	openConversation: function(record, selectionModel, rowIndex, keepExisting)
-	{
-		var store = this.getStore();
-		if (!store.isConversationOpened(record)) {
-			store.expandConversation(record);
-			if (selectionModel) {
-				selectionModel.selectRow(rowIndex+1, keepExisting);
-			}
 			if (this.expandSingleConversation) {
 				store.collapseAllConversation(record);
 			}
@@ -777,7 +724,7 @@ Grommunio.mail.ui.MailGrid = Ext.extend(Grommunio.common.ui.grid.MapiMessageGrid
 	 */
 	onSelectionChange: function(selectionModel)
 	{
-		var selections = selectionModel.getSelections();
+		var selections = selectionModel.getResolvedSelections();
 
 		this.model.setSelectedRecords(selections);
 		if (Ext.isEmpty(selections)) {

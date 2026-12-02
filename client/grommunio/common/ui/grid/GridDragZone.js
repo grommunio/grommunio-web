@@ -45,11 +45,26 @@ Grommunio.common.ui.grid.GridDragZone = Ext.extend(Ext.grid.GridDragZone, {
 				grid: this.grid,
 				ddel: this.ddel,
 				rowIndex: rowIndex,
-				selections: sm.getSelections(),
+				selections: this.getSelectionsForDrag(sm),
 				origEvent: origEvent
 			};
 		}
 		return false;
+	},
+
+	/**
+	 * Returns the records represented by the selected rows. Specialized
+	 * selection models may resolve synthetic rows (such as a conversation
+	 * header) to the real records that a drop target can process.
+	 *
+	 * @param {Ext.grid.RowSelectionModel} selectionModel The grid selection model.
+	 * @return {Ext.data.Record[]} The records to place in the drag payload.
+	 * @private
+	 */
+	getSelectionsForDrag: function(selectionModel)
+	{
+		return Ext.isFunction(selectionModel.getResolvedSelections) ?
+			selectionModel.getResolvedSelections() : selectionModel.getSelections();
 	},
 
 	/**
@@ -77,7 +92,7 @@ Grommunio.common.ui.grid.GridDragZone = Ext.extend(Ext.grid.GridDragZone, {
 				sm.handleMouseDown(this.grid, data.rowIndex, data.origEvent);
 
 				// The selection has been changed, update the selections array
-				data.selections = sm.getSelections();
+				data.selections = this.getSelectionsForDrag(sm);
 			}
 
 			delete this.dragData.origEvent;
