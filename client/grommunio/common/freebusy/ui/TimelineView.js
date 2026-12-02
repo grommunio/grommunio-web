@@ -367,9 +367,22 @@ Grommunio.common.freebusy.ui.TimelineView = Ext.extend(Ext.BoxComponent,
 		);
 		this.blockTemplate = new Ext.XTemplate(
 			'<tpl for=".">',
-				'<div class="x-freebusy-timeline-block x-freebusy-timeline-block-{busyStatusName}" id="{blockId}" style="width: {blockWidth}px; left: {blockLeft}px; top:{blockTop}px; height: {blockHeight}px;"></div>',
+				'<div class="x-freebusy-timeline-block x-freebusy-timeline-block-{busyStatusName}" id="{blockId}"',
+					' style="width: {blockWidth}px; left: {blockLeft}px; top:{blockTop}px; height: {blockHeight}px;"',
+					'<tpl if="status != Grommunio.core.mapi.BusyStatus.UNKNOWN">',
+						' ext:qclass="grommunio-freebusy-tooltip" ext:qtip="{[this.formatTooltip(values)]}"',
+					'</tpl>',
+				'></div>',
 			'</tpl>',
-			{ disableFormats: true }
+			{
+				disableFormats: true,
+				formatTooltip: function(data) {
+					var start = new Date(data.start * 1000).formatDefaultTime();
+					var end = new Date(data.end * 1000).formatDefaultTime();
+					var subject = data.subject ? data.subject + '\n' : '';
+					return Ext.util.Format.htmlEncode(subject + start + ' – ' + end);
+				}
+			}
 		);
 		this.sumBlockTemplate = new Ext.XTemplate(
 			'<tpl for=".">',

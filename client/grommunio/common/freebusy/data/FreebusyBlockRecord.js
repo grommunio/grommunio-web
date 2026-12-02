@@ -15,5 +15,6 @@ Grommunio.common.freebusy.data.FreebusyBlockRecord = Ext.data.Record.create([
 	{ name: 'userid' },
 	{ name: 'start', type: 'int' },
 	{ name: 'end', type: 'int' },
-	{ name: 'status', type: 'int' }
+	{ name: 'status', type: 'int' },
+	{ name: 'subject', type: 'string' }
 ]);
