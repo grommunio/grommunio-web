@@ -15,8 +15,6 @@
  * The rule is an ordinary RuleOrganizer rule, listed under Settings → Rules.
  */
 class ActivityStreamModule extends Module {
-	private const RULE_NAMES = ['Strumień aktywności', 'Activity Stream'];
-	private const FOLDER_NAMES = ['Strumień aktywności', 'Activity Stream'];
 	private const WORDS_BULK = ['List-Unsubscribe', 'Precedence: bulk'];
 	private const WORDS_LIST = ['List-Id', 'Precedence: list'];
 
@@ -117,7 +115,7 @@ class ActivityStreamModule extends Module {
 			    !self::sameList($flags['notme_aliases'], $this->myAliases())) {
 				$this->refreshed = true;
 				try {
-					if ($this->writeRule(true, $flags, $flags['except'], []) === null) {
+					if ($this->writeRule(true, $flags, $flags['except']) === null) {
 						return $this->status();
 					}
 				}
@@ -156,7 +154,7 @@ class ActivityStreamModule extends Module {
 		];
 
 		if ($enabled && !in_array(true, $flags, true)) {
-			$this->fail('need_one', 'Select at least one kind of message.');
+			$this->fail('need_one');
 
 			return;
 		}
@@ -169,8 +167,8 @@ class ActivityStreamModule extends Module {
 			return;
 		}
 
-		if ($this->writeRule($enabled, $flags, $except, $data) !== null) {
-			$this->fail('custom', 'The rule was changed by hand. Edit it under Settings → Rules.');
+		if ($this->writeRule($enabled, $flags, $except) !== null) {
+			$this->fail('custom');
 
 			return;
 		}
@@ -183,7 +181,7 @@ class ActivityStreamModule extends Module {
 	 * Replace (or remove) our rule in place. Returns null, or 'custom' when the
 	 * rule was edited by hand and is left alone.
 	 */
-	private function writeRule($enabled, array $flags, array $except, array $data) {
+	private function writeRule($enabled, array $flags, array $except) {
 		$store = $this->getStore();
 		$inbox = mapi_msgstore_getreceivefolder($store);
 		$lock = $this->lock();
@@ -214,10 +212,10 @@ class ActivityStreamModule extends Module {
 					}
 				}
 				else {
-					$name = self::pick($data['rule_name'] ?? '', self::RULE_NAMES);
+					$name = _('Activity Stream');
 				}
 				if ($actions === null) {
-					$target = $this->ensureFolder($store, self::pick($data['folder_name'] ?? '', self::FOLDER_NAMES));
+					$target = $this->ensureFolder($store, _('Activity Stream'));
 					$actions = [[
 						'action' => self::OP_MOVE,
 						'flags' => 0,
@@ -270,14 +268,14 @@ class ActivityStreamModule extends Module {
 		$inbox = mapi_msgstore_getreceivefolder($store);
 		$ours = $this->ourRules($this->readRules($inbox));
 		if (count($ours) !== 1 || ((int) ($ours[0][PR_RULE_STATE] ?? 0) & self::ST_ENABLED) === 0) {
-			$this->fail('no_rule', 'Turn Activity Stream on and save the settings first.');
+			$this->fail('no_rule');
 
 			return;
 		}
 		$rule = $ours[0];
 		$action = $this->singleMove($rule[PR_RULE_ACTIONS] ?? null);
 		if ($action === null || empty($rule[PR_RULE_CONDITION]) || !$this->folderExists($store, $action['folderentryid'])) {
-			$this->fail('custom', 'The rule was changed by hand. Edit it under Settings → Rules.');
+			$this->fail('custom');
 
 			return;
 		}
@@ -703,7 +701,7 @@ class ActivityStreamModule extends Module {
 	}
 
 	private function ourRules(array $rows) {
-		$names = array_map([self::class, 'lc'], self::RULE_NAMES);
+		$names = self::names();
 		$ours = [];
 		foreach ($rows as $row) {
 			if (isset($row[PR_RULE_NAME]) && in_array(self::lc($row[PR_RULE_NAME]), $names, true)) {
@@ -759,7 +757,7 @@ class ActivityStreamModule extends Module {
 		$props = mapi_getprops($store, [PR_IPM_SUBTREE_ENTRYID]);
 		$root = mapi_msgstore_openentry($store, $props[PR_IPM_SUBTREE_ENTRYID]);
 		$rows = mapi_table_queryallrows(mapi_folder_gethierarchytable($root), [PR_ENTRYID, PR_STORE_ENTRYID, PR_DISPLAY_NAME]);
-		$names = array_map([self::class, 'lc'], self::FOLDER_NAMES);
+		$names = self::names();
 		foreach ($rows as $row) {
 			if (isset($row[PR_DISPLAY_NAME]) && in_array(self::lc($row[PR_DISPLAY_NAME]), $names, true)) {
 				return $row;
@@ -813,11 +811,23 @@ class ActivityStreamModule extends Module {
 
 	/* --------------------------------------------------------------- helpers */
 
-	private function fail($code, $message) {
+	/**
+	 * @param string $code   need_one, bad_except, custom or no_rule; the client has the texts
+	 * @param string $detail the refused exception for bad_except
+	 */
+	private function fail($code, $detail = '') {
 		$this->sendFeedback(false, [
 			'type' => ERROR_GROMMUNIO,
-			'info' => ['code' => $code, 'display_message' => $message],
+			'info' => ['code' => $code, 'display_message' => $detail],
 		]);
+	}
+
+	/**
+	 * Names of the rule and the folder: the translated one, which a new rule
+	 * and folder get, and the English one, lower case.
+	 */
+	private static function names() {
+		return array_values(array_unique([self::lc(_('Activity Stream')), 'activity stream']));
 	}
 
 	private static function propId($tag) {
@@ -826,16 +836,5 @@ class ActivityStreamModule extends Module {
 
 	private static function lc($s) {
 		return mb_strtolower((string) $s, 'UTF-8');
-	}
-
-	/** $value when it is one of $allowed (case-insensitive), else the first allowed value. */
-	private static function pick($value, array $allowed) {
-		foreach ($allowed as $a) {
-			if (self::lc($a) === self::lc($value)) {
-				return $a;
-			}
-		}
-
-		return $allowed[0];
 	}
 }
