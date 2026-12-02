@@ -49,6 +49,7 @@ class TaskItemModule extends ItemModule {
 			}
 
 			$data['item'] = $GLOBALS['operations']->getEmbeddedMessageProps($store, $message, $this->properties, $parentMessage, $attachNum);
+			$this->addRecurrenceData($data['item'], $store, $message);
 		}
 		else {
 			$data['item'] = $GLOBALS['operations']->getMessageProps($store, $message, $this->properties, $this->plaintext, true);
@@ -61,6 +62,7 @@ class TaskItemModule extends ItemModule {
 				$data = $this->getMessageProps($store, $entryid, $action, $task);
 				$data['item']['props']['task_not_found'] = ($task === false);
 			}
+			$this->addRecurrenceData($data['item'], $store, $message);
 		}
 
 		$this->addActionData('item', $data);
@@ -89,8 +91,26 @@ class TaskItemModule extends ItemModule {
 			$message = $GLOBALS['operations']->openMessage($store, $entryid);
 		}
 		$data['item'] = $GLOBALS['operations']->getMessageProps($store, $message, $this->properties, $this->plaintext, true);
+		$this->addRecurrenceData($data['item'], $store, $message);
 
 		return $data;
+	}
+
+	/**
+	 * Decode the task recurrence blob into the protocol properties consumed by
+	 * the shared recurrence dialog.
+	 *
+	 * @param array    $item    opened item data
+	 * @param resource $store   MAPI message store
+	 * @param resource $message task message
+	 */
+	private function addRecurrenceData(array &$item, $store, $message): void {
+		if (($item['props']['recurring'] ?? false) === true) {
+			$recurrence = (new TaskRecurrence($store, $message))->getRecurrence();
+			if (is_array($recurrence)) {
+				$item['props'] += $recurrence;
+			}
+		}
 	}
 
 	/**
@@ -124,6 +144,7 @@ class TaskItemModule extends ItemModule {
 					$send = $action["message_action"]["send"] ?? false;
 					$message = $GLOBALS['operations']->openMessage($store, $messageProps[PR_ENTRYID]);
 					$data = $GLOBALS['operations']->getMessageProps($store, $message, $this->properties, $this->plaintext, true);
+					$this->addRecurrenceData($data, $store, $message);
 
 					// taskupdates property true if assigner as checked "Keep copy of task in task list" checkbox.
 					// if it is not checked then it means user don't want assigned task copy in his task list.
@@ -217,7 +238,7 @@ class TaskItemModule extends ItemModule {
 			if ($message) {
 				if ($messageAction == 'occurrence') {
 					$recur = new TaskRecurrence($store, $message);
-					$occurrenceDeleted = $recur->deleteOccurrence($action);
+					$occurrenceDeleted = $recur->deleteOccurrence($action['props'] ?? []);
 				}
 				elseif ($messageAction == 'declineAndDelete' || $messageAction == 'completeAndDelete') {
 					$taskReq = new TaskRequest($store, $message, $GLOBALS["mapisession"]->getSession());

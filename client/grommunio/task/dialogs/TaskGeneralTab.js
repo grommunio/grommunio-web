@@ -17,6 +17,12 @@ Ext.namespace('Grommunio.task.dialogs');
  */
 Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	/**
+	 * Warning shown when either task date is before today.
+	 * @cfg {String}
+	 */
+	pastDateWarningString: pgettext('task.dialog', 'This task occurs in the past.'),
+
+	/**
 	 * @constructor
 	 * @param {Object} config configuration object.
 	 */
@@ -37,6 +43,7 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 			},
 			border: false,
 			items: [
+				this.createPastDateWarningPanel(),
 				this.createExtraInfoPanel(),
 				this.createTaskInfoPanel(),
 				this.createAttachmentInfoPanel(),
@@ -50,6 +57,23 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 		});
 
 		Grommunio.task.dialogs.TaskGeneralTab.superclass.constructor.call(this, config);
+	},
+
+	/**
+	 * Create the notice shown for tasks with a start or due date in the past.
+	 * @return {Object} Configuration object for the warning panel
+	 * @private
+	 */
+	createPastDateWarningPanel: function()
+	{
+		return {
+			xtype: 'container',
+			cls: 'grommunio-calendar-appointment-extrainfo',
+			ref: 'pastDateWarningPanel',
+			autoHeight: true,
+			hidden: true,
+			html: '<div>' + this.pastDateWarningString + '</div>'
+		};
 	},
 
 	/**
@@ -574,7 +598,7 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 			}
 
 			if (startDateUpdate || dueDateUpdate) {
-				this.dateField.getValue().set(startDate, dueDate);
+				this.dateField.getValue().set(startDate, dueDate, true);
 			}
 
 			if (contentReset === true || record.isModifiedSinceLastUpdate('taskmode')) {
@@ -626,6 +650,16 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 		this.record = record;
 		this.updateUI(record, contentReset);
 
+		// Existing recurring tasks might not yet carry the required due date.
+		// Update both the bound field and the client record when opening or
+		// refreshing such a task.
+		var dateRange = this.dateField.getValue();
+		if (this.ensureRecurringTaskDueDate(record, dateRange)) {
+			this.updateStartDueDate(record, dateRange);
+		}
+
+		this.updatePastDateWarning(record);
+
 		if (contentReset && record.isOpened()) {
 			this.editorField.setValue(record.getBody(this.editorField.isHtmlEditor()));
 		}
@@ -661,7 +695,9 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 		this.getForm().updateRecord(record);
 
 		// Update the start & due date
-		this.updateStartDueDate(record, this.dateField.getValue());
+		var dateRange = this.dateField.getValue();
+		this.ensureRecurringTaskDueDate(record, dateRange);
+		this.updateStartDueDate(record, dateRange);
 
 		// Update the body
 		this.onBodyChange(this.editorField.getEditor(), this.editorField.getValue());
@@ -743,14 +779,11 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 		this.record.set('reminder', checked);
 		if (checked) {
 			if (!Ext.isDate(this.record.get('reminder_time'))) {
-				var dueDate = this.record.get('duedate');
-				var time = container.getSettingsModel().get('grommunio/v1/contexts/task/default_reminder_time');
+				var reminderDate = this.record.get('duedate');
+				reminderDate = Ext.isDate(reminderDate) ? reminderDate.toUTC() : new Date();
+				var time = container.getSettingsModel().get('grommunio/v1/main/start_working_hour');
 
-				if (!Ext.isDate(dueDate)) {
-					dueDate = new Date().add(Date.DAY, 1);
-				}
-
-				this.record.set('reminder_time', dueDate.clearTime(true).add(Date.MINUTE, time));
+				this.record.set('reminder_time', reminderDate.clearTime(true).add(Date.MINUTE, time));
 			}
 		} else {
 			this.record.set('reminder_time', null);
@@ -860,7 +893,65 @@ Grommunio.task.dialogs.TaskGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	 */
 	onDateRangeFieldChange: function(field, newRange, oldRange)
 	{
+		var dateRange = field.getValue();
+		this.ensureRecurringTaskDueDate(this.record, dateRange);
+		newRange = dateRange.clone();
+
 		this.updateStartDueDate(this.record, newRange);
+		this.updatePastDateWarning(this.record);
+	},
+
+	/**
+	 * Restore the required due date when it was cleared from a recurring,
+	 * non-regenerating task.
+	 *
+	 * @param {Grommunio.core.data.MAPIRecord} record task record to inspect
+	 * @param {Grommunio.core.DateRange} daterange task date range to update
+	 * @return {Boolean} true when the date range was changed
+	 * @private
+	 */
+	ensureRecurringTaskDueDate: function(record, daterange)
+	{
+		// Recurrence details can be absent on the task-list record before the
+		// task is opened. Only an explicit zero identifies a non-regenerating
+		// recurrence.
+		if (!record.get('recurring') || record.get('recurrence_regen') !== 0 ||
+			Ext.isDate(daterange.getDueDate())) {
+			return false;
+		}
+
+		var dueDate = new Date().clearTime(true);
+		var startDate = daterange.getStartDate();
+
+		// Keep the range valid if an inconsistent start-only value reaches this
+		// safeguard. Clearing the visible due date normally clears the start too.
+		if (Ext.isDate(startDate) && startDate.getTime() > dueDate.getTime()) {
+			startDate = dueDate.clone();
+		}
+
+		daterange.set(startDate, dueDate, true);
+		return true;
+	},
+
+	/**
+	 * Show inline notice when either task start or due date is in the past.
+	 * Today is not considered to be in the past.
+	 * @param {Grommunio.core.data.MAPIRecord} record task record to inspect
+	 * @private
+	 */
+	updatePastDateWarning: function(record)
+	{
+		var today = new Date().clearTime(true).getTime();
+		var startDate = record.get('startdate');
+		var dueDate = record.get('duedate');
+		var isPast = function(date) {
+			return Ext.isDate(date) && date.toUTC().clearTime(true).getTime() < today;
+		};
+
+		this.pastDateWarningPanel.setVisible(isPast(startDate) || isPast(dueDate));
+		if (this.rendered) {
+			this.doLayout();
+		}
 	},
 
 	/**

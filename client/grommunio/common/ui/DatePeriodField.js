@@ -189,7 +189,10 @@ Grommunio.common.ui.DatePeriodField = Ext.extend(Grommunio.common.ui.DateRangeFi
 					// we have fixed duration so dates should be changed with respect to duration
 					var newStartValue = newValue.add(Date.MILLI, -duration);
 					range.set(newStartValue, newValue);
-				} else {
+				} else if (startTime && newValue.getTime() < startTime) {
+					range.set(newValue.clone(), newValue);
+				}
+				else {
 					// start date is not present so simply set due date
 					range.setDueDate(newValue);
 				}

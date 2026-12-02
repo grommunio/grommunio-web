@@ -488,7 +488,7 @@ Grommunio.common.recurrence.dialogs.YearlyPanel = Ext.extend(Grommunio.common.re
 		var layout = false;
 
 		if (contentReset === true || record.isModifiedSinceLastUpdate('message_class')) {
-			if (record.isMessageClass('IPM.TaskRequest', true)) {
+			if (record.isMessageClass('IPM.Task', true)) {
 				this.regeneratePanel.show();
 			} else {
 				this.regeneratePanel.hide();

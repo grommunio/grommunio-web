@@ -21,12 +21,31 @@ Grommunio.task.TaskRecordFields = [
 	{name: 'importance', type: 'int', defaultValue: Grommunio.core.mapi.Importance.NORMAL},
 	{name: 'message_flags', type: 'int', defaultValue: Grommunio.core.mapi.MessageFlags.MSGFLAG_READ},
 	{name: 'last_modification_time', type: 'date', dateFormat: 'timestamp', defaultValue: null},
-	{name: 'recurring', type: 'boolean'},
+	{name: 'recurring', type: 'boolean', defaultValue: false},
+	{name: 'recurring_reset', type: 'boolean', defaultValue: false},
+	// TODO: Move all Recurrence properties into a single object
+	{name: 'recurrence_type', mapping: 'type', type: 'int', forceProtocol: true},
+	{name: 'recurrence_subtype', mapping: 'subtype', type: 'int', forceProtocol: true},
+	{name: 'recurrence_everyn', mapping: 'everyn', type: 'int', forceProtocol: true},
+	// null until the task is opened, task list rows have no recurrence details
+	{name: 'recurrence_regen', mapping: 'regen', type: 'int', useNull: true, forceProtocol: true},
+	{name: 'recurrence_weekdays', mapping: 'weekdays', type: 'int', forceProtocol: true},
+	{name: 'recurrence_month', mapping: 'month', type: 'int', forceProtocol: true},
+	{name: 'recurrence_monthday', mapping: 'monthday', type: 'int', forceProtocol: true},
+	{name: 'recurrence_nday', mapping: 'nday', type: 'int', forceProtocol: true},
+	{name: 'recurrence_term', mapping: 'term', type: 'int', forceProtocol: true},
+	{name: 'recurrence_numoccur', mapping: 'numoccur', type: 'int', forceProtocol: true},
+	{name: 'recurrence_numexcept', mapping: 'numexcept', type: 'int', forceProtocol: true},
+	{name: 'recurrence_numexceptmod', mapping: 'numexceptmod', type: 'int', forceProtocol: true},
+	{name: 'recurrence_start', mapping: 'start', type: 'date', dateFormat: 'timestamp', forceProtocol: true, defaultValue: null},
+	{name: 'recurrence_end', mapping: 'end', type: 'date', dateFormat: 'timestamp', forceProtocol: true, defaultValue: null},
+	{name: 'recurrence_startocc', mapping: 'startocc', type: 'int', forceProtocol: true},
+	{name: 'recurrence_endocc', mapping: 'endocc', type: 'int', forceProtocol: true},
 	{name: 'startdate', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'duedate', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'commonstart', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'commonend', type: 'date', dateFormat: 'timestamp', defaultValue: null},
-	{name: 'taskstate', type: 'int', defaultValue: Grommunio.core.mapi.TaskState.NORMAL},
+	{name: 'taskstate', type: 'int', defaultValue: Grommunio.core.mapi.TaskState.OWNER_NEW},
 	{name: 'taskmode', type: 'int', defaultValue: Grommunio.core.mapi.TaskMode.NOTHING},
 	{name: 'tasksoc', type: 'boolean', defaultValue: true},
 	{name: 'taskupdates', type: 'boolean', defaultValue: true},
@@ -44,6 +63,8 @@ Grommunio.task.TaskRecordFields = [
 	{name: 'billing_information'},
 	{name: 'companies'},
 	{name: 'date_completed', type: 'date', dateFormat: 'timestamp', defaultValue: null},
+	// local day of date_completed as UTC midnight, regenerating tasks start from it
+	{name: 'completed_day', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'reminder', type: 'boolean', defaultValue: false},
 	{name: 'reminder_time', type: 'date', dateFormat: 'timestamp', defaultValue: null},
 	{name: 'hide_attachments', type: 'boolean', defaultValue: false},
@@ -93,6 +114,30 @@ Grommunio.core.data.RecordFactory.addListenerToMessageClass('IPM.Task', 'createp
  * An extension to the {@link Grommunio.core.data.MessageRecord MessageRecord} specific to Task Request/Response Messages.
  */
 Grommunio.task.TaskRecord = Ext.extend(Grommunio.core.data.MessageRecord, {
+	/**
+	 * Sets completed_day along with date_completed, the server does not know
+	 * the timezone of the user to derive the local day itself.
+	 * @param {String} name The name of the field to set
+	 * @param {Mixed} value The value to set
+	 * @param {Boolean} force Force the field to be set
+	 */
+	set: function(name, value, force)
+	{
+		Grommunio.task.TaskRecord.superclass.set.apply(this, arguments);
+		if (name === 'date_completed') {
+			Grommunio.task.TaskRecord.superclass.set.call(this, 'completed_day',
+				Ext.isDate(value) ? value.clone().clearTime().fromUTC() : null, force);
+		}
+	},
+
+	/**
+	 * @return {Boolean} true when this task carries a recurrence pattern
+	 */
+	isRecurring: function()
+	{
+		return this.get('recurring') === true;
+	},
+
 	/**
 	 * @return {Boolean} true if the {@link Grommunio.core.data.TaskRecord TaskRecord} is task request or
 	 * task is not normal task else false.

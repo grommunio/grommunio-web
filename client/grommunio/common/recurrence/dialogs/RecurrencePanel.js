@@ -54,6 +54,7 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 	{
 		return {
 			xtype: 'panel',
+			ref: 'timePanel',
 			title: _('Time'),
 			layout: {
 				type: 'vbox',
@@ -135,7 +136,7 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 			},
 			title: _('Recurrence pattern'),
 			anchor: '100%',
-			height: 170,
+			height: 190,
 			items: [{
 				xtype: 'radiogroup',
 				ref: '../recurrencePatternSelect',
@@ -307,6 +308,7 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 					layout: 'hbox',
 					items: [{
 						xtype: 'radio',
+						ref: '../../../endByRadio',
 						name: 'recurrence_term',
 						endTerm: Grommunio.common.recurrence.data.RecurrenceEnd.ON_DATE,
 						hideLabel: true,
@@ -430,9 +432,12 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 		// The field is represented in UTC time,
 		// so convert it to local to get the time for the property
 		this.record.set(field.getName(), newValue.fromUTC());
-		Ext.each(this.endPatternPanel.findByType('radio'), function(radio) {
-			radio.setValue(radio.endTerm == Grommunio.common.recurrence.data.RecurrenceEnd.ON_DATE);
-		});
+		if ((!this.isTaskRecord(this.record) || field.getName() === 'recurrence_end') &&
+			(!this.endByRadio || !this.endByRadio.disabled)) {
+			Ext.each(this.endPatternPanel.findByType('radio'), function(radio) {
+				radio.setValue(radio.endTerm == Grommunio.common.recurrence.data.RecurrenceEnd.ON_DATE);
+			});
+		}
 	},
 
 	/**
@@ -483,6 +488,11 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 		if (checked) {
 			this.record.set('recurrence_type', checkbox.patternValue);
 			this.recurrencePattern.getLayout().setActiveItem(checkbox.targetId);
+			var activePanel = this.recurrencePattern.getLayout().activeItem;
+			if (activePanel && Ext.isFunction(activePanel.updateRecord)) {
+				activePanel.updateRecord(this.record);
+			}
+			this.updateRegenerationState(this.record);
 			this.recurrencePattern.doLayout();
 		}
 	},
@@ -519,8 +529,9 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 	updateUI: function(record, contentReset)
 	{
 		var layout = false;
+		var isTask = this.isTaskRecord(record);
 
-		if (contentReset === true || record.isModifiedSinceLastUpdate('alldayevent')) {
+		if (!isTask && (contentReset === true || record.isModifiedSinceLastUpdate('alldayevent'))) {
 			if (record.get('alldayevent')) {
 				this.timeperiodField.disable();
 			} else {
@@ -529,11 +540,8 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 		}
 
 		if (contentReset === true || record.isModifiedSinceLastUpdate('message_class')) {
-			if (record.isMessageClass('IPM.TaskRequest', true)) {
-				this.alldayCheckbox.hide();
-			} else {
-				this.alldayCheckbox.show();
-			}
+			this.timePanel.setVisible(!isTask);
+			this.alldayCheckbox.setVisible(!isTask);
 
 			layout = true;
 		}
@@ -541,6 +549,44 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 		if (layout) {
 			this.doLayout();
 		}
+	},
+
+	/**
+	 * Tasks use date-only recurrence and regenerating tasks cannot end on a
+	 * fixed date.
+	 *
+	 * @param {Grommunio.core.data.IPMRecord} record record being edited
+	 * @private
+	 */
+	updateRegenerationState: function(record)
+	{
+		var regenerating = this.isTaskRecord(record) && !!record.get('recurrence_regen');
+
+		// The recurrence type radios may fire while the nested range controls are
+		// still being initialized.
+		if (!this.endByRadio || !this.endOnDateField) {
+			return;
+		}
+
+		this.endByRadio.setDisabled(regenerating);
+		this.endOnDateField.setDisabled(regenerating);
+
+		if (regenerating && record.get('recurrence_term') === Grommunio.common.recurrence.data.RecurrenceEnd.ON_DATE) {
+			record.set('recurrence_term', Grommunio.common.recurrence.data.RecurrenceEnd.NEVER);
+			Ext.each(this.endPatternPanel.findByType('radio'), function(radio) {
+				radio.setValue(radio.endTerm === Grommunio.common.recurrence.data.RecurrenceEnd.NEVER);
+			});
+		}
+	},
+
+	/**
+	 * @param {Grommunio.core.data.IPMRecord} record record to inspect
+	 * @return {Boolean} true for tasks and task-request subclasses
+	 * @private
+	 */
+	isTaskRecord: function(record)
+	{
+		return record && record.isMessageClass('IPM.Task', true);
 	},
 
 	/**
@@ -574,38 +620,37 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 		} else {
 			endDate = startDate.clone();
 		}
-		var startOcc = record.get('recurrence_startocc');
-		var endOcc = record.get('recurrence_endocc');
-
-		// We construct a startTime based on the first day of the year,
-		// this guarantees that we are absolutely DST safe, and any time
-		// can be selected.
-		var startTime = new Date().clearTime();
-		startTime.setDate(1);
-		startTime.setMonth(0);
-		startTime.setHours(startOcc / 60);
-		startTime.setMinutes(startOcc % 60);
-
-		// We construct a endTime based on the first day of the year,
-		// this guarantees that we are absolutely DST safe, and any time
-		// can be selected.
-		var endTime = new Date().clearTime();
-		endTime.setDate(1);
-		endTime.setMonth(0);
-		endTime.setHours(endOcc / 60);
-		endTime.setMinutes(endOcc % 60);
-
 		this.startDateField.setValue(startDate);
-		this.timeperiodField.getValue().set(startTime, endTime);
+		if (!this.isTaskRecord(record)) {
+			var startOcc = record.get('recurrence_startocc');
+			var endOcc = record.get('recurrence_endocc');
 
-		if(contentReset === true || record.isModifiedSinceLastUpdate('recurrence_startocc') || record.isModifiedSinceLastUpdate('recurrence_endocc')) {
-			this.updateDurationLabel();
+			// Construct times on the first day of the year to remain DST safe.
+			var startTime = new Date().clearTime();
+			startTime.setDate(1);
+			startTime.setMonth(0);
+			startTime.setHours(startOcc / 60);
+			startTime.setMinutes(startOcc % 60);
+
+			var endTime = new Date().clearTime();
+			endTime.setDate(1);
+			endTime.setMonth(0);
+			endTime.setHours(endOcc / 60);
+			endTime.setMinutes(endOcc % 60);
+
+			this.timeperiodField.getValue().set(startTime, endTime);
+
+			if(contentReset === true || record.isModifiedSinceLastUpdate('recurrence_startocc') || record.isModifiedSinceLastUpdate('recurrence_endocc')) {
+				this.updateDurationLabel();
+			}
 		}
 
 		var endTerm = record.get('recurrence_term');
 		Ext.each(this.endPatternPanel.findByType('radio'), function(radio) {
 			radio.setValue(radio.endTerm == endTerm);
 		});
+		this.updateRegenerationState(record);
+		endTerm = record.get('recurrence_term');
 
 		switch (endTerm) {
 			case Grommunio.common.recurrence.data.RecurrenceEnd.NEVER:
@@ -637,7 +682,9 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 				break;
 		}
 
-		this.alldayCheckbox.setValue(record.get('alldayevent'));
+		if (!this.isTaskRecord(record)) {
+			this.alldayCheckbox.setValue(record.get('alldayevent'));
+		}
 	},
 
 	/**
@@ -688,6 +735,19 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 				// so convert it to local to get the time for the property
 				record.set('recurrence_end', this.endOnDateField.getValue().fromUTC());
 				break;
+		}
+
+		if (this.isTaskRecord(record)) {
+			record.set('recurrence_startocc', 0);
+			record.set('recurrence_endocc', 0);
+			// TaskRecurrence uses the current task dates and completion state when
+			// applying a new recurrence pattern, even when those values were not
+			// edited in the task form itself.
+			record.set('startdate', record.get('startdate'), true);
+			record.set('duedate', record.get('duedate'), true);
+			record.set('complete', record.get('complete'), true);
+			record.endEdit();
+			return;
 		}
 
 		// The recurrence_start and the time values might have changed, time

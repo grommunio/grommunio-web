@@ -754,6 +754,7 @@ Grommunio.common.Actions = {
 	{
 		var title = _('Recurring Message');
 		var text = _('This is a recurring message. Do you want to delete only this occurrence or the series?');
+		var deleteSeriesText = _('Delete the series');
 
 		if (record.isMessageClass('IPM.Appointment', true)) {
 			if (record.get('meeting') == Grommunio.core.mapi.MeetingStatus.NONMEETING) {
@@ -766,6 +767,10 @@ Grommunio.common.Actions = {
 		} else if (record.isMessageClass('IPM.TaskRequest', true)) {
 			title = _('Recurring Task Request');
 			text = _('This is a recurring task request. Do you want to delete only this occurrence or the series?');
+		} else if (record.isMessageClass('IPM.Task', true)) {
+			title = _('Recurring Task');
+			text = _('This is a recurring task. Do you want to delete only this occurrence or all occurrences?');
+			deleteSeriesText = _('Delete all');
 		}
 
 		Grommunio.common.dialogs.MessageBox.select(
@@ -775,7 +780,7 @@ Grommunio.common.Actions = {
 				name: 'select',
 				checked: true
 			},{
-				boxLabel: _('Delete the series'),
+				boxLabel: deleteSeriesText,
 				id: 'recurrence_series',
 				name: 'select'
 			}]
@@ -927,9 +932,19 @@ Grommunio.common.Actions = {
 			var record = records[i];
 			store = record.getStore();
 
+			// Task list rows only contain the recurring flag. Open a recurring task
+			// before deciding whether it is a non-regenerating recurrence.
+			var recurringTask = record.isMessageClass('IPM.Task', true) &&
+				Ext.isFunction(record.isRecurring) && record.isRecurring();
+			if (recurringTask && !record.isOpened() && askOcc !== false) {
+				this.openRecurringTaskBeforeDelete(record, softDelete);
+				continue;
+			}
+
 			// Check if the item is recurring, and if we need to ask the user
 			// if the occurrence or series must be deleted
 			var deleteRecurring = Ext.isFunction(record.isRecurringOccurrence) && record.isRecurringOccurrence() && askOcc !== false;
+			deleteRecurring = deleteRecurring || (recurringTask && record.get('recurrence_regen') === 0 && askOcc !== false);
 
 			// Meeting and task requests are always deleted as normal,
 			// we don't care for the recurring state of the record.
@@ -1022,6 +1037,44 @@ Grommunio.common.Actions = {
 	},
 
 	/**
+	 * Opens a recurring task so its recurrence type is known before deleting it.
+	 * Task list rows deliberately omit the recurrence blob and therefore cannot
+	 * distinguish regenerating from non-regenerating tasks.
+	 *
+	 * @param {Grommunio.task.TaskRecord} record The recurring task to open
+	 * @param {Boolean} softDelete True to permanently delete the task
+	 * @private
+	 */
+	openRecurringTaskBeforeDelete: function(record, softDelete)
+	{
+		var store = record.getStore();
+		var openHandler, exceptionHandler;
+		var unregister = function() {
+			store.un('open', openHandler, this);
+			store.un('exception', exceptionHandler, this);
+		};
+		openHandler = function(openStore, openedRecord) {
+			if (openedRecord !== record) {
+				return;
+			}
+
+			unregister.call(this);
+			Grommunio.common.Actions.deleteRecords(record, true, softDelete);
+		};
+		// the task could not be opened, nothing is deleted
+		exceptionHandler = function(proxy, type, action, options, response, args) {
+			var records = args && args.sendRecords;
+			if (action === 'open' && [].concat(records).indexOf(record) !== -1) {
+				unregister.call(this);
+			}
+		};
+
+		store.on('open', openHandler, this);
+		store.on('exception', exceptionHandler, this);
+		record.open();
+	},
+
+	/**
 	 * Function delete an assigned task and sends decline/complete task response message to assigner.
 	 * function was triggered in scope of the {@link Grommunio.task.TaskRecord TaskRecord}.
 	 *
@@ -1088,12 +1141,19 @@ Grommunio.common.Actions = {
 				return;
 			}
 
-			if (radio.id != 'recurrence_series') {
+			if (record.isMessageClass('IPM.Task', true)) {
+				if (radio.id === 'recurrence_occurrence') {
+					record.addMessageAction('action_type', 'occurrence');
+				}
+			} else if (radio.id != 'recurrence_series') {
 				record = record.convertToOccurrenceRecord();
 			} else {
 				record = record.convertToSeriesRecord();
 			}
-			container.getShadowStore().add(record);
+
+			if (!record.isMessageClass('IPM.Task', true)) {
+				container.getShadowStore().add(record);
+			}
 
 			Grommunio.common.Actions.deleteRecords(record, false);
 		}, this);
