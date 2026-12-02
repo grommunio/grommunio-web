@@ -283,7 +283,10 @@ for the cache:
 
 .. code-block:: sh
 
-	ipcrm -M 0x950412de
+	ipcrm -M 0x150412de
+
+A segment created before this key change used the gettext magic
+``0x950412de``. Remove that one the same way if it is still allocated.
 
 The translations are managed through a `Weblate project
 <https://hosted.weblate.org/projects/grommunio/grommunio-web/>`_. Contributions

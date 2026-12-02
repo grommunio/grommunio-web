@@ -67,7 +67,11 @@ class XpgLocale {
  */
 class Language {
 	// Key and size of the shared memory segment the parsed translations live in.
-	private const CACHE_KEY = 0x950412DE;
+	// 0x950412DE is the gettext .mo magic, but it does not fit in a signed
+	// 32-bit key_t. PHP 8.6 throws ValueError from shm_attach() for that key,
+	// and @ does not suppress the exception. 0x150412DE keeps the magic with
+	// the sign bit cleared, which every key_t width PHP accepts can hold.
+	private const CACHE_KEY = 0x150412DE;
 	private const CACHE_SIZE = 32 * 1024 * 1024;
 
 	private $languages = ["en_US" => "English"];
@@ -373,10 +377,9 @@ class Language {
 
 	private function readTranslations() {
 		$selected_lang = (string) $this->getSelected();
-		// sysvshm is an optional PHP extension. Hosts without it can still read
-		// the selected catalog from disk; they merely miss the shared cache.
-		$memid = function_exists('shm_attach') ? @shm_attach(self::CACHE_KEY, self::CACHE_SIZE, 0644) : false;
-		$memid = $memid instanceof SysvSharedMemory ? $memid : false;
+		// sysvshm is optional. A missing extension or a refused key still
+		// serves the selected catalog from disk; it only misses the shared cache.
+		$memid = $this->attachCache();
 		if ($memid !== false && @shm_has_var($memid, 0)) {
 			$cache_table = @shm_get_var($memid, 0);
 			// An empty array is a valid table: a host without compiled catalogs
@@ -437,9 +440,31 @@ class Language {
 		}
 		$this->detachCache($memid);
 
-		$replacement = @shm_attach(self::CACHE_KEY, self::CACHE_SIZE, 0644);
+		return $this->attachCache();
+	}
 
-		return $replacement instanceof SysvSharedMemory ? $replacement : false;
+	/**
+	 * Open the translation cache.
+	 *
+	 * sysvshm is optional. A missing extension, a key PHP refuses, or any other
+	 * failure means the catalogs are read from disk. shm_attach() throws
+	 * ValueError for a key outside key_t, and @ does not turn that into false.
+	 *
+	 * @return false|SysvSharedMemory
+	 */
+	private function attachCache() {
+		if (!function_exists('shm_attach')) {
+			return false;
+		}
+		try {
+			$memid = @shm_attach(self::CACHE_KEY, self::CACHE_SIZE, 0644);
+		} catch (\Throwable $e) {
+			error_log('Unable to attach the translation cache: ' . $e->getMessage());
+
+			return false;
+		}
+
+		return $memid instanceof SysvSharedMemory ? $memid : false;
 	}
 
 	/**
