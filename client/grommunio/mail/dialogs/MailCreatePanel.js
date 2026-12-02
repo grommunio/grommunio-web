@@ -589,22 +589,62 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 	},
 
 	/**
+	 * Fill the From field with the selected sender or the implicit own address.
+	 * @param {Grommunio.core.data.IPMRecipientRecord|Boolean} recipient The selected sender, or false if none.
+	 * @param {Boolean} fillOwnAddress Whether to display the logged-in user's address as a fallback.
+	 * @return {Boolean} Whether the field was filled.
+	 */
+	setInitialFromRecipient: function(recipient, fillOwnAddress)
+	{
+		var store = this.fromRecipientField.getBoxStore();
+		if (!recipient && fillOwnAddress) {
+			var user = container.getUser();
+			var address = user.getSMTPAddress() || user.getUserName();
+			if (address) {
+				recipient = Grommunio.core.data.RecordFactory.createRecordObjectByCustomType(Grommunio.core.data.RecordCustomObjectType.GROMMUNIO_RECIPIENT, {
+					display_name: address,
+					email_address: address,
+					smtp_address: address,
+					address_type: 'SMTP',
+					entryid: user.getEntryId(),
+					search_key: user.getSearchKey()
+				});
+				this.implicitFromRecipient = recipient;
+			}
+		}
+
+		if (recipient) {
+			store.removeAll();
+			store.add(recipient);
+		} else if (this.implicitFromRecipient && store.getAt(0) === this.implicitFromRecipient) {
+			store.remove(this.implicitFromRecipient);
+		}
+
+		return !!recipient;
+	},
+
+	/**
 	 * Function will be called when user/recipients is added/removed or resolved
 	 * which is added in from field.
 	 * Function will set sent_representing_* properties to send mails on behalf.
 	 * @private
 	 */
-	onFromRecipientChanged: function()
+	onFromRecipientChanged: function(store, changedRecipient)
 	{
-		var store = this.fromRecipientField.getBoxStore();
+		var recipientRecord = store.getAt(0);
+		this.getTopToolbar().showFrom.setDisabled(!!recipientRecord);
+
+		// The implicit address is already used by the server for ordinary mail.
+		// Displaying or removing it should not change the message's Send As identity.
+		if (this.implicitFromRecipient && (recipientRecord === this.implicitFromRecipient ||
+			(!recipientRecord && changedRecipient === this.implicitFromRecipient))) {
+			return;
+		}
+
 		var record = this.record;
 		record.beginEdit();
 
-		var recipientRecord = store.getAt(0);
-
 		if(recipientRecord) {
-			this.getTopToolbar().showFrom.disable();
-
 			record.set('sent_representing_name', recipientRecord.get('display_name'));
 			record.set('sent_representing_email_address', recipientRecord.get('email_address'));
 			record.set('sent_representing_address_type', recipientRecord.get('address_type'));
@@ -615,8 +655,6 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 				record.set('sent_representing_smtp_address', smtpAddress);
 			}
 		} else {
-			this.getTopToolbar().showFrom.enable();
-
 			record.set('sent_representing_name', '');
 			record.set('sent_representing_email_address', '');
 			record.set('sent_representing_address_type', '');
