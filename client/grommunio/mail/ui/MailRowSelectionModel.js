@@ -226,6 +226,42 @@ Grommunio.mail.ui.MailRowSelectionModel = Ext.extend(Ext.grid.RowSelectionModel,
 	},
 
 	/**
+	 * Returns the records represented by the selected rows. A conversation
+	 * header is a synthetic record and cannot be moved or copied itself, so
+	 * expose all real records in that conversation instead. This also makes a
+	 * header selection usable by the normal grid drag/drop implementation.
+	 *
+	 * Records are de-duplicated because an expanded conversation can have both
+	 * its header and one or more of its items selected.
+	 *
+	 * @return {Grommunio.core.data.IPMRecord[]} The selected real records.
+	 */
+	getResolvedSelections: function()
+	{
+		var selectedRows = Grommunio.mail.ui.MailRowSelectionModel.superclass.getSelections.call(this);
+		var records = [];
+
+		var addRecord = function(record) {
+			if (records.indexOf(record) === -1) {
+				records.push(record);
+			}
+		};
+
+		Ext.each(selectedRows, function(record) {
+			if (record.isConversationHeaderRecord()) {
+				var store = record.getStore();
+				if (store && Ext.isFunction(store.getConversationItemsFromHeaderRecord)) {
+					Ext.each(store.getConversationItemsFromHeaderRecord(record), addRecord);
+				}
+			} else {
+				addRecord(record);
+			}
+		});
+
+		return records;
+	},
+
+	/**
 	 * Overridden to batch select all rows without firing events per row.
 	 * The base implementation calls selectRow in a loop for every row.
 	 */
