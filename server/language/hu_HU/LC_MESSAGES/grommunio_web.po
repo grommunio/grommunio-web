@@ -5001,6 +5001,9 @@ msgstr "Bcc mező megjelenítése"
 msgid "Show From field"
 msgstr "Show From mező"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Nem lehet menteni, miközben a melléklet feltöltése folyamatban van"
 

@@ -4980,6 +4980,9 @@ msgstr "Afficher le champ Cci"
 msgid "Show From field"
 msgstr "Afficher le champ De"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Impossible d'enregistrer pendant le téléchargement d'une pièce jointe"
 

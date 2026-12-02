@@ -5111,6 +5111,9 @@ msgstr "إظهار حقل نسخة مخفية"
 msgid "Show From field"
 msgstr "إظهار من الحقل"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "لا يمكن الحفظ أثناء تحميل المرفق"
 

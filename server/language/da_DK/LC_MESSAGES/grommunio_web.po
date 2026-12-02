@@ -4980,6 +4980,9 @@ msgstr "Vis Bcc-feltet"
 msgid "Show From field"
 msgstr "Vis fra-feltet"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Kan ikke gemme, mens vedhæftet fil uploades"
 

@@ -5013,6 +5013,9 @@ msgstr "Показати поле Bcc"
 msgid "Show From field"
 msgstr "Показати з поля"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Неможливо зберегти під час завантаження вкладення"
 

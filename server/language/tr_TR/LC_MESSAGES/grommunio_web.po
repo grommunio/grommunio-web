@@ -4980,6 +4980,9 @@ msgstr "Gizli alanını göster"
 msgid "Show From field"
 msgstr "Kimden alanını göster"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Ek yüklenirken kaydedilemiyor"
 

@@ -4977,6 +4977,9 @@ msgstr ""
 msgid "Show From field"
 msgstr ""
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr ""
 

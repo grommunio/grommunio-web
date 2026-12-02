@@ -4978,6 +4978,9 @@ msgstr "Sýna reit fyrir dulið afrit"
 msgid "Show From field"
 msgstr "Sýna reit fyrir sendanda"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Gat ekki vistað á meðan upphal viðhengis er í gangi"
 

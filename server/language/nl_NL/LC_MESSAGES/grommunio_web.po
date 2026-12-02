@@ -4985,6 +4985,9 @@ msgstr "Toon Bcc"
 msgid "Show From field"
 msgstr "Toon afzender"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Kan niet opslaan als bijlage aan het uploaden is"
 

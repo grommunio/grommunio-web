@@ -5013,6 +5013,9 @@ msgstr "Показать поле «Скрытая копия»(Bcc)"
 msgid "Show From field"
 msgstr "Показать поле «От»"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Нельзя сохранять, пока не загружены вложения"
 

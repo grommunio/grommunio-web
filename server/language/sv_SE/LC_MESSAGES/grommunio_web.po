@@ -5029,6 +5029,9 @@ msgstr "Visa fältet Hemlig kopia"
 msgid "Show From field"
 msgstr "Visa fältet Från"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Det går inte att spara medan bilagan laddas upp"
 

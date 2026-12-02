@@ -4982,6 +4982,9 @@ msgstr "Mostra campo Ccn"
 msgid "Show From field"
 msgstr "Mostra campo Da"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Impossibile salvare durante il caricamento dell'allegato"
 

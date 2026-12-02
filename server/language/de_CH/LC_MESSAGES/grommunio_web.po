@@ -4983,6 +4983,9 @@ msgstr "BCC anzeigen"
 msgid "Show From field"
 msgstr "Von anzeigen"
 
+msgid "Always show from email"
+msgstr "Immer die Absenderadresse anzeigen"
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Es kann nicht gespeichert werden, während ein Anhang hochlädt"
 

@@ -293,10 +293,39 @@ Grommunio.mail.settings.SettingsComposeWidget = Ext.extend(Grommunio.settings.ui
 					check: this.onFieldChange,
 					scope: this
 				}
+			},{
+				xtype: 'checkbox',
+				name: 'grommunio/v1/contexts/mail/always_show_from_email',
+				ref: 'alwaysShowFromEmailBox',
+				boxLabel: _('Always show from email'),
+				hideLabel: true,
+				listeners: {
+					check: this.onFieldChange,
+					scope: this
+				}
 			}]
 		});
 
 		Grommunio.mail.settings.SettingsComposeWidget.superclass.constructor.call(this, config);
+	},
+
+	initEvents: function()
+	{
+		Grommunio.mail.settings.SettingsComposeWidget.superclass.initEvents.apply(this, arguments);
+
+		this.mon(this.settingsContext.getModel(), 'beforesavesettings', this.onBeforeSaveSettings, this);
+	},
+
+	/**
+	 * Show the From field when autofill is enabled, even if another settings category is active.
+	 * @private
+	 */
+	onBeforeSaveSettings: function(contextModel, settingsModel)
+	{
+		var path = this.alwaysShowFromEmailBox.name;
+		if (settingsModel.get(path) === true && contextModel.getRealSettingsModel().get(path) !== true) {
+			settingsModel.set('grommunio/v1/state/dialogs/mailcreatecontentpanel/showfrom', true);
+		}
 	},
 
 	/**
@@ -368,6 +397,7 @@ Grommunio.mail.settings.SettingsComposeWidget = Ext.extend(Grommunio.settings.ui
 
 		this.delegateSentItemsStyleCombo.setValue(settingsModel.get(this.delegateSentItemsStyleCombo.name));
 
+		this.alwaysShowFromEmailBox.setValue(settingsModel.get(this.alwaysShowFromEmailBox.name));
 		this.readBox.setValue(settingsModel.get(this.readBox.name));
 		this.attachmentReminderBox.setValue(settingsModel.get(this.attachmentReminderBox.name));
 		this.historySuggestBox.setValue(settingsModel.get(this.historySuggestBox.name));

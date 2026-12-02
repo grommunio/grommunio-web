@@ -4978,6 +4978,9 @@ msgstr "نمایش فیلد Bcc"
 msgid "Show From field"
 msgstr "نمایش از فیلد"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "در حین بارگذاری پیوست امکان ذخیره وجود ندارد"
 

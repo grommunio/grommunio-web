@@ -4980,6 +4980,9 @@ msgstr "Mostra el camp Cco"
 msgid "Show From field"
 msgstr "Mostra des del camp"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "No es pot desar mentre s'està carregant el fitxer adjunt"
 

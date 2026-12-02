@@ -202,25 +202,17 @@ Grommunio.mail.dialogs.MailCreateContentPanel = Ext.extend(Grommunio.core.ui.Mes
 		 *
 		 * Same way From field is shown when either of condition if true:
 		 * 1) When user has selected From Field to be shown always OR
-		 * 2) When record has set delegator in sent_representing_* info.
+		 * 2) When the field contains a sender.
 		 */
 		if (contentReset) {
-			var delegatorFieldStore = this.mainPanel.fromRecipientField.getBoxStore();
-			if(!record.userIsStoreOwner()) {
+			var ownStore = record.userIsStoreOwner();
+			if (!ownStore) {
 				var delegator = container.getHierarchyStore().getById(record.get('store_entryid'));
 				record.setDelegatorInfo(delegator);
 			}
-			
-			// Get the recipient for the From field.
-			var delegatorRecord = record.getDefaultFromRecipeint();
 
-			if(Ext.isDefined(delegatorRecord) && delegatorRecord) {
-				hasFrom = true;
-				// We need to maintain that in from field there should be only one user,
-				// So remove earlier added user.
-				delegatorFieldStore.removeAll();
-				delegatorFieldStore.add(delegatorRecord);
-			}
+			hasFrom = this.mainPanel.setInitialFromRecipient(record.getDefaultFromRecipeint(), ownStore &&
+				container.getSettingsModel().get('grommunio/v1/contexts/mail/always_show_from_email') === true);
 			hasBcc = record.getSubStore('recipients').hasBccRecipients();
 			this.fireEvent('bcctoggle', this, this.showbcc || hasBcc, false);
 			this.fireEvent('fromtoggle', this, this.showfrom || hasFrom, false);

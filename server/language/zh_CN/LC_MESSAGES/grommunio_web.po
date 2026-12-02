@@ -4949,6 +4949,9 @@ msgstr "显示暗抄送对象字段"
 msgid "Show From field"
 msgstr "显示来源字段"
 
+msgid "Always show from email"
+msgstr ""
+
 msgid "Cannot save while attachment is being uploaded"
 msgstr "附件上传时无法保存"
 
