@@ -7561,6 +7561,9 @@ body .k-category-block {
   height: auto;
 }
 
+.x-tip.grommunio-freebusy-tooltip .x-tip-body {
+  white-space: pre-line; }
+
 /* Seemingly unused icon, removed so we do not load the ExtJS image */
 .x-tip-anchor.x-tip-anchor-top {
   background-image: none; }
