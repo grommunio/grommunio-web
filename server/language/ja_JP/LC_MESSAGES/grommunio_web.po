@@ -5174,6 +5174,9 @@ msgstr "RFC 5256/5322 に従った件名プレフィックスを使用する。"
 msgid "Close original message on reply or forward"
 msgstr "返信または転送時に元のメッセージを閉じる"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "リスト項目にマウスポインターを合わせたときにクイックアクションを表示する"
 

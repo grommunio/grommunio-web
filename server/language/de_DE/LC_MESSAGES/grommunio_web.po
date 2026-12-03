@@ -5201,6 +5201,9 @@ msgstr "Verwende Betreffzeilenpräfixe gemäß RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "Ursprüngliche Nachricht schließen, wenn diese beantwortet oder weitergeleitet wird"
 
+msgid "Always show search results details"
+msgstr "Immer Details zu Suchergebnissen anzeigen"
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Schnellaktionen beim Überfahren eines Listeneintrags anzeigen"
 

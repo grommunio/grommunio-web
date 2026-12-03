@@ -5198,6 +5198,9 @@ msgstr "Brug emnepræfikser ifølge RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "Luk den oprindelige meddelelse efter du har svaret eller videresendt den"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Vis hurtige handlinger, når markøren holdes over et element på listen"
 

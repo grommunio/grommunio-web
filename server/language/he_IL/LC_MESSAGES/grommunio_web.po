@@ -5196,6 +5196,9 @@ msgstr "השתמש בקידומות נושא בהתאם ל-RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "סגור את ההודעה המקורית בתשובה או העברה"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "הצג פעולות מהירות בעת ריחוף מעל פריט ברשימה"
 

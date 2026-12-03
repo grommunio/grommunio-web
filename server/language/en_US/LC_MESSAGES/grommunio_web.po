@@ -5197,6 +5197,9 @@ msgstr "Use subject prefixes in accordance with RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "Close original message on reply or forward"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Show quick actions when hovering over a list item"
 

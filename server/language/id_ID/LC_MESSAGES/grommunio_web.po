@@ -5198,6 +5198,9 @@ msgstr "Gunakan awalan subjek sesuai dengan RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "Tutup pesan asli saat membalas atau meneruskan"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Tampilkan tindakan cepat saat mengarahkan kursor ke item daftar"
 

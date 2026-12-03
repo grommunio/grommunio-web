@@ -5247,6 +5247,9 @@ msgstr "Använd ämnesprefix i enlighet med RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "Stäng originalmeddelandet vid svar eller vidarebefordran"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Visa snabbåtgärder när pekaren hålls över ett listobjekt"
 

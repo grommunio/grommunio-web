@@ -5208,6 +5208,9 @@ msgstr "Kasuta teema eesliiteid vastavalt RFC 5256/5322-le"
 msgid "Close original message on reply or forward"
 msgstr "Sulge algne sõnum vastamisel või edastamisel"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Kuva kiirtoimingud, kui kursor on loendiüksuse kohal"
 

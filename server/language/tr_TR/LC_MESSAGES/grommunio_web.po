@@ -5198,6 +5198,9 @@ msgstr "Konu öneklerini RFC 5256/5322'ye uygun olarak kullanın"
 msgid "Close original message on reply or forward"
 msgstr "Yanıt veya iletilerde orijinal mesajı kapat"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Fareyle bir liste öğesinin üzerine gelindiğinde hızlı eylemleri göster"
 

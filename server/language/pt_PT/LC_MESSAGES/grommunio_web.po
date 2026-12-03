@@ -5198,6 +5198,9 @@ msgstr "Utilizar prefixos de assunto de acordo com o RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "Fechar mensagem original ao responder ou reencaminhar"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Mostrar ações rápidas ao passar o ponteiro sobre um item da lista"
 

@@ -5198,6 +5198,9 @@ msgstr "Käytä aiheen etuliitteitä RFC 5256/5322:n mukaisesti."
 msgid "Close original message on reply or forward"
 msgstr "Sulje alkuperäinen viesti vastauksen tai välityksen yhteydessä"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Näytä pikatoiminnot, kun osoitin viedään luettelokohteen päälle"
 

@@ -5231,6 +5231,9 @@ msgstr "Используйте префиксы тем в соответстви
 msgid "Close original message on reply or forward"
 msgstr "Закрывать текущее письмо при ответе или пересылке"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Показывать быстрые действия при наведении на элемент списка"
 

@@ -5196,6 +5196,9 @@ msgstr "Notaðu efnisforskeyti í samræmi við RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "Loka upprunalegum skilaboðum við svar eða áframsendingu"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Sýna flýtiaðgerðir þegar bendillinn er yfir atriði í lista"
 

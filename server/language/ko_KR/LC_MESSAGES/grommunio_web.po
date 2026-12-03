@@ -5164,6 +5164,9 @@ msgstr "RFC 5256/5322에 따라 제목 접두사 사용"
 msgid "Close original message on reply or forward"
 msgstr "답장 또는 전달 시 원본 메시지 닫기"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "목록 항목 위에 마우스를 올리면 빠른 작업 표시"
 
