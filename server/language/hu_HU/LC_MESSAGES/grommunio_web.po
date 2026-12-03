@@ -5137,6 +5137,9 @@ msgstr "Mindig kérjen olvasási visszaigazolást"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Címzettek javaslása a címjegyzékből és a névjegyekből is"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Melléklet emlékeztető aktiválása"
 

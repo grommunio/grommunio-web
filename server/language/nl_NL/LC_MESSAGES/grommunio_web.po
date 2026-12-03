@@ -5121,6 +5121,9 @@ msgstr "Vraag altijd om een leesbevestiging"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Ook ontvangers uit het adresboek en de contactpersonen voorstellen"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Activeer bijlageherinnering"
 

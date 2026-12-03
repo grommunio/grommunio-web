@@ -5119,6 +5119,9 @@ msgstr "Immer eine Empfangsbestätigung anfordern"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Empfänger auch aus dem Adressbuch und den Kontakten vorschlagen"
 
+msgid "Resolve location as resource"
+msgstr "Ort als Ressource auflösen"
+
 msgid "Activate attachment reminder"
 msgstr "Anhang-Erinnerung aktivieren"
 

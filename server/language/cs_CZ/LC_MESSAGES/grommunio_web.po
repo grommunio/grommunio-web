@@ -5156,6 +5156,9 @@ msgstr "Vždy vyžádat potvrzení o přečtení"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Navrhovat příjemce také z adresáře a kontaktů"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Aktivujte připomenutí přílohy"
 

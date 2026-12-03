@@ -5126,6 +5126,9 @@ msgstr "Alati nõuda lugemiskviitungi"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Paku adressaate ka aadressiraamatust ja kontaktidest"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Aktiveerige manuse meeldetuletus"
 

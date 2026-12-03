@@ -5247,6 +5247,9 @@ msgstr "اطلب دائمًا إيصال القراءة"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "اقتراح المستلمين أيضًا من دفتر العناوين وجهات الاتصال"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "تفعيل التذكير بالمرفقات"
 

@@ -5116,6 +5116,9 @@ msgstr "Selalu minta tanda terima telah dibaca"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Sarankan juga penerima dari buku alamat dan kontak"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Aktifkan pengingat lampiran"
 

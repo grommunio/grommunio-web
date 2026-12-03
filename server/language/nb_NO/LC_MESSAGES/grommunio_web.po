@@ -5116,6 +5116,9 @@ msgstr "Alltid be om lesebekreftelse"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Foreslå også mottakere fra adresseboken og kontaktene"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Aktiver vedleggspåminnelse"
 

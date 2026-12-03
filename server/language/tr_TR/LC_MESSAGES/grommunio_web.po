@@ -5116,6 +5116,9 @@ msgstr "Her zaman okundu bilgisi istemek"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Alıcıları adres defterinden ve kişilerden de öner"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Ek hatırlatıcıyı etkinleştir"
 
