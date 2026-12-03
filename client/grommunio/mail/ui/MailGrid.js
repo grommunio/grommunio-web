@@ -188,6 +188,17 @@ Grommunio.mail.ui.MailGrid = Ext.extend(Grommunio.common.ui.grid.MapiMessageGrid
 				view.refreshRow(r);
 			}
 		}, this);
+
+		// The items of a collapsed conversation have no row, so their updates
+		// are not reported by the view
+		this.mon(this.store, 'update', function(store, record) {
+			if (record.get('depth') > 0 && store.indexOf(record) === -1) {
+				var header = store.getHeaderRecordFromItem(record);
+				if (header) {
+					this.getView().refreshRow(header);
+				}
+			}
+		}, this);
 	},
 
 	/**
