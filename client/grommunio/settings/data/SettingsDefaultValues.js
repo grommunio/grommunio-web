@@ -781,6 +781,14 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 								'suggest_from_directory': false,
 
 								/**
+								 * grommunio/v1/contexts/mail/resolve_location_as_resource
+								 * Add a matching address book resource when sending a meeting request.
+								 * @property
+								 * @type Boolean
+								 */
+								'resolve_location_as_resource': false,
+
+								/**
 								 * grommunio/v1/contexts/mail/autosave_enable
 								 * @property
 								 * @type Boolean

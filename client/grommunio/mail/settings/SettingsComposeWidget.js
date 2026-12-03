@@ -233,6 +233,16 @@ Grommunio.mail.settings.SettingsComposeWidget = Ext.extend(Grommunio.settings.ui
 				}
 			},{
 				xtype: 'checkbox',
+				name: 'grommunio/v1/contexts/mail/resolve_location_as_resource',
+				ref: 'resolveLocationAsResourceBox',
+				boxLabel: _('Resolve location as resource'),
+				hideLabel: true,
+				listeners: {
+					check: this.onFieldChange,
+					scope: this
+				}
+			},{
+				xtype: 'checkbox',
 				name: 'grommunio/v1/contexts/mail/attachment_reminder_enable',
 				ref: 'attachmentReminderBox',
 				boxLabel: _('Activate attachment reminder'),
@@ -402,6 +412,7 @@ Grommunio.mail.settings.SettingsComposeWidget = Ext.extend(Grommunio.settings.ui
 		this.attachmentReminderBox.setValue(settingsModel.get(this.attachmentReminderBox.name));
 		this.historySuggestBox.setValue(settingsModel.get(this.historySuggestBox.name));
 		this.directorySuggestBox.setValue(settingsModel.get(this.directorySuggestBox.name));
+		this.resolveLocationAsResourceBox.setValue(settingsModel.get(this.resolveLocationAsResourceBox.name));
 
 		// Set values in autoSave checkbox and textfield.
 		var enabled = settingsModel.get(this.autoSaveBox.name);
@@ -435,6 +446,7 @@ Grommunio.mail.settings.SettingsComposeWidget = Ext.extend(Grommunio.settings.ui
 		settingsModel.set(this.readBox.name, this.readBox.getValue());
 		settingsModel.set(this.historySuggestBox.name, this.historySuggestBox.getValue());
 		settingsModel.set(this.directorySuggestBox.name, this.directorySuggestBox.getValue());
+		settingsModel.set(this.resolveLocationAsResourceBox.name, this.resolveLocationAsResourceBox.getValue());
 		settingsModel.set(this.autoSaveTimeSpinner.name, spinnerValue);
 		settingsModel.set(this.autoSaveEncryptedBox.name, this.autoSaveEncryptedBox.getValue());
 		settingsModel.endEdit();
