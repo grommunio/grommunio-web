@@ -109,6 +109,17 @@ Grommunio.mail.settings.SettingsMailWidget = Ext.extend(Grommunio.settings.ui.Se
 				scope: this
 			}
 		},{
+			xtype: 'checkbox',
+			name: 'grommunio/v1/contexts/mail/always_show_search_results_details',
+			ref: 'alwaysShowSearchResultsDetails',
+			boxLabel: _('Always show search results details'),
+			hideLabel: true,
+			lazyInit: false,
+			listeners: {
+				check: this.onCheck,
+				scope: this
+			}
+		},{
 			xtype: 'combo',
 			name: 'grommunio/v1/contexts/mail/delegate_wastebasket_style',
 			cls:'x-font-select',
@@ -187,6 +198,7 @@ Grommunio.mail.settings.SettingsMailWidget = Ext.extend(Grommunio.settings.ui.Se
 		this.previewCombo.setValue(previewLocation);
 		this.closeCheck.setValue(settingsModel.get(this.closeCheck.name));
 		this.hoverActions.setValue(settingsModel.get(this.hoverActions.name) !== false);
+		this.alwaysShowSearchResultsDetails.setValue(settingsModel.get(this.alwaysShowSearchResultsDetails.name));
 		this.englishAbb.setValue(settingsModel.get(this.englishAbb.name));
 
 		if (Grommunio.supportsPopOut()) {
@@ -207,6 +219,7 @@ Grommunio.mail.settings.SettingsMailWidget = Ext.extend(Grommunio.settings.ui.Se
 		settingsModel.set(this.previewCombo.name, this.previewCombo.getValue());
 		settingsModel.set(this.closeCheck.name, this.closeCheck.getValue());
 		settingsModel.set(this.hoverActions.name, this.hoverActions.getValue());
+		settingsModel.set(this.alwaysShowSearchResultsDetails.name, this.alwaysShowSearchResultsDetails.getValue());
 
 		if (Grommunio.supportsPopOut()) {
 			settingsModel.set(this.openingMailField.name, this.openingMailField.getValue().inputValue);

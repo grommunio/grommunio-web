@@ -722,6 +722,14 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 								'hover_actions': true,
 
 								/**
+								 * grommunio/v1/contexts/mail/always_show_search_results_details
+								 * Keep the details row visible in search results for every view mode.
+								 * @property
+								 * @type Boolean
+								 */
+								'always_show_search_results_details': false,
+
+								/**
 								 * grommunio/v1/contexts/mail/expand_single_conversation
 								 * @property
 								 * @type Boolean
