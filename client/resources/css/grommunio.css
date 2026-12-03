@@ -6369,6 +6369,8 @@ body.grommunio-webclient > .ext-el-mask {
     .k-settings-about-info {
       color: var(--ui-text-3);
       font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
       line-height: 2; }
     .k-settings-about-info > span {
       white-space: nowrap; }
