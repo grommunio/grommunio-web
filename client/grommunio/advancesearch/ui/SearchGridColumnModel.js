@@ -57,7 +57,7 @@ Grommunio.advancesearch.ui.SearchGridColumnModel = Ext.extend(Grommunio.common.u
 	createDefaultColumns: function (config)
 	{
 		var grid = config.grid;
-		return [{
+		var columns = [{
 			id: 'column_icon',
 			dataIndex: 'icon_index',
 			fixed: true,
@@ -81,7 +81,9 @@ Grommunio.advancesearch.ui.SearchGridColumnModel = Ext.extend(Grommunio.common.u
 			width: 24,
 			renderer: Grommunio.common.ui.grid.Renderers.attachment,
 			fixed: true
-		}, {
+		}];
+
+		columns = columns.concat(this.createAppointmentDateColumns(config), [{
 			id: grid.getId() + '-col1',
 			dataIndex: 'searchdate',
 			header: _('Date'),
@@ -95,7 +97,9 @@ Grommunio.advancesearch.ui.SearchGridColumnModel = Ext.extend(Grommunio.common.u
 			hideable: false,
 			renderer: Grommunio.advancesearch.ui.SearchGridRenderers.dateColumn,
 			css: 'padding: 0; margin:0;'
-		}, this.createFlagColumn()];
+		}, this.createFlagColumn()]);
+
+		return columns;
 	},
 
 	/**
@@ -108,7 +112,7 @@ Grommunio.advancesearch.ui.SearchGridColumnModel = Ext.extend(Grommunio.common.u
 	createCompactColumns: function (config)
 	{
 		var grid = config.grid;
-		return [{
+		var columns = [{
 			id: 'column_icon',
 			dataIndex: 'icon_index',
 			fixed: true,
@@ -125,7 +129,9 @@ Grommunio.advancesearch.ui.SearchGridColumnModel = Ext.extend(Grommunio.common.u
 			width: 24,
 			renderer: Grommunio.common.ui.grid.Renderers.attachment,
 			fixed: true
-		}, {
+		}];
+
+		columns = columns.concat(this.createAppointmentDateColumns(config), [{
 			id: grid.getId() + '-col1',
 			dataIndex: 'searchdate',
 			header: _('Date'),
@@ -139,7 +145,43 @@ Grommunio.advancesearch.ui.SearchGridColumnModel = Ext.extend(Grommunio.common.u
 			hideable: false,
 			renderer: Grommunio.advancesearch.ui.SearchGridRenderers.dateColumn,
 			css: 'padding: 0; margin:0;'
-		}, this.createFlagColumn()];
+		}, this.createFlagColumn()]);
+
+		return columns;
+	},
+
+	/**
+	 * Create the appointment date columns when the search was started from a
+	 * calendar folder.
+	 *
+	 * @param {Object} config Configuration of this column model
+	 * @return {Ext.grid.Column[]} The appointment date columns, if applicable
+	 * @private
+	 */
+	createAppointmentDateColumns: function(config)
+	{
+		var folder = config.folder;
+		if (!folder || !Ext.isFunction(folder.isCalendarFolder) || !folder.isCalendarFolder()) {
+			return [];
+		}
+
+		return [{
+			header: _('Start Date'),
+			dataIndex: 'startdate',
+			width: 160,
+			fixed: true,
+			hideable: false,
+			sortable: false,
+			renderer: Grommunio.common.ui.grid.Renderers.datetime
+		}, {
+			header: _('End Date'),
+			dataIndex: 'duedate',
+			width: 160,
+			fixed: true,
+			hideable: false,
+			sortable: false,
+			renderer: Grommunio.common.ui.grid.Renderers.datetime
+		}];
 	},
 
 	/**

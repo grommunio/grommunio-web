@@ -19,6 +19,7 @@ Ext.namespace('Grommunio.advancesearch');
  */
 Grommunio.advancesearch.AdvanceSearchRecordFields = [
 	{name: 'searchdate', type: 'date', dateFormat: 'timestamp', defaultValue: null, sortDir: 'DESC'},
+	{name: 'startdate', type: 'date', dateFormat: 'timestamp', defaultValue: null, sortDir: 'DESC'},
 	{name: 'duedate', type: 'date', dateFormat: 'timestamp', defaultValue: null, sortDir: 'DESC'},
 	{name: 'task_duedate', type: 'date', dateFormat: 'timestamp', defaultValue: null, sortDir: 'DESC'}
 ];
