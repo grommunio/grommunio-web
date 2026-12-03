@@ -13,6 +13,10 @@
 		<authorURL>https://wise-group.com</authorURL>
 		<description>Moves newsletters, notifications and mailing-list mail from the Inbox to a folder of its own.</description>
 	</info>
+	<config>
+		<configfile>config.php</configfile>
+	</config>
+	<optional/>
 	<components>
 		<component>
 			<files>

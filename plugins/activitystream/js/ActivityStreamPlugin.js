@@ -599,8 +599,6 @@ Grommunio.onReady(function() {
 	container.registerPlugin(new Grommunio.core.PluginMetaData({
 		name: 'activitystream',
 		displayName: _('Activity Stream'),
-		// the feature has its own switch in Settings → Mail
-		allowUserDisable: false,
 		pluginConstructor: Grommunio.plugins.activitystream.ActivityStreamPlugin
 	}));
 });

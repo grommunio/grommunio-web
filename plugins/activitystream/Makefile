@@ -5,7 +5,7 @@ include ../shared.mk
 
 JSFILES = js/ActivityStreamPlugin.js
 
-COPYFILES = manifest.xml \
+COPYFILES = manifest.xml config.php \
 	$(wildcard php/*.php)
 
 COPYFILESDEST = $(addprefix $(DESTDIR)/, $(COPYFILES))
