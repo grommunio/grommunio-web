@@ -55,6 +55,22 @@ Grommunio.common.categories.Util = {
 	},
 
 	/**
+	 * Returns the categories of all messages of a conversation.
+	 *
+	 * @param {Grommunio.core.data.IPMRecord} header The conversation header record
+	 * @return {String[]} An array of strings, one for each category
+	 */
+	getConversationCategories: function(header)
+	{
+		var store = header.getStore();
+		if (!store || !Ext.isFunction(store.getConversationItemsFromHeaderRecord)) {
+			return [];
+		}
+
+		return this.getAllCategories(store.getConversationItemsFromHeaderRecord(header));
+	},
+
+	/**
 	 * Transforms the category property string of a {@link Grommunio.core.data.IPMRecord record}
 	 * into an array with strings.
 	 *

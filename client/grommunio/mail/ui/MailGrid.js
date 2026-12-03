@@ -279,13 +279,12 @@ Grommunio.mail.ui.MailGrid = Ext.extend(Grommunio.common.ui.grid.MapiMessageGrid
 			var value = ''; // The value which must be rendered
 			rowParams.body = '<div class="grommunio-grid-body-container">';
 
-			if (!record.isConversationHeaderRecord()) {
-				// Render the categories
-				cssClass += ' with-categories';
-				var categories = Grommunio.common.categories.Util.getCategories(record);
-				var categoriesHtml = Grommunio.common.categories.Util.getCategoriesHtml(categories, record.get('store_entryid'));
-				rowParams.body += '<div class="k-category-add-container"><span class="k-category-add"></span></div><div class="k-category-container">' + categoriesHtml + '</div>';
-			}
+			// Render the categories, a conversation header those of all its messages
+			cssClass += ' with-categories';
+			var util = Grommunio.common.categories.Util;
+			var categories = record.isConversationHeaderRecord() ? util.getConversationCategories(record) : util.getCategories(record);
+			var categoriesHtml = util.getCategoriesHtml(categories, record.get('store_entryid'));
+			rowParams.body += '<div class="k-category-add-container"><span class="k-category-add"></span></div><div class="k-category-container">' + categoriesHtml + '</div>';
 
 			// Render the subject (also for conversation items: consistent with
 			// normal mails, and it allows the list request to skip the body).
@@ -565,6 +564,9 @@ Grommunio.mail.ui.MailGrid = Ext.extend(Grommunio.common.ui.grid.MapiMessageGrid
 		// Conversation header rows are selectable but have no row-click action;
 		// their arrow is handled by onCellClick.
 		if (record.isConversationHeaderRecord()) {
+			if (Ext.get(event.target).hasClass('k-category-add')) {
+				Grommunio.common.Actions.openCategoriesMenu(store.getConversationItemsFromHeaderRecord(record), event.getXY());
+			}
 			return;
 		}
 
