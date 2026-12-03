@@ -462,12 +462,12 @@ Grommunio.mail.ui.MailGridContextMenu = Ext.extend(Grommunio.core.ui.menu.Condit
 
 	/**
 	 * Open the {@link Grommunio.common.dialogs.CopyMoveContentPanel CopyMoveContentPanel} for copying
-	 * or moving the currently selected folders.
+	 * or moving the records this menu was opened for.
 	 * @private
 	 */
 	onCopyMove: function()
 	{
-		Grommunio.common.Actions.openCopyMoveContent(this.model.getSelectedRecords());
+		Grommunio.common.Actions.openCopyMoveContent(this.records);
 	},
 
 	/**
