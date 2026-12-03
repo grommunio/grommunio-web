@@ -5231,6 +5231,9 @@ msgstr "Використовуйте тематичні префікси від�
 msgid "Close original message on reply or forward"
 msgstr "Закрийте оригінальне повідомлення при відповіді або пересиланні"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Показувати швидкі дії під час наведення на елемент списку"
 

@@ -5196,6 +5196,9 @@ msgstr "از پیشوندهای موضوع مطابق با RFC 5256/5322 است�
 msgid "Close original message on reply or forward"
 msgstr "در هنگام پاسخ یا فوروارد پیام اصلی را ببندید"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "نمایش اقدامات سریع هنگام قرار گرفتن نشانگر روی یکی از موارد فهرست"
 

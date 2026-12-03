@@ -5233,6 +5233,9 @@ msgstr "Koristite prefikse predmeta u skladu s RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "Zatvori izvornu poruku pri odgovoru ili proslijedi"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Prikaži brze radnje pri prelasku pokazivačem miša preko stavke na popisu"
 

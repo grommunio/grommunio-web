@@ -5203,6 +5203,9 @@ msgstr "Gebruik onderwerpvoorvoegsels volgens RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "Originele bericht sluiten bij reageren of doorsturen"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Snelle acties weergeven wanneer u de aanwijzer op een lijstitem plaatst"
 

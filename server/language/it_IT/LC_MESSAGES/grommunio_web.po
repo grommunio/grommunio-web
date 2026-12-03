@@ -5200,6 +5200,9 @@ msgstr "Utilizzare i prefissi dei soggetti in conformità con RFC 5256/5322."
 msgid "Close original message on reply or forward"
 msgstr "Chiudi messaggio originale alla risposta o inoltro"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Mostra le azioni rapide al passaggio del puntatore su un elemento dell'elenco"
 

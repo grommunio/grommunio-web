@@ -5195,6 +5195,9 @@ msgstr ""
 msgid "Close original message on reply or forward"
 msgstr ""
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr ""
 

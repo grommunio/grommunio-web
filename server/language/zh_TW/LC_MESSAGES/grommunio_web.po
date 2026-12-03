@@ -5164,6 +5164,9 @@ msgstr "根據 RFC 5256/5322 使用主題前綴"
 msgid "Close original message on reply or forward"
 msgstr "回覆或轉寄時關閉原始訊息"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "當滑鼠游標停留在清單項目上時顯示快速動作"
 

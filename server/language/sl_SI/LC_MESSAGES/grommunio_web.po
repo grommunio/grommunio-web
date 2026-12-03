@@ -5264,6 +5264,9 @@ msgstr "Uporaba predpon za predmete v skladu z RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "Zapri izvirno sporočilo ob odgovoru ali posredovanju"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Pokaži hitra dejanja, ko je kazalec miške nad elementom seznama"
 

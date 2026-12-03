@@ -5329,6 +5329,9 @@ msgstr "استخدم بادئات الموضوع وفقًا لـ RFC 5256/5322"
 msgid "Close original message on reply or forward"
 msgstr "إغلاق الرسالة الأصلية عند الرد أو إعادة التوجيه"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "إظهار الإجراءات السريعة عند تمرير المؤشر فوق عنصر في القائمة"
 

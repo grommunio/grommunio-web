@@ -5198,6 +5198,9 @@ msgstr "Χρήση προθεμάτων θέματος σύμφωνα με το 
 msgid "Close original message on reply or forward"
 msgstr "Κλείσιμο αρχικού μηνύματος κατά την απάντηση ή προώθηση"
 
+msgid "Always show search results details"
+msgstr ""
+
 msgid "Show quick actions when hovering over a list item"
 msgstr "Εμφάνιση γρήγορων ενεργειών όταν ο δείκτης περνά πάνω από ένα στοιχείο λίστας"
 

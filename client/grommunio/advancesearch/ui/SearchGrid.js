@@ -685,7 +685,8 @@ Grommunio.advancesearch.ui.SearchGrid = Ext.extend(Grommunio.common.ui.grid.Mapi
 	onContextViewModeChange: function(context, newViewMode, oldViewMode)
 	{
 		var compact = newViewMode === Grommunio.mail.data.ViewModes.RIGHT_PREVIEW;
-		this.getView().enableRowBody = compact;
+		var alwaysShowDetails = container.getSettingsModel().get('grommunio/v1/contexts/mail/always_show_search_results_details') === true;
+		this.getView().enableRowBody = compact || alwaysShowDetails;
 		this.getColumnModel().setCompactView(compact);
 	},
 
