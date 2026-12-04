@@ -81,7 +81,6 @@ Grommunio.mail.settings.SettingsMailWidget = Ext.extend(Grommunio.settings.ui.Se
 			boxLabel: _('Use subject prefixes in accordance with RFC 5256/5322'),
 			hideLabel: true,
 			lazyInit: false,
-			hidden: Grommunio.core.Util.inArray(['en_GB', 'en_GB.UTF-8', 'en_US', 'en_US.UTF-8'], container.getSettingsModel().get('grommunio/v1/main/language'), false, false),
 			listeners: {
 				check: this.onCheck,
 				scope: this
