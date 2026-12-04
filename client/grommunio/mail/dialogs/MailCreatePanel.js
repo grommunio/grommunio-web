@@ -564,7 +564,10 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 					var existingSignature = null;
 
 					Ext.each(tinyMceEditor.dom.select('.signatureContainer') || [], function(node) {
-						if (node.parentNode === bodyElement) {
+						// Ignore signatures belonging to quoted messages.
+						if (bodyElement.contains(node) &&
+						    !node.closest('blockquote') &&
+						    !node.parentElement.closest('.signatureContainer') ) {
 							existingSignature = node;
 							return false;
 						}
@@ -572,10 +575,14 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 
 					if (existingSignature) {
 						// Replace the content of the existing signature container instead of appending a new one.
-						tinyMceEditor.dom.setHTML(existingSignature, signatureData);
-						tinyMceEditor.selection.select(existingSignature);
-						tinyMceEditor.selection.collapse(false);
+						tinyMceEditor.undoManager.transact(function() {
+							tinyMceEditor.dom.setHTML(existingSignature, signatureData);
+							tinyMceEditor.selection.select(existingSignature);
+							tinyMceEditor.selection.collapse(false);
+						});
+						tinyMceEditor.nodeChanged();
 						this.editorField.currentSignatureHtml = tinyMceEditor.dom.getOuterHTML(existingSignature);
+
 						return;
 					}
 				}
