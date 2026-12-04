@@ -669,7 +669,12 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 			signature = null;
 		} else if (inPrefix || inSuffix) {
 			start = inPrefix ? start : shiftedStart;
-			signature = { body: body, start: start, text: signature.text };
+			// Retain ownership of the separator only while it is still adjacent.
+			var separator = signature.separator || '';
+			if (start < separator.length || body.slice(start - separator.length, start) !== separator) {
+				separator = '';
+			}
+			signature = { body: body, start: start, text: signature.text, separator: separator };
 		} else {
 			// The signature was edited or removed. Preserve the user's text.
 			signature = null;
@@ -680,7 +685,9 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 	},
 
 	/**
-	 * Replace the tracked plain-text signature in place, or insert at the caret.
+	 * Replace the tracked signature or insert a new one with a blank line before it.
+	 * Replies and forwards put it before an unchanged quote, or at the end if
+	 * the original message has been edited.
 	 * @param {String} text The selected signature without separating newlines
 	 * @private
 	 */
@@ -690,17 +697,62 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 		var editor = field.getEditor();
 		var textarea = editor.getEl().dom;
 		var body = textarea.value;
-		text = text.replace(/\r\n?/g, '\n');
+		text = text.replace(/\r\n?/g, '\n').replace(/^(?:[ \t]*\n)+/, '');
+		if (!text) {
+			return;
+		}
+
 		var signature = this.updatePlainTextSignaturePosition(body);
 		var start = signature ? signature.start : textarea.selectionStart;
-		var end = signature ? start + signature.text.length : textarea.selectionEnd;
-		var value = body.slice(0, start) + text + body.slice(end);
+		var end = signature ? start + signature.text.length : start;
+		var quote = this.record.composePlainTextQuote;
+		var before;
+		var after;
+
+		if (typeof quote === 'string') {
+			// Remove only the tracked signature and its own separator. Never
+			// remove matching text from the original message or the user's reply.
+			var separator = signature && signature.separator || '';
+			var removeStart = start;
+			if (signature && start >= separator.length &&
+				body.slice(start - separator.length, start) === separator) {
+				removeStart -= separator.length;
+			}
+			var withoutSignature = signature ? body.slice(0, removeStart) + body.slice(end) : body;
+
+			if (quote && withoutSignature.endsWith(quote)) {
+				// The complete original message is unchanged. Insert after all
+				// the user's text, not at the current caret or old signature.
+				before = withoutSignature.slice(0, withoutSignature.length - quote.length);
+				after = '\n\n' + quote;
+			} else {
+				// The quote has changed or is no longer an intact suffix.
+				before = withoutSignature;
+				after = '';
+			}
+		} else {
+			before = body.slice(0, start);
+			after = body.slice(end);
+			// Inserting at a caret must not discard a selection or join the
+			// signature directly to existing text following the caret.
+			if (!signature && after && after.charAt(0) !== '\n') {
+				after = '\n\n' + after;
+			}
+		}
+
+		// Two newline characters give exactly one empty line before the
+		// signature, regardless of how many blank lines already exist.
+		before = before.replace(/(?:\n[ \t]*)+$/, '');
+		var spacing = '\n\n';
+		start = before.length + spacing.length;
+		var value = before + spacing + text + after;
 
 		field.setValue(value);
 		this.record.composePlainTextSignature = {
 			body: textarea.value,
 			start: start,
-			text: text
+			text: text,
+			separator: spacing
 		};
 		editor.focus();
 		textarea.setSelectionRange(start + text.length, start + text.length);

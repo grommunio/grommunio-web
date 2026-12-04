@@ -410,7 +410,7 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 		respondData.body = newText;
 
 		record.set('body', Grommunio.mail.data.Templates.plaintextQuotedTemplate.apply(respondData));
-		this.initPlainTextSignature(record, respondData.signatureData);
+		this.initPlainTextSignature(record, respondData.signatureData, true);
 	},
 
 	/**
@@ -418,18 +418,27 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 	 * The generated plain-text signature starts with two separating newlines.
 	 * @param {Grommunio.core.data.IPMRecord} record The compose record
 	 * @param {String} signature The generated signature including the newlines
+	 * @param {Boolean} quoted Whether the body contains an original message
 	 * @private
 	 */
-	initPlainTextSignature: function(record, signature)
+	initPlainTextSignature: function(record, signature, quoted)
 	{
 		var body = (record.get('body') || '').replace(/\r\n?/g, '\n');
 		signature = (signature || '').replace(/\r\n?/g, '\n');
 		var text = signature.slice(2);
-		record.composePlainTextSignature = text && body.indexOf(signature) === 0 ? {
+		var hasSignature = text && body.indexOf(signature) === 0;
+		record.composePlainTextSignature = hasSignature ? {
 			body: body,
 			start: 2,
-			text: text
+			text: text,
+			separator: '\n\n'
 		} : null;
+
+		// Store the original message from the reply/forward template, excluding
+		// the automatically inserted signature and its surrounding blank lines.
+		// Keep the full quote (including localized headers) for exact comparison.
+		record.composePlainTextQuote = quoted ?
+			body.slice(hasSignature ? signature.length : 0).replace(/^\n+/, '') : null;
 	},
 
 	/**
@@ -585,6 +594,7 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 		record.set('body', plainBody);
 		// Edit as new copies message content, not an automatically inserted signature.
 		record.composePlainTextSignature = null;
+		record.composePlainTextQuote = null;
 
 		var htmlBody = origRecord.getBody(true);
 		htmlBody = this.getBestEffortHtmlBody(origRecord, htmlBody, plainBody);
