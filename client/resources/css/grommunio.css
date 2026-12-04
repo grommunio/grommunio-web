@@ -4399,6 +4399,21 @@ span.preview-header-sender-image {
       border-color: var(--theme-primary-color); }
   .grommunio-calendar-container-body .k-html-body-background .k-today.k-day-0 {
     border-left: 1px solid var(--theme-primary-color); }
+  .grommunio-calendar-container-body .k-html-body-background > div.k-day-status {
+    border: none;
+    pointer-events: none; }
+    .grommunio-calendar-container-body .k-html-body-background > div.k-day-status.k-status-busy {
+      background: currentColor;
+      opacity: 0.4; }
+    .grommunio-calendar-container-body .k-html-body-background > div.k-day-status.k-status-tentative {
+      background: repeating-linear-gradient(-45deg, currentColor 0px, currentColor 3px, transparent 3px, transparent 9px);
+      opacity: 0.7; }
+    .grommunio-calendar-container-body .k-html-body-background > div.k-day-status.k-status-workingelsewhere {
+      background: radial-gradient(currentColor 30%, transparent 35%) 0 0 / 8px 8px;
+      opacity: 0.9; }
+    .grommunio-calendar-container-body .k-html-body-background > div.k-day-status.k-status-outofoffice {
+      background: #912787;
+      opacity: 0.3; }
 .grommunio-calendar-container-body .k-html-body-appointment {
   position: absolute;
   top: 0; }

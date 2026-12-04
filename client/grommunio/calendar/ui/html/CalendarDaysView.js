@@ -434,8 +434,53 @@ Grommunio.calendar.ui.html.CalendarDaysView = Ext.extend(Grommunio.calendar.ui.A
 
 				html += '<div class="' + className + '" style="' + style + '"></div>';
 			}
+
+			// Shade the day when an appointment takes all of it, like an all day event
+			var appointment = this.getDayStatusAppointment(pos.date);
+			if (appointment) {
+				html += '<div class="k-day-status k-status-' + appointment.getBusyStatusName() + '" style="' +
+					'grid-column: ' + (i+1) + ' / ' + (i+1) + '; grid-row: 1 / ' + (numLines+1) + '; ' +
+					'color: ' + appointment.calendarColorScheme.base + ';"></div>';
+			}
 		}
 		this.bodyBackground.dom.innerHTML = html;
+	},
+
+	/**
+	 * Find the appointment which sets the availability for all of the given day, the
+	 * one with the strongest busy status of those that cover the whole day.
+	 * @param {Date} date The day
+	 * @return {Grommunio.calendar.ui.AppointmentView} The appointment, or undefined if
+	 * the day is free
+	 * @private
+	 */
+	getDayStatusAppointment: function(date)
+	{
+		var BusyStatus = Grommunio.core.mapi.BusyStatus;
+		var rank = {};
+		rank[BusyStatus.TENTATIVE] = 1;
+		rank[BusyStatus.WORKINGELSEWHERE] = 2;
+		rank[BusyStatus.BUSY] = 3;
+		rank[BusyStatus.OUTOFOFFICE] = 4;
+
+		// Noon, so adding a day is safe on a DST switch at midnight
+		var start = date.clone();
+		start.setHours(12);
+		var dayRange = new Grommunio.core.DateRange({
+			startDate: start.clone().clearTime(),
+			dueDate: start.add(Date.DAY, 1).clearTime()
+		});
+
+		var found;
+		for (var i = 0, appointment; (appointment = this.appointments[i]); i++) {
+			var status = rank[appointment.getBusyStatus()] || 0;
+			if (status > 0 && dayRange.inside(appointment.getDateRange()) &&
+			    (!found || status > rank[found.getBusyStatus()])) {
+				found = appointment;
+			}
+		}
+
+		return found;
 	},
 
 	/**
