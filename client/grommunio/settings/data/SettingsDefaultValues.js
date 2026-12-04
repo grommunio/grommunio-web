@@ -759,7 +759,7 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 
 								/**
 								 * grommunio/v1/contexts/mail/always_show_from_email
-								 * Fill the From field with the user's own address when no sender is selected.
+								 * Fill the From field with the selected mailbox's address when no sender is selected.
 								 * @property
 								 * @type Boolean
 								 */

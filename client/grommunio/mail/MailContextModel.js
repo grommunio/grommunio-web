@@ -52,10 +52,12 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 	 * Create a new {@link Grommunio.core.data.IPMRecord IPMRecord} which must be used within
 	 * the {@link Grommunio.mail.dialogs.MailCreateContentPanel MailCreateContentPanel}.
 	 * @param {Grommunio.core.data.MAPIFolder} folder folder in which new record should be created.
+	 * @param {Boolean} [useSelectedMailbox=true] Whether to use the selected mailbox as the default sender.
 	 * @return {Grommunio.core.data.IPMRecord} The new {@link Grommunio.core.data.IPMRecord IPMRecord}.
 	 */
-	createRecord: function(folder)
+	createRecord: function(folder, useSelectedMailbox = true)
 	{
+		var settings = container.getSettingsModel();
 		folder = folder || container.getHierarchyStore().getDefaultFolder('drafts');
 
 		var signatureId = this.getSignatureId();
@@ -65,9 +67,17 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 			parent_entryid: folder.get('entryid'),
 			body: this.getSignatureData(false, signatureId),
 			html_body: this.getSignatureData(true, signatureId),
-			isHTML: container.getSettingsModel().get('grommunio/v1/contexts/mail/dialogs/mailcreate/use_html_editor')
-			// @todo should set From properties differently if replying for someone else's store
+			isHTML: settings.get('grommunio/v1/contexts/mail/dialogs/mailcreate/use_html_editor')
 		});
+
+		// Keep the draft in its usual folder, even when composing as a shared mailbox.
+		if (useSelectedMailbox && settings.get('grommunio/v1/contexts/mail/always_show_from_email') === true && record.userIsStoreOwner()) {
+			var selectedFolder = this.getDefaultFolder();
+			var selectedStore = selectedFolder && selectedFolder.getMAPIStore();
+			if (selectedStore && selectedStore.isSharedStore() && selectedStore.get('user_name')) {
+				record.setDelegatorInfo(selectedStore);
+			}
+		}
 
 		return record;
 	},
@@ -96,7 +106,8 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 			isMultipleItems = true;
 		}
 		else {
-			responseRecord = this.createRecord();
+			// A response takes its sender from the source message's store below.
+			responseRecord = this.createRecord(undefined, false);
 		}
 
 		// Set the Message action for the record. This will instruct
