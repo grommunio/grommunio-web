@@ -5149,6 +5149,9 @@ msgstr "Завжди вимагайте прочитання квитанції"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Також пропонувати одержувачів з адресної книги та контактів"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Активувати нагадування про вкладення"
 

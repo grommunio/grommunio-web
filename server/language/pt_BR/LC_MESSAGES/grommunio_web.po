@@ -5116,6 +5116,9 @@ msgstr "Sempre solicitar a confirmação de leitura"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Sugerir também destinatários do catálogo de endereços e dos contatos"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Ativar lembrete de anexo"
 

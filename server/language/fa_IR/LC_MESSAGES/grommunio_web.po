@@ -5114,6 +5114,9 @@ msgstr "همیشه درخواست رسید خواندن کنید"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "پیشنهاد گیرندگان از دفترچه نشانی و مخاطبان نیز"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "فعال کردن یادآور پیوست"
 

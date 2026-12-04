@@ -5082,6 +5082,9 @@ msgstr "總是要求讀取回條"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "同時從通訊錄和聯絡人中建議收件者"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "啟動附件提醒"
 

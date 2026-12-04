@@ -5116,6 +5116,9 @@ msgstr "Pyydä aina lukukuittaus"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Ehdota vastaanottajia myös osoitekirjasta ja yhteystiedoista"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Ota liitemuistutus käyttöön"
 

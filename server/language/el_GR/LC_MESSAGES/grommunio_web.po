@@ -5116,6 +5116,9 @@ msgstr "Να ζητάτε πάντα απόδειξη ανάγνωσης"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Πρόταση παραληπτών και από το βιβλίο διευθύνσεων και τις επαφές"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Ενεργοποίηση υπενθύμισης συνημμένου"
 

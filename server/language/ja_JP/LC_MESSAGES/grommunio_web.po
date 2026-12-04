@@ -5092,6 +5092,9 @@ msgstr "常に開封確認の通知を要求をします"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "アドレス帳と連絡先からも宛先を候補表示する"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "添付ファイルのリマインダーを有効にする"
 

@@ -5113,6 +5113,9 @@ msgstr ""
 msgid "Also suggest recipients from the address book and contacts"
 msgstr ""
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr ""
 

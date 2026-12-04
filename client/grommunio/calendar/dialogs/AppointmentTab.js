@@ -1009,6 +1009,10 @@ Grommunio.calendar.dialogs.AppointmentTab = Ext.extend(Ext.form.FormPanel, {
 				var isResouceChanged = false;
 
 				for(var i = 0; i < changedRecipients.length; i++) {
+					// The resource looked up from the location must not rewrite that location.
+					if (changedRecipients[i] === this.dialog.locationResourceRecipient) {
+						continue;
+					}
 					// display_type_ex can carry additional flag bits (e.g.
 					// DTE_FLAG_ACL_CAPABLE) alongside the base type, so the flags
 					// must be stripped via DTE_LOCAL() before comparing against DT_ROOM.

@@ -5116,6 +5116,9 @@ msgstr "Toujours demander un accusé de réception"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Suggérer aussi des destinataires depuis le carnet d'adresses et les contacts"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Activer le rappel des pièces jointes"
 

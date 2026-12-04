@@ -48,6 +48,12 @@ Grommunio.calendar.dialogs.AppointmentContentPanel = Ext.extend(Grommunio.core.u
 	isRecipientChanged: false,
 
 	/**
+	 * Recipient added from the location for the current send attempt.
+	 * @property {Grommunio.core.data.IPMRecipientRecord}
+	 */
+	locationResourceRecipient: undefined,
+
+	/**
 	 * @constructor
 	 * @param config Configuration structure
 	 */
@@ -96,6 +102,9 @@ Grommunio.calendar.dialogs.AppointmentContentPanel = Ext.extend(Grommunio.core.u
 	{
 		Grommunio.calendar.dialogs.AppointmentContentPanel.superclass.createSendValidationQueue.apply(this, arguments);
 
+		// Wait for manually entered recipients to resolve before checking for duplicates.
+		this.sendValidationQueue.add(this.validateLocationResource, this);
+
 		// Add a validation step when a meeting will be send,
 		// it should check if only recipients were changed or not.
 		// And ask if the user wants to send an update to all recipients.
@@ -104,6 +113,171 @@ Grommunio.calendar.dialogs.AppointmentContentPanel = Ext.extend(Grommunio.core.u
 		// Add a validation step when a meeting will be send,
 		// it should check if one of the recipients is busy
 		this.sendValidationQueue.add(this.validateBusyRecipients, this);
+	},
+
+	/**
+	 * Defer the empty-recipient check if the location might supply a resource.
+	 * @param {Function} callback The callback to continue the validation queue
+	 * @protected
+	 */
+	validateEmptyRecipients: function(callback)
+	{
+		if (this.getLocationToResolve().trim() !== '') {
+			callback(true);
+		} else {
+			Grommunio.calendar.dialogs.AppointmentContentPanel.superclass.validateEmptyRecipients.call(this, callback);
+		}
+	},
+
+	/**
+	 * Read the current text even when the location field still has focus.
+	 * @return {String} The location to look up, or an empty string
+	 * @private
+	 */
+	getLocationToResolve: function()
+	{
+		if (!this.record.isMeetingOrganized() ||
+			container.getSettingsModel().get('grommunio/v1/contexts/mail/resolve_location_as_resource') !== true) {
+			return '';
+		}
+
+		var appointmentTab = this.findByType('grommunio.appointmenttab')[0];
+		var locationField = appointmentTab && appointmentTab.locationField;
+		var location = locationField && locationField.rendered ? locationField.getValue() : this.record.get('location');
+		return Ext.value(location, '');
+	},
+
+	/**
+	 * Try to add a resource from the location and check for at least one recipient.
+	 * @param {Function} callback The callback to continue the validation queue
+	 * @private
+	 */
+	validateLocationResource: function(callback)
+	{
+		var superclass = Grommunio.calendar.dialogs.AppointmentContentPanel.superclass;
+		var location = this.getLocationToResolve();
+		var query = location.trim();
+		if (query === '') {
+			superclass.validateEmptyRecipients.call(this, callback);
+			return;
+		}
+
+		var record = this.record;
+		record.set('location', location);
+		var recipientStore = record.getRecipientStore();
+		var proxy = new Grommunio.core.data.IPMRecipientResolveProxy();
+		var action = Grommunio.core.Actions['checknames'];
+		var parameters = {
+			resolverequests: [{
+				id: 'location',
+				display_name: query,
+				address_type: '',
+				smtp_address: query,
+				email_address: query
+			}],
+			exclude_local_contacts: true,
+			exclude_gab_groups: true
+		};
+		var completed = false;
+		var onResult = function(results, options, success) {
+			if (completed || this.isDestroyed) {
+				return;
+			}
+			completed = true;
+			if (this.record !== record || this.getLocationToResolve() !== location) {
+				callback(false);
+				return;
+			}
+
+			if (success && results && results.length) {
+				this.addLocationResource(recipientStore, query, results[0].result.records);
+			}
+			superclass.validateEmptyRecipients.call(this, callback);
+		};
+		proxy.on('exception', function() {
+			onResult.call(this);
+		}, this, { single: true });
+		proxy.request(action, undefined, parameters, recipientStore.resolveReader, onResult, this, { actionType: action, listRequest: true, params: parameters });
+	},
+
+	/**
+	 * Add a unique room or equipment match to the meeting's recipients.
+	 * @param {Grommunio.core.data.IPMRecipientStore} store The meeting recipient store
+	 * @param {String} location The location that was looked up
+	 * @param {Grommunio.core.data.IPMRecipientResolveRecord[]} results The address book matches
+	 * @private
+	 */
+	addLocationResource: function(store, location, results)
+	{
+		var displayTypes = Grommunio.core.mapi.DisplayTypeEx;
+		var query = location.toLowerCase();
+		var resources = results.filter(function(result) {
+			var type = displayTypes.DTE_LOCAL(result.get('display_type_ex'));
+			return !!result.get('entryid') && (type === displayTypes.DT_ROOM || type === displayTypes.DT_EQUIPMENT);
+		});
+		var matches = resources.filter(function(result) {
+			return ['display_name', 'user_name', 'smtp_address', 'email_address'].some(function(field) {
+				return Ext.value(result.get(field), '').trim().toLowerCase() === query;
+			});
+		});
+		if (matches.length === 0) {
+			matches = resources.filter(function(result) {
+				return ['smtp_address', 'email_address'].some(function(field) {
+					var address = Ext.value(result.get(field), '').trim().toLowerCase();
+					var parts = address.split('@');
+					return parts.length === 2 && parts[0] === query && parts[1] !== '';
+				});
+			});
+		}
+		if (matches.length !== 1) {
+			return;
+		}
+
+		var recipient = Grommunio.core.data.RecordFactory.createRecordObjectByCustomType(store.customObjectType, {
+			recipient_type: Grommunio.core.mapi.RecipientType.MAPI_BCC
+		});
+		recipient.applyResolveRecord(matches[0], true);
+		if (store.findExact('entryid', recipient.get('entryid')) === -1 && !store.isRecipientExists(recipient)) {
+			this.locationResourceRecipient = recipient;
+			store.add(recipient);
+		}
+	},
+
+	/**
+	 * Discard the resource added for an unsuccessful send attempt.
+	 * @private
+	 */
+	removeLocationResource: function()
+	{
+		var recipient = this.locationResourceRecipient;
+		if (recipient && recipient.store) {
+			var store = recipient.store;
+			this.record.deleteMessageAction('send');
+			this.record.deleteMessageAction('send_update');
+			store.remove(recipient);
+			if (store.getModifiedRecords().length === 0 && store.getRemovedRecords().length === 0) {
+				this.isRecipientChanged = false;
+			}
+		}
+		delete this.locationResourceRecipient;
+	},
+
+	/** @override */
+	onCompleteValidateSendRecord: function(success)
+	{
+		Grommunio.calendar.dialogs.AppointmentContentPanel.superclass.onCompleteValidateSendRecord.apply(this, arguments);
+		if (!success || !this.isSending) {
+			this.removeLocationResource();
+		}
+	},
+
+	/** @override */
+	onExceptionRecord: function(type, action)
+	{
+		if (action !== 'open') {
+			this.removeLocationResource();
+		}
+		Grommunio.calendar.dialogs.AppointmentContentPanel.superclass.onExceptionRecord.apply(this, arguments);
 	},
 
 	/**
@@ -220,7 +394,7 @@ Grommunio.calendar.dialogs.AppointmentContentPanel = Ext.extend(Grommunio.core.u
 	{
 		for(var index = 0; index < records.length; index++) {
 			var record = records[index];
-			var displayTypeEx = record.get('display_type_ex');
+			var displayTypeEx = Grommunio.core.mapi.DisplayTypeEx.DTE_LOCAL(record.get('display_type_ex'));
 
 			/**
 			 * user type --> PR_DISPLAY_TYPE_EX value
@@ -257,6 +431,7 @@ Grommunio.calendar.dialogs.AppointmentContentPanel = Ext.extend(Grommunio.core.u
 			// If the record is a meeting request that has been sent successfully and contains resources
 			// then we have to notify the user of the successfulness of the action.
 			if(record.isMeetingOrganized() && this.isSending === true) {
+				delete this.locationResourceRecipient;
 				if(record.getRecipientStore().findExact('recipient_type', Grommunio.core.mapi.RecipientType.MAPI_BCC) !== -1){
 					// If the server lets the client now the appointment has been booked (resources) then notify the user.
 					if(record.getActionResponse('resources_booked')){

@@ -5114,6 +5114,9 @@ msgstr "בקש תמיד אישור קריאה"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "הצע נמענים גם מפנקס הכתובות ומאנשי הקשר"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "הפעל תזכורת לקובץ מצורף"
 

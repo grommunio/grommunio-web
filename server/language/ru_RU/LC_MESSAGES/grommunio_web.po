@@ -5149,6 +5149,9 @@ msgstr "Всегда отправлять запрос на прочтение"
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Также предлагать получателей из адресной книги и контактов"
 
+msgid "Resolve location as resource"
+msgstr ""
+
 msgid "Activate attachment reminder"
 msgstr "Активировать напоминание о вложении"
 
