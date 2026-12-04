@@ -316,6 +316,15 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 				var editorCurrentValue = this.editorField.getValue();
 				if (!Ext.isEmpty(body) || Ext.isEmpty(editorCurrentValue)) {
 					this.editorField.setValue(body || '');
+					if (record.composeHtmlReply && this.editorField.isHtmlEditor()) {
+						var component = this.editorField.getEditor();
+						// Capture only after TinyMCE has parsed and normalized the initial body.
+						component.withEd(function() {
+							if (this.record === record && this.editorField.isHtmlEditor()) {
+								this.initHtmlReplySignature(component.getEditor());
+							}
+						}.bind(this));
+					}
 				}
 			};
 
@@ -547,6 +556,183 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 	},
 
 	/**
+	 * Compare serialized editor content, excluding TinyMCE's transient DOM state.
+	 * @private
+	 */
+	htmlSignatureFingerprint: function(editor, node)
+	{
+		return editor.serializer.serialize(node.cloneNode(true), { getInner: false });
+	},
+
+	/**
+	 * Recognize empty editor paragraphs and formatting-only whitespace.
+	 * Do not treat images, tables, links or other non-text content as blank.
+	 * @private
+	 */
+	isHtmlSignatureBlank: function(node)
+	{
+		if (!node) {
+			return false;
+		}
+		if (node.nodeType === 3) {
+			return !node.nodeValue.trim();
+		}
+		return node.nodeType === 1 && node.tagName === 'P' &&
+			!node.textContent.trim() && !node.id &&
+			Array.from(node.querySelectorAll('*')).every(function(child) {
+				return child.tagName === 'BR' || child.tagName === 'SPAN';
+			});
+	},
+
+	/**
+	 * Remember the initial normalized quote and the compose-owned signature.
+	 * State lives on the panel, not in the message or its serialized HTML.
+	 * @private
+	 */
+	initHtmlReplySignature: function(editor)
+	{
+		if (!editor || !editor.getBody() || !this.record || !this.record.composeHtmlReply ||
+			(this.htmlReplySignatureState && this.htmlReplySignatureState.record === this.record)) {
+			return;
+		}
+		var body = editor.getBody();
+		var quote = body.lastChild;
+		while (this.isHtmlSignatureBlank(quote)) {
+			quote = quote.previousSibling;
+		}
+		// The reply/forward template generates a final top-level blockquote.
+		if (!quote || quote.nodeType !== 1 || quote.tagName !== 'BLOCKQUOTE') {
+			return;
+		}
+		var signature = Array.from(body.children).find(function(node) {
+			return node.classList.contains('signatureContainer');
+		}) || null;
+		var state = {
+			record: this.record,
+			quote: this.htmlSignatureFingerprint(editor, quote),
+			signature: signature,
+			knownSignatures: new Set(),
+			quotedSignatures: new Set(),
+			spacers: []
+		};
+		if (signature) {
+			state.knownSignatures.add(this.htmlSignatureFingerprint(editor, signature));
+		}
+		Array.from(quote.querySelectorAll('.signatureContainer')).forEach(function(node) {
+			state.quotedSignatures.add(this.htmlSignatureFingerprint(editor, node));
+		}, this);
+		this.htmlReplySignatureState = state;
+	},
+
+	/**
+	 * Replace and reposition an HTML reply/forward signature. An unchanged quote
+	 * must still be the final substantive block after removing the old signature.
+	 * Otherwise append at the end of the editor, outside any blockquote.
+	 * @private
+	 */
+	setHtmlReplySignature: function(editor, signatureData, model)
+	{
+		var body = editor.getBody();
+		var state = this.htmlReplySignatureState;
+		if (!state || state.record !== this.record) {
+			// No trustworthy baseline (e.g. format conversion). Do not guess which
+			// existing block is the original message or delete an unknown signature.
+			state = { record: this.record, quote: null, signature: null,
+				knownSignatures: new Set(), quotedSignatures: new Set(), spacers: [] };
+			this.htmlReplySignatureState = state;
+		}
+		var signature = state.signature;
+		var isComposeSignature = function(node) {
+			return node && body.contains(node) && node.classList.contains('signatureContainer') &&
+				!node.closest('blockquote') && !node.parentElement.closest('.signatureContainer');
+		};
+		if (!isComposeSignature(signature)) {
+			// Undo/redo can recreate DOM nodes. Only recover a uniquely identifiable
+			// signature that was previously inserted by this compose panel.
+			var intactQuote = state.quote !== null && Array.from(body.children).some(function(node) {
+				return node.tagName === 'BLOCKQUOTE' && this.htmlSignatureFingerprint(editor, node) === state.quote;
+			}, this);
+			var matches = Array.from(body.querySelectorAll('.signatureContainer')).filter(function(node) {
+				if (!isComposeSignature(node)) {
+					return false;
+				}
+				var fingerprint = this.htmlSignatureFingerprint(editor, node);
+				return state.knownSignatures.has(fingerprint) &&
+					(intactQuote || !state.quotedSignatures.has(fingerprint));
+			}, this);
+			signature = matches.length === 1 ? matches[0] : null;
+		}
+
+		// Use the same signature wrapper and DOM API as the existing HTML path.
+		var wrapper = editor.getDoc().createElement('div');
+		var signatureHtml = model.wrapSignature(signatureData);
+		if (container.getServerConfig().getDOMPurifyEnabled()) {
+			signatureHtml = DOMPurify.sanitize(signatureHtml);
+		}
+		editor.dom.setHTML(wrapper, signatureHtml);
+		var replacement = wrapper.querySelector('.signatureContainer');
+		var spacer = wrapper.querySelector('p');
+		if (!replacement || !spacer) {
+			return;
+		}
+		var field = this.editorField;
+		var previousValue = field.getValue();
+		var panel = this;
+		editor.undoManager.transact(function() {
+			if (signature) {
+				state.knownSignatures.add(panel.htmlSignatureFingerprint(editor, signature));
+				signature.remove();
+			}
+			// Remove only empty separators that we previously inserted ourselves.
+			state.spacers.forEach(function(node) {
+				if (node.parentNode === body && panel.isHtmlSignatureBlank(node)) {
+					node.remove();
+				}
+			});
+			state.spacers = [];
+
+			var last = body.lastChild;
+			while (panel.isHtmlSignatureBlank(last)) {
+				last = last.previousSibling;
+			}
+			var anchor = last && last.nodeType === 1 && last.tagName === 'BLOCKQUOTE' &&
+				state.quote !== null && panel.htmlSignatureFingerprint(editor, last) === state.quote ? last : null;
+
+			// Reuse one existing blank paragraph immediately before the insertion
+			// point; discard only additional blank paragraphs at that boundary.
+			var previous = anchor ? anchor.previousSibling : body.lastChild;
+			var blank = null;
+			while (panel.isHtmlSignatureBlank(previous)) {
+				var earlier = previous.previousSibling;
+				if (previous.nodeType === 1 && !blank) {
+					blank = previous;
+				} else {
+					previous.remove();
+				}
+				previous = earlier;
+			}
+			if (!blank) {
+				blank = spacer.cloneNode(true);
+				body.insertBefore(blank, anchor);
+				state.spacers.push(blank);
+			}
+			body.insertBefore(replacement, anchor);
+			if (anchor) {
+				var after = spacer.cloneNode(true);
+				body.insertBefore(after, anchor);
+				state.spacers.push(after);
+			}
+			state.signature = replacement;
+			state.knownSignatures.add(panel.htmlSignatureFingerprint(editor, replacement));
+			editor.selection.select(replacement);
+			editor.selection.collapse(false);
+		});
+		editor.nodeChanged();
+		field.currentSignatureHtml = editor.dom.getOuterHTML(replacement);
+		this.onBodyChange(field, field.getValue(), previousValue);
+	},
+
+	/**
 	 * @param {Number} signatureId, The signatureId which is used to get correct signature.
 	 * which is going to be added in editor.
 	 */
@@ -570,6 +756,10 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 			if (editorComponent && Ext.isFunction(editorComponent.getEditor)) {
 				var tinyMceEditor = editorComponent.getEditor();
 				if (tinyMceEditor && tinyMceEditor.dom) {
+					if (this.record.composeHtmlReply) {
+						this.setHtmlReplySignature(tinyMceEditor, signatureData, model);
+						return;
+					}
 					var bodyElement = tinyMceEditor.getBody();
 					var existingSignature = null;
 

@@ -387,6 +387,8 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 		respondData.fontFamily = container.getSettingsModel().get('grommunio/v1/main/default_font');
 		respondData.fontSize = Grommunio.common.ui.htmleditor.Fonts.getDefaultFontSize();
 
+		// Client-only flag: this body was generated with an original-message quote.
+		record.composeHtmlReply = true;
 		record.set('html_body', Grommunio.mail.data.Templates.htmlQuotedTemplate.apply(respondData));
 
 		// Initialize plain-text body
@@ -589,6 +591,8 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 	 */
 	copyRecordBody: function(record, origRecord)
 	{
+		// Edit as new is not a reply, even if its body contains blockquotes.
+		record.composeHtmlReply = false;
 		// We can simply copy the contents of the plain text body
 		var plainBody = this.getRecordPlainBody(origRecord);
 		record.set('body', plainBody);
