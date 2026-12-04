@@ -716,6 +716,7 @@ class AdvancedSearchListModule extends ListModule {
 
 		$this->getDelegateFolderInfo($store);
 		$data = $this->filterPrivateItems($data);
+		$data['item'] = array_values($data['item']);
 		$this->logFtsDebug('Search results filtered for privacy', [
 			'search_folder_entryid' => $searchFolderEntryId,
 			'item_count_after_filter' => isset($data['item']) ? count($data['item']) : null,
