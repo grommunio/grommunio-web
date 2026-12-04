@@ -268,6 +268,7 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 			flex: 1,
 			listeners: {
 				change: this.onBodyChange,
+				afterrender: this.onSignatureEditorRender,
 				initialized: this.onEditorInitialized,
 				valuecorrection: this.onBodyValueCorrection,
 				scope: this
@@ -315,6 +316,15 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 				var editorCurrentValue = this.editorField.getValue();
 				if (!Ext.isEmpty(body) || Ext.isEmpty(editorCurrentValue)) {
 					this.editorField.setValue(body || '');
+					if (record.composeHtmlReply && this.editorField.isHtmlEditor()) {
+						var component = this.editorField.getEditor();
+						// Capture only after TinyMCE has parsed and normalized the initial body.
+						component.withEd(function() {
+							if (this.record === record && this.editorField.isHtmlEditor()) {
+								this.initHtmlReplySignature(component.getEditor());
+							}
+						}.bind(this));
+					}
 				}
 			};
 
@@ -482,6 +492,10 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 	{
 		var record = this.record;
 
+		if (!this.editorField.isHtmlEditor()) {
+			this.updatePlainTextSignaturePosition(this.editorField.getValue());
+		}
+
 		record.beginEdit();
 
 		record.setBody(this.editorField.getValue(), this.editorField.isHtmlEditor());
@@ -542,6 +556,183 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 	},
 
 	/**
+	 * Compare serialized editor content, excluding TinyMCE's transient DOM state.
+	 * @private
+	 */
+	htmlSignatureFingerprint: function(editor, node)
+	{
+		return editor.serializer.serialize(node.cloneNode(true), { getInner: false });
+	},
+
+	/**
+	 * Recognize empty editor paragraphs and formatting-only whitespace.
+	 * Do not treat images, tables, links or other non-text content as blank.
+	 * @private
+	 */
+	isHtmlSignatureBlank: function(node)
+	{
+		if (!node) {
+			return false;
+		}
+		if (node.nodeType === 3) {
+			return !node.nodeValue.trim();
+		}
+		return node.nodeType === 1 && node.tagName === 'P' &&
+			!node.textContent.trim() && !node.id &&
+			Array.from(node.querySelectorAll('*')).every(function(child) {
+				return child.tagName === 'BR' || child.tagName === 'SPAN';
+			});
+	},
+
+	/**
+	 * Remember the initial normalized quote and the compose-owned signature.
+	 * State lives on the panel, not in the message or its serialized HTML.
+	 * @private
+	 */
+	initHtmlReplySignature: function(editor)
+	{
+		if (!editor || !editor.getBody() || !this.record || !this.record.composeHtmlReply ||
+			(this.htmlReplySignatureState && this.htmlReplySignatureState.record === this.record)) {
+			return;
+		}
+		var body = editor.getBody();
+		var quote = body.lastChild;
+		while (this.isHtmlSignatureBlank(quote)) {
+			quote = quote.previousSibling;
+		}
+		// The reply/forward template generates a final top-level blockquote.
+		if (!quote || quote.nodeType !== 1 || quote.tagName !== 'BLOCKQUOTE') {
+			return;
+		}
+		var signature = Array.from(body.children).find(function(node) {
+			return node.classList.contains('signatureContainer');
+		}) || null;
+		var state = {
+			record: this.record,
+			quote: this.htmlSignatureFingerprint(editor, quote),
+			signature: signature,
+			knownSignatures: new Set(),
+			quotedSignatures: new Set(),
+			spacers: []
+		};
+		if (signature) {
+			state.knownSignatures.add(this.htmlSignatureFingerprint(editor, signature));
+		}
+		Array.from(quote.querySelectorAll('.signatureContainer')).forEach(function(node) {
+			state.quotedSignatures.add(this.htmlSignatureFingerprint(editor, node));
+		}, this);
+		this.htmlReplySignatureState = state;
+	},
+
+	/**
+	 * Replace and reposition an HTML reply/forward signature. An unchanged quote
+	 * must still be the final substantive block after removing the old signature.
+	 * Otherwise append at the end of the editor, outside any blockquote.
+	 * @private
+	 */
+	setHtmlReplySignature: function(editor, signatureData, model)
+	{
+		var body = editor.getBody();
+		var state = this.htmlReplySignatureState;
+		if (!state || state.record !== this.record) {
+			// No trustworthy baseline (e.g. format conversion). Do not guess which
+			// existing block is the original message or delete an unknown signature.
+			state = { record: this.record, quote: null, signature: null,
+				knownSignatures: new Set(), quotedSignatures: new Set(), spacers: [] };
+			this.htmlReplySignatureState = state;
+		}
+		var signature = state.signature;
+		var isComposeSignature = function(node) {
+			return node && body.contains(node) && node.classList.contains('signatureContainer') &&
+				!node.closest('blockquote') && !node.parentElement.closest('.signatureContainer');
+		};
+		if (!isComposeSignature(signature)) {
+			// Undo/redo can recreate DOM nodes. Only recover a uniquely identifiable
+			// signature that was previously inserted by this compose panel.
+			var intactQuote = state.quote !== null && Array.from(body.children).some(function(node) {
+				return node.tagName === 'BLOCKQUOTE' && this.htmlSignatureFingerprint(editor, node) === state.quote;
+			}, this);
+			var matches = Array.from(body.querySelectorAll('.signatureContainer')).filter(function(node) {
+				if (!isComposeSignature(node)) {
+					return false;
+				}
+				var fingerprint = this.htmlSignatureFingerprint(editor, node);
+				return state.knownSignatures.has(fingerprint) &&
+					(intactQuote || !state.quotedSignatures.has(fingerprint));
+			}, this);
+			signature = matches.length === 1 ? matches[0] : null;
+		}
+
+		// Use the same signature wrapper and DOM API as the existing HTML path.
+		var wrapper = editor.getDoc().createElement('div');
+		var signatureHtml = model.wrapSignature(signatureData);
+		if (container.getServerConfig().getDOMPurifyEnabled()) {
+			signatureHtml = DOMPurify.sanitize(signatureHtml);
+		}
+		editor.dom.setHTML(wrapper, signatureHtml);
+		var replacement = wrapper.querySelector('.signatureContainer');
+		var spacer = wrapper.querySelector('p');
+		if (!replacement || !spacer) {
+			return;
+		}
+		var field = this.editorField;
+		var previousValue = field.getValue();
+		var panel = this;
+		editor.undoManager.transact(function() {
+			if (signature) {
+				state.knownSignatures.add(panel.htmlSignatureFingerprint(editor, signature));
+				signature.remove();
+			}
+			// Remove only empty separators that we previously inserted ourselves.
+			state.spacers.forEach(function(node) {
+				if (node.parentNode === body && panel.isHtmlSignatureBlank(node)) {
+					node.remove();
+				}
+			});
+			state.spacers = [];
+
+			var last = body.lastChild;
+			while (panel.isHtmlSignatureBlank(last)) {
+				last = last.previousSibling;
+			}
+			var anchor = last && last.nodeType === 1 && last.tagName === 'BLOCKQUOTE' &&
+				state.quote !== null && panel.htmlSignatureFingerprint(editor, last) === state.quote ? last : null;
+
+			// Reuse one existing blank paragraph immediately before the insertion
+			// point; discard only additional blank paragraphs at that boundary.
+			var previous = anchor ? anchor.previousSibling : body.lastChild;
+			var blank = null;
+			while (panel.isHtmlSignatureBlank(previous)) {
+				var earlier = previous.previousSibling;
+				if (previous.nodeType === 1 && !blank) {
+					blank = previous;
+				} else {
+					previous.remove();
+				}
+				previous = earlier;
+			}
+			if (!blank) {
+				blank = spacer.cloneNode(true);
+				body.insertBefore(blank, anchor);
+				state.spacers.push(blank);
+			}
+			body.insertBefore(replacement, anchor);
+			if (anchor) {
+				var after = spacer.cloneNode(true);
+				body.insertBefore(after, anchor);
+				state.spacers.push(after);
+			}
+			state.signature = replacement;
+			state.knownSignatures.add(panel.htmlSignatureFingerprint(editor, replacement));
+			editor.selection.select(replacement);
+			editor.selection.collapse(false);
+		});
+		editor.nodeChanged();
+		field.currentSignatureHtml = editor.dom.getOuterHTML(replacement);
+		this.onBodyChange(field, field.getValue(), previousValue);
+	},
+
+	/**
 	 * @param {Number} signatureId, The signatureId which is used to get correct signature.
 	 * which is going to be added in editor.
 	 */
@@ -555,16 +746,28 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 			return;
 		}
 
+		if (!useHtmlEditor) {
+			this.setPlainTextSignature(signatureData);
+			return;
+		}
+
 		if (useHtmlEditor) {
 			var editorComponent = this.editorField.getEditor();
 			if (editorComponent && Ext.isFunction(editorComponent.getEditor)) {
 				var tinyMceEditor = editorComponent.getEditor();
 				if (tinyMceEditor && tinyMceEditor.dom) {
+					if (this.record.composeHtmlReply) {
+						this.setHtmlReplySignature(tinyMceEditor, signatureData, model);
+						return;
+					}
 					var bodyElement = tinyMceEditor.getBody();
 					var existingSignature = null;
 
 					Ext.each(tinyMceEditor.dom.select('.signatureContainer') || [], function(node) {
-						if (node.parentNode === bodyElement) {
+						// Ignore signatures belonging to quoted messages.
+						if (bodyElement.contains(node) &&
+						    !node.closest('blockquote') &&
+						    !node.parentElement.closest('.signatureContainer') ) {
 							existingSignature = node;
 							return false;
 						}
@@ -572,10 +775,14 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 
 					if (existingSignature) {
 						// Replace the content of the existing signature container instead of appending a new one.
-						tinyMceEditor.dom.setHTML(existingSignature, signatureData);
-						tinyMceEditor.selection.select(existingSignature);
-						tinyMceEditor.selection.collapse(false);
+						tinyMceEditor.undoManager.transact(function() {
+							tinyMceEditor.dom.setHTML(existingSignature, signatureData);
+							tinyMceEditor.selection.select(existingSignature);
+							tinyMceEditor.selection.collapse(false);
+						});
+						tinyMceEditor.nodeChanged();
 						this.editorField.currentSignatureHtml = tinyMceEditor.dom.getOuterHTML(existingSignature);
+
 						return;
 					}
 				}
@@ -586,6 +793,161 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 		}
 
 		this.editorField.insertAtCursor(signatureData);
+	},
+
+	/**
+	 * Track individual textarea edits, including paste and deletion.
+	 * @param {Grommunio.common.ui.EditorField} field The compose editor
+	 * @private
+	 */
+	onSignatureEditorRender: function(field)
+	{
+		var plainEditor = field.items.itemAt(1);
+		var attach = function() {
+			this.mon(plainEditor.getEl(), 'input', function() {
+				if (this.record && !field.isHtmlEditor()) {
+					this.updatePlainTextSignaturePosition(plainEditor.getValue());
+				}
+			}, this);
+		};
+		if (plainEditor.rendered) {
+			attach.call(this);
+		} else {
+			this.mon(plainEditor, 'afterrender', attach, this, { single: true });
+		}
+	},
+
+	/**
+	 * Relocate the tracked signature after edits outside it. Never search quoted
+	 * text or replace an unrelated occurrence of the same words.
+	 * @param {String} body Current plain-text body
+	 * @return {Object|null} The tracked signature, if still identifiable
+	 * @private
+	 */
+	updatePlainTextSignaturePosition: function(body)
+	{
+		var signature = this.record.composePlainTextSignature;
+		if (!signature) {
+			return null;
+		}
+
+		body = (body || '').replace(/\r\n?/g, '\n');
+		var previous = signature.body;
+		var start = signature.start;
+		var end = start + signature.text.length;
+		if (body === previous) {
+			return signature;
+		}
+
+		// Find the unchanged prefix and suffix of the previous body. A signature
+		// wholly inside either region can be relocated without replacing other text.
+		var prefix = 0;
+		var limit = Math.min(previous.length, body.length);
+		while (prefix < limit && previous.charAt(prefix) === body.charAt(prefix)) {
+			prefix++;
+		}
+		var suffix = 0;
+		while (suffix < limit && previous.charAt(previous.length - suffix - 1) === body.charAt(body.length - suffix - 1)) {
+			suffix++;
+		}
+
+		var inPrefix = end <= prefix;
+		var inSuffix = start >= previous.length - suffix;
+		var shiftedStart = start + body.length - previous.length;
+		if (inPrefix && inSuffix && start !== shiftedStart) {
+			// An identical occurrence makes the edit ambiguous. Do not guess.
+			signature = null;
+		} else if (inPrefix || inSuffix) {
+			start = inPrefix ? start : shiftedStart;
+			// Retain ownership of the separator only while it is still adjacent.
+			var separator = signature.separator || '';
+			if (start < separator.length || body.slice(start - separator.length, start) !== separator) {
+				separator = '';
+			}
+			signature = { body: body, start: start, text: signature.text, separator: separator };
+		} else {
+			// The signature was edited or removed. Preserve the user's text.
+			signature = null;
+		}
+
+		this.record.composePlainTextSignature = signature;
+		return signature;
+	},
+
+	/**
+	 * Replace the tracked signature or insert a new one with a blank line before it.
+	 * Replies and forwards put it before an unchanged quote, or at the end if
+	 * the original message has been edited.
+	 * @param {String} text The selected signature without separating newlines
+	 * @private
+	 */
+	setPlainTextSignature: function(text)
+	{
+		var field = this.editorField;
+		var editor = field.getEditor();
+		var textarea = editor.getEl().dom;
+		var body = textarea.value;
+		text = text.replace(/\r\n?/g, '\n').replace(/^(?:[ \t]*\n)+/, '');
+		if (!text) {
+			return;
+		}
+
+		var signature = this.updatePlainTextSignaturePosition(body);
+		var start = signature ? signature.start : textarea.selectionStart;
+		var end = signature ? start + signature.text.length : start;
+		var quote = this.record.composePlainTextQuote;
+		var before;
+		var after;
+
+		if (typeof quote === 'string') {
+			// Remove only the tracked signature and its own separator. Never
+			// remove matching text from the original message or the user's reply.
+			var separator = signature && signature.separator || '';
+			var removeStart = start;
+			if (signature && start >= separator.length &&
+				body.slice(start - separator.length, start) === separator) {
+				removeStart -= separator.length;
+			}
+			var withoutSignature = signature ? body.slice(0, removeStart) + body.slice(end) : body;
+
+			if (quote && withoutSignature.endsWith(quote)) {
+				// The complete original message is unchanged. Insert after all
+				// the user's text, not at the current caret or old signature.
+				before = withoutSignature.slice(0, withoutSignature.length - quote.length);
+				after = '\n\n' + quote;
+			} else {
+				// The quote has changed or is no longer an intact suffix.
+				before = withoutSignature;
+				after = '';
+			}
+		} else {
+			before = body.slice(0, start);
+			after = body.slice(end);
+			// Inserting at a caret must not discard a selection or join the
+			// signature directly to existing text following the caret.
+			if (!signature && after && after.charAt(0) !== '\n') {
+				after = '\n\n' + after;
+			}
+		}
+
+		// Two newline characters give exactly one empty line before the
+		// signature, regardless of how many blank lines already exist.
+		before = before.replace(/(?:\n[ \t]*)+$/, '');
+		var spacing = '\n\n';
+		start = before.length + spacing.length;
+		var value = before + spacing + text + after;
+
+		field.setValue(value);
+		this.record.composePlainTextSignature = {
+			body: textarea.value,
+			start: start,
+			text: text,
+			separator: spacing
+		};
+		editor.focus();
+		textarea.setSelectionRange(start + text.length, start + text.length);
+		// Programmatic textarea updates must also update the compose record.
+		this.onBodyChange(field, field.getValue(), body);
 	},
 
 	/**

@@ -61,11 +61,12 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 		folder = folder || container.getHierarchyStore().getDefaultFolder('drafts');
 
 		var signatureId = this.getSignatureId();
+		var plainSignature = this.getSignatureData(false, signatureId);
 
 		var record = Grommunio.core.data.RecordFactory.createRecordObjectByMessageClass('IPM.Note', {
 			store_entryid: folder.get('store_entryid'),
 			parent_entryid: folder.get('entryid'),
-			body: this.getSignatureData(false, signatureId),
+			body: plainSignature,
 			html_body: this.getSignatureData(true, signatureId),
 			isHTML: settings.get('grommunio/v1/contexts/mail/dialogs/mailcreate/use_html_editor')
 		});
@@ -78,6 +79,8 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 				record.setDelegatorInfo(selectedStore);
 			}
 		}
+
+		this.initPlainTextSignature(record, plainSignature);
 
 		return record;
 	},
@@ -384,6 +387,8 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 		respondData.fontFamily = container.getSettingsModel().get('grommunio/v1/main/default_font');
 		respondData.fontSize = Grommunio.common.ui.htmleditor.Fonts.getDefaultFontSize();
 
+		// Client-only flag: this body was generated with an original-message quote.
+		record.composeHtmlReply = true;
 		record.set('html_body', Grommunio.mail.data.Templates.htmlQuotedTemplate.apply(respondData));
 
 		// Initialize plain-text body
@@ -407,6 +412,35 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 		respondData.body = newText;
 
 		record.set('body', Grommunio.mail.data.Templates.plaintextQuotedTemplate.apply(respondData));
+		this.initPlainTextSignature(record, respondData.signatureData, true);
+	},
+
+	/**
+	 * Remember the automatically inserted signature, without storing markers in the mail.
+	 * The generated plain-text signature starts with two separating newlines.
+	 * @param {Grommunio.core.data.IPMRecord} record The compose record
+	 * @param {String} signature The generated signature including the newlines
+	 * @param {Boolean} quoted Whether the body contains an original message
+	 * @private
+	 */
+	initPlainTextSignature: function(record, signature, quoted)
+	{
+		var body = (record.get('body') || '').replace(/\r\n?/g, '\n');
+		signature = (signature || '').replace(/\r\n?/g, '\n');
+		var text = signature.slice(2);
+		var hasSignature = text && body.indexOf(signature) === 0;
+		record.composePlainTextSignature = hasSignature ? {
+			body: body,
+			start: 2,
+			text: text,
+			separator: '\n\n'
+		} : null;
+
+		// Store the original message from the reply/forward template, excluding
+		// the automatically inserted signature and its surrounding blank lines.
+		// Keep the full quote (including localized headers) for exact comparison.
+		record.composePlainTextQuote = quoted ?
+			body.slice(hasSignature ? signature.length : 0).replace(/^\n+/, '') : null;
 	},
 
 	/**
@@ -557,9 +591,14 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 	 */
 	copyRecordBody: function(record, origRecord)
 	{
+		// Edit as new is not a reply, even if its body contains blockquotes.
+		record.composeHtmlReply = false;
 		// We can simply copy the contents of the plain text body
 		var plainBody = this.getRecordPlainBody(origRecord);
 		record.set('body', plainBody);
+		// Edit as new copies message content, not an automatically inserted signature.
+		record.composePlainTextSignature = null;
+		record.composePlainTextQuote = null;
 
 		var htmlBody = origRecord.getBody(true);
 		htmlBody = this.getBestEffortHtmlBody(origRecord, htmlBody, plainBody);
