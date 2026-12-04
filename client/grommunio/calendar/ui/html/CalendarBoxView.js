@@ -248,7 +248,7 @@ Grommunio.calendar.ui.html.CalendarBoxView = Ext.extend(Grommunio.calendar.ui.Ab
 						break;
 					case Grommunio.core.mapi.BusyStatus.TENTATIVE:
 						bgColor = this.calendarColorScheme.stripnormal;
-						className += 'k-status-tentative';
+						className += ' k-status-tentative';
 						break;
 					case Grommunio.core.mapi.BusyStatus.OUTOFOFFICE:
 						bgColor = '#e7d7ef';
