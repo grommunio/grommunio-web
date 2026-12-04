@@ -117,7 +117,9 @@ Grommunio.plugins.activitystream.SettingsWidget = Ext.extend(Grommunio.settings.
 					listeners: { check: this.onChange, scope: this }
 				}, {
 					xtype: 'displayfield',
+					ref: '../exceptLabel',
 					hideLabel: true,
+					disabled: true,
 					style: 'padding-top:6px;',
 					value: _('Never move messages from (address or domain):')
 				}, {
@@ -145,7 +147,7 @@ Grommunio.plugins.activitystream.SettingsWidget = Ext.extend(Grommunio.settings.
 				xtype: 'displayfield',
 				hideLabel: true,
 				ref: 'infoField',
-				style: 'color:#6b7375;font-size:12px;',
+				fieldClass: 'x-form-display-field grommunio-settings-widget-extrainfo',
 				hidden: true,
 				value: ''
 			}]
@@ -286,6 +288,7 @@ Grommunio.plugins.activitystream.SettingsWidget = Ext.extend(Grommunio.settings.
 		this.bulkCheck.setDisabled(off);
 		this.listCheck.setDisabled(off);
 		this.notmeCheck.setDisabled(off);
+		this.exceptLabel.setDisabled(off);
 		this.exceptField.setDisabled(off);
 	},
 
