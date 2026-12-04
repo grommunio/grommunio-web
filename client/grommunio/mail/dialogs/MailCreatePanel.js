@@ -268,6 +268,7 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 			flex: 1,
 			listeners: {
 				change: this.onBodyChange,
+				afterrender: this.onSignatureEditorRender,
 				initialized: this.onEditorInitialized,
 				valuecorrection: this.onBodyValueCorrection,
 				scope: this
@@ -482,6 +483,10 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 	{
 		var record = this.record;
 
+		if (!this.editorField.isHtmlEditor()) {
+			this.updatePlainTextSignaturePosition(this.editorField.getValue());
+		}
+
 		record.beginEdit();
 
 		record.setBody(this.editorField.getValue(), this.editorField.isHtmlEditor());
@@ -555,6 +560,11 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 			return;
 		}
 
+		if (!useHtmlEditor) {
+			this.setPlainTextSignature(signatureData);
+			return;
+		}
+
 		if (useHtmlEditor) {
 			var editorComponent = this.editorField.getEditor();
 			if (editorComponent && Ext.isFunction(editorComponent.getEditor)) {
@@ -593,6 +603,109 @@ Grommunio.mail.dialogs.MailCreatePanel = Ext.extend(Ext.form.FormPanel, {
 		}
 
 		this.editorField.insertAtCursor(signatureData);
+	},
+
+	/**
+	 * Track individual textarea edits, including paste and deletion.
+	 * @param {Grommunio.common.ui.EditorField} field The compose editor
+	 * @private
+	 */
+	onSignatureEditorRender: function(field)
+	{
+		var plainEditor = field.items.itemAt(1);
+		var attach = function() {
+			this.mon(plainEditor.getEl(), 'input', function() {
+				if (this.record && !field.isHtmlEditor()) {
+					this.updatePlainTextSignaturePosition(plainEditor.getValue());
+				}
+			}, this);
+		};
+		if (plainEditor.rendered) {
+			attach.call(this);
+		} else {
+			this.mon(plainEditor, 'afterrender', attach, this, { single: true });
+		}
+	},
+
+	/**
+	 * Relocate the tracked signature after edits outside it. Never search quoted
+	 * text or replace an unrelated occurrence of the same words.
+	 * @param {String} body Current plain-text body
+	 * @return {Object|null} The tracked signature, if still identifiable
+	 * @private
+	 */
+	updatePlainTextSignaturePosition: function(body)
+	{
+		var signature = this.record.composePlainTextSignature;
+		if (!signature) {
+			return null;
+		}
+
+		body = (body || '').replace(/\r\n?/g, '\n');
+		var previous = signature.body;
+		var start = signature.start;
+		var end = start + signature.text.length;
+		if (body === previous) {
+			return signature;
+		}
+
+		// Find the unchanged prefix and suffix of the previous body. A signature
+		// wholly inside either region can be relocated without replacing other text.
+		var prefix = 0;
+		var limit = Math.min(previous.length, body.length);
+		while (prefix < limit && previous.charAt(prefix) === body.charAt(prefix)) {
+			prefix++;
+		}
+		var suffix = 0;
+		while (suffix < limit && previous.charAt(previous.length - suffix - 1) === body.charAt(body.length - suffix - 1)) {
+			suffix++;
+		}
+
+		var inPrefix = end <= prefix;
+		var inSuffix = start >= previous.length - suffix;
+		var shiftedStart = start + body.length - previous.length;
+		if (inPrefix && inSuffix && start !== shiftedStart) {
+			// An identical occurrence makes the edit ambiguous. Do not guess.
+			signature = null;
+		} else if (inPrefix || inSuffix) {
+			start = inPrefix ? start : shiftedStart;
+			signature = { body: body, start: start, text: signature.text };
+		} else {
+			// The signature was edited or removed. Preserve the user's text.
+			signature = null;
+		}
+
+		this.record.composePlainTextSignature = signature;
+		return signature;
+	},
+
+	/**
+	 * Replace the tracked plain-text signature in place, or insert at the caret.
+	 * @param {String} text The selected signature without separating newlines
+	 * @private
+	 */
+	setPlainTextSignature: function(text)
+	{
+		var field = this.editorField;
+		var editor = field.getEditor();
+		var textarea = editor.getEl().dom;
+		var body = textarea.value;
+		text = text.replace(/\r\n?/g, '\n');
+		var signature = this.updatePlainTextSignaturePosition(body);
+		var start = signature ? signature.start : textarea.selectionStart;
+		var end = signature ? start + signature.text.length : textarea.selectionEnd;
+		var value = body.slice(0, start) + text + body.slice(end);
+
+		field.setValue(value);
+		this.record.composePlainTextSignature = {
+			body: textarea.value,
+			start: start,
+			text: text
+		};
+		editor.focus();
+		textarea.setSelectionRange(start + text.length, start + text.length);
+		// Programmatic textarea updates must also update the compose record.
+		this.onBodyChange(field, field.getValue(), body);
 	},
 
 	/**
