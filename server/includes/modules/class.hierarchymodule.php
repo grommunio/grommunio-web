@@ -1399,7 +1399,7 @@ class HierarchyModule extends Module {
 
 	/**
 	 * Performs final cleanup after all messages have been batch-deleted from a folder.
-	 * For Wastebasket and Junk folders, this also removes subfolders and associated content.
+	 * For Wastebasket and Junk folders, this also removes the subfolders.
 	 *
 	 * @param resource $store   MAPI message store
 	 * @param string   $entryid entryid of the folder
