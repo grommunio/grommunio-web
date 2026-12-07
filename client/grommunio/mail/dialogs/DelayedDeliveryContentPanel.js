@@ -140,7 +140,7 @@ Grommunio.mail.dialogs.DelayedDeliveryContentPanel = Ext.extend(Grommunio.core.u
      */
     sendLaterMessage: function ()
     {
-        var messageDateTime = this.deferredSendTime.format('d/m/y H:i');
+        var messageDateTime = this.deferredSendTime.formatDefaultTime(_('d/m/y {0}'));
         var upperMessage = String.format(_('Your message will be sent at {0}.'), '<b>' + messageDateTime + '</b>');
         var lowerMessage = _('Go to your Outbox to edit your email.');
 

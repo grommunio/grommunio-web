@@ -12,7 +12,7 @@ Ext.namespace('Grommunio.settings.ui');
  * @extends Grommunio.settings.ui.SettingsWidget
  * @xtype grommunio.settingsdisplaywidget
  *
- * The Webapp Display settings widget. Gives the option to show dates in long or short format.
+ * The Webapp Display settings widget. Gives the option to show dates in long, short or ISO 8601 format.
  */
 Grommunio.settings.ui.SettingsDisplayWidget = Ext.extend(Grommunio.settings.ui.SettingsWidget, {
 
@@ -29,6 +29,12 @@ Grommunio.settings.ui.SettingsDisplayWidget = Ext.extend(Grommunio.settings.ui.S
 	constructor: function (config)
 	{
 		config = config || {};
+
+		// The preview of the long format is in the format of the language
+		var isoDates = Translations.isoDates;
+		Translations.isoDates = false;
+		var longFormat = _('l d/m/Y {0}');
+		Translations.isoDates = isoDates;
 
 		Ext.applyIf(config, {
 			xtype: 'grommunio.settingsdisplaywidget',
@@ -55,10 +61,15 @@ Grommunio.settings.ui.SettingsDisplayWidget = Ext.extend(Grommunio.settings.ui.S
 					xtype: 'radio',
 					name: 'datetimeDisplayFormat',
 					inputValue: 'long',
-					boxLabel: _('Long') + '<span class="k-settings-label-minor">(' + new Date().formatDefaultTime(_('l d/m/Y {0}')) + ')</span>'
+					boxLabel: _('Long') + '<span class="k-settings-label-minor">(' + new Date().formatDefaultTime(longFormat) + ')</span>'
+				},{
+					xtype: 'radio',
+					name: 'datetimeDisplayFormat',
+					inputValue: 'iso',
+					boxLabel: 'ISO 8601<span class="k-settings-label-minor">(' + new Date().format('Y-m-d H:i') + ')</span>'
 				}],
 				listeners: {
-					change: this.onRadioChange,
+					change: this.onDateFormatChange,
 					scope: this
 				}
 			},{
@@ -327,6 +338,21 @@ Grommunio.settings.ui.SettingsDisplayWidget = Ext.extend(Grommunio.settings.ui.S
 				this.model.set(field.name, radio.inputValue);
 			}
 		}
+	},
+
+	/**
+	 * Event handler which is fired when the date format has been changed. The
+	 * formats are read while the client loads, so ISO dates need a reload.
+	 * @param {Ext.form.Field} field The field which has fired the event
+	 * @param {Ext.form.Radio} radio The radio which was enabled
+	 * @private
+	 */
+	onDateFormatChange: function (field, radio)
+	{
+		if (this.model && radio && (radio.inputValue === 'iso') !== Translations.isoDates) {
+			this.model.requiresReload = true;
+		}
+		this.onRadioChange(field, radio);
 	},
 
 	/**

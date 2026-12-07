@@ -169,6 +169,11 @@ elseif ($darkMode === 'system') {
 
 		<!-- Translations -->
 		<script src="index.php?version=<?php echo $loader->getVersion(); ?>&load=translations.js&lang=<?php echo $Language->getSelected(); ?>&v=<?php echo $Language->getTranslationsEtag(); ?>"></script>
+<?php
+if ($GLOBALS['settings']->get('grommunio/v1/main/datetime_display_format') === 'iso') {
+	echo "\t\t<script>Translations.isoDates = true;</script>\n";
+}
+?>
 		<!-- JS Files -->
 		<?php
 		$loader->jsOrder();

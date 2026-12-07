@@ -602,6 +602,10 @@ Ext.apply(Date.prototype, {
 		var timeFormat = container.settingsModel.get('grommunio/v1/main/datetime_time_format');
 		var newFormat;
 
+		if (Translations.isoDates && timeFormat === Grommunio.common.data.TimeFormat.TWENTYFOURHOUR) {
+			timeFormat = 'H:i';
+		}
+
 		if (Ext.isDefined(formatString)) {
 			newFormat = String.format(formatString, timeFormat);
 		} else {

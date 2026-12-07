@@ -31,6 +31,7 @@ module.exports = [
 				"ngettext": "writable",
 				"npgettext": "writable",
 				"pgettext": "writable",
+				"Translations": "readonly",
 				"resizeLoginBox": "writable",
 				"tinymce": "writable",
 				"urlActionData": "writable",

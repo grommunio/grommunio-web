@@ -698,6 +698,17 @@ Grommunio.core.Util =
 		var newDate = new Date();
 		var regExSpecialChar = /[^0-9a-zA-Z]/g;
 
+		if (format === 'Y-m-d') {
+			var parts = rawValue.trim().match(/^(\d{4})(\d{2})(\d{2})$/) || rawValue.trim().match(/^(\d{4}|\d{2})\D+(\d{1,2})\D+(\d{1,2})$/);
+			if (parts) {
+				return [parts[3], parts[2], parts[1].length === 4 ? parts[1] : '20' + parts[1]];
+			}
+			parts = rawValue.trim().match(/^(\d{1,2})\D+(\d{1,2})$/);
+			if (parts) {
+				return [parts[2], parts[1], newDate.getFullYear().toString()];
+			}
+		}
+
 		switch (language) {
 			case 'ja_JP':
 			case 'hu_HU':

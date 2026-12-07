@@ -615,8 +615,9 @@ Grommunio.core.DateRange = Ext.extend(Ext.util.Observable, {
 		}
 
 		// The startDate and duedate are in completely different years.
-		// Format the full date strings for both dates.
-		if (startDate.getYear() != dueDate.getYear()) {
+		// Format the full date strings for both dates, ISO dates are never shortened.
+		if (startDate.getYear() != dueDate.getYear() ||
+			(Translations.isoDates && startDate.clearTime(true).getTime() !== dueDate.clearTime(true).getTime())) {
 			// # TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 			return String.format('{0} - {1}', startDate.format(_('jS F Y')), dueDate.format(_('jS F Y')));
 		}
