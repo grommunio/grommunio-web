@@ -180,4 +180,65 @@ if ($zip->files !== ['.._Inner_forwarded message.eml' => EML, 'notes.txt' => 'pl
 	throw new RuntimeException('The archive did not carry the embedded message as a mail and the files the body does not show: ' . json_encode($zip->files));
 }
 
+class AttachmentState {
+	public function open() {}
+
+	public function close() {}
+
+	public function getAttachmentPath($name) {
+		return __DIR__ . '/' . $name;
+	}
+
+	public function getAttachmentFile($id, $name) {
+		return false;
+	}
+
+	public function getAttachmentFiles($id) {
+		return [];
+	}
+}
+
+$GLOBALS['attachments'][5] = [PR_ATTACH_METHOD => ATTACH_BY_VALUE, PR_ATTACH_LONG_FILENAME => 'empty.txt', 'data' => ''];
+foreach ([
+	'An unsaved attachment whose file is gone' => ['gone.txtu6K6AH', 404],
+	'An attachment without content' => [5, 200],
+] as $case => [$number, $status]) {
+	(new ReflectionProperty(DownloadAttachment::class, 'attachNum'))->setValue($download, [$number]);
+	http_response_code(200);
+	ob_start();
+	$download->download();
+	if (ob_get_clean() !== '' || http_response_code() !== $status) {
+		throw new RuntimeException("{$case} was not answered with {$status}.");
+	}
+}
+
+if (!class_exists('ZipArchive')) {
+	class ZipArchive {
+		public const OVERWRITE = 8;
+		public $numFiles = 0;
+
+		public function open($name, $flags = 0) {
+			return true;
+		}
+
+		public function close() {
+			return true;
+		}
+	}
+}
+(new ReflectionProperty(DownloadBase::class, 'allAsZip'))->setValue($download, true);
+ob_start();
+
+try {
+	$download->download();
+	$sent = true;
+}
+catch (GrommunioException) {
+	$sent = false;
+}
+ob_end_clean();
+if ($sent) {
+	throw new RuntimeException('An archive without files was sent.');
+}
+
 echo "Embedded message download checks passed\n";
