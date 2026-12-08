@@ -123,13 +123,26 @@
 			// Restore focus to the element that was focused before this window was shown
 			if (this.previousFocus && this.previousFocus.focus) {
 				try {
-					this.previousFocus.focus();
+					this.restoreFocus(this.previousFocus);
 				} catch(e) {}
 				delete this.previousFocus;
 			}
 
 			this.onHide();
 			this.fireEvent('hide', this);
+		},
+
+		/**
+		 * Gives the keyboard back to an element. A frame which holds no focus of its own,
+		 * like an editor, takes it through its document.
+		 * @param {HTMLElement} el The element to focus
+		 */
+		restoreFocus: function(el) {
+			el.focus();
+			var doc = el.tagName === 'IFRAME' && el.contentDocument;
+			if (doc && doc.body && (!doc.activeElement || doc.activeElement === doc.body)) {
+				doc.body.focus();
+			}
 		},
 
 		/*
