@@ -491,12 +491,19 @@ Grommunio.hierarchy.dialogs.FolderPropertiesPermissionTab = Ext.extend(Ext.Panel
 
 		group.suspendEvents(false);
 		if (group instanceof Ext.form.RadioGroup) {
+			// "Folder visible" has its own checkbox
+			permissions |= Grommunio.core.mapi.Rights.RIGHTS_FOLDER_VISIBLE;
 			// If in calendar dialog
 			if(items.get(3)){
 				var none = items.get(0);
 				var fb = items.get(1);
 				var fbdetailed = items.get(2);
 				var all = items.get(3);
+
+				// the read right shows everything, with or without the free/busy rights
+				if (permissions & Grommunio.core.mapi.Rights.RIGHTS_READ_ANY) {
+					permissions |= all.rightsValue;
+				}
 
 				if ((permissions & all.rightsValue) === all.rightsValue) {
 					none.setValue(false);
@@ -559,6 +566,10 @@ Grommunio.hierarchy.dialogs.FolderPropertiesPermissionTab = Ext.extend(Ext.Panel
 				}
 			}
 		}
+		// A radio group defers its change event past resumeEvents()
+		if (group.checkTask) {
+			group.checkTask.cancel();
+		}
 		group.resumeEvents();
 	},
 
@@ -579,10 +590,7 @@ Grommunio.hierarchy.dialogs.FolderPropertiesPermissionTab = Ext.extend(Ext.Panel
 		var items = group.items;
 		items.each(function(item) {
 			if (Ext.isDefined(item.rightsValue)) {
-				if (item.rightsValue != Grommunio.core.mapi.Rights.RIGHTS_READONLY &&
-					item.rightsValue != Grommunio.core.mapi.Rights.RIGHTS_CAL_READ_FULL) {
 				mask |= item.rightsValue;
-				}
 				if (item.checked) {
 					flag |= item.rightsValue;
 					// If "Edit all" is checked, check "Edit own"
@@ -600,6 +608,10 @@ Grommunio.hierarchy.dialogs.FolderPropertiesPermissionTab = Ext.extend(Ext.Panel
 				}
 			}
 		});
+		// "Folder visible" has its own checkbox
+		if (group instanceof Ext.form.RadioGroup) {
+			mask &= ~Grommunio.core.mapi.Rights.RIGHTS_FOLDER_VISIBLE;
+		}
 
 		return this.getEffectivePermissions((permissions & ~mask) | flag);
 	},
@@ -624,6 +636,9 @@ Grommunio.hierarchy.dialogs.FolderPropertiesPermissionTab = Ext.extend(Ext.Panel
 				this.loadPermissionToGroup(item, permissions);
 			}
 		}, this);
+
+		// what the form makes of these rights, an untouched form is no change
+		this.loadedPermissions = this.updatePermissionValue();
 	},
 
 	/**
@@ -746,7 +761,7 @@ Grommunio.hierarchy.dialogs.FolderPropertiesPermissionTab = Ext.extend(Ext.Panel
 			permissions = this.updatePermissionFromGroup(group, permissions);
 
 			this.selectedUser.set('rights', permissions);
-			this.updateProfileCombo(permissions);
+			this.loadPermissionValue(permissions);
 		} else {
 			permissions = this.updatePermissionValue();
 			this.updateProfileCombo(permissions);
@@ -782,7 +797,9 @@ Grommunio.hierarchy.dialogs.FolderPropertiesPermissionTab = Ext.extend(Ext.Panel
 	{
 		if (this.selectedUser) {
 			var permissions = this.updatePermissionValue();
-			this.selectedUser.set('rights', permissions);
+			if (permissions !== this.loadedPermissions) {
+				this.selectedUser.set('rights', permissions);
+			}
 		}
 	}
 });
