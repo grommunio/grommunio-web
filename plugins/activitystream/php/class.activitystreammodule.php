@@ -178,8 +178,8 @@ class ActivityStreamModule extends Module {
 	}
 
 	/**
-	 * Replace (or remove) our rule in place. Returns null, or 'custom' when the
-	 * rule was edited by hand and is left alone.
+	 * Replace our rule in place; turned off, it stays disabled with its criteria.
+	 * Returns null, or 'custom' when the rule was edited by hand and is left alone.
 	 */
 	private function writeRule($enabled, array $flags, array $except) {
 		$store = $this->getStore();
@@ -201,13 +201,13 @@ class ActivityStreamModule extends Module {
 				$rows[] = ['rowflags' => ROW_REMOVE, 'properties' => $row];
 			}
 
-			if ($enabled) {
+			if ($enabled || (!empty($ours) && in_array(true, $flags, true))) {
 				$actions = null;
 				if (!empty($ours)) {
 					$name = (string) $ours[0][PR_RULE_NAME];
 					// keep the folder the rule moves to, unless that folder is gone
 					$move = $this->singleMove($ours[0][PR_RULE_ACTIONS]);
-					if ($this->folderExists($store, $move['folderentryid'])) {
+					if (!$enabled || $this->folderExists($store, $move['folderentryid'])) {
 						$actions = $ours[0][PR_RULE_ACTIONS];
 					}
 				}
@@ -229,7 +229,7 @@ class ActivityStreamModule extends Module {
 					PR_RULE_ID => 0,
 					PR_RULE_NAME => $name,
 					PR_RULE_PROVIDER => 'RuleOrganizer',
-					PR_RULE_STATE => self::ST_ENABLED | self::ST_EXIT_LEVEL,
+					PR_RULE_STATE => ($enabled ? self::ST_ENABLED : 0) | self::ST_EXIT_LEVEL,
 					PR_RULE_LEVEL => 0,
 					PR_RULE_CONDITION => $this->buildCondition($flags, $except),
 					PR_RULE_ACTIONS => $actions,

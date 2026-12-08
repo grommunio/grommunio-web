@@ -347,7 +347,7 @@ Grommunio.plugins.activitystream.SettingsWidget = Ext.extend(Grommunio.settings.
 			return false;
 		}
 		var bad = this.badException(values.except);
-		if (values.enabled && bad) {
+		if (bad) {
 			container.getNotifier().notify('warning.activitystream', _('Activity Stream'), this.getBadExceptionText(bad));
 			return false;
 		}

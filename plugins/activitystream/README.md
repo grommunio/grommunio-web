@@ -10,7 +10,7 @@ mailbox, and it is listed under Settings → Rules like any other rule.
 
 | Option | Effect |
 | ------ | ------ |
-| Enable Activity Stream | Creates or updates the rule. Off removes it; the folder and its mail stay. |
+| Enable Activity Stream | Creates or updates the rule. Off disables it and keeps its options; the folder and its mail stay. |
 | Bulk and marketing messages | Transport headers contain `List-Unsubscribe` or `Precedence: bulk`. |
 | Messages from mailing and distribution lists | Transport headers contain `List-Id` or `Precedence: list`. |
 | Messages that do not have me in To or Cc | Neither the primary address nor an alias of the account is a To or Cc recipient. |
