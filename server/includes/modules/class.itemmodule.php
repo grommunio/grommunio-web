@@ -1189,7 +1189,9 @@ class ItemModule extends Module {
 		$calendarItem = $meetingRequestObject->getCorrespondentCalendarItem();
 		$props = [];
 		if ($calendarItem !== false) {
-			$calendarItemProps = mapi_getprops($calendarItem, [PR_STORE_ENTRYID, PR_PARENT_ENTRYID, PR_ENTRYID, $meetingRequestObject->proptags['updatecounter'], $meetingRequestObject->proptags['goid']]);
+			$responseTags = [$meetingRequestObject->proptags['responsestatus'], $meetingRequestObject->proptags['replytime'], $meetingRequestObject->proptags['apptreplyname'], $meetingRequestObject->proptags['counter_proposal']];
+			$calendarItemProps = mapi_getprops($calendarItem, array_merge([PR_STORE_ENTRYID, PR_PARENT_ENTRYID, PR_ENTRYID, $meetingRequestObject->proptags['updatecounter'], $meetingRequestObject->proptags['goid'], $meetingRequestObject->proptags['recurring']], $responseTags));
+			$responseProps = $calendarItemProps;
 
 			// Store calendar item's necessary properties in props array.
 			$props['appointment_store_entryid'] = bin2hex((string) $calendarItemProps[PR_STORE_ENTRYID]);
@@ -1210,10 +1212,20 @@ class ItemModule extends Module {
 
 				if ($exception !== false) {
 					// we are able to find the exception then get updatecounter
-					$exceptionProps = mapi_getprops($exception, [$meetingRequestObject->proptags['updatecounter']]);
+					$exceptionProps = mapi_getprops($exception, array_merge([$meetingRequestObject->proptags['updatecounter']], $responseTags));
 					$props['appointment_updatecounter'] = $exceptionProps[$meetingRequestObject->proptags['updatecounter']] ?? 0;
+					$responseProps = $exceptionProps;
+				}
+				elseif (!empty($calendarItemProps[$meetingRequestObject->proptags['recurring']])) {
+					// the response to the series does not answer a request for one occurrence
+					$responseProps = [];
 				}
 			}
+
+			$props['appointment_responsestatus'] = $responseProps[$meetingRequestObject->proptags['responsestatus']] ?? olResponseNone;
+			$props['appointment_reply_time'] = $responseProps[$meetingRequestObject->proptags['replytime']] ?? null;
+			$props['appointment_reply_name'] = $responseProps[$meetingRequestObject->proptags['apptreplyname']] ?? '';
+			$props['appointment_counter_proposal'] = !empty($responseProps[$meetingRequestObject->proptags['counter_proposal']]);
 
 			if ($meetingRequestObject->isMeetingRequestResponse()) {
 				$props['meeting_updated'] = $meetingRequestObject->isMeetingUpdated($basedate);
