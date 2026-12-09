@@ -381,11 +381,12 @@ Grommunio.calendar.AppointmentRecord = Ext.extend(Grommunio.core.data.MessageRec
 	 */
 	generateProposeNewTimeBody: function (comment, startDate, endDate)
 	{
-		var proposeNewTimeBody = comment + '\n\n\n-----------\n' + _('New Meeting Time Proposed') + ':\n';
+		var proposeNewTimeBody = comment && comment.replace(/[\s\u200B]/g, '') ? this.generateMeetingTimeInfo(comment, false) + '<br><br><br>' : '';
+		proposeNewTimeBody += '-----------<br>' + _('New Meeting Time Proposed') + ':<br>';
 		// # TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 		proposeNewTimeBody += startDate.formatDefaultTime(_('l jS F Y {0}')) + ' - ';
 		// # TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
-		proposeNewTimeBody += endDate.formatDefaultTime(_('l jS F Y {0}')) + '\n';
+		proposeNewTimeBody += endDate.formatDefaultTime(_('l jS F Y {0}')) + '<br>';
 
 		return proposeNewTimeBody;
 	},
