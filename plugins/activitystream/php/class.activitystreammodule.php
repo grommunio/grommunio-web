@@ -248,9 +248,7 @@ class ActivityStreamModule extends Module {
 			}
 		}
 		finally {
-			if ($lock !== null) {
-				$lock->close();
-			}
+			$lock->close();
 		}
 
 		return null;
@@ -735,15 +733,13 @@ class ActivityStreamModule extends Module {
 
 	/** The lock RulesModule takes, so a save there and here never interleave. */
 	private function lock() {
-		try {
-			$id = strtolower((string) $GLOBALS['mapisession']->getDefaultMessageStoreEntryId());
-			$lock = new State('rules-write', 'store_' . hash('sha256', $id));
+		$id = strtolower((string) $GLOBALS['mapisession']->getDefaultMessageStoreEntryId());
+		$lock = new State('rules-write', 'store_' . hash('sha256', $id));
+		if (!$lock->open()) {
+			throw new MAPIException('Unable to lock the mail filters', MAPI_E_BUSY);
+		}
 
-			return $lock->open() ? $lock : null;
-		}
-		catch (Throwable $e) {
-			return null;
-		}
+		return $lock;
 	}
 
 	/* --------------------------------------------------------------- folders */
