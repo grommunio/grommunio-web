@@ -4821,7 +4821,7 @@ class Operations {
 	 * get attachments information of a particular message.
 	 *
 	 * @param resource $message       MAPI message
-	 * @param bool        $excludeHidden exclude hidden attachments
+	 * @param bool     $excludeHidden exclude hidden attachments
 	 */
 	public function getAttachmentsInfo($message, $excludeHidden = false) {
 		$attachmentsInfo = [];
@@ -4832,7 +4832,7 @@ class Operations {
 
 			$attachments = mapi_table_queryallrows($attachmentTable, [PR_ATTACH_NUM, PR_ATTACH_SIZE, PR_ATTACH_LONG_FILENAME,
 				PR_ATTACH_FILENAME, PR_ATTACHMENT_HIDDEN, PR_DISPLAY_NAME, PR_ATTACH_METHOD,
-				PR_ATTACH_CONTENT_ID, PR_ATTACH_MIME_TAG,
+				PR_ATTACH_CONTENT_ID, PR_ATTACH_MIME_TAG, PR_ATTACH_FLAGS,
 				PR_ATTACHMENT_CONTACTPHOTO, PR_RECORD_KEY, PR_EC_WA_ATTACHMENT_ID, PR_OBJECT_TYPE, PR_ATTACH_EXTENSION, ]);
 			foreach ($attachments as $attachmentRow) {
 				$props = [];
@@ -4870,8 +4870,10 @@ class Operations {
 					$props["cid"] = $attachmentRow[PR_ATTACH_CONTENT_ID];
 				}
 
-				$props["hidden"] = $attachmentRow[PR_ATTACHMENT_HIDDEN] ?? false;
-				if ($excludeHidden && $props["hidden"]) {
+				$props["hidden"] = ($attachmentRow[PR_ATTACHMENT_HIDDEN] ?? false) ||
+					(isset($attachmentRow[PR_ATTACH_FLAGS]) && $attachmentRow[PR_ATTACH_FLAGS] & attRenderedInBody);
+
+					if ($excludeHidden && $props["hidden"]) {
 					continue;
 				}
 
