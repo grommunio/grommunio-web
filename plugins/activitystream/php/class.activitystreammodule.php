@@ -123,7 +123,7 @@ class ActivityStreamModule extends Module {
 					$e->setHandled();
 				}
 			}
-			unset($flags['notme_aliases']);
+			unset($flags['notme_aliases'], $flags['words']);
 			$st = array_merge($st, $flags);
 		}
 
@@ -405,7 +405,7 @@ class ActivityStreamModule extends Module {
 	 * built in the rules dialog), or null when it has parts this widget does not manage.
 	 */
 	private function classify($res) {
-		$flags = ['bulk' => false, 'list' => false, 'notme' => false, 'except' => [], 'notme_aliases' => []];
+		$flags = ['bulk' => false, 'list' => false, 'notme' => false, 'except' => [], 'notme_aliases' => [], 'words' => []];
 
 		if (is_array($res) && ($res[0] ?? null) === RES_AND) {
 			$kids = self::children($res[1] ?? null);
@@ -534,6 +534,7 @@ class ActivityStreamModule extends Module {
 					return false;
 				}
 				$word = self::lc(reset($body[VALUE]));
+				$flags['words'][] = $word;
 				if (in_array($word, array_map([self::class, 'lc'], self::WORDS_BULK), true)) {
 					$flags['bulk'] = true;
 
@@ -702,12 +703,24 @@ class ActivityStreamModule extends Module {
 		$names = self::names();
 		$ours = [];
 		foreach ($rows as $row) {
-			if (isset($row[PR_RULE_NAME]) && in_array(self::lc($row[PR_RULE_NAME]), $names, true)) {
+			if (isset($row[PR_RULE_NAME]) && in_array(self::lc($row[PR_RULE_NAME]), $names, true) ||
+			    $this->isOurRule($row)) {
 				$ours[] = $row;
 			}
 		}
 
 		return $ours;
+	}
+
+	/** A rule as this module writes it, named in another language. */
+	private function isOurRule(array $row) {
+		$flags = $this->classify($row[PR_RULE_CONDITION] ?? null);
+		if ($flags === null || $this->singleMove($row[PR_RULE_ACTIONS] ?? null) === null) {
+			return false;
+		}
+		$words = array_merge($flags['bulk'] ? self::WORDS_BULK : [], $flags['list'] ? self::WORDS_LIST : []);
+
+		return self::sameList(array_map([self::class, 'lc'], $words), $flags['words']);
 	}
 
 	/**

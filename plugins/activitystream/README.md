@@ -21,6 +21,7 @@ mailbox, and it is listed under Settings → Rules like any other rule.
 
 - Moves matching mail to the Activity Stream folder and stops processing further rules.
 - A new rule goes to the end of the rule list; a changed rule keeps its position.
+- The rule keeps its name when the user's language changes; it is recognised by its condition.
 - An existing top-level folder of that name, or named "Activity Stream", is used;
   otherwise one is created next to the Inbox.
 - gromox marks a message as sent "to me" only for the primary address, so the
