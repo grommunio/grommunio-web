@@ -37,7 +37,7 @@ Grommunio.core.data.JsonRecipientWriter = Ext.extend(Grommunio.core.data.JsonWri
 		// Get list of modified (modified and newly added) records
 		var modifiedRecords = recipientStore.getModifiedRecords();
 		// Get list of removed records
-		var deletedRecords = recipientStore.getRemovedRecords();
+		var deletedRecords = recipientStore.getRemovedRecords().slice();
 		var serializeAllRecipients = Ext.isFunction(record.isUnsent) &&
 			record.isUnsent() &&
 			!record.phantom &&
@@ -52,23 +52,33 @@ Grommunio.core.data.JsonRecipientWriter = Ext.extend(Grommunio.core.data.JsonWri
 			for (var i = 0; i < changedRecords.length; i++) {
 				var recipient = changedRecords[i];
 
-				// FIXME: serialize?
-				var data = recipient.data;
-
 				if(recipient.isMeetingOrganizer()) {
 					// organizer information shouldn't be passed in recipient table at all
 					continue;
 				}
 
-				var isModifiedRecipientInDeletedList = function (item) {
-					return item.get('entryid') === recipient.get('entryid') && item.phantom !== recipient.phantom;
-				};
+				var data = recipient.data;
+				var rowid = recipient.get('rowid');
+				var entryid = recipient.get('entryid');
+				if (Ext.isEmpty(rowid) && !Ext.isEmpty(entryid)) {
+					var deletedIndex = deletedRecords.findIndex(function(item) {
+						return item.get('entryid') === entryid && !Ext.isEmpty(item.get('rowid')) && !item.isMeetingOrganizer();
+					});
+					if (deletedIndex !== -1) {
+						var deletedRecipient = deletedRecords.splice(deletedIndex, 1)[0];
+						var recipientType = recipient.get('recipient_type');
+						if (recipientType === deletedRecipient.get('recipient_type')) {
+							continue;
+						}
 
-				if (deletedRecords.some(isModifiedRecipientInDeletedList)) {
-					continue;
+						// Reuse the saved row when a recipient is re-added in a different field.
+						rowid = deletedRecipient.get('rowid');
+						data = Ext.apply({}, deletedRecipient.data);
+						data.recipient_type = recipientType;
+					}
 				}
 
-				if (Ext.isEmpty(recipient.get('rowid'))) {
+				if (Ext.isEmpty(rowid)) {
 					// If recipient does not have a rowid the recipient is new
 					if(!Ext.isDefined(hash.recipients.add)) {
 						hash.recipients.add = [];
@@ -92,14 +102,6 @@ Grommunio.core.data.JsonRecipientWriter = Ext.extend(Grommunio.core.data.JsonWri
 
 				if(recipient.isMeetingOrganizer()) {
 					// organizer information shouldn't be passed in recipient table at all
-					continue;
-				}
-
-				var isDeletedRecipientInModifiedList = function (item) {
-					return item.get('entryid') === recipient.get('entryid') && item.phantom !== recipient.phantom;
-				};
-
-				if (changedRecords.some(isDeletedRecipientInModifiedList)) {
 					continue;
 				}
 
