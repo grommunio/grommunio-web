@@ -391,6 +391,8 @@ Grommunio.common.rules.dialogs.BaseContainer = Ext.extend(Ext.Container, {
             conditionFlag = Grommunio.common.rules.data.ConditionFlags.UNKNOWN;
             combo.setValue(_('Unknown condition'));
             combo.markInvalid(_('This condition for the current rule is unknown'));
+            // saved again as it is, unless another condition is picked
+            panel.unknownCondition = condition;
         }
 
         // Fill the content with the data from the condition
@@ -557,14 +559,16 @@ Grommunio.common.rules.dialogs.BaseContainer = Ext.extend(Ext.Container, {
                 }
                 return Grommunio.common.rules.data.ConditionFlags.UNKNOWN;
             case Restrictions.RES_OR:
+                // the dialog only joins conditions of one kind with OR
+                var type = Grommunio.common.rules.data.ConditionFlags.UNKNOWN;
                 for (var i = 0, len = condition[1].length; i < len; i++) {
-                    var sub = condition[1][i];
-                    var type = this.getConditionFlagFromCondition(sub);
-                    if (type !== Grommunio.common.rules.data.ConditionFlags.UNKNOWN) {
-                        return type;
+                    var subType = this.getConditionFlagFromCondition(condition[1][i]);
+                    if (i > 0 && subType !== type) {
+                        return Grommunio.common.rules.data.ConditionFlags.UNKNOWN;
                     }
+                    type = subType;
                 }
-                return Grommunio.common.rules.data.ConditionFlags.UNKNOWN;
+                return type;
             case Restrictions.RES_EXIST:
                 return Grommunio.common.rules.data.ConditionFlags.NONE;
             default:
@@ -585,6 +589,7 @@ Grommunio.common.rules.dialogs.BaseContainer = Ext.extend(Ext.Container, {
     {
         var panel = combo.ownerCt;
         var content = panel.get(1);
+        delete panel.unknownCondition;
 
         var layout = content.getLayout();
         var value = record.get(combo.valueField);
