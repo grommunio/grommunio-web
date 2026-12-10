@@ -4456,8 +4456,7 @@ class Operations {
 			mapi_message_modifyrecipients($message, MODRECIP_ADD, $newRecipients);
 		}
 
-		// MODRECIP_MODIFY removes the recipients not present in modifyRecipients
-		if (!empty($removeRecipients) && empty($modifyRecipients)) {
+		if (!empty($removeRecipients)) {
 			mapi_message_modifyrecipients($message, MODRECIP_REMOVE, $removeRecipients);
 		}
 	}
