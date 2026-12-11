@@ -844,9 +844,11 @@ Grommunio.common.KeyMapping = Ext.extend(Object, {
 	 * Puts the cursor in the search box of the current view, which opens its
 	 * dropdown as a click would.
 	 *
-	 * The event is only taken when there is somewhere to go: with the cursor
-	 * already in the box, or in a view that has no search box at all, it is left
-	 * to the browser, so a second press opens the browser's own find.
+	 * The event is only taken when there is somewhere to go. For example,
+	 * when the cursor is already in the box, or in a view that has no
+	 * search box at all, it is left to the browser, so a second press
+	 * opens the browser's own find. The same goes for a dialog window,
+	 * such as the "Options" or "Properties of …" window.
 	 * @private
 	 */
 	onSearch: function(key, event)
@@ -854,6 +856,10 @@ Grommunio.common.KeyMapping = Ext.extend(Object, {
 		// The editable body has a find of its own, and the cursor is in text.
 		var target = event ? event.getTarget() : null;
 		if (target && target.isContentEditable === true) {
+			return;
+		}
+
+		if (this.isInDialog(target)) {
 			return;
 		}
 
@@ -866,6 +872,23 @@ Grommunio.common.KeyMapping = Ext.extend(Object, {
 			event.stopEvent();
 		}
 		field.focus();
+	},
+
+	/**
+	 * Returns whether the user is working in a dialog window rather than
+	 * in the main view.
+	 *
+	 * @param {HTMLElement} target the element the key event comes from
+	 * @return {Boolean}
+	 * @private
+	 */
+	isInDialog: function(target)
+	{
+		if (Ext.getBody().hasClass('x-body-masked')) {
+			return true;
+		}
+
+		return !!target && !!Ext.fly(target).findParent('.x-window', document.body);
 	},
 
 	/**
