@@ -1,0 +1,42 @@
+{
+    "name": "symfony/uid",
+    "type": "library",
+    "description": "Provides an object-oriented API to generate and represent UIDs",
+    "keywords": ["uid", "uuid", "ulid"],
+    "homepage": "https://symfony.com",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Grégoire Pineau",
+            "email": "lyrixx@lyrixx.info"
+        },
+        {
+            "name": "Nicolas Grekas",
+            "email": "p@tchwork.com"
+        },
+        {
+            "name": "Symfony Community",
+            "homepage": "https://symfony.com/contributors"
+        }
+    ],
+    "require": {
+        "php": ">=8.4.1"
+    },
+    "require-dev": {
+        "symfony/config": "^7.4|^8.0",
+        "symfony/console": "^8.2",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/http-kernel": "^7.4|^8.0"
+    },
+    "conflict": {
+        "symfony/console": "<8.2",
+        "symfony/dependency-injection": "<8.1"
+    },
+    "autoload": {
+        "psr-4": { "Symfony\\Component\\Uid\\": "" },
+        "exclude-from-classmap": [
+            "/Tests/"
+        ]
+    },
+    "minimum-stability": "dev"
+}
