@@ -100,7 +100,13 @@ Grommunio.calendar.CalendarContext = Ext.extend(Grommunio.core.Context, {
 			 * @param {Number} zoomLevel The new zoomLevel.
 			 * @param {Number} oldZoomLevel The previously configured zoomlevel.
 			 */
-			'zoomchange'
+			'zoomchange',
+			/**
+			 * @event daychange
+			 * Fired when a new day has started.
+			 * @param {Grommunio.calendar.ui.DatePicker} picker The date picker which noticed the new day
+			 */
+			'daychange'
 		]);
 
 		Grommunio.calendar.CalendarContext.superclass.constructor.call(this, config);
@@ -408,6 +414,7 @@ Grommunio.calendar.CalendarContext = Ext.extend(Grommunio.core.Context, {
 		});
 
 		this.getModel().on('datechange', function(model, date) { this.setValue(date); }, picker);
+		this.relayEvents(picker, ['daychange']);
 
 		return picker;
 	},

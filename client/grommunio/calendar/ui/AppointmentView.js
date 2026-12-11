@@ -124,7 +124,8 @@ Grommunio.calendar.ui.AppointmentView = Ext.extend(Grommunio.calendar.ui.Abstrac
 	 */
 	focus: function()
 	{
-		if(this.focusEl) {
+		var multiView = this.parentView && this.parentView.parentView;
+		if (this.focusEl && !(multiView && multiView.layoutKeepsFocus)) {
 			this.focusEl.focus();
 		}
 	},

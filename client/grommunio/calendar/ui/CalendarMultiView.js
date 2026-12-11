@@ -284,6 +284,7 @@ Grommunio.calendar.ui.CalendarMultiView = Ext.extend(Grommunio.core.ui.View, {
 		if (Ext.isDefined(this.context)) {
 			this.mon(this.context, 'viewmodechange', this.onViewModeChanged, this);
 			this.mon(this.context, 'zoomchange', this.onZoomLevelChanged, this);
+			this.mon(this.context, 'daychange', this.onDayChange, this);
 		}
 		if (Ext.isDefined(this.model)) {
 			this.mon(this.model, 'foldermergestatechanged', this.onFolderChange, this);
@@ -445,6 +446,24 @@ Grommunio.calendar.ui.CalendarMultiView = Ext.extend(Grommunio.core.ui.View, {
 	{
 		this.zoomLevel = zoomLevel;
 		this.layout();
+	},
+
+	/**
+	 * Lays out the calendars on their own when a new day has started, which moves
+	 * the marking of today and keeps the scroll position.
+	 * @private
+	 */
+	onDayChange: function()
+	{
+		// a selected appointment or time range would take the focus when laid out
+		this.layoutKeepsFocus = true;
+		try {
+			for (var i = 0, len = this.calendars.length; i < len; i++) {
+				this.calendars[i].layout();
+			}
+		} finally {
+			delete this.layoutKeepsFocus;
+		}
 	},
 
 	/**
