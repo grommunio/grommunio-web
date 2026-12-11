@@ -7751,8 +7751,8 @@ body {
   --ui-surface-2: #f7f8fa;
   --ui-surface-3: #eceef2;
   --ui-text: #000000;
-  --ui-text-2: #475467;
-  --ui-text-3: #667085;
+  --ui-text-2: #000000;
+  --ui-text-3: #000000;
   --ui-border: #e4e7ec;
   --ui-border-strong: #d0d5dd;
   --ui-accent-text: var(--theme-primary-color);
@@ -8656,7 +8656,7 @@ input[type="radio"]:checked:focus-visible {
   clear: left;
   position: relative;
   padding: 6px 3px 3px 0;
-  color: var(--ui-text-2);
+  color: var(--ui-text);
 }
 
 /* ...and disappear with it: Ext only hides label elements */
