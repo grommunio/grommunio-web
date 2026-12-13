@@ -64,6 +64,14 @@ define('PLUGIN_FILES_REDIS_PORT', '6379');
 define('PLUGIN_FILES_REDIS_AUTH', '');
 
 /*
+ * Redis database (index) for the listing cache. Reloading the Files hierarchy and
+ * updating the plugin clear the cache with FLUSHDB, which empties the whole
+ * database: use one that nothing else on this Redis server uses (grommunio-sync
+ * and grommunio-antispam use 0 by default).
+ */
+define('PLUGIN_FILES_REDIS_DATABASE', 1);
+
+/*
  * Seconds a folder listing stays cached before the backend is asked again, a positive number.
  */
 define('PLUGIN_FILES_CACHE_TTL', 900);
