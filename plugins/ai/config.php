@@ -182,6 +182,9 @@ define('PLUGIN_AI_API_MODE', 'auto');
 define('PLUGIN_AI_ENABLE_SUMMARIZE', true);
 define('PLUGIN_AI_ENABLE_TRANSLATE', true);
 define('PLUGIN_AI_ENABLE_COMPOSE', true);
+// free questions about an email ("Ask about this email…"); the composer's own
+// instruction belongs to PLUGIN_AI_ENABLE_COMPOSE
+define('PLUGIN_AI_ENABLE_ASK', true);
 define('PLUGIN_AI_ENABLE_ACTIONS', true);
 
 // --- Smart-action master switches (each opens a confirm-first dialog) ------

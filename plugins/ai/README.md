@@ -6,6 +6,9 @@ A provider-agnostic AI assistant integrated into grommunio Web. It can:
 - **Translate** an email into your language (or a chosen target language).
 - **Compose / reply assistant** — draft a reply, improve writing, shorten or
   expand, change tone, fix grammar, translate the draft.
+- **Free prompts** — give the composer your own instruction ("Own instruction…",
+  also on an empty draft: "write a polite refusal"), or ask any question about
+  the selected email ("Ask about this email…").
 - **Smart actions** (confirm-first) — from an email the assistant can propose:
   *create a meeting and invite people by name*, *create a task*, *add the sender
   as a contact*, or *draft a reply*. Each opens a **prefilled dialog you
