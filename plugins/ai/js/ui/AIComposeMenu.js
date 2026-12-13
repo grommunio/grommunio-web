@@ -102,6 +102,10 @@ Grommunio.plugins.ai.ui.AIComposeMenu = {
 			}, {
 				text: _('Translate'),
 				menu: { xtype: 'menu', getEditor: getEditor, listeners: listeners, items: translateItems }
+			}, '-', {
+				text: _('Own instruction…'),
+				iconCls: 'icon_ai',
+				aiOpts: { operation: 'custom' }
 			}]
 		};
 	},

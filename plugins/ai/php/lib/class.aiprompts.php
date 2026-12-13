@@ -72,6 +72,9 @@ class AIPrompts {
 	 */
 	public static function compose(string $text, array $opts = []): array {
 		$operation = (string) ($opts['operation'] ?? 'improve');
+		if ($operation === 'custom') {
+			return self::composeCustom($text, mb_substr(trim((string) ($opts['instruction'] ?? '')), 0, 4000));
+		}
 		$instruction = self::composeInstruction($operation, $opts);
 
 		$system = 'You are a writing assistant integrated into an email composer. '
@@ -82,6 +85,40 @@ class AIPrompts {
 		return [
 			['role' => 'system', 'content' => $system],
 			['role' => 'user', 'content' => $text],
+		];
+	}
+
+	/**
+	 * Apply the user's own instruction to the draft, or write one from scratch.
+	 */
+	private static function composeCustom(string $text, string $instruction): array {
+		$system = 'You are a writing assistant integrated into an email composer. '
+			. 'The user gives you an instruction and the current text of the email they are writing, which may be empty. '
+			. 'Carry out the instruction and return only the resulting email text: no preamble, explanation, surrounding quotes or code fences. '
+			. 'Unless the instruction says otherwise, keep the language of the existing text (or of the instruction when the email is empty) '
+			. 'and preserve any greeting and sign-off. Never invent facts, names, dates or figures that neither the instruction nor the text provides; '
+			. 'put a placeholder in square brackets instead.';
+
+		return [
+			['role' => 'system', 'content' => $system],
+			['role' => 'user', 'content' => "Instruction:\n" . $instruction . "\n\nCurrent email text:\n" . ($text !== '' ? $text : '(empty)')],
+		];
+	}
+
+	/**
+	 * Answer a free question about a message.
+	 *
+	 * @param array $opts question
+	 */
+	public static function ask(string $mailText, array $opts = []): array {
+		$system = 'You are an assistant integrated into a webmail client. '
+			. 'Answer the user\'s question about the email below, based only on its content. '
+			. 'If the email does not contain the answer, say so plainly instead of guessing. '
+			. 'Answer in the language of the question. Respond with plain text using simple Markdown (paragraphs and "-" bullets); do not add a preamble.';
+
+		return [
+			['role' => 'system', 'content' => $system],
+			['role' => 'user', 'content' => "Email:\n\n" . $mailText . "\n\nQuestion: " . (string) ($opts['question'] ?? '')],
 		];
 	}
 

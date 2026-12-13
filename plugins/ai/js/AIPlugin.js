@@ -58,6 +58,15 @@ Grommunio.plugins.ai.AIPlugin = Ext.extend(Grommunio.core.Plugin, {
 			container.getNotifier().notify('error.ai', _('AI Assistant'), _('The editor could not be found.'));
 			return;
 		}
+		if (item.aiOpts.operation === 'custom') {
+			// ask for the instruction first
+			Ext.MessageBox.prompt(_('AI Assistant'), _('What should the assistant do with this email? If the email is still empty, describe the email to write.'), function(button, value) {
+				if (button === 'ok' && value && value.replace(/\s+/g, '')) {
+					this.runCompose(Ext.apply({}, item.aiOpts, { instruction: value }), editor);
+				}
+			}, this, true);
+			return;
+		}
 		this.runCompose(item.aiOpts, editor);
 	},
 
@@ -74,14 +83,16 @@ Grommunio.plugins.ai.AIPlugin = Ext.extend(Grommunio.core.Plugin, {
 		var raw = editor.getValue() || '';
 		var text = isHtml ? Grommunio.core.HTMLParser.convertHTMLToPlain(raw) : raw;
 
-		if (!text.replace(/\s+/g, '')) {
+		var operation = aiOpts.operation || 'improve';
+		if (!text.replace(/\s+/g, '') && operation !== 'custom') {
 			container.getNotifier().notify('warning.ai', _('AI Assistant'), _('Write some text in the message first.'));
 			return;
 		}
 
-		var operation = aiOpts.operation || 'improve';
 		var requestOpts = { operation: operation, text: text };
-		if (operation === 'tone') {
+		if (operation === 'custom') {
+			requestOpts.instruction = aiOpts.instruction || '';
+		} else if (operation === 'tone') {
 			requestOpts.tone = aiOpts.tone || client.getSetting('compose_tone', 'neutral');
 		} else if (operation === 'translate') {
 			requestOpts.target = aiOpts.target ? aiOpts.target : client.translateTarget();
@@ -93,7 +104,8 @@ Grommunio.plugins.ai.AIPlugin = Ext.extend(Grommunio.core.Plugin, {
 			expand: _('Expanded draft'),
 			grammar: _('Grammar & spelling'),
 			tone: _('Rewritten draft'),
-			translate: _('Translated draft')
+			translate: _('Translated draft'),
+			custom: _('Own instruction')
 		};
 
 		var toEditor = function(value) {
@@ -248,6 +260,14 @@ Grommunio.plugins.ai.AIPlugin = Ext.extend(Grommunio.core.Plugin, {
 			});
 		}
 
+		if (client.isFeatureEnabled('ask')) {
+			items.push({
+				text: _('Ask about this email…'),
+				iconCls: 'icon_ai',
+				feature: 'ask'
+			});
+		}
+
 		if (client.isFeatureEnabled('actions') && client.anyActionEnabled()) {
 			if (items.length > 0) {
 				items.push({ xtype: 'menuseparator' });
@@ -315,7 +335,14 @@ Grommunio.plugins.ai.AIPlugin = Ext.extend(Grommunio.core.Plugin, {
 			container.getNotifier().notify('warning.ai', _('AI Assistant'), _('Please open or select a message first.'));
 			return;
 		}
-		if (item.feature === 'suggest_actions') {
+		if (item.feature === 'ask') {
+			// ask for the question first
+			Ext.MessageBox.prompt(_('AI Assistant'), _('What would you like to know about this email?'), function(button, value) {
+				if (button === 'ok' && value && value.replace(/\s+/g, '')) {
+					this.runFeature('ask', record, { question: value });
+				}
+			}, this, true);
+		} else if (item.feature === 'suggest_actions') {
 			this.runSuggestActions(record);
 		} else {
 			this.runFeature(item.feature, record, item.aiOpts || {});
@@ -414,6 +441,9 @@ Grommunio.plugins.ai.AIPlugin = Ext.extend(Grommunio.core.Plugin, {
 		} else if (feature === 'translate') {
 			requestOpts.target = opts.target ? opts.target : client.translateTarget();
 			title = _('Translation') + ' · ' + requestOpts.target;
+		} else if (feature === 'ask') {
+			requestOpts.question = opts.question || '';
+			title = _('Answer');
 		} else {
 			title = _('AI Assistant');
 		}
