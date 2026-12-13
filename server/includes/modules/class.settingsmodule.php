@@ -121,9 +121,16 @@ class SettingsModule extends Module {
 							}
 
 							try {
-								$userStore = $GLOBALS['mapisession']->getDefaultMessageStore();
-								$inbox = mapi_msgstore_getreceivefolder($userStore);
-								mapi_deleteprops($inbox, [PR_ADDITIONAL_REN_ENTRYIDS_EX, PR_ADDITIONAL_REN_ENTRYIDS]);
+								// Only a reset of the whole settings tree drops the special-folder entryids.
+								// Doing it for every single deleted or reset setting made the To-do search folder look missing
+								// (gromox serves the root's copy from the Inbox), so TodoList recreated it and the server
+								// repopulated it over the whole mailbox, stalling every other request of the user.
+								$paths = array_filter((array) ($action["setting"] ?? []), 'is_string');
+								if (array_intersect($paths, ['grommunio', 'grommunio/v1', 'zarafa', 'zarafa/v1']) !== []) {
+									$userStore = $GLOBALS['mapisession']->getDefaultMessageStore();
+									$inbox = mapi_msgstore_getreceivefolder($userStore);
+									mapi_deleteprops($inbox, [PR_ADDITIONAL_REN_ENTRYIDS_EX, PR_ADDITIONAL_REN_ENTRYIDS]);
+								}
 							}
 							finally {
 								$renState->close();
