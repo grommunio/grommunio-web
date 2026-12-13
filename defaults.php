@@ -287,7 +287,7 @@ if (!defined('ENABLED_LANGUAGES')) {
 		"ca_ES;ca_ES@valencia;cs_CZ;cy_GB;" .
 		"da_DK;de_CH;de_DE;el_GR;en_GB;en_US;es_ES;et_EE;eu_ES;" .
 		"fa_IR;fi_FI;fil_PH;fr_FR;" .
-		"ga_IE;gd_GB;gl_ES;gu_IN;" .
+		"ga_IE;gd_GB;gl_ES;gsw_CH;gu_IN;" .
 		"he_IL;hi_IN;hr_HR;hu_HU;hy_AM;" .
 		"id_ID;is_IS;it_IT;" .
 		"ja_JP;" .
@@ -298,7 +298,7 @@ if (!defined('ENABLED_LANGUAGES')) {
 		"or_IN;" .
 		"pa_IN;pl_PL;prs_AF;pt_BR;pt_PT;" .
 		"quz_PE;" .
-		"ro_RO;ru_RU;" .
+		"ro_RO;rm_CH;ru_RU;" .
 		"sd_IN;si_LK;sk_SK;sl_SI;sq_AL;sr_BA;sr_RS;sr_RS@latin;sv_SE;sw_KE;" .
 		"ta_IN;te_IN;th_TH;tk_TM;tr_TR;tt_RU;" .
 		"ug_CN;uk_UA;ur_PK;uz_UZ;" .
