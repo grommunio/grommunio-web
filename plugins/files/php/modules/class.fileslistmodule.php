@@ -78,6 +78,8 @@ class FilesListModule extends ListModule {
 		$config->setHost(PLUGIN_FILES_REDIS_HOST);
 		$config->setPort((int) PLUGIN_FILES_REDIS_PORT);
 		$config->setPassword(PLUGIN_FILES_REDIS_AUTH);
+		// clearCache() flushes the whole database, so keep the listings apart from other Redis users
+		$config->setDatabase(defined('PLUGIN_FILES_REDIS_DATABASE') ? (int) PLUGIN_FILES_REDIS_DATABASE : 1);
 		if (defined('PLUGIN_FILES_CACHE_TTL') && (int) PLUGIN_FILES_CACHE_TTL > 0) {
 			$config->setDefaultTtl((int) PLUGIN_FILES_CACHE_TTL);
 		}
