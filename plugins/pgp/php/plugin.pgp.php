@@ -247,7 +247,18 @@ class Pluginpgp extends Plugin {
 		if (!$probe) { throw new RuntimeException('Cannot prepare the OpenPGP transport envelope.'); }
 		$this->writeEnvelope($probe, $state['envelope'], $class, $mime, $map);
 		$wire = $this->readStream(mapi_inetmapi_imtoinet($GLOBALS['mapisession']->getSession(), $GLOBALS['mapisession']->getAddressbook(), $probe, []));
-		if (PgpMime::unwrap($wire) !== PgpMime::unwrap($state['envelope'])) {
+		// Armor line endings may differ (the server writes CRLF, OpenPGP.js armors with LF); the signed entity
+		// must still survive byte for byte.
+		$armor = static function (array $parts): array {
+			foreach ($parts as $key => $value) {
+				if ($key !== 'entity' && is_string($value)) {
+					$parts[$key] = str_replace("\r\n", "\n", $value);
+				}
+			}
+
+			return $parts;
+		};
+		if ($armor(PgpMime::unwrap($wire)) !== $armor(PgpMime::unwrap($state['envelope']))) {
 			throw new RuntimeException('Install the Gromox OpenPGP MIME transport update before sending.');
 		}
 		$this->writeEnvelope($message, $state['envelope'], $class, $mime, $map);
