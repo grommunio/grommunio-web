@@ -287,7 +287,7 @@ if (!defined('ENABLED_LANGUAGES')) {
 		"ca_ES;ca_ES@valencia;cs_CZ;cy_GB;" .
 		"da_DK;de_CH;de_DE;el_GR;en_GB;en_US;es_ES;et_EE;eu_ES;" .
 		"fa_IR;fi_FI;fil_PH;fr_FR;" .
-		"ga_IE;gd_GB;gl_ES;gu_IN;" .
+		"ga_IE;gd_GB;gl_ES;gsw_CH;gu_IN;" .
 		"he_IL;hi_IN;hr_HR;hu_HU;hy_AM;" .
 		"id_ID;is_IS;it_IT;" .
 		"ja_JP;" .

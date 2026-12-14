@@ -33,6 +33,7 @@ Enhancements:
   or organisation (PLUGIN_AI_PROFILES, PLUGIN_AI_PROFILE_MAP)
 * The text of checkbox and option labels can be selected and copied;
   clicking a label still toggles its option
+* Swiss German (Schwiizertüütsch) as a user interface language
 
 Changes:
 

@@ -39,6 +39,7 @@ Grommunio.common.ui.htmleditor.LanguageMap = {
 		fr_CA: 'fr-FR',
 		fr_FR: 'fr-FR',
 		gl_ES: 'gl',
+		gsw_CH: 'de',
 		he_IL: 'he-IL',
 		hr_HR: 'hr',
 		hu_HU: 'hu-HU',
