@@ -36,6 +36,8 @@ Enhancements:
 * Swiss German (Schwiizertüütsch) as a user interface language
 * Files: uploads are streamed to the WebDAV server instead of read into
   memory; PLUGIN_FILES_MAX_UPLOAD_SIZE sets the panel's own upload limit
+* AI assistant: questions about an email and own instructions in the
+  composer, also on an empty draft (PLUGIN_AI_ENABLE_ASK)
 
 Changes:
 
