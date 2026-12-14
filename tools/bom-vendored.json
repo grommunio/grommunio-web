@@ -434,6 +434,13 @@
 				"client/resources/fonts/roboto-400-italic-latin-ext.woff2",
 				"client/resources/fonts/roboto-400-italic-latin.woff2",
 				"client/resources/fonts/roboto-400-italic-vietnamese.woff2",
+				"client/resources/fonts/roboto-500-cyrillic-ext.woff2",
+				"client/resources/fonts/roboto-500-cyrillic.woff2",
+				"client/resources/fonts/roboto-500-greek-ext.woff2",
+				"client/resources/fonts/roboto-500-greek.woff2",
+				"client/resources/fonts/roboto-500-latin-ext.woff2",
+				"client/resources/fonts/roboto-500-latin.woff2",
+				"client/resources/fonts/roboto-500-vietnamese.woff2",
 				"client/resources/fonts/roboto-700-cyrillic-ext.woff2",
 				"client/resources/fonts/roboto-700-cyrillic.woff2",
 				"client/resources/fonts/roboto-700-greek-ext.woff2",
@@ -453,6 +460,7 @@
 			"license": "OFL-1.1",
 			"scope": "runtime",
 			"paths": [
+				"client/resources/fonts/FiraMono-Medium.woff2",
 				"client/resources/fonts/FiraMono-Regular.woff2"
 			],
 			"copyright": "Copyright (c) The Mozilla Foundation and Telefonica S.A.",
