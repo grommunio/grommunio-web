@@ -16,6 +16,8 @@ Fixes:
   weight; Roboto and Fira Mono now include their medium weight
 * Removing a single setting made the next request rebuild the To-do list
   over the whole mailbox, which stalled large mailboxes for up to half a minute
+* OpenPGP: signed or encrypted messages could not be sent with wmime 1.3
+  ("Install the Gromox OpenPGP MIME transport update")
 
 Enhancements:
 
