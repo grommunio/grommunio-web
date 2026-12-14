@@ -43,7 +43,7 @@ Grommunio.plugins.files.backend.Default.data.singleton.ShareStore = Ext.extend(
 		 * - permissions: bytecode presentation of the chare permissions
 		 * - shareType: type of the share, one of Grommunio.plugins.files.backend.Default.data.RecipientTypes
 		 */
-		addUser: function (shareOpts) {
+		addUser: function (shareOpts, type) {
 			var permissionCreate = false;
 			var permissionChange = false;
 			var permissionDelete = false;
@@ -69,8 +69,9 @@ Grommunio.plugins.files.backend.Default.data.singleton.ShareStore = Ext.extend(
 			var record = [
 				shareOpts.id,
 				shareOpts.shareWith,
-				shareOpts.shareWithDisplayname,
-				'user',
+				// remote shares come without a display name unless a contact matches
+				shareOpts.shareWithDisplayname || shareOpts.shareWith,
+				type || 'user',
 				permissionCreate,
 				permissionChange,
 				permissionDelete,

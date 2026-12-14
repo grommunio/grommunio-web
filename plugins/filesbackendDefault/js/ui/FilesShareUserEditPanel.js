@@ -213,8 +213,9 @@ Grommunio.plugins.files.backend.Default.ui.FilesShareUserEditPanel = Ext.extend(
 					allowBlank: false,
 					value: type,
 					store: [
-						['user', 'User'],
-						['group', 'Group'],
+						['user', _('User')],
+						['group', _('Group')],
+						['remote', _('Other server')],
 					],
 					mode: 'local',
 				},

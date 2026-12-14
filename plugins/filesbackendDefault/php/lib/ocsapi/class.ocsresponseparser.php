@@ -108,8 +108,8 @@ class ocsresponseparser {
 
 		$data = $xmldata->data;
 		$result = [];
-		foreach ([$data->exact->users, $data->users, $data->exact->groups, $data->groups] as $list) {
-			foreach ($list->element as $recipient) {
+		foreach ([$data->exact->users, $data->users, $data->exact->groups, $data->groups, $data->exact->remotes, $data->remotes] as $list) {
+			foreach ($list->element ?? [] as $recipient) {
 				$result[] = [
 					$recipient->label->__toString(),
 					$recipient->value->shareWith->__toString(),

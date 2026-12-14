@@ -38,4 +38,12 @@ Grommunio.plugins.files.backend.Default.data.RecipientTypes =
 		 * @type Number
 		 */
 		LINK: 3,
+
+		/**
+		 * RecipientType: user on another server (federated cloud sharing)
+		 *
+		 * @property
+		 * @type Number
+		 */
+		REMOTE: 6,
 	});

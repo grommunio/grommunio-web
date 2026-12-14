@@ -10,7 +10,7 @@
 	background-repeat: no-repeat;
 }
 
-.icon_16_Default, .shareicon_16_user, .shareicon_16_group {
+.icon_16_Default, .shareicon_16_user, .shareicon_16_group, .shareicon_16_remote {
 	background-size: 16px;
 }
 
@@ -27,12 +27,12 @@
 	background-repeat: no-repeat;
 }
 
-.shareicon_16_user, .shareicon_16_group, .shareicon_16_yes, .shareicon_16_no, .icon_copy_clipboard {
+.shareicon_16_user, .shareicon_16_group, .shareicon_16_remote, .shareicon_16_yes, .shareicon_16_no, .icon_copy_clipboard {
 	background-repeat: no-repeat;
 	background-position: center;
 }
 
-.shareicon_16_user {
+.shareicon_16_user, .shareicon_16_remote {
 	background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iIzIxMjEyMSIgZD0iTTE3Ljc1NCAxNGEyLjI0OSAyLjI0OSAwIDAgMSAyLjI1IDIuMjQ5di41NzVjMCAuODk0LS4zMiAxLjc2LS45MDIgMi40MzgtMS41NyAxLjgzNC0zLjk1NyAyLjczOS03LjEwMiAyLjczOS0zLjE0NiAwLTUuNTMyLS45MDUtNy4wOTgtMi43NGEzLjc1IDMuNzUgMCAwIDEtLjg5OC0yLjQzNXYtLjU3N2EyLjI0OSAyLjI0OSAwIDAgMSAyLjI0OS0yLjI1aDExLjUwMVptMCAxLjVINi4yNTNhLjc0OS43NDkgMCAwIDAtLjc1Ljc0OXYuNTc3YzAgLjUzNi4xOTIgMS4wNTQuNTQgMS40NjEgMS4yNTMgMS40NjggMy4yMTkgMi4yMTQgNS45NTcgMi4yMTRzNC43MDYtLjc0NiA1Ljk2Mi0yLjIxNGEyLjI1IDIuMjUgMCAwIDAgLjU0MS0xLjQ2M3YtLjU3NWEuNzQ5Ljc0OSAwIDAgMC0uNzQ5LS43NVpNMTIgMi4wMDRhNSA1IDAgMSAxIDAgMTAgNSA1IDAgMCAxIDAtMTBabTAgMS41YTMuNSAzLjUgMCAxIDAgMCA3IDMuNSAzLjUgMCAwIDAgMC03WiIvPjwvc3ZnPg==) !important;
 }
 

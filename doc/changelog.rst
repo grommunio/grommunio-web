@@ -38,6 +38,8 @@ Enhancements:
   memory; PLUGIN_FILES_MAX_UPLOAD_SIZE sets the panel's own upload limit
 * AI assistant: questions about an email and own instructions in the
   composer, also on an empty draft (PLUGIN_AI_ENABLE_ASK)
+* Files: files and folders can be shared with users on other servers
+  (federated cloud IDs such as user@cloud.example.com)
 
 Changes:
 
