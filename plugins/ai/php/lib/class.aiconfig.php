@@ -360,6 +360,7 @@ class AIConfig {
 			'summarize' => (bool) $this->setting('PLUGIN_AI_ENABLE_SUMMARIZE', true),
 			'translate' => (bool) $this->setting('PLUGIN_AI_ENABLE_TRANSLATE', true),
 			'compose' => (bool) $this->setting('PLUGIN_AI_ENABLE_COMPOSE', true),
+			'ask' => (bool) $this->setting('PLUGIN_AI_ENABLE_ASK', true),
 			'actions', 'suggest_actions' => (bool) $this->setting('PLUGIN_AI_ENABLE_ACTIONS', true),
 			'draft_reply' => (bool) $this->setting('PLUGIN_AI_ENABLE_ACTIONS', true) && $this->actionEnabled('reply'),
 			default => false,
@@ -394,6 +395,7 @@ class AIConfig {
 				'summarize' => $this->featureEnabled('summarize'),
 				'translate' => $this->featureEnabled('translate'),
 				'compose' => $this->featureEnabled('compose'),
+				'ask' => $this->featureEnabled('ask'),
 				'actions' => $this->featureEnabled('actions'),
 			],
 			'actions' => [

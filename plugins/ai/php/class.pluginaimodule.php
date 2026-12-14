@@ -63,6 +63,10 @@ class PluginAIModule extends Module {
 						$this->runTextFeature('draft_reply', $actionData);
 						break;
 
+					case 'ask':
+						$this->runTextFeature('ask', $actionData);
+						break;
+
 					case 'suggest_actions':
 						$this->suggestActions($actionData);
 						break;

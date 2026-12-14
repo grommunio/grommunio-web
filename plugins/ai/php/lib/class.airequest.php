@@ -19,7 +19,7 @@ class AIRequest {
 	 * client supplies, like compose).
 	 */
 	public static function needsMessage(string $feature): bool {
-		return in_array($feature, ['summarize', 'translate', 'draft_reply', 'suggest_actions'], true);
+		return in_array($feature, ['summarize', 'translate', 'draft_reply', 'suggest_actions', 'ask'], true);
 	}
 
 	/**
@@ -61,7 +61,15 @@ class AIRequest {
 
 			case 'compose':
 				$text = trim((string) ($opts['text'] ?? ''));
-				if ($text === '') {
+				// "custom" applies the user's own instruction and may start from an empty draft
+				$custom = ($opts['operation'] ?? '') === 'custom';
+				if ($custom && !$config->featureEnabled('ask')) {
+					throw new AIException(_('This AI feature has been disabled by your administrator.'));
+				}
+				if ($custom && trim((string) ($opts['instruction'] ?? '')) === '') {
+					throw new AIException(_('Please enter an instruction.'));
+				}
+				if ($text === '' && !$custom) {
 					throw new AIException(_('There is no text to work with.'));
 				}
 				if (mb_strlen($text) > $config->maxInputChars) {
@@ -83,6 +91,20 @@ class AIRequest {
 						'language' => (string) ($opts['language'] ?? ''),
 					]),
 					'model' => $config->modelFor('compose'),
+				];
+
+			case 'ask':
+				// a free question about the selected message
+				$question = trim((string) ($opts['question'] ?? ''));
+				if ($question === '') {
+					throw new AIException(_('Please enter a question.'));
+				}
+				$mailText = $reader->readAsText($store, $entryidBin);
+				self::assertNotEmpty($mailText);
+
+				return [
+					'messages' => AIPrompts::ask($mailText, ['question' => mb_substr($question, 0, 4000)]),
+					'model' => $config->modelFor('summarize'),
 				];
 
 			case 'suggest_actions':

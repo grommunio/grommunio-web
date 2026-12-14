@@ -79,7 +79,7 @@ Grommunio.plugins.ai.ui.AIComposeMenu = {
 			translateItems.push({ text: language, aiOpts: { operation: 'translate', target: language } });
 		});
 
-		return {
+		var menu = {
 			xtype: 'menu',
 			getEditor: getEditor,
 			listeners: listeners,
@@ -104,6 +104,14 @@ Grommunio.plugins.ai.ui.AIComposeMenu = {
 				menu: { xtype: 'menu', getEditor: getEditor, listeners: listeners, items: translateItems }
 			}]
 		};
+		if (Grommunio.plugins.ai.AIClient.isFeatureEnabled('ask')) {
+			menu.items.push('-', {
+				text: _('Own instruction…'),
+				iconCls: 'icon_ai',
+				aiOpts: { operation: 'custom' }
+			});
+		}
+		return menu;
 	},
 
 	/**
