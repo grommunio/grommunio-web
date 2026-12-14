@@ -22,6 +22,8 @@ Fixes:
   shared Redis database, wiping the spam filter's learned data and the
   ActiveSync state; the Files cache now uses its own database
   (PLUGIN_FILES_REDIS_DATABASE, default 1)
+* Files: refreshing the file list showed the cached listing for up to
+  PLUGIN_FILES_CACHE_TTL instead of the folder's current content
 
 Enhancements:
 
