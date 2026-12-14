@@ -283,6 +283,11 @@ Grommunio.plugins.files.FilesContextModel = Ext.extend(Grommunio.core.ContextMod
 			openfolders.push(this.defaultFolder);
 		}
 
+		// An empty load while the accounts come up must not overwrite the saved folders
+		if (Ext.isEmpty(openfolders) && Array.isArray(this.folders) && Ext.isEmpty(this.folders)) {
+			return;
+		}
+
 		this.setFolders(openfolders);
 	}
 });
