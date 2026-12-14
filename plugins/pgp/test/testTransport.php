@@ -146,7 +146,9 @@ function mapi_inetmapi_imtoinet($session, $ab, $message, $options) {
 	if (!empty($message->faults['export'])) { return false; }
 	if (str_contains($message->props[PR_MESSAGE_CLASS] ?? '', 'GpgOL')) {
 		$wire = reset($message->attachments)->props[PR_ATTACH_DATA_BIN] ?? '';
-		return new TransportStream(!empty($GLOBALS['bad_converter']) ? 'Content-Type: text/plain\r\n\r\nbroken' : $wire);
+		if (!empty($GLOBALS['entity_converter'])) { $wire = str_replace('Exact message body', 'Exact message b0dy', $wire); }
+		// wmime 1.3 ends every line with CRLF
+		return new TransportStream(!empty($GLOBALS['bad_converter']) ? 'Content-Type: text/plain\r\n\r\nbroken' : preg_replace('/\r\n|\r|\n/', "\r\n", $wire));
 	}
 	return new TransportStream("From: sender@example.test\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n" . ($message->props[PR_BODY] ?? ''));
 }
@@ -194,7 +196,8 @@ function preparation(Pluginpgp $plugin, ?TransportMessage $draft = null): array 
 	$GLOBALS['draft'] = $draft ?? fixture();
 	$prepared = $plugin->prepare(['store_entryid' => '11', 'entryid' => '22']);
 	$entity = base64_decode($prepared['mime']);
-	$envelope = $prepared['encrypt'] ? PgpMime::encrypted('OPAQUE BROWSER CIPHERTEXT') : PgpMime::signed($entity, "-----BEGIN PGP SIGNATURE-----\r\nfixture\r\n-----END PGP SIGNATURE-----\r\n", 'pgp-sha256');
+	// OpenPGP.js armors with LF
+	$envelope = $prepared['encrypt'] ? PgpMime::encrypted("-----BEGIN PGP MESSAGE-----\n\nOPAQUE BROWSER CIPHERTEXT\n-----END PGP MESSAGE-----\n") : PgpMime::signed($entity, "-----BEGIN PGP SIGNATURE-----\n\nfixture\n-----END PGP SIGNATURE-----\n", 'pgp-sha256');
 	$data = ['entryid' => "\x22", 'store' => $GLOBALS['store'], 'action' => ['store_entryid' => '11', 'props' => ['pgp_sign' => $prepared['sign'], 'pgp_encrypt' => $prepared['encrypt'], 'pgp_key' => PgpKeyStore::$keyFingerprint], 'message_action' => ['pgp' => ['token' => $prepared['token'], 'envelope' => base64_encode($envelope)]]]];
 	return [$data, $prepared, $envelope];
 }
@@ -311,6 +314,9 @@ $plugin = new Pluginpgp(); [$data] = preparation($plugin); accept($plugin, $data
 transportRejects(fn () => $plugin->protect($GLOBALS['store'], $GLOBALS['draft']), 'Unsupported converter rejected before mutation');
 transportCheck(isset($GLOBALS['draft']->props[PR_BODY]) && $GLOBALS['draft']->saves === 0, 'Converter probe is isolated from real draft');
 $GLOBALS['bad_converter'] = false;
+$plugin = new Pluginpgp(); [$data] = preparation($plugin); accept($plugin, $data); $GLOBALS['entity_converter'] = true;
+transportRejects(fn () => $plugin->protect($GLOBALS['store'], $GLOBALS['draft']), 'Converter that alters the signed entity rejected', 'transport update');
+$GLOBALS['entity_converter'] = false;
 
 $deletesBefore = $GLOBALS['deleteprops'] ?? 0;
 foreach (['signed', 'encrypted', 'inline', 'inline_long', 'class_inline_long', 'inline_long_fault', 'ordinary', 'smime', 'extra', 'broken', 'streamfault'] as $case) {
