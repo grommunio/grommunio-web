@@ -951,32 +951,13 @@ Ext.apply(Grommunio, {
 	},
 
 	/**
-	 * The function will register webapp as default client to handle mailto
-	 * urls Ideally, we should only register this handler when the user
-	 * explicitly asks for it (e.g. from Settings). Any unconditional use
-	 * makes the browser show a butterbar whenever g-web is opened,
-	 * reducing the available vertical space available to the page. Support
-	 * for isProtocolHandlerRegistered is also limited
-	 * https://bugzilla.mozilla.org/show_bug.cgi?id=440620
+	 * Ask the browser to open mailto: links with grommunio Web.
+	 * The browser shows a prompt for this, so call it only on a user action.
 	 */
 	registerMailto: function()
 	{
-		var navigator = window.navigator;
-
 		if (Ext.isFunction(navigator.registerProtocolHandler)) {
-			// Register webapp handler for 'mailto' protocol in browsers.
-			var url = container.getBaseURL() + '?action=mailto&to=%s';
-
-			// Check if we have already registered for this protocol
-			var register = true;
-			if (Ext.isFunction(navigator.isProtocolHandlerRegistered)) {
-				register = !navigator.isProtocolHandlerRegistered('mailto', url);
-			}
-
-			// Register if required
-			if (register) {
-				navigator.registerProtocolHandler('mailto', url, 'grommunio Web');
-			}
+			navigator.registerProtocolHandler('mailto', container.getBaseURL() + '?action=mailto&to=%s', 'grommunio Web');
 		}
 	},
 
