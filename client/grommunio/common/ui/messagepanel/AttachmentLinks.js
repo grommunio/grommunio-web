@@ -935,6 +935,19 @@ Grommunio.common.ui.messagepanel.AttachmentLinks = Ext.extend(Ext.DataView, {
 	},
 
 	/**
+	 * Checks whether the record's visible attachments changed since it was applied,
+	 * as when a plugin decodes them after the message was opened.
+	 * @param {Grommunio.core.data.IPMRecord} record The record shown in this view
+	 * @return {Boolean} True if the record has to be applied again
+	 * @private
+	 */
+	isStoreOutdated: function(record)
+	{
+		var store = record.get('hasattach') && record.hasVisibleAttachments() ? record.getAttachmentStore() : null;
+		return (this.store || null) !== store;
+	},
+
+	/**
 	 * overridden to provide the correct index to {@link Ext.DataView#getRecord}
 	 * otherwise behaviour breaks when there is more than one group in the records (e.g. CC, BCC, etc.)
 	 * @param {Grommunio.core.data.IPMRecipientRecord} data The recipient record to be prepared
@@ -991,7 +1004,7 @@ Grommunio.common.ui.messagepanel.AttachmentLinks = Ext.extend(Ext.DataView, {
 		if (record && record instanceof Grommunio.core.data.MAPIRecord) {
 			// In case the recordcomponentupdaterplugin is installed
 			// we have a special action to update the component.
-			if (contentReset && record.isOpened()) {
+			if (record.isOpened() && (contentReset || this.isStoreOutdated(record))) {
 				this.setRecord(record);
 			}
 		} else {
