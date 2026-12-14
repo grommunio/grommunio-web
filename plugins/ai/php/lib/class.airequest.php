@@ -63,6 +63,9 @@ class AIRequest {
 				$text = trim((string) ($opts['text'] ?? ''));
 				// "custom" applies the user's own instruction and may start from an empty draft
 				$custom = ($opts['operation'] ?? '') === 'custom';
+				if ($custom && !$config->featureEnabled('ask')) {
+					throw new AIException(_('This AI feature has been disabled by your administrator.'));
+				}
 				if ($custom && trim((string) ($opts['instruction'] ?? '')) === '') {
 					throw new AIException(_('Please enter an instruction.'));
 				}
