@@ -115,25 +115,22 @@ class SettingsModule extends Module {
 
 						case "delete":
 						case "reset":
-							$renState = State::forStore('additional-ren-entryids-write');
-							if (!$renState->open()) {
-								throw new RuntimeException('Unable to lock additional folder entryids');
-							}
+							// Only a full reset drops these; without the To-do entryid TodoList rebuilds its folder
+							$paths = array_filter((array) ($action["setting"] ?? []), 'is_string');
+							if (array_intersect($paths, ['grommunio', 'grommunio/v1', 'zarafa', 'zarafa/v1']) !== []) {
+								$renState = State::forStore('additional-ren-entryids-write');
+								if (!$renState->open()) {
+									throw new RuntimeException('Unable to lock additional folder entryids');
+								}
 
-							try {
-								// Only a reset of the whole settings tree drops the special-folder entryids.
-								// Doing it for every single deleted or reset setting made the To-do search folder look missing
-								// (gromox serves the root's copy from the Inbox), so TodoList recreated it and the server
-								// repopulated it over the whole mailbox, stalling every other request of the user.
-								$paths = array_filter((array) ($action["setting"] ?? []), 'is_string');
-								if (array_intersect($paths, ['grommunio', 'grommunio/v1', 'zarafa', 'zarafa/v1']) !== []) {
+								try {
 									$userStore = $GLOBALS['mapisession']->getDefaultMessageStore();
 									$inbox = mapi_msgstore_getreceivefolder($userStore);
 									mapi_deleteprops($inbox, [PR_ADDITIONAL_REN_ENTRYIDS_EX, PR_ADDITIONAL_REN_ENTRYIDS]);
 								}
-							}
-							finally {
-								$renState->close();
+								finally {
+									$renState->close();
+								}
 							}
 							$this->delete($action["setting"], false);
 							$needsSave = true;
