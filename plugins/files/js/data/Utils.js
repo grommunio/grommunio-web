@@ -533,8 +533,10 @@ Grommunio.plugins.files.data.Utils = {
 		 * @return {Number} Maximum upload size in bytes.
 		 */
 		getMaxUploadFilesize: function () {
+			// PLUGIN_FILES_MAX_UPLOAD_SIZE; 0 (or not set) = the mail attachment limit
+			var size = container.getSettingsModel().get('grommunio/v1/plugins/files/max_upload_size');
 
-			return container.getServerConfig().getMaxAttachmentSize(); // TODO: make it variable
+			return size > 0 ? size : container.getServerConfig().getMaxAttachmentSize();
 		}
 	},
 
