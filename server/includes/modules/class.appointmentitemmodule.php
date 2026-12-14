@@ -306,7 +306,7 @@ class AppointmentItemModule extends ItemModule {
 			$GLOBALS['operations']->setMessageFlag($store, $entryid, $action['props']['message_flags'], $action['message_action'] ?? false, $flagProps);
 			unset($action['props']['message_flags']);
 
-			// the client sends its timezone along with every save, it is not a change
+			// Older clients include the browser timezone in props.
 			$changed = $action['props'];
 			unset($changed['timezone_iana']);
 
@@ -320,6 +320,9 @@ class AppointmentItemModule extends ItemModule {
 
 		if (!$entryid && !empty($action['message_action']['source_ics'])) {
 			$entryid = $this->importInvitation($store, $parententryid, $action);
+		}
+		if (isset($action['timezone_iana']) && !isset($action['props']['timezone_iana'])) {
+			$action['props']['timezone_iana'] = $action['timezone_iana'];
 		}
 
 		// Save appointment (saveAppointment takes care of creating/modifying exceptions to recurring

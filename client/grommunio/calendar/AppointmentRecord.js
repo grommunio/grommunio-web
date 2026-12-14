@@ -80,8 +80,7 @@ Grommunio.calendar.AppointmentRecordFields = [
 	{name: 'timezone_dststartmonth', mapping: 'dststartmonth', type: 'int', forceProtocol: true},
 	{name: 'timezone_dststartweek', mapping: 'dststartweek', type: 'int', forceProtocol: true},
 	{name: 'timezone_dststartday', mapping: 'dststartday', type: 'int', forceProtocol: true},
-	{name: 'timezone_dststarthour', mapping: 'dststarthour', type: 'int', forceProtocol: true},
-	{name: 'timezone_iana', type: 'string', forceProtocol: true}
+	{name: 'timezone_dststarthour', mapping: 'dststarthour', type: 'int', forceProtocol: true}
 ];
 
 /**
@@ -136,8 +135,6 @@ Grommunio.core.data.RecordFactory.addListenerToMessageClass('IPM.Appointment', '
 			record.set('flagdueby', startDate.add(Date.MINUTE, -record.get('reminder_minutes')));
 		}
 	}
-
-	record.set('timezone_iana', Intl.DateTimeFormat().resolvedOptions().timeZone);
 
 	record.endEdit();
 });
@@ -699,7 +696,6 @@ Grommunio.calendar.AppointmentRecord = Ext.extend(Grommunio.core.data.MessageRec
 			this.addMessageAction('meetingTimeInfo', this.generateMeetingTimeInfo(this.getBody(), is_html));
 			this.addMessageAction('mti_html', true);
 		}
-		this.set('timezone_iana', Intl.DateTimeFormat().resolvedOptions().timeZone);
 		Grommunio.calendar.AppointmentRecord.superclass.afterEdit.apply(this, arguments);
 	},
 
