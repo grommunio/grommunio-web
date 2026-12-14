@@ -733,9 +733,23 @@ Grommunio.plugins.files.data.Actions = {
 	 */
 	openFolder : function(model, entryId)
 	{
-		var folder = model.getHierarchyStore().getFolder(entryId);
+		var hierarchyStore = model.getHierarchyStore();
+		var folder = hierarchyStore.getFolder(entryId);
 		if (Ext.isDefined(folder)) {
 			container.selectFolder(folder);
+			return;
+		}
+
+		// made outside grommunio Web: learn the sub folders of its parent first
+		var record = model.getStore().getById(entryId);
+		var parent = record && hierarchyStore.getFolder(record.get('parent_entryid'));
+		if (parent) {
+			parent.getStore().loadSubfolders(parent, function() {
+				folder = hierarchyStore.getFolder(entryId);
+				if (Ext.isDefined(folder)) {
+					container.selectFolder(folder);
+				}
+			});
 		}
 	},
 

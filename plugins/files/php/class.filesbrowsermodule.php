@@ -234,7 +234,7 @@ class FilesBrowserModule extends FilesListModule {
 			$initializedBackend = $this->initializeBackend($account, true);
 
 			$starttime = microtime(true);
-			$nodes = $this->getFolderContent($nodeId, $initializedBackend, $onlyFiles);
+			$nodes = $this->getFolderContent($nodeId, $initializedBackend, $onlyFiles, !empty($actionData['reload']));
 			FilesLogger::debug(self::LOG_CONTEXT, "[loadfiles]: getFolderContent took: " . (microtime(true) - $starttime) . " seconds");
 
 			$nodes = $this->sortFolderContent($nodes, $actionData, false);
@@ -258,12 +258,13 @@ class FilesBrowserModule extends FilesListModule {
 	 * @param string          $nodeId          the name of the current root directory
 	 * @param AbstractBackend $backendInstance
 	 * @param bool            $onlyFiles       if true, get only files
+	 * @param bool            $reload          if true, list the folder again instead of using the cache
 	 *
 	 * @return array of nodes for current path folder
 	 *
 	 * @throws BackendException if the backend request fails
 	 */
-	public function getFolderContent($nodeId, $backendInstance, $onlyFiles = false) {
+	public function getFolderContent($nodeId, $backendInstance, $onlyFiles = false, $reload = false) {
 		$nodes = [];
 
 		// relative node ID. We need to trim off the #R# and account ID
@@ -278,7 +279,7 @@ class FilesBrowserModule extends FilesListModule {
 			$cachePath = "/";
 		}
 
-		$dir = $this->getCache($accountID, $cachePath);
+		$dir = $reload ? null : $this->getCache($accountID, $cachePath);
 		if (is_null($dir)) {
 			$dir = $backendInstance->ls($relNodeId);
 			$this->setCache($accountID, $cachePath, $dir);

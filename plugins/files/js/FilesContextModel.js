@@ -162,6 +162,31 @@ Grommunio.plugins.files.FilesContextModel = Ext.extend(Grommunio.core.ContextMod
 	},
 
 	/**
+	 * Event handler for the 'load' event of the {@link #store}. Folders the hierarchy does not
+	 * know were made outside grommunio Web; load the sub folders again, so that they can be
+	 * opened and appear in every folder tree.
+	 *
+	 * @param {Grommunio.plugins.files.data.FilesRecordStore} store The store which has loaded
+	 * @param {Grommunio.plugins.files.data.FilesRecord[]} records The records which have loaded
+	 * @param {Object} options The options object used for loading the store.
+	 * @private
+	 */
+	onLoad : function(store, records, options)
+	{
+		Grommunio.plugins.files.FilesContextModel.superclass.onLoad.apply(this, arguments);
+
+		var hierarchyStore = this.getHierarchyStore();
+		var unknown = Array.isArray(records) && records.find(function(record) {
+			return record.get('type') === Grommunio.plugins.files.data.FileTypes.FOLDER &&
+				!Ext.isDefined(hierarchyStore.getFolder(record.get('entryid')));
+		});
+		var parent = unknown && hierarchyStore.getFolder(unknown.get('parent_entryid'));
+		if (parent) {
+			parent.getStore().loadSubfolders(parent);
+		}
+	},
+
+	/**
 	 * Function used to get the {@link Grommunio.plugins.files.data.FilesHierarchyStore FilesHierarchyStore}
 	 * @return {Grommunio.plugins.files.data.FilesHierarchyStore} return the {@link Grommunio.plugins.files.data.FilesHierarchyStore FilesHierarchyStore}
 	 */

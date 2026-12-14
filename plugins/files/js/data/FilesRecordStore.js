@@ -88,8 +88,14 @@ Grommunio.plugins.files.data.FilesRecordStore = Ext.extend(Grommunio.core.data.L
 	{
 		var reloadStore = false;
 
+		// a pending load lists them anyway
+		if (this.isExecuting('list')) {
+			return;
+		}
+
 		Ext.each(records, function(item, index, obj) {
-			if (item.get('parent_entryid') === this.entryId) {
+			// folders the list already shows came from the tree loading them
+			if (item.get('parent_entryid') === this.entryId && !this.getById(item.get('entryid'))) {
 				reloadStore = true;
 				return false;
 			}

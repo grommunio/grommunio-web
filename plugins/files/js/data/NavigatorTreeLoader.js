@@ -357,23 +357,16 @@ Grommunio.plugins.files.data.NavigatorTreeLoader = Ext.extend(Ext.tree.TreeLoade
 			data = this.getFilteredChildNodes(treeNode.getFolder(), 'filesfolder');
 			if (Ext.isEmpty(data) && treeNode.isExpandable() && !treeNode.isExpanded()) {
 				var folder = treeNode.getFolder();
-				var store = folder.getStore();
 				var tree = this.tree;
-				store.load({
-					folder : folder,
-					actionType : Grommunio.core.Actions['updatelist'],
-					cancelPreviousRequest : false,
-					add:true,
-					callback : function(records, options, success) {
-						// the node may be gone with its dialog by now
-						if (!treeNode.childNodes || treeNode.getOwnerTree() !== tree) {
-							return;
-						}
-						// nothing came back: finish the load so the node turns into a leaf
-						if (treeNode.childNodes.length === 0) {
-							treeNode.leaf = success;
-							fn([], { status: success });
-						}
+				folder.getStore().loadSubfolders(folder, function(records, options, success) {
+					// the node may be gone with its dialog by now
+					if (!treeNode.childNodes || treeNode.getOwnerTree() !== tree) {
+						return;
+					}
+					// nothing came back: finish the load so the node turns into a leaf
+					if (treeNode.childNodes.length === 0) {
+						treeNode.leaf = success;
+						fn([], { status: success });
 					}
 				});
 				return;

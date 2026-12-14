@@ -273,5 +273,43 @@ Grommunio.plugins.files.data.FilesFoldersSubStore = Ext.extend(Grommunio.core.da
 		});
 
 		return Grommunio.plugins.files.data.FilesFoldersSubStore.superclass.load.call(this, options);
+	},
+
+	/**
+	 * Load the sub folders of a folder from the server and add the ones this store
+	 * does not know yet, e.g. folders made outside grommunio Web. Known folders keep
+	 * their records, as views and dialogs may hold them.
+	 *
+	 * @param {Grommunio.plugins.files.data.FilesFolderRecord} folder The parent folder
+	 * @param {Function} callback (optional) Called with (records, options, success) after the load
+	 * @param {Object} scope (optional) The scope of the callback
+	 */
+	loadSubfolders : function(folder, callback, scope)
+	{
+		this.load({
+			folder : folder,
+			actionType : Grommunio.core.Actions['updatelist'],
+			cancelPreviousRequest : false,
+			add : true,
+			newOnly : true,
+			callback : callback,
+			scope : scope
+		});
+	},
+
+	/**
+	 * Drops the records which are already known when the load was started by {@link #loadSubfolders}.
+	 * See {@link Ext.data.Store#loadRecords}.
+	 * @private
+	 */
+	loadRecords : function(o, options, success)
+	{
+		if (o && Array.isArray(o.records) && options && options.newOnly) {
+			o.records = o.records.filter(function(record) {
+				return this.indexOfId(record.id) === -1;
+			}, this);
+		}
+
+		Grommunio.plugins.files.data.FilesFoldersSubStore.superclass.loadRecords.call(this, o, options, success);
 	}
 });
