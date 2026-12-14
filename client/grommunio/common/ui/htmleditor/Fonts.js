@@ -103,7 +103,9 @@ Grommunio.common.ui.htmleditor.Fonts = function(){
 
 			// The message body declares 'firamono' for <pre>
 			var css = fontFace('Fira Mono', 400, 'FiraMono-Regular.woff2') +
-				fontFace('firamono', 400, 'FiraMono-Regular.woff2');
+				fontFace('Fira Mono', 500, 'FiraMono-Medium.woff2') +
+				fontFace('firamono', 400, 'FiraMono-Regular.woff2') +
+				fontFace('firamono', 500, 'FiraMono-Medium.woff2');
 			// One file per weight, 100 to 900
 			Ext.each(['Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold', 'Black'], function(style, index) {
 				css += fontFace('Outfit', (index + 1) * 100, 'Outfit-' + style + '.woff2');

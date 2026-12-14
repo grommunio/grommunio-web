@@ -10422,6 +10422,10 @@
 				},
 				{
 					"name": "grommunio:path",
+					"value": "client/resources/fonts/FiraMono-Medium.woff2"
+				},
+				{
+					"name": "grommunio:path",
 					"value": "client/resources/fonts/FiraMono-Regular.woff2"
 				}
 			],
@@ -11345,6 +11349,34 @@
 				{
 					"name": "grommunio:path",
 					"value": "client/resources/fonts/roboto-400-italic-vietnamese.woff2"
+				},
+				{
+					"name": "grommunio:path",
+					"value": "client/resources/fonts/roboto-500-cyrillic-ext.woff2"
+				},
+				{
+					"name": "grommunio:path",
+					"value": "client/resources/fonts/roboto-500-cyrillic.woff2"
+				},
+				{
+					"name": "grommunio:path",
+					"value": "client/resources/fonts/roboto-500-greek-ext.woff2"
+				},
+				{
+					"name": "grommunio:path",
+					"value": "client/resources/fonts/roboto-500-greek.woff2"
+				},
+				{
+					"name": "grommunio:path",
+					"value": "client/resources/fonts/roboto-500-latin-ext.woff2"
+				},
+				{
+					"name": "grommunio:path",
+					"value": "client/resources/fonts/roboto-500-latin.woff2"
+				},
+				{
+					"name": "grommunio:path",
+					"value": "client/resources/fonts/roboto-500-vietnamese.woff2"
 				},
 				{
 					"name": "grommunio:path",

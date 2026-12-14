@@ -3,9 +3,9 @@
 	"dataLicense": "CC0-1.0",
 	"SPDXID": "SPDXRef-DOCUMENT",
 	"name": "grommunio-web-5.2",
-	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-994d6fe27b3c16a5",
+	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-af9fa91f4cab0ae2",
 	"creationInfo": {
-		"created": "2026-11-20T11:08:21Z",
+		"created": "2026-12-14T17:11:51Z",
 		"creators": [
 			"Tool: tools/build-bom.mjs",
 			"Organization: grommunio GmbH"

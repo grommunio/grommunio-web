@@ -10,6 +10,8 @@ Fixes:
   test checks the fast model; streamed errors are translated
 * Option labels no longer wrap under their button in longer translations
   (e.g. the 12h/24h clock setting in Dutch)
+* Text set in medium weight (buttons, form labels) showed in the regular
+  weight; Roboto and Fira Mono now include their medium weight
 
 Enhancements:
 
