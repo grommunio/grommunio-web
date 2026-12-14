@@ -2416,6 +2416,22 @@ class Operations {
 				$message = mapi_msgstore_openentry($store, $entryid);
 
 				if ($message) {
+					// a changed item no longer asks for the default reminder, it gets the resolved one
+					if (!$delete && empty($action['basedate']) && isset($action['props']) && !isset($action['props']['reminder_minutes'])) {
+						$current = mapi_getprops($message, [$properties['reminder_minutes'], $properties['startdate'], $properties['flagdueby'], $properties['recurring'], $properties['alldayevent']]);
+						$stored = $current[$properties['reminder_minutes']] ?? null;
+						$minutes = Conversion::reminderMinutes($stored, !empty($action['props']['alldayevent'] ?? $current[$properties['alldayevent']] ?? false));
+						if ($minutes !== $stored) {
+							$action['props']['reminder_minutes'] = $minutes;
+							$start = $current[$properties['startdate']] ?? 0;
+							$fit = ($action['props']['startdate'] ?? $start) - $minutes * 60;
+							if (!isset($action['props']['flagdueby']) && empty($current[$properties['recurring']]) &&
+								Conversion::reminderSignalMoves($current[$properties['flagdueby']] ?? 0, $start, $fit)) {
+								$action['props']['flagdueby'] = $fit;
+							}
+						}
+					}
+
 					// Do not update timezone information if the appointment times haven't changed
 					if (!isset($action['props']['commonstart']) &&
 						!isset($action['props']['commonend']) &&
