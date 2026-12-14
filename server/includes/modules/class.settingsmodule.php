@@ -115,18 +115,22 @@ class SettingsModule extends Module {
 
 						case "delete":
 						case "reset":
-							$renState = State::forStore('additional-ren-entryids-write');
-							if (!$renState->open()) {
-								throw new RuntimeException('Unable to lock additional folder entryids');
-							}
+							// Only a full reset drops these; without the To-do entryid TodoList rebuilds its folder
+							$paths = array_filter((array) ($action["setting"] ?? []), 'is_string');
+							if (array_intersect($paths, ['grommunio', 'grommunio/v1', 'zarafa', 'zarafa/v1']) !== []) {
+								$renState = State::forStore('additional-ren-entryids-write');
+								if (!$renState->open()) {
+									throw new RuntimeException('Unable to lock additional folder entryids');
+								}
 
-							try {
-								$userStore = $GLOBALS['mapisession']->getDefaultMessageStore();
-								$inbox = mapi_msgstore_getreceivefolder($userStore);
-								mapi_deleteprops($inbox, [PR_ADDITIONAL_REN_ENTRYIDS_EX, PR_ADDITIONAL_REN_ENTRYIDS]);
-							}
-							finally {
-								$renState->close();
+								try {
+									$userStore = $GLOBALS['mapisession']->getDefaultMessageStore();
+									$inbox = mapi_msgstore_getreceivefolder($userStore);
+									mapi_deleteprops($inbox, [PR_ADDITIONAL_REN_ENTRYIDS_EX, PR_ADDITIONAL_REN_ENTRYIDS]);
+								}
+								finally {
+									$renState->close();
+								}
 							}
 							$this->delete($action["setting"], false);
 							$needsSave = true;

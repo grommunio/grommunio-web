@@ -12,6 +12,8 @@ Fixes:
   (e.g. the 12h/24h clock setting in Dutch)
 * Text set in medium weight (buttons, form labels) showed in the regular
   weight; Roboto and Fira Mono now include their medium weight
+* Removing a single setting made the next request rebuild the To-do list
+  over the whole mailbox, which stalled large mailboxes for up to half a minute
 
 Enhancements:
 
