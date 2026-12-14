@@ -34,6 +34,8 @@ Enhancements:
 * The text of checkbox and option labels can be selected and copied;
   clicking a label still toggles its option
 * Swiss German (Schwiizertüütsch) as a user interface language
+* Files: uploads are streamed to the WebDAV server instead of read into
+  memory; PLUGIN_FILES_MAX_UPLOAD_SIZE sets the panel's own upload limit
 
 Changes:
 

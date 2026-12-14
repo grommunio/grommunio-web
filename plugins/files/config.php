@@ -40,6 +40,15 @@ define('PLUGIN_FILES_ONLYOFFICE_APP', 'onlyoffice');
 define('PLUGIN_FILES_ASK_BEFORE_DELETE', true);
 
 /*
+ * Largest file in bytes that can be uploaded through the Files panel, e.g. 1073741824 for 1 GiB.
+ * The panel sends the file as the raw request body, so only the web server's body size limit for
+ * grommunio Web must allow it (nginx: client_max_body_size, 50M in grommunio-web.conf). PHP's
+ * upload_max_filesize and post_max_size do not apply here; they keep limiting mail attachments.
+ * 0: the mail attachment limit, as before.
+ */
+define('PLUGIN_FILES_MAX_UPLOAD_SIZE', 0);
+
+/*
  * Set the verbosity of the plugin.
  *
  * Possible values: DEBUG, NORMAL, ERROR, NONE

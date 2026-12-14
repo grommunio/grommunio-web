@@ -22,6 +22,10 @@ the plugin by itself in the web settings. (Settings -> Plugins -> Check the file
 
 If this flag is true, a confirmation dialog will be shown before a file gets deleted. Otherwise the file is deleted instantly (dangerous!).
 
+```define('PLUGIN_FILES_MAX_UPLOAD_SIZE', 0);```
+
+Largest file in bytes that can be uploaded through the Files panel; 0 uses the mail attachment limit. The web server's body size limit for grommunio Web (nginx: `client_max_body_size`) must allow it; PHP's `upload_max_filesize` and `post_max_size` do not apply to these uploads.
+
 ```define('PLUGIN_FILESBROWSER_LOGLEVEL', "ERROR");```
 
 If you experience any problems with the plugin, set this flag to **'DEBUG'** and send your nginx/php-fpm/grommunio web error log to the grommunio developers.
