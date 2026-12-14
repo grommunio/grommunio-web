@@ -598,7 +598,8 @@ class Backend extends AbstractBackend implements iFeatureQuota, iFeatureVersionI
 	public function put($path, $data) {
 		$time_start = microtime(true);
 		$path = $this->removeSlash($path);
-		$this->log("[PUT] start for dir: {$path} strlen: " . strlen((string) $data));
+		$size = is_resource($data) ? (fstat($data)['size'] ?? 0) : strlen((string) $data);
+		$this->log("[PUT] start for dir: {$path} size: {$size}");
 
 		try {
 			$response = $this->sabre_client->request("PUT", $path, $data);
@@ -635,10 +636,17 @@ class Backend extends AbstractBackend implements iFeatureQuota, iFeatureVersionI
 	 * @throws BackendException if request is not successful
 	 */
 	public function put_file($path, $filename) {
-		$buffer = file_get_contents($filename);
+		// Stream the file: the Sabre client sends a resource with CURLOPT_INFILE,
+		// so a large upload does not have to fit into memory_limit.
+		$handle = @fopen($filename, 'rb');
 
-		if ($buffer !== false) {
-			return $this->put($path, $buffer);
+		if ($handle !== false) {
+			try {
+				return $this->put($path, $handle);
+			}
+			finally {
+				fclose($handle);
+			}
 		}
 		$e = new BackendException($this->parseErrorCodeToMessage(self::WD_ERR_TMP), self::WD_ERR_TMP);
 		$e->setTitle($this->backendTransName . _('Temporary directory problems'));
