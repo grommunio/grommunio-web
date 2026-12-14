@@ -293,13 +293,66 @@ class CreateMailItemModule extends ItemModule {
 	/** Source message whose threading headers the response inherits, or false. */
 	private $threadingSource = false;
 
+	/** The threading source was found through source_message_info and is the original of a reply (not a forward). */
+	private $threadingSourceIsReply = false;
+
+	/**
+	 * Returns the original of a reply or forward from its source_message_info, for requests without
+	 * message_action: the client sends message_action with the first write of a response only, so a response
+	 * whose first write went another way would otherwise be sent without In-Reply-To, References and the
+	 * conversation index (while setReplyForwardInfo() still marks the original as replied to, from the same
+	 * source_message_info). A saved draft that already has these headers keeps them.
+	 *
+	 * @param array $action the action data, sent by the client
+	 *
+	 * @return array|null [original message, whether it is a reply] or null
+	 */
+	private function threadingSourceFromSourceInfo(array $action) {
+		$info = $this->getSourceMsgInfo($action);
+		if (!is_array($info) || empty($info['source_message_info']) || empty($info['storeEntryid'])) {
+			return null;
+		}
+		$hex = (string) $info['source_message_info'];
+		// see setReplyForwardInfo(): action type at offset 24, original entry id from offset 48
+		$type = substr($hex, 24, 2);
+		if (!in_array($type, ['66', '67', '68'], true) || strlen($hex) <= 48 || !ctype_xdigit(substr($hex, 48))) {
+			return null;
+		}
+		$reply = $type !== '68';
+		if (!empty($action['entryid']) && !empty($action['store_entryid']) && ctype_xdigit((string) $action['entryid'])) {
+			try {
+				$draftStore = $GLOBALS['mapisession']->openMessageStore(hex2bin((string) $action['store_entryid']));
+				$draft = $GLOBALS['operations']->openMessage($draftStore, hex2bin((string) $action['entryid']));
+				$have = mapi_getprops($draft, [PR_IN_REPLY_TO_ID, PR_CONVERSATION_INDEX]);
+				if ($reply ? isset($have[PR_IN_REPLY_TO_ID]) : isset($have[PR_CONVERSATION_INDEX])) {
+					return null;
+				}
+			}
+			catch (MAPIException $e) {
+				$e->setHandled();
+			}
+		}
+
+		try {
+			$store = $GLOBALS['mapisession']->openMessageStore($info['storeEntryid']);
+			$original = $GLOBALS['operations']->openMessage($store, hex2bin(substr($hex, 48)));
+		}
+		catch (MAPIException $e) {
+			$e->setHandled();
+
+			return null;
+		}
+
+		return $original ? [$original, $reply] : null;
+	}
+
 	/** Persist threading headers with the first save so later sends keep them. */
 	private function withThreadingProperties(array $props, $reply): array {
 		if ($this->threadingSource === false) {
 			return $props;
 		}
 
-		return $GLOBALS['operations']->threadingProperties($this->threadingSource, (bool) $reply, $props);
+		return $GLOBALS['operations']->threadingProperties($this->threadingSource, (bool) $reply || $this->threadingSourceIsReply, $props);
 	}
 
 	private function createCopyContext($store, array $action, $send) {
@@ -372,6 +425,14 @@ class CreateMailItemModule extends ItemModule {
 				if ($otherStore && $send) {
 					$context['store'] = $otherStore;
 				}
+			}
+		}
+
+		// No message_action in this request, but a reply or forward: take its original from source_message_info.
+		if ($context['threadingSource'] === false) {
+			$fallback = $this->threadingSourceFromSourceInfo($action);
+			if ($fallback !== null) {
+				[$context['threadingSource'], $this->threadingSourceIsReply] = $fallback;
 			}
 		}
 
