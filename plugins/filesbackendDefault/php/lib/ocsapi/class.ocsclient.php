@@ -353,7 +353,7 @@ class ocsclient {
 	 * See: https://doc.owncloud.org/server/8.0/developer_manual/core/ocs-share-api.html.
 	 *
 	 * Options has to include shareType (int),  ‘0’ = user; ‘1’ = group; ‘3’ = public link;
-	 * and shareWith for shareType 0 or 1.
+	 * ‘6’ = user on another server (federated); and shareWith for shareType 0, 1 or 6.
 	 *
 	 * @param mixed $path
 	 * @param mixed $options

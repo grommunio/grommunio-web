@@ -54,6 +54,7 @@ Grommunio.plugins.files.backend.Default.ui.UserGroupPredictorField = Ext.extend(
 					'<h3>',
 					'<tpl if="object_type == Grommunio.plugins.files.backend.Default.data.RecipientTypes.USER"><span><div class="shareicon_16_user">&nbsp;</div></span></tpl>',
 					'<tpl if="object_type == Grommunio.plugins.files.backend.Default.data.RecipientTypes.GROUP"><span><div class="shareicon_16_group">&nbsp;</div></span></tpl>',
+					'<tpl if="object_type == Grommunio.plugins.files.backend.Default.data.RecipientTypes.REMOTE"><span><div class="shareicon_16_remote">&nbsp;</div></span></tpl>',
 					'{display_name:htmlEncode}',
 					'</h3>',
 					'</div>',
@@ -79,12 +80,11 @@ Grommunio.plugins.files.backend.Default.ui.UserGroupPredictorField = Ext.extend(
 		 */
 		onSuggestionSelect: function (record) {
 			this.setRawValue(record.get('display_name'));
-			// also set the group field
+			// also set the type field
+			var types = Grommunio.plugins.files.backend.Default.data.RecipientTypes;
+			var type = parseInt(record.get('object_type'), 10);
 			this.ownerCt['type'].setValue(
-				record.get('object_type') ==
-					Grommunio.plugins.files.backend.Default.data.RecipientTypes.USER
-					? 'user'
-					: 'group',
+				type === types.USER ? 'user' : type === types.REMOTE ? 'remote' : 'group',
 			);
 			this.collapse();
 		},

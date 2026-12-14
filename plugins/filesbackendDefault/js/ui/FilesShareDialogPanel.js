@@ -543,6 +543,10 @@ Grommunio.plugins.files.backend.Default.ui.FilesShareDialogPanel = Ext.extend(
 				} else {
 					Grommunio.plugins.files.backend.Default.data.singleton.ShareStore.addUser(
 						share,
+						share.shareType ===
+							Grommunio.plugins.files.backend.Default.data.RecipientTypes.REMOTE
+							? 'remote'
+							: 'user',
 					);
 				}
 
@@ -676,11 +680,10 @@ Grommunio.plugins.files.backend.Default.ui.FilesShareDialogPanel = Ext.extend(
 			this.loadMask.show();
 			var recIds = [this.recordId]; // we're only going to share one file
 			var permissions = this.getPermissions(record);
+			var types = Grommunio.plugins.files.backend.Default.data.RecipientTypes;
+			var shareTypes = { user: types.USER, group: types.GROUP, remote: types.REMOTE };
 			var shareOpts = {
-				shareType:
-					record.get('type') === 'user'
-						? Grommunio.plugins.files.backend.Default.data.RecipientTypes.USER
-						: Grommunio.plugins.files.backend.Default.data.RecipientTypes.GROUP,
+				shareType: shareTypes[record.get('type')],
 				shareWith: record.get('shareWith'),
 				permissions: permissions,
 				shareWithDisplayname: record.get('shareWithDisplayname'),

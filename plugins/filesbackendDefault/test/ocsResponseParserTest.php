@@ -60,6 +60,13 @@ $recipients = ocsresponseparser::parseRecipientResponse("<ocs>{$ok}<data>" .
 	'<exact><groups>' . $recipient('EG', 'eg', 1) . '</groups><users>' . $recipient('EU', 'eu', 0) . '</users></exact>' .
 	'</data></ocs>');
 assertParser($recipients === [['EU', 'eu', '0'], ['U', 'u', '0'], ['EG', 'eg', '1'], ['G', 'g', '1']], 'Recipient order changed.');
+$remote = static fn ($label, $with) => "<element><label>{$label}</label><value><shareType>6</shareType><shareWith>{$with}</shareWith><server>https://cloud.test</server></value></element>";
+$recipients = ocsresponseparser::parseRecipientResponse("<ocs>{$ok}<data>" .
+	'<users>' . $recipient('U', 'u', 0) . '</users><groups/>' .
+	'<remotes>' . $remote('R (r@cloud.test)', 'r@cloud.test') . $recipient('Local contact', 'lc', 0) . '</remotes>' .
+	'<exact><users/><groups/><remotes>' . $remote('x (https://cloud.test)', 'x@cloud.test') . '</remotes></exact>' .
+	'</data></ocs>');
+assertParser($recipients === [['U', 'u', '0'], ['x (https://cloud.test)', 'x@cloud.test', '6'], ['R (r@cloud.test)', 'r@cloud.test', '6'], ['Local contact', 'lc', '0']], 'Federated recipients were not listed.');
 assertParser(ocsresponseparser::parseRecipientResponse("<ocs>{$ok}</ocs>") === false, 'Recipients without data were accepted.');
 
 expectParserException(static fn () => ocsresponseparser::parseListingResponse('', 'h'), InvalidResponseException::class, 'An empty listing was accepted.');
