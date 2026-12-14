@@ -167,6 +167,22 @@ Grommunio.common.rules.data.RulesStore = Ext.extend(Grommunio.core.data.MAPIStor
 	},
 
 	/**
+	 * All rules are saved as an update, so a successful save is where new rules
+	 * stop being phantoms. See {@link Ext.data.Store#onUpdateRecords}.
+	 * @private
+	 */
+	onUpdateRecords: function(success, rs, data)
+	{
+		Grommunio.common.rules.data.RulesStore.superclass.onUpdateRecords.apply(this, arguments);
+
+		if (success === true) {
+			Ext.each(rs, function(record) {
+				record.phantom = false;
+			});
+		}
+	},
+
+	/**
 	 * <p>Loads the Record cache from the configured <tt>{@link #proxy}</tt> using the configured <tt>{@link #reader}</tt>.</p>
 	 * <br><p>Notes:</p><div class="mdetail-params"><ul>
 	 * <li><b><u>Important</u></b>: loading is asynchronous! This call will return before the new data has been

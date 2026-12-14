@@ -106,7 +106,6 @@ Grommunio.common.rules.ui.RulesPanel = Ext.extend(Ext.Container, {
 						value: comboStore.getAt(0).get('value'),
 						editable: false,
 						listeners: {
-							beforeselect: this.onBeforeUserSelect,
 							select: this.onUserSelect,
 							scope: this
 						}
@@ -135,36 +134,6 @@ Grommunio.common.rules.ui.RulesPanel = Ext.extend(Ext.Container, {
 	},
 
 	/**
-	 * Event handler for the beforeselect event, when the user selects a different
-	 * user to update the mail filters settings.
-	 *
-	 * Checks if the model is dirty and shows the user a dialog if the user wants to
-	 * save any changes.
-	 *
-	 * @param {Ext.form.ComboBox} field The combobox which was selected
-	 * @param {Ext.Record} record The record that was selected
-	 * @param {Number} index The index of the selected record
-	 *
-	 * @return {Mixed} False if there are pending changes. The selecting will then be
-	 * handled by {@link #applyChanges}. Undefined otherwise.
-	 */
-	onBeforeUserSelect: function(field, nextRecord, index)
-	{
-		var context = container.getContextByName('settings');
-		var model = context.getModel();
-		if (model.hasChanges()) {
-			Ext.MessageBox.show({
-				title: _('Apply changes'),
-				msg: _('Do you wish to apply the changes?'),
-				fn: this.applyChanges.createDelegate(this, [ model, field, nextRecord ], 1),
-				buttons: Ext.MessageBox.YESNOCANCEL
-			});
-
-			return false;
-		}
-	},
-
-	/**
 	 * Event handler for the select event, when the user selects a different
 	 * user to update the mail filters settings.
 	 *
@@ -174,35 +143,6 @@ Grommunio.common.rules.ui.RulesPanel = Ext.extend(Ext.Container, {
 	 */
 	onUserSelect: function(field)
 	{
-		this.loadUserStore(field.getValue());
-	},
-
-	/**
-	 * Applies changes according to the answer from the user. And then switches
-	 * the store to the user provided selection.
-	 *
-	 * @param {Ext.button} btn The messagebox button
-	 * @param {Grommunio.settings.SettingsContextModel} model the settings model
-	 * @param {Ext.form.ComboBox} field the user selection combobox.
-	 */
-	applyChanges: function(btn, model, field, record)
-	{
-		// The user cancels the switch to a different category
-		if (btn === 'cancel') {
-			return;
-		}
-
-		// Check if the user wishes to save or discard all changes
-		if (btn === 'yes') {
-			model.applyChanges();
-		} else {
-			model.discardChanges();
-		}
-
-		// Select the user in the dropdown
-		field.setValue(record.get('value'));
-
-		// Load the store of the selected user
 		this.loadUserStore(field.getValue());
 	},
 

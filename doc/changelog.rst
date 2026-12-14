@@ -27,6 +27,9 @@ Fixes:
 * Files: folders made outside grommunio Web (accepted shares, the Files web
   app, sync clients) were listed but could not be opened, and were missing
   from the folder trees and pickers
+* Rules saved in their dialog in the settings took effect only after Apply;
+  saving, deleting, switching on or off and reordering rules now apply at
+  once, and deleting a rule asks first
 
 Enhancements:
 
