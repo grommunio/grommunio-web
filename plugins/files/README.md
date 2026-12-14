@@ -38,6 +38,10 @@ Redis port for phpFastCache.
 
 Redis authentication for phpFastCache - leave empty to connect without authentication (default)
 
+```define('PLUGIN_FILES_REDIS_DATABASE', 1);```
+
+Redis database for phpFastCache. Reloading the Files hierarchy empties the whole database, so use one that nothing else uses (grommunio-sync and grommunio-antispam use 0).
+
 ```define('PLUGIN_FILES_CACHE_TTL', 900);```
 
 Seconds a folder listing stays cached in Redis before the backend is asked again, a positive number.

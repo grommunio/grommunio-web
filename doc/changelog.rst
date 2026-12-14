@@ -18,6 +18,10 @@ Fixes:
   over the whole mailbox, which stalled large mailboxes for up to half a minute
 * OpenPGP: signed or encrypted messages could not be sent with wmime 1.3
   ("Install the Gromox OpenPGP MIME transport update")
+* Reloading the Files hierarchy or updating the Files plugin emptied the
+  shared Redis database, wiping the spam filter's learned data and the
+  ActiveSync state; the Files cache now uses its own database
+  (PLUGIN_FILES_REDIS_DATABASE, default 1)
 
 Enhancements:
 
