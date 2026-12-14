@@ -140,6 +140,17 @@ Grommunio.mail.settings.SettingsMailWidget = Ext.extend(Grommunio.settings.ui.Se
 			}
 		}];
 
+		if (Ext.isFunction(navigator.registerProtocolHandler)) {
+			items.push({
+				xtype: 'button',
+				text: _('Open email links with grommunio Web'),
+				style: 'display: inline-block;',
+				hideLabel: true,
+				handler: Grommunio.registerMailto,
+				scope: Grommunio
+			});
+		}
+
 		Ext.applyIf(config, {
 			title: _('General mail settings'),
 			layout: 'form',

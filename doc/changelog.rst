@@ -25,6 +25,8 @@ Enhancements:
 Changes:
 
 * mapi-header-php 2.4 is required
+* Opening email links with grommunio Web is offered in the mail settings
+  instead of being requested at every start
 
 
 grommunio-web 5.2 (2026-10-10)

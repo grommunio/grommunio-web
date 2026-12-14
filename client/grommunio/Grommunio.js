@@ -829,9 +829,6 @@ Ext.apply(Grommunio, {
 			// Remove resize event listener of loading page
 			window.removeEventListener('resize', resizeLoginBox);
 
-			// Register webapp to handle mailto urls
-			this.registerMailto();
-
 			// Process data that was passed as URL data
 			Grommunio.core.URLActionMgr.execute(urlActionData);
 			delete urlActionData;
@@ -954,31 +951,13 @@ Ext.apply(Grommunio, {
 	},
 
 	/**
-	 * Function will register webapp as default client to handle mailto urls
-	 * Ideally we should only register this handler if already not registered
-	 * but browsers support is not proper for that, so we are always registering it
-	 * in chrome this is not a problem, in firefox it will show bar that handler is already registered
-	 * but that is a bug and already fixed in trunk version https://bugzilla.mozilla.org/show_bug.cgi?id=912347
-	 * Support for isProtocolHandlerRegistered is also limited https://bugzilla.mozilla.org/show_bug.cgi?id=440620
+	 * Ask the browser to open mailto: links with grommunio Web.
+	 * The browser shows a prompt for this, so call it only on a user action.
 	 */
 	registerMailto: function()
 	{
-		var navigator = window.navigator;
-
 		if (Ext.isFunction(navigator.registerProtocolHandler)) {
-			// Register webapp handler for 'mailto' protocol in browsers.
-			var url = container.getBaseURL() + '?action=mailto&to=%s';
-
-			// Check if we have already registered for this protocol
-			var register = true;
-			if (Ext.isFunction(navigator.isProtocolHandlerRegistered)) {
-				register = !navigator.isProtocolHandlerRegistered('mailto', url);
-			}
-
-			// Register if required
-			if (register) {
-				navigator.registerProtocolHandler('mailto', url, 'grommunio Web');
-			}
+			navigator.registerProtocolHandler('mailto', container.getBaseURL() + '?action=mailto&to=%s', 'grommunio Web');
 		}
 	},
 
