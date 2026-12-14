@@ -58,11 +58,8 @@ Grommunio.common.settings.SettingsRuleWidget = Ext.extend(Grommunio.settings.ui.
 	{
 		Grommunio.common.settings.SettingsRuleWidget.superclass.initEvents.call(this);
 
-		// listen to savesettings and discardsettings to save/discard rules data
-		var contextModel = this.settingsContext.getModel();
-
-		this.mon(contextModel, 'savesettings', this.onSaveSettings, this);
-		this.mon(contextModel, 'discardsettings', this.onDiscardSettings, this);
+		// Rules are saved as soon as they change, not with the settings
+		this.saveTask = new Ext.util.DelayedTask(this.rulesPanel.saveChanges, this.rulesPanel);
 
 		this.mon(this.getRulesStore(), {
 			// Don't listen to the 'add' event,
@@ -71,6 +68,7 @@ Grommunio.common.settings.SettingsRuleWidget = Ext.extend(Grommunio.settings.ui.
 			// completely filled in.
 			'remove': this.doStoreRemove,
 			'update': this.doStoreUpdate,
+			'exception': this.onStoreException,
 			scope: this
 		});
 	},
@@ -78,24 +76,22 @@ Grommunio.common.settings.SettingsRuleWidget = Ext.extend(Grommunio.settings.ui.
 	/**
 	 * Event handler for the {@link Ext.data.Store#remove} event which is fired
 	 * by the {@link Ext.data.Store} inside the {@link #rulesPanel}.
-	 * This will mark the {@link Grommunio.settings.SettingsContextModel} as
-	 * {@link Grommunio.settings.SettingsContextModel#setDirty dirty}.
+	 * This will save the rules, unless the rule was never saved.
 	 * @param {Ext.data.Store} store The store which fired the event
-	 * @param {Ext.data.Record} record The record which was updated
+	 * @param {Ext.data.Record} record The record which was removed
 	 * @private
 	 */
 	doStoreRemove: function(store, record)
 	{
 		if (record.phantom !== true) {
-			this.settingsContext.getModel().setDirty();
+			this.saveTask.delay(0);
 		}
 	},
 
 	/**
 	 * Event handler for the {@link Ext.data.Store#update} event which is fired
 	 * by the {@link Ext.data.Store} inside the {@link #rulesPanel}.
-	 * This will mark the {@link Grommunio.settings.SettingsContextModel} as
-	 * {@link Grommunio.settings.SettingsContextModel#setDirty dirty}.
+	 * This will save the rules; changes made together go in one request.
 	 * @param {Ext.data.Store} store The store which fired the event
 	 * @param {Ext.data.Record} record The record which was updated
 	 * @param {String} operation The update operation being performed.
@@ -104,30 +100,24 @@ Grommunio.common.settings.SettingsRuleWidget = Ext.extend(Grommunio.settings.ui.
 	doStoreUpdate: function(store, record, operation)
 	{
 		if (operation !== Ext.data.Record.COMMIT) {
-			this.settingsContext.getModel().setDirty();
+			this.saveTask.delay(0);
 		}
 	},
 
 	/**
-	 * Event handler will be called when {@link Grommunio.settings.SettingsContextModel#savesettings} event is fired.
-	 * This will relay this event to {@link Grommunio.common.delegates.ui.RulesPanel RulesPanel} so it can
-	 * save rules data.
+	 * Event handler for the {@link Ext.data.Store#exception} event which is fired
+	 * by the {@link Ext.data.Store} inside the {@link #rulesPanel}. When saving
+	 * failed, the rules are loaded again so that the list shows what is in effect.
+	 * @param {Ext.data.DataProxy} proxy The proxy which sent the request
+	 * @param {String} type The value of this parameter will be either 'response' or 'remote'.
+	 * @param {String} action Name of the action
 	 * @private
 	 */
-	onSaveSettings: function()
+	onStoreException: function(proxy, type, action)
 	{
-		this.rulesPanel.saveChanges();
-	},
-
-	/**
-	 * Event handler will be called when {@link Grommunio.settings.SettingsContextModel#discardsettings} event is fired.
-	 * This will relay this event to {@link Grommunio.common.delegates.ui.RulesPanel RulesPanel} so it can
-	 * discard current changes and reload rules data from server.
-	 * @private
-	 */
-	onDiscardSettings: function()
-	{
-		this.rulesPanel.discardChanges();
+		if (action === Ext.data.Api.actions.update) {
+			this.rulesPanel.discardChanges();
+		}
 	}
 });
 

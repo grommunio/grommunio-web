@@ -300,8 +300,23 @@ Grommunio.common.rules.ui.RulesGrid = Ext.extend(Grommunio.common.ui.grid.GridPa
 			return;
 		}
 
-		// remove rule from store
-		store.remove(ruleRecord);
+		Grommunio.common.dialogs.MessageBox.addCustomButtons({
+			title: _('Confirm deletion'),
+			msg: String.format(_('Are you sure you want to delete {0}?'), Ext.util.Format.htmlEncode(ruleRecord.get('rule_name'))),
+			fn: function(buttonName) {
+				if (buttonName === 'delete') {
+					store.remove(ruleRecord);
+				}
+			},
+			customButton: [{
+				name: 'delete',
+				text: _('Delete')
+			}, {
+				name: 'cancel',
+				text: _('Cancel')
+			}],
+			scope: this
+		});
 	},
 
 	/**
