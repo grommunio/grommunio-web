@@ -30,6 +30,8 @@ Fixes:
 * Rules saved in their dialog in the settings took effect only after Apply;
   saving, deleting, switching on or off and reordering rules now apply at
   once, and deleting a rule asks first
+* OpenPGP: attachments of signed or encrypted messages showed only after
+  switching tabs; they now show as soon as the message is decoded
 
 Enhancements:
 
