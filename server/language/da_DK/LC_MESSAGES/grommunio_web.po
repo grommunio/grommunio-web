@@ -330,7 +330,7 @@ msgid "false"
 msgstr "falsk"
 
 msgid "This field should be an e-mail address in the format \"user@example.com\""
-msgstr "Dette felt skal indeholde en email adresse i formatet \"bruger@domæne.dk\""
+msgstr "Dette felt skal indeholde en e-mail adresse i formatet \"bruger@domæne.dk\""
 
 msgid "This field should be a URL in the format \"{0}\""
 msgstr "Dette felt skal indeholde en URL i formatet \"{0}\""
@@ -2157,7 +2157,7 @@ msgid "Please select a recipient"
 msgstr "Vælg en modtager"
 
 msgid "Mail and Post"
-msgstr "Mail og post"
+msgstr "E-mail og post"
 
 msgid "Contact"
 msgstr "Kontakt"
@@ -2591,7 +2591,7 @@ msgid "Copy email addresses"
 msgstr "Kopier e-mail-adresser"
 
 msgid "Send email"
-msgstr "Send email"
+msgstr "Send e-mail"
 
 msgid "Delete recipient from suggestion list"
 msgstr "Slet modtageren fra forslagslisten"
@@ -3823,10 +3823,10 @@ msgid "Sort by: Full Name"
 msgstr "Sorter efter: Fulde navn"
 
 msgid "Sort by: Email Address 2"
-msgstr "Sorter efter: Email adresse 2"
+msgstr "Sorter efter: e-mail adresse 2"
 
 msgid "Sort by: Email Address 3"
-msgstr "Sorter efter: Email adresse 3"
+msgstr "Sorter efter: e-mail adresse 3"
 
 msgid "Mobile Phone"
 msgstr "Mobiltelefon"
@@ -4522,7 +4522,7 @@ msgid "Not enough permissions to open this folder."
 msgstr "Du har ikke tiltrækkelige rettigheder til at åbne denne mappe."
 
 msgid "Empty folder"
-msgstr "Tomme mapper"
+msgstr "Tøm mappe"
 
 msgid "Emptying {0}… (0%)"
 msgstr "Tømning af {0}… (0%)"
@@ -4587,7 +4587,7 @@ msgid "Free/Busy time, subject, location"
 msgstr "Fri/beskæftiget tid, emne, sted"
 
 msgid "Free/Busy time"
-msgstr "Fri/travl tid"
+msgstr "Fri/optaget tid"
 
 msgid "Unable to import:"
 msgstr "Kan ikke importere:"
@@ -4604,8 +4604,9 @@ msgstr "Mappen indeholder"
 msgid "Calendar Items"
 msgstr "Kalender elementer"
 
+#This is a somewhat akward phrasing in Danish, so the updated translation may be Improved further 
 msgid "Mail and Post Items"
-msgstr "Mail og post elementer"
+msgstr "E-mail og post elementer"
 
 msgid "Contacts Items"
 msgstr "Kontakt elementer"
@@ -4691,8 +4692,9 @@ msgstr "Mappeejer"
 msgid "Folder contact"
 msgstr "Mappekontakt"
 
+#The Translation here may not be correct, maybe it should be "Synlig mappe" in danish - it depends on the context in the UI
 msgid "Folder visible"
-msgstr "Folder synlig"
+msgstr "Mappe synlig"
 
 msgid "Apply (copy) permissions recursively"
 msgstr "Anvend (kopier) tilladelser rekursivt"
