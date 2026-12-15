@@ -11,29 +11,35 @@ Ext.namespace('Grommunio.mail.ui');
  */
 Grommunio.mail.ui.MailGridView = Ext.extend(Grommunio.common.ui.grid.GridView, {
 	/**
-	 * Render date group labels as buttons so they can also be toggled with the keyboard.
+	 * Render collapsible group labels as buttons for keyboard access.
 	 * @private
 	 */
 	initTemplates: function()
 	{
 		this.groupTextTpl =
-			'<tpl if="values.dateGroup"><button type="button" class="k-date-group-toggle" aria-expanded="{expanded}">{text:htmlEncode}</button></tpl>' +
-			'<tpl if="!values.dateGroup">{text:htmlEncode}</tpl>';
+			'<tpl if="values.collapsible"><button type="button" class="k-mail-group-toggle" aria-expanded="{expanded}">{text:htmlEncode}</button></tpl>' +
+			'<tpl if="!values.collapsible">{text:htmlEncode}</tpl>';
 
 		Grommunio.mail.ui.MailGridView.superclass.initTemplates.call(this);
 	},
 
 	/**
-	 * Add the folding control only to groups rendered by a mail date column.
+	 * Add the folding control to date and sender groups.
 	 * @private
 	 */
 	doGroupStart: function(buffer, group)
 	{
-		var dateFields = ['message_delivery_time', 'client_submit_time', 'deferred_send_time', 'last_modification_time'];
-		group.dateGroup = dateFields.includes(this.getGroupField());
-		if (group.dateGroup) {
+		var collapsibleFields = [
+			'message_delivery_time',
+			'client_submit_time',
+			'deferred_send_time',
+			'last_modification_time',
+			'sent_representing_name'
+		];
+		group.collapsible = collapsibleFields.includes(this.getGroupField());
+		if (group.collapsible) {
 			group.expanded = !group.cls;
-			group.cls += ' k-date-group';
+			group.cls += ' k-collapsible-mail-group';
 		}
 
 		Grommunio.mail.ui.MailGridView.superclass.doGroupStart.apply(this, arguments);
@@ -54,7 +60,7 @@ Grommunio.mail.ui.MailGridView = Ext.extend(Grommunio.common.ui.grid.GridView, {
 	{
 		Grommunio.mail.ui.MailGridView.superclass.afterRenderUI.apply(this, arguments);
 
-		this.mainBody.on('click', this.onDateGroupClick, this, { delegate: '.x-grid-group-hd' });
+		this.mainBody.on('click', this.onGroupHeaderClick, this, { delegate: '.x-grid-group-hd' });
 
 		// Override the this.columnDrop to avoid switch the icon column in
 		// conversation view.
@@ -64,13 +70,13 @@ Grommunio.mail.ui.MailGridView = Ext.extend(Grommunio.common.ui.grid.GridView, {
 	},
 
 	/**
-	 * Fold or unfold a date group from anywhere in its header.
+	 * Fold or unfold a group from anywhere in its header.
 	 * @private
 	 */
-	onDateGroupClick: function(event, header)
+	onGroupHeaderClick: function(event, header)
 	{
 		var group = header.parentNode;
-		if (!group.classList.contains('k-date-group')) {
+		if (!group.classList.contains('k-collapsible-mail-group')) {
 			return;
 		}
 
@@ -90,7 +96,7 @@ Grommunio.mail.ui.MailGridView = Ext.extend(Grommunio.common.ui.grid.GridView, {
 		}
 
 		var groupEl = Ext.get(group);
-		var button = groupEl.dom.firstChild.querySelector('.k-date-group-toggle');
+		var button = groupEl.dom.firstChild.querySelector('.k-mail-group-toggle');
 		if (button) {
 			Ext.grid.GroupingView.prototype.toggleGroup.call(this, groupEl, expanded);
 			button.setAttribute('aria-expanded', expanded);
