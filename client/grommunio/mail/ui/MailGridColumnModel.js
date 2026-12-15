@@ -377,6 +377,14 @@ Grommunio.mail.ui.MailGridColumnModel = Ext.extend(Grommunio.common.ui.grid.Colu
 	 */
 	groupHeaderByDate: function (type, date, unused, record)
 	{
+		// Keep all expanded conversation rows inside the period of their header.
+		if (record?.conversationHeaderId) {
+			var header = record.getStore()?.getHeaderRecordFromItem(record);
+			if (header) {
+				date = header.get(type);
+			}
+		}
+
 		if (!Ext.isDate(date)) {
 			return _('Older');
 		}

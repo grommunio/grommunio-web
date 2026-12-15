@@ -1599,6 +1599,29 @@ td.x-grid3-hd-menu-open .x-grid3-hd-inner {
     text-transform: uppercase;
     letter-spacing: 0.04em; }
 
+.k-date-group .x-grid-group-hd div.x-grid-group-title {
+  background-image: none; }
+
+.k-date-group-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0 0 0 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer; }
+
+.k-date-group-toggle::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -16px;
+  width: 32px; }
+
 /******************************************************************************
  * Grid columns
  ******************************************************************************/
@@ -8356,24 +8379,25 @@ input.x-form-text.x-form-field.x-form-focus {
      at its natural size like everywhere else in the UI. */
   background-size: auto !important;
 }
-/* The expand/collapse arrows are bold chevrons in the theme accent color,
-   drawn through a mask so the color can come from a CSS variable. They are
-   centered on x=23 within the row (the first cell starts at x=7), matching
-   the thread line (2px at x=22) and the node markers (centered at x=23). */
+/* Conversation rows and date headers share the same theme-colored arrows.
+   The masks center the arrows at x=23 to align with the conversation thread. */
 .x-grid3-row .x-grid3-cell.k-conversation-header-icon.arrow_right_l,
-.x-grid3-row .x-grid3-cell.k-conversation-header-icon.arrow_down_l {
+.x-grid3-row .x-grid3-cell.k-conversation-header-icon.arrow_down_l,
+.k-date-group-toggle::before {
   background-image: none !important;
   background-color: var(--theme-primary-color, #2882d7) !important;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
-.x-grid3-row .x-grid3-cell.k-conversation-header-icon.arrow_right_l {
+.x-grid3-row .x-grid3-cell.k-conversation-header-icon.arrow_right_l,
+.k-date-group-toggle[aria-expanded="false"]::before {
   -webkit-mask-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjEyIiB2aWV3Qm94PSIwIDAgOCAxMiI+PHBhdGggZD0iTTIgMSBMNyA2IEwyIDExIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=);
   mask-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjEyIiB2aWV3Qm94PSIwIDAgOCAxMiI+PHBhdGggZD0iTTIgMSBMNyA2IEwyIDExIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=);
   -webkit-mask-position: 12px center;
   mask-position: 12px center;
 }
-.x-grid3-row .x-grid3-cell.k-conversation-header-icon.arrow_down_l {
+.x-grid3-row .x-grid3-cell.k-conversation-header-icon.arrow_down_l,
+.k-date-group-toggle[aria-expanded="true"]::before {
   -webkit-mask-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMiIgaGVpZ2h0PSI4IiB2aWV3Qm94PSIwIDAgMTIgOCI+PHBhdGggZD0iTTEgMiBMNiA3IEwxMSAyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=);
   mask-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMiIgaGVpZ2h0PSI4IiB2aWV3Qm94PSIwIDAgMTIgOCI+PHBhdGggZD0iTTEgMiBMNiA3IEwxMSAyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=);
   -webkit-mask-position: 10px center;
