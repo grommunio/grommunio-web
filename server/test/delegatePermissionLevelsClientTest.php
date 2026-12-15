@@ -28,12 +28,14 @@ $script = <<<'JS'
 			namespace: function(ns) { var o = window; ns.split('.').forEach(function(p) { o = o[p] = o[p] || {}; }); },
 			extend: function(base, proto) { var c = function() {}; c.prototype = Object.assign(Object.create(base.prototype), proto); return c; },
 			reg: function() {},
+			each: function(items, fn) { items.forEach(fn); },
 			util: { Format: { htmlDecode: function(s) { return s; } } },
-			form: { FormPanel: function() {} }
+			form: { FormPanel: function() {} },
+			Panel: function() {}
 		};
 		var Grommunio = { core: { Enum: { create: function(o) { return o; } } } };
 	`, ctx);
-	for (const file of ['core/mapi/Rights.js', 'hierarchy/data/PermissionProfiles.js', 'common/delegates/data/DelegatePermissionProfiles.js', 'common/delegates/dialogs/DelegatePermissionPanel.js']) {
+	for (const file of ['core/mapi/Rights.js', 'hierarchy/data/PermissionProfiles.js', 'common/delegates/data/DelegatePermissionProfiles.js', 'common/delegates/dialogs/DelegatePermissionPanel.js', 'common/delegates/ui/DelegatesPanel.js']) {
 		vm.runInContext(fs.readFileSync(client + '/' + file, 'utf8'), ctx, {filename: file});
 	}
 	const G = vm.runInContext('Grommunio', ctx);
@@ -114,6 +116,17 @@ $script = <<<'JS'
 	assert.equal(ruleDisabled(R.RIGHTS_FBSIMPLE, false), true);
 	assert.equal(ruleDisabled('', false), true);
 	assert.equal(ruleDisabled(R.RIGHTS_CAL_REVIEWER, true), false, 'a delegate in the rule can leave it');
+
+	// Saved delegates make the folder properties fetch the permissions again.
+	const folders = { calendar: { opened: true }, inbox: { opened: true } };
+	ctx.container = { getHierarchyStore: () => ({ getDefaultFolder: (key) => folders[key] }) };
+	const delegates = Object.create(G.common.delegates.ui.DelegatesPanel.prototype);
+	let saved;
+	delegates.store = { on: (name, fn, scope) => { saved = name === 'save' && fn.bind(scope); }, save: () => {} };
+	delegates.saveChanges();
+	assert.deepEqual([folders.calendar.opened, folders.inbox.opened], [true, true]);
+	saved();
+	assert.deepEqual([folders.calendar.opened, folders.inbox.opened], [false, false]);
 	console.log('ok');
 JS;
 

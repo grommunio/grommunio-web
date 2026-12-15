@@ -330,7 +330,23 @@ Grommunio.common.delegates.ui.DelegatesPanel = Ext.extend(Ext.Panel, {
 	 */
 	saveChanges: function()
 	{
+		this.store.on('save', this.onDelegatesSaved, this, { single: true });
 		this.store.save();
+	},
+
+	/**
+	 * The server has rewritten the permissions of the default folders,
+	 * the folder properties fetch them again.
+	 * @private
+	 */
+	onDelegatesSaved: function()
+	{
+		Ext.each(['calendar', 'task', 'inbox', 'contact', 'note', 'journal'], function(key) {
+			var folder = container.getHierarchyStore().getDefaultFolder(key);
+			if (folder) {
+				folder.opened = false;
+			}
+		});
 	}
 });
 
