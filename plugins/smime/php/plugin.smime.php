@@ -700,7 +700,9 @@ class Pluginsmime extends Plugin {
 	 * distinguish an untrusted chain from other verification failures.
 	 */
 	private function handleMissingPublicKey() {
-		Log::write(LOGLEVEL_INFO, sprintf("[smime] Unable to verify message, openssl error: '%s'", $this->openssl_error));
+		openlog('grommunio-web', LOG_PID | LOG_NDELAY, LOG_LOCAL0);
+		syslog(LOG_INFO, sprintf("[smime] Unable to verify message, openssl error: '%s'", $this->openssl_error));
+		closelog();
 		$this->message['success'] = SMIME_STATUS_FAIL;
 		if (!isset($this->message['info'])) {
 			$this->message['info'] = SMIME_CA_UNTRUSTED;
@@ -713,11 +715,13 @@ class Pluginsmime extends Plugin {
 	 * @param array $paths paths scheduled for cleanup
 	 */
 	private function cleanupTempFiles(array $paths) {
+		openlog('grommunio-web', LOG_PID | LOG_NDELAY, LOG_LOCAL0);
 		foreach ($paths as $path) {
 			if (is_string($path) && $path !== '' && file_exists($path) && !unlink($path)) {
-				Log::write(LOGLEVEL_WARN, sprintf('[smime] Failed to remove temporary file %s', $path));
+				syslog(LOG_WARNING, sprintf('[smime] Failed to remove temporary file %s', $path));
 			}
 		}
+		closelog();
 	}
 
 	/**
