@@ -778,30 +778,6 @@ if (!defined("DEBUG_DUMP_FILE")) {
 	define("DEBUG_DUMP_FILE", "debug.txt");
 }
 
-/*
- * Defaults for Logger
- */
-if (!defined("LOG_USER_LEVEL")) {
-	define("LOG_USER_LEVEL", LOGLEVEL_OFF);
-}
-
-// To save e.g. user activity data only for selected users, provide the username followed by semicolon.
-// The data will be saved into a dedicated file per user in the LOG_FILE_DIR
-// Users have to be encapsulated in quotes, several users are semicolon separated, like:
-// define('LOG_USERS', 'user1;user2;user3');
-if (!defined("LOG_USERS")) {
-	define("LOG_USERS", "");
-}
-
-// Location of the log directory
-// e.g /var/log/grommunio/
-if (!defined("LOG_FILE_DIR")) {
-	define("LOG_FILE_DIR", "");
-}
-if (!defined("LOG_SUCCESSFUL_LOGINS")) {
-	define("LOG_SUCCESSFUL_LOGINS", false);
-}
-
 // Default incoming email preview style:
 // true -> HTML
 // false -> Plain
