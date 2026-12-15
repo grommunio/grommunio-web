@@ -109,6 +109,20 @@ Installation
 * Install the session cleanup timer from `</build>`_ so expired sessions are
   removed on systems that disable PHP's own garbage collection.
 
+Troubleshooting
+-------------
+
+nginx logs connection, FastCGI protocol, HTTP processing errors, upstream
+timeouts etc. Its error log related to grommunio-web per default is available at
+``/var/log/nginx/nginx-web-error.log``.
+
+PHP-FPM service log covers PHP-FPM process management. Access it using
+``journalctl -u php-fpm``.
+
+PHP-FPM sends PHP's error_log() output directly to syslog, which is collected by
+systemd-journald, using ``grommunio-web`` as the syslog identifier. This allows
+to monitor grommunio-web with ``journalctl -t grommunio-web``.
+
 Security
 ========
 
