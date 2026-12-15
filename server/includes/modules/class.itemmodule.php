@@ -539,10 +539,7 @@ class ItemModule extends Module {
 					}
 					break;
 			}
-			Log::Write(
-				LOGLEVEL_ERROR,
-				"itemmodule::handleException():" . $actionType . ": " . $e->displayMessage
-			);
+			error_log("itemmodule::handleException():" . $actionType . ": " . $e->displayMessage);
 		}
 
 		parent::handleException($e, $actionType, $store, $parententryid, $entryid, $action);

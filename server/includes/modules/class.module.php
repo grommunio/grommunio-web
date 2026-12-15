@@ -202,10 +202,7 @@ class Module {
 					$e->setDisplayMessage(_("Error in distribution list expansion."));
 					break;
 			}
-			Log::Write(
-				LOGLEVEL_ERROR,
-				"Module::handleException():" . $actionType . ": " . $e->displayMessage
-			);
+			error_log("Module::handleException():" . $actionType . ": " . $e->displayMessage);
 		}
 	}
 
@@ -525,10 +522,7 @@ class Module {
 				],
 			]
 		);
-		Log::Write(
-			LOGLEVEL_ERROR,
-			"Module::handleUnknownActionType(): ERROR_GROMMUNIO : " . _("Could not process request data properly.")
-		);
+		error_log("Module::handleUnknownActionType(): ERROR_GROMMUNIO : " . _("Could not process request data properly."));
 	}
 
 	/**

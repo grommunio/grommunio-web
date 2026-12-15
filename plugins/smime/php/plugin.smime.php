@@ -353,8 +353,6 @@ class Pluginsmime extends Plugin {
 		}
 		catch (MAPIException $exception) {
 			$exception->setHandled();
-			$msg = "[smime] Unable to open PR_SENT_REPRESENTING_ENTRYID. Maybe %s does not exist or was deleted from server.";
-			Log::write(LOGLEVEL_ERROR, sprintf($msg, $userProps[PR_SENT_REPRESENTING_NAME] ?? '') . ": " . $exception->getMessage());
 			error_log("[smime] Unable to open PR_SENT_REPRESENTING_NAME: " . var_export($userProps[PR_SENT_REPRESENTING_NAME] ?? null, true) . ": " . $exception->getMessage());
 			$this->message['success'] = SMIME_NOPUB;
 			$this->message['info'] = SMIME_USER_DETECT_FAILURE;
@@ -702,7 +700,9 @@ class Pluginsmime extends Plugin {
 	 * distinguish an untrusted chain from other verification failures.
 	 */
 	private function handleMissingPublicKey() {
-		Log::write(LOGLEVEL_INFO, sprintf("[smime] Unable to verify message, openssl error: '%s'", $this->openssl_error));
+		openlog('grommunio-web', LOG_PID | LOG_NDELAY, LOG_LOCAL0);
+		syslog(LOG_INFO, sprintf("[smime] Unable to verify message, openssl error: '%s'", $this->openssl_error));
+		closelog();
 		$this->message['success'] = SMIME_STATUS_FAIL;
 		if (!isset($this->message['info'])) {
 			$this->message['info'] = SMIME_CA_UNTRUSTED;
@@ -715,11 +715,13 @@ class Pluginsmime extends Plugin {
 	 * @param array $paths paths scheduled for cleanup
 	 */
 	private function cleanupTempFiles(array $paths) {
+		openlog('grommunio-web', LOG_PID | LOG_NDELAY, LOG_LOCAL0);
 		foreach ($paths as $path) {
 			if (is_string($path) && $path !== '' && file_exists($path) && !unlink($path)) {
-				Log::write(LOGLEVEL_WARN, sprintf('[smime] Failed to remove temporary file %s', $path));
+				syslog(LOG_WARNING, sprintf('[smime] Failed to remove temporary file %s', $path));
 			}
 		}
+		closelog();
 	}
 
 	/**
@@ -941,7 +943,6 @@ class Pluginsmime extends Plugin {
 			}
 			elseif ($ossl_error === OPENSSL_RECIPIENT_CERTIFICATE_MISMATCH) {
 				error_log("[smime] Error when decrypting email, openssl error: " . $this->openssl_error);
-				Log::Write(LOGLEVEL_ERROR, sprintf("[smime] Error when decrypting email, openssl error: '%s'", $this->openssl_error));
 				$this->message['info'] = SMIME_DECRYPT_CERT_MISMATCH;
 				$this->message['success'] = SMIME_STATUS_FAIL;
 			}
@@ -1257,7 +1258,7 @@ class Pluginsmime extends Plugin {
 		mapi_setprops($message, [PR_MESSAGE_CLASS => $origMessageClass]);
 		mapi_savechanges($message);
 		$this->cleanupTempFiles($files);
-		Log::Write(LOGLEVEL_ERROR, $log);
+		error_log($log);
 		$error = new MAPIException($log, MAPI_E_CALL_FAILED);
 		$error->setTitle(_('S/MIME'));
 		$error->setDisplayMessage(_('The message could not be signed or encrypted with S/MIME and was not sent.'));
@@ -1291,7 +1292,7 @@ class Pluginsmime extends Plugin {
 			$ok = $this->cms->sign($infile, $outfile, $certs['cert'], [$certs['pkey'], ''], [], $flags, $tmpFile, $this->digest);
 			if (!$ok) {
 				$opensslError = @openssl_error_string();
-				Log::Write(LOGLEVEL_ERROR, sprintf("[smime] Unable to sign message with intermediate certificates, openssl error: '%s'", $opensslError === false ? 'unknown error' : $opensslError));
+				error_log(sprintf("[smime] Unable to sign message with intermediate certificates, openssl error: '%s'", $opensslError === false ? 'unknown error' : $opensslError));
 			}
 			$this->cleanupTempFiles([$tmpFile]);
 		}
@@ -1299,11 +1300,11 @@ class Pluginsmime extends Plugin {
 			$ok = $this->cms->sign($infile, $outfile, $certs['cert'], [$certs['pkey'], ''], [], $flags, null, $this->digest);
 			if (!$ok) {
 				$opensslError = @openssl_error_string();
-				Log::Write(LOGLEVEL_ERROR, sprintf("[smime] Unable to sign message, openssl error: '%s'", $opensslError === false ? 'unknown error' : $opensslError));
+				error_log(sprintf("[smime] Unable to sign message, openssl error: '%s'", $opensslError === false ? 'unknown error' : $opensslError));
 			}
 		}
 		if ($ok && !smimeCrlfFile($outfile)) {
-			Log::Write(LOGLEVEL_ERROR, '[smime] Unable to store the signed message');
+			error_log('[smime] Unable to store the signed message');
 			$ok = false;
 		}
 
@@ -1348,7 +1349,6 @@ class Pluginsmime extends Plugin {
 			$opensslError = @openssl_error_string();
 			$opensslError = $opensslError === false ? 'unknown error' : $opensslError;
 			error_log("[smime] unable to encrypt message, openssl error: " . $opensslError);
-			Log::Write(LOGLEVEL_ERROR, sprintf("[smime] unable to encrypt message, openssl error: '%s'", $opensslError));
 		}
 		if ($ok) {
 			$tmpEml = file_get_contents($outfile);

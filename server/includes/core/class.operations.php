@@ -769,7 +769,6 @@ class Operations {
 		if (!$GLOBALS["settings"]->isLoaded()) {
 			$msg = "Operations:setDefaultFavoritesFolder() skipped: the settings of this store could not be loaded, so whether the default favourites are still wanted is unknown.";
 			error_log($msg);
-			Log::Write(LOGLEVEL_ERROR, $msg);
 
 			return;
 		}
@@ -863,7 +862,6 @@ class Operations {
 					$msg = "Problem in deleting search folder while reset settings. MAPI Error %s.";
 					$formattedMsg = sprintf($msg, get_mapi_error_name($e->getCode())) . ": " . $e->getMessage();
 					error_log($formattedMsg);
-					Log::Write(LOGLEVEL_ERROR, "Operations:setDefaultFavoritesFolder() " . $formattedMsg);
 				}
 			}
 			// Restriction used to find only Inbox and Sent folder's link messages from
@@ -6108,7 +6106,6 @@ class Operations {
 				$e->getCode()
 			);
 			error_log($formattedMsg);
-			Log::Write(LOGLEVEL_ERROR, "Operations:getCompressedUserImage() " . $formattedMsg);
 
 			return "";
 		}
@@ -6139,7 +6136,6 @@ class Operations {
 				$msg = "Problem while creating image from string. Error %s : %s.";
 				$formattedMsg = sprintf($msg, $e->getCode(), $e->getMessage());
 				error_log($formattedMsg);
-				Log::Write(LOGLEVEL_ERROR, "Operations:compressedImage() " . $formattedMsg);
 				$image = false;
 			}
 

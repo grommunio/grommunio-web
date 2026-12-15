@@ -225,25 +225,6 @@
 	// ever stops a script replaying the request; 0 turns the limit off.
 	define("MAX_SUBMITS_PER_MINUTE", 20);
 
-	/**********************************************************************************
-	 *  Logging settings
-	 *
-	 *  Possible LOG_USER_LEVEL values are:
-	 *  LOGLEVEL_OFF            - no logging
-	 *  LOGLEVEL_FATAL          - log only critical errors
-	 *  LOGLEVEL_ERROR          - logs events which might require corrective actions
-	 *  LOGLEVEL_WARN           - might lead to an error or require corrective actions in the future
-	 *  LOGLEVEL_INFO           - usually completed actions
-	 *  LOGLEVEL_DEBUG          - debugging information, typically only meaningful to developers
-	 *
-	 *  The verbosity increases from top to bottom. More verbose levels include less verbose
-	 *  ones, e.g. setting to LOGLEVEL_DEBUG will also output LOGLEVEL_FATAL, LOGLEVEL_ERROR,
-	 *  LOGLEVEL_WARN and LOGLEVEL_INFO level entries.
-	 *
-	 **************************************************************************************/
-	// Overrides defaults.php
-	define("LOG_USER_LEVEL", LOGLEVEL_DEBUG);
-
 	// Uncomment to log detailed full-text search diagnostics to the PHP error log.
 	//define("DEBUG_FULLTEXT_SEARCH", true);
 
