@@ -104,10 +104,6 @@ require_once UMAPI_PATH . '/class.freebusy.php';
 require_once BASE_PATH . 'server/includes/core/class.theming.php';
 require_once BASE_PATH . 'server/includes/core/class.iconsets.php';
 
-require_once BASE_PATH . 'server/includes/core/class.log.php';
-require_once BASE_PATH . 'server/includes/logger/class.baselogger.php';
-require_once BASE_PATH . 'server/includes/logger/class.filelog.php';
-
 ob_start();
 $locale = new XpgLocale(LANG);
 $locale->codeset = "UTF-8";
