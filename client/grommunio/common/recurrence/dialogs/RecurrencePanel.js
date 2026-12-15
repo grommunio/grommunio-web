@@ -429,11 +429,11 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 	 */
 	onUTCFieldChange: function(field, newValue, oldValue)
 	{
+		var name = field.getName();
 		// The field is represented in UTC time,
 		// so convert it to local to get the time for the property
-		this.record.set(field.getName(), newValue.fromUTC());
-		if ((!this.isTaskRecord(this.record) || field.getName() === 'recurrence_end') &&
-			(!this.endByRadio || !this.endByRadio.disabled)) {
+		this.record.set(name, newValue.fromUTC());
+		if (name === 'recurrence_end' && (!this.endByRadio || !this.endByRadio.disabled)) {
 			Ext.each(this.endPatternPanel.findByType('radio'), function(radio) {
 				radio.setValue(radio.endTerm == Grommunio.common.recurrence.data.RecurrenceEnd.ON_DATE);
 			});
