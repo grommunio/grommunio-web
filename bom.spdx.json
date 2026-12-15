@@ -3,7 +3,7 @@
 	"dataLicense": "CC0-1.0",
 	"SPDXID": "SPDXRef-DOCUMENT",
 	"name": "grommunio-web-5.2",
-	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-5d95a23647ea59cc",
+	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-518b6393cce1318d",
 	"creationInfo": {
 		"created": "2026-12-17T12:17:09Z",
 		"creators": [
@@ -5684,9 +5684,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-vendored-leaflet-geosearch-5.3.0",
+			"SPDXID": "SPDXRef-vendored-leaflet-geosearch-5.4.0",
 			"name": "leaflet-geosearch",
-			"versionInfo": "5.3.0",
+			"versionInfo": "5.4.0",
 			"downloadLocation": "https://github.com/smeijer/leaflet-geosearch",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT AND Apache-2.0",
@@ -5696,7 +5696,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/leaflet-geosearch@5.3.0"
+					"referenceLocator": "pkg:npm/leaflet-geosearch@5.4.0"
 				}
 			]
 		},
@@ -7702,7 +7702,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-vendored-leaflet-geosearch-5.3.0",
+			"spdxElementId": "SPDXRef-vendored-leaflet-geosearch-5.4.0",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},

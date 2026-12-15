@@ -10601,10 +10601,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/leaflet-geosearch@5.3.0",
+			"bom-ref": "pkg:npm/leaflet-geosearch@5.4.0",
 			"type": "library",
 			"name": "leaflet-geosearch",
-			"version": "5.3.0",
+			"version": "5.4.0",
 			"scope": "required",
 			"licenses": [
 				{
@@ -10612,7 +10612,7 @@
 				}
 			],
 			"copyright": "Copyright (c) 2010 - 2016 Stephan Meijer",
-			"purl": "pkg:npm/leaflet-geosearch@5.3.0",
+			"purl": "pkg:npm/leaflet-geosearch@5.4.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -11910,7 +11910,7 @@
 				"vendored:fluentui-system-icons@1.1.347",
 				"vendored:foxit-standard-pdf-fonts@6.5.438",
 				"pkg:npm/jszip@3.10.2",
-				"pkg:npm/leaflet-geosearch@5.3.0",
+				"pkg:npm/leaflet-geosearch@5.4.0",
 				"pkg:npm/leaflet@1.9.4",
 				"vendored:liberation-fonts@1.07.4",
 				"vendored:nemid-php@0.1+git20120512.8bd9249",
