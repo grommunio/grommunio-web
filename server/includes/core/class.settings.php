@@ -160,7 +160,6 @@ class Settings {
 			$this->loadFailed = true;
 			$msg = "Settings::Init(): the settings of this store could not be loaded, continuing with defaults for every setting: " . $e->getMessage();
 			error_log($msg);
-			Log::Write(LOGLEVEL_ERROR, $msg);
 		}
 
 		// The tree is already migrated in memory, so every read is correct from
@@ -664,7 +663,6 @@ class Settings {
 		if (!$this->settingsLoaded) {
 			$msg = "Settings::saveSettings() skipped: the settings of this store could not be read, saving would replace them.";
 			error_log($msg);
-			Log::Write(LOGLEVEL_ERROR, $msg);
 
 			return;
 		}
@@ -745,7 +743,6 @@ class Settings {
 		if (!$this->persistentSettingsLoaded) {
 			$msg = "Settings::savePersistentSettings() skipped: the persistent settings of this store could not be read.";
 			error_log($msg);
-			Log::Write(LOGLEVEL_ERROR, $msg);
 
 			return;
 		}
