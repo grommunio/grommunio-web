@@ -15,15 +15,15 @@ Ext.namespace('Grommunio.common.delegates.data');
  * @singleton
  */
 Grommunio.common.delegates.data.DelegatePermissionProfiles = [{
-	value: Grommunio.core.mapi.Rights.RIGHTS_OWNER,
-	name: _('Owner')
+	value: Grommunio.core.mapi.Rights.RIGHTS_EDITOR,
+	name: Ext.util.Format.htmlDecode(_('Editor'))
 },{
-	value: Grommunio.core.mapi.Rights.RIGHTS_SECRETARY,
-	name: _('Secretary')
+	value: Grommunio.core.mapi.Rights.RIGHTS_AUTHOR,
+	name: Ext.util.Format.htmlDecode(_('Author'))
 },{
-	value: Grommunio.core.mapi.Rights.RIGHTS_READONLY,
-	name: _('Only read')
+	value: Grommunio.core.mapi.Rights.RIGHTS_REVIEWER,
+	name: Ext.util.Format.htmlDecode(_('Reviewer'))
 },{
 	value: Grommunio.core.mapi.Rights.RIGHTS_NONE,
-	name: _('None')
+	name: Ext.util.Format.htmlDecode(_('None'))
 }];
