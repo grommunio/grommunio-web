@@ -100,7 +100,7 @@ msgstr[0] "{0} uge"
 msgstr[1] "{0} uger"
 
 msgid "The quick brown fox jumps over the lazy dog"
-msgstr "Den raske brune rev hopper over den dovne hund"
+msgstr "Den raske brune ræv hopper over den dovne hund"
 
 msgid "Sunday"
 msgstr "Søndag"
@@ -219,6 +219,7 @@ msgstr "{0} (Mellemrum)"
 msgid "This date is before the minimum date"
 msgstr "Denne dato er før startdatoen"
 
+#This translation is off, but I dont really understand the purpose of the message in english. the odd part is "skal være efter" which trnslates to "must be after"
 msgid "This date is after the maximum date"
 msgstr "Datoen skal være efter den største dato"
 
