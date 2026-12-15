@@ -3114,7 +3114,7 @@ msgid "Loading from addresses"
 msgstr "Henter afsenderadresse"
 
 msgid "Forward Mail"
-msgstr "Videresend post"
+msgstr "Videresend e-mail"
 
 msgid "Please select a from address record."
 msgstr "Vælg en afsenderadresse."
@@ -4785,7 +4785,7 @@ msgid "Rename folder"
 msgstr "Omdøb mappe"
 
 msgid "Empty Junk Email"
-msgstr "Tøm uønsket e-mail"
+msgstr "Tøm Uønsket post"
 
 msgid "Empty Deleted Items"
 msgstr "Tøm slettede elementer"
@@ -5385,7 +5385,7 @@ msgid "Huge"
 msgstr "Kæmpe"
 
 msgid "Move to Junk Folder"
-msgstr "Flyt til spam mappen"
+msgstr "Flyt til \"Uønsket post\" mappen"
 
 msgid "Not Junk Email"
 msgstr "Ikke spam-mail"
@@ -5394,7 +5394,7 @@ msgid "Message list"
 msgstr "Meddelelsesliste"
 
 msgid "Loading mail"
-msgstr "Henter mail"
+msgstr "Henter post"
 
 msgid "Conversation view"
 msgstr "Samtalevisning"
@@ -9355,22 +9355,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Misdannede UTF-8-tegn, muligvis forkert kodet"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Denne fil er for stor til at hente. PHP memory_limit værdien ({0}) er for lav."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Flyt til \"Uønsket post\" og tilføj e-mail adressen til blokerede afsendere"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Flyt til \"Uønsket post\" og tilføj e-mail domænet til blokerede afsendere"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Blokeringsregel oprettet"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Kunne ikke oprette blokeringsregel"
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Kunne ikke oprette blokeringsregel for denne afsender"
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"
