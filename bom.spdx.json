@@ -3,9 +3,9 @@
 	"dataLicense": "CC0-1.0",
 	"SPDXID": "SPDXRef-DOCUMENT",
 	"name": "grommunio-web-5.2",
-	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-af9fa91f4cab0ae2",
+	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-5d95a23647ea59cc",
 	"creationInfo": {
-		"created": "2026-12-14T17:11:51Z",
+		"created": "2026-12-17T12:17:09Z",
 		"creators": [
 			"Tool: tools/build-bom.mjs",
 			"Organization: grommunio GmbH"
@@ -5563,9 +5563,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-vendored-dompurify-3.4.18",
+			"SPDXID": "SPDXRef-vendored-dompurify-3.5.1",
 			"name": "dompurify",
-			"versionInfo": "3.4.18",
+			"versionInfo": "3.5.1",
 			"downloadLocation": "https://github.com/cure53/DOMPurify",
 			"filesAnalyzed": false,
 			"licenseConcluded": "Apache-2.0 OR MPL-2.0",
@@ -5575,7 +5575,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/dompurify@3.4.18"
+					"referenceLocator": "pkg:npm/dompurify@3.5.1"
 				}
 			]
 		},
@@ -7652,7 +7652,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-vendored-dompurify-3.4.18",
+			"spdxElementId": "SPDXRef-vendored-dompurify-3.5.1",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
