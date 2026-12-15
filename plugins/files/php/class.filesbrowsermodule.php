@@ -317,8 +317,18 @@ class FilesBrowserModule extends FilesListModule {
 				}
 
 				// Check if folder names have a trailing slash, if not, add one!
+				// Move the entry to the new key too, as getSubFolders() does: setting the ids on
+				// $dir["name/"] alone leaves a second entry without resourcetype in the cached
+				// listing, which is then shown as a file.
 				if ($type === FILES_FOLDER && !StringUtil::endsWith($id, "/")) {
+					unset($dir[$id]);
 					$id .= "/";
+					$dir[$id] = $node;
+					$updateCache = true;
+				}
+				elseif (!isset($node['resourcetype'])) {
+					// such a leftover in a listing cached before this fix (every listed entry has one)
+					continue;
 				}
 
 				$realID = $nodeIdPrefix . $id;
