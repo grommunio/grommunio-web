@@ -6,12 +6,6 @@
  */
 
 /* compressedImage() returns an empty string for unreadable thumbnails. */
-defined('LOGLEVEL_ERROR') || define('LOGLEVEL_ERROR', 1);
-if (!class_exists('Log')) {
-	class Log {
-		public static function Write($loglevel, $message, $data = null) {}
-	}
-}
 if (!function_exists('imagecreatefromstring')) {
 	// Mirror GD: an empty string is a ValueError, bad data returns false.
 	function imagecreatefromstring(string $data) {

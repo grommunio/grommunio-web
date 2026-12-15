@@ -109,7 +109,7 @@ unlink($expired);
 // reading it standalone dies part way through. What it managed to define first
 // still has to come out.
 makeFile($expired, 3600);
-file_put_contents($config, file_get_contents($config) . "\n\tdefine(\"LOG_USER_LEVEL\", LOGLEVEL_DEBUG);\n");
+file_put_contents($config, file_get_contents($config) . "\n\tdefine(\"ADMIN_API_STATUS_ENDPOINT\", ADMIN_API_ENDPOINT . 'status');\n");
 [$status] = run($script, $config);
 if ($status !== 0) {
 	throw new RuntimeException('A configuration that fails to load was treated as a failure.');
