@@ -74,10 +74,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:composer/phpfastcache/phpfastcache@9.2.4",
+			"bom-ref": "pkg:composer/phpfastcache/phpfastcache@9.3.1",
 			"type": "library",
 			"name": "phpfastcache/phpfastcache",
-			"version": "9.2.4",
+			"version": "9.3.1",
 			"scope": "required",
 			"licenses": [
 				{
@@ -86,7 +86,7 @@
 					}
 				}
 			],
-			"purl": "pkg:composer/phpfastcache/phpfastcache@9.2.4",
+			"purl": "pkg:composer/phpfastcache/phpfastcache@9.3.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -11869,7 +11869,7 @@
 			"ref": "pkg:generic/grommunio-web@5.2",
 			"dependsOn": [
 				"pkg:composer/paragonie/constant_time_encoding@3.1.5",
-				"pkg:composer/phpfastcache/phpfastcache@9.2.4",
+				"pkg:composer/phpfastcache/phpfastcache@9.3.1",
 				"pkg:composer/phpseclib/phpseclib@4.0.4",
 				"pkg:composer/psr/cache@3.0.0",
 				"pkg:composer/psr/log@1.1.4",

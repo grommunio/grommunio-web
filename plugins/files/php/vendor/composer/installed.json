@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "phpfastcache/phpfastcache",
-            "version": "9.2.4",
-            "version_normalized": "9.2.4.0",
+            "version": "9.3.1",
+            "version_normalized": "9.3.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/PHPSocialNetwork/phpfastcache.git",
-                "reference": "7c24491baf23ffb637b18e485f517144cd9af203"
+                "url": "https://github.com/TruCopilot/phpfastcache.git",
+                "reference": "eba1dc73aeefd214d56ba107e9a91653da3ef303"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPSocialNetwork/phpfastcache/zipball/7c24491baf23ffb637b18e485f517144cd9af203",
-                "reference": "7c24491baf23ffb637b18e485f517144cd9af203",
+                "url": "https://api.github.com/repos/TruCopilot/phpfastcache/zipball/eba1dc73aeefd214d56ba107e9a91653da3ef303",
+                "reference": "eba1dc73aeefd214d56ba107e9a91653da3ef303",
                 "shasum": ""
             },
             "require": {
@@ -56,9 +56,10 @@
                 "phpfastcache/phpssdb": "~1.1.0",
                 "phpfastcache/ravendb-extension": "^9.2",
                 "phpfastcache/solr-extension": "^9.2",
-                "predis/predis": "^2.0"
+                "predis/predis": "^3.7.1"
             },
-            "time": "2025-04-30T05:08:26+00:00",
+            "time": "2026-12-11T01:56:52+00:00",
+            "published-time": "2026-12-11T01:57:07+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
