@@ -368,6 +368,10 @@ class Conversion {
 					if ($type === PT_BINARY) {
 						$propValue = hex2bin((string) $propValue);
 					}
+					elseif ($type === PT_MV_STRING8 && $json[0] === RES_CONTENT) {
+						// A content needle is one string, even for a multi-valued column
+						$propTag &= ~MV_FLAG;
+					}
 					elseif ($type === PT_MV_STRING8) {
 						$propValue = Conversion::splitMultiValue($propValue);
 					}
