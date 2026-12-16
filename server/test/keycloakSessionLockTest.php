@@ -77,6 +77,10 @@ class KeyCloak {
 		return $this->http('code', true, 'token-login');
 	}
 
+	public function is_expired(): bool {
+		return !$this->access_token || $this->access_token->is_expired();
+	}
+
 	public function login_url($redirectUrl): string {
 		// Like WebAppKeyCloak::login_url(): the OAuth state lives in the session.
 		$_SESSION['_keycloak_oauth_states']['new'] = session_status() === PHP_SESSION_ACTIVE;
@@ -118,7 +122,11 @@ class WebAppKeyCloak extends KeyCloak {
 }
 
 class TestToken {
-	public function __construct(private string $payload) {}
+	public function __construct(private string $payload, private bool $expired = false) {}
+
+	public function is_expired(): bool {
+		return $this->expired;
+	}
 
 	public function get_payload() {
 		return $this->payload;
@@ -226,6 +234,8 @@ if (($argv[1] ?? '') === '--worker') {
 		'seconds' => microtime(true) - $start,
 		'error' => WebAppAuthentication::getErrorCode(),
 		'id' => session_id(),
+		// the token this request goes on with
+		'token' => ($_SESSION['_keycloak_auth'] ?? null)?->access_token?->get_payload(),
 	], JSON_THROW_ON_ERROR);
 	if (session_status() === PHP_SESSION_ACTIVE) {
 		session_write_close();
@@ -250,13 +260,14 @@ function lockCheck(bool $condition, string $message): void {
 }
 
 /** A fresh session holding a Keycloak login renewed $age seconds ago (none if null), plus $extra. */
-function newSession(?int $age, array $extra = []): string {
+function newSession(?int $age, array $extra = [], bool $expired = false): string {
 	$id = 'kc' . bin2hex(random_bytes(12));
 	session_id($id);
 	session_start();
 	$_SESSION = [EncryptionStore::_SESSION_KEY => [], 'encryption-store-iv' => bin2hex(str_repeat('i', 16))] + $extra;
 	if ($age !== null) {
 		$auth = new WebAppKeyCloak();
+		$auth->access_token = new TestToken('token-1', $expired);
 		$auth->set_last_refresh_time(time() - $age);
 		$_SESSION += ['_keycloak_auth' => $auth, 'fingerprint' => 'fingerprint'];
 	}
@@ -435,6 +446,46 @@ try {
 	lockCheck(str_contains((string) @file_get_contents($directory . '/worker-errors.log'), 'Keycloak token renewal not stored'), 'A renewal that cannot store its result is logged.');
 	$data = stored($id);
 	lockCheck($data['_keycloak_auth']->access_token->get_payload() === 'token-1' && isset($data['_keycloak_renewal']), 'A renewal that cannot store its result leaves the login; its claim expires.');
+
+	// 15: the token has expired (a device woke up and sends several requests at
+	// once): a request that finds another one renewing waits for that renewal
+	// and goes on with the new token instead of failing to sign in to gromox.
+	$id = newSession(600, [], true);
+	$renewer = startWorker($id, 'renew', 'closed', ['delay' => 1]);
+	usleep(300000);
+	$waiter = finishWorker(startWorker($id, 'renew', 'closed', []));
+	$report = finishWorker($renewer);
+	lockCheck($report['result'] === true && $report['token'] === 'token-2', 'The renewing request stores the new token.');
+	lockCheck($waiter['result'] === true && $waiter['token'] === 'token-2', 'A request with an expired token waits for the running renewal and goes on with the new token (got ' . var_export($waiter['token'], true) . ').');
+	lockCheck($waiter['seconds'] > 0.4 && $waiter['active'] === false, 'The waiting request waited (' . round($waiter['seconds'], 2) . ' s) and leaves its closed session closed.');
+	lockCheck(keycloakCalls() === ['refresh free'], 'Still exactly one refresh: ' . implode(', ', keycloakCalls()));
+	// while waiting it does not hold the session lock
+	$id = newSession(600, [], true);
+	$renewer = startWorker($id, 'renew', 'closed', ['delay' => KEYCLOAK_DELAY]);
+	usleep(300000);
+	$waiter = startWorker($id, 'renew', 'open', []);
+	usleep(600000);
+	$wait = lockWait($id);
+	lockCheck($wait < LOCK_WAIT_LIMIT, 'A request waiting for a renewal does not hold the session lock: waited ' . round($wait, 2) . ' s.');
+	$waiter = finishWorker($waiter);
+	finishWorker($renewer);
+	lockCheck($waiter['token'] === 'token-2' && $waiter['active'] === true, 'The waiting request (open session) goes on with the new token and an open session.');
+
+	// 16: the renewing request died (its claim stays): the waiting request takes over once the claim expires.
+	$id = newSession(600, ['_keycloak_renewal' => ['id' => 'dead', 'time' => time() - 28]], true);
+	$report = finishWorker(startWorker($id, 'renew', 'closed', []));
+	lockCheck($report['result'] === true && $report['token'] === 'token-2' && keycloakCalls() === ['refresh free'], 'A request waiting on a dead renewal takes over when the claim expires.');
+	lockCheck($report['seconds'] > 0.5 && $report['seconds'] < 6, 'It waited until the claim expired (' . round($report['seconds'], 2) . ' s).');
+
+	// 17: the running renewal is refused (session ends): the waiting request stops waiting.
+	$id = newSession(600, [], true);
+	$renewer = startWorker($id, 'renew', 'closed', ['delay' => 1, 'refresh' => false, 'validate' => false]);
+	usleep(300000);
+	$waiter = finishWorker(startWorker($id, 'renew', 'closed', []));
+	$report = finishWorker($renewer);
+	lockCheck($report['result'] === false && $report['error'] === MAPI_E_END_OF_SESSION, 'The refused renewal ends the session.');
+	lockCheck($waiter['result'] === true && $waiter['token'] === null && $waiter['seconds'] < 4, 'The waiting request stops waiting when the session ended (it then fails authentication as usual).');
+	lockCheck(keycloakCalls() === ['refresh free', 'validate free'], 'Only the refused renewal reached Keycloak.');
 
 	// 8, 9: the code exchange after the Keycloak sign-in, and a callback replayed meanwhile.
 	$id = newSession(null, ['_keycloak_oauth_states' => ['state-1' => true]]);

@@ -66,6 +66,13 @@ class WebAppAuthentication {
 	private const KEYCLOAK_RENEWAL_CLAIM_TTL = 30;
 
 	/**
+	 * Microseconds between two looks at the session while a request waits for
+	 * the renewal another request is running (only when its own access token
+	 * has already expired).
+	 */
+	private const KEYCLOAK_RENEWAL_POLL = 200000;
+
+	/**
 	 * Initialize and return the PHP and MAPI session helpers.
 	 *
 	 * @return array{0: WebAppSession, 1: MAPISession}
@@ -185,12 +192,15 @@ class WebAppAuthentication {
 	 * browser waits for that lock in session_start(), and service requests,
 	 * index.php and plugin endpoints run with the session open, so a slow or
 	 * unreachable Keycloak would otherwise stall all of them. While one
-	 * request renews, the others go on with the current token (normally still
-	 * valid then: the renewal starts 280 s after the last one) instead of
-	 * waiting; most requests only restore their saved MAPI session and do not
-	 * use it. A renewal stores its result only if its claim is still the
-	 * current one and nobody renewed meanwhile. The session is left open or
-	 * closed as the caller had it.
+	 * request renews, the others go on with the current token as long as it
+	 * is still valid (the renewal starts 280 s after the last one); most
+	 * requests only restore their saved MAPI session and do not use it. Once
+	 * the token has expired (e.g. a device that slept for some minutes wakes
+	 * up and sends several requests at once), they wait for the running
+	 * renewal instead: a sign-in to gromox with the expired token would fail
+	 * and end the session. A renewal stores its result only if its claim is
+	 * still the current one and nobody renewed meanwhile. The session is left
+	 * open or closed as the caller had it.
 	 *
 	 * @return bool false when the request must stop and reauthenticate
 	 */
@@ -207,15 +217,30 @@ class WebAppAuthentication {
 
 			return true;
 		}
-		$_keycloak_auth = $_SESSION['_keycloak_auth'] ?? null;
-		$claim = $_SESSION[self::KEYCLOAK_RENEWAL_CLAIM] ?? null;
-		if (!WebAppAuthentication::isKeycloakRenewalDue($_keycloak_auth) ||
-			(is_array($claim) && time() - (int) ($claim['time'] ?? 0) < self::KEYCLOAK_RENEWAL_CLAIM_TTL)) {
-			if (!$wasActive) {
-				session_write_close();
-			}
+		while (true) {
+			$_keycloak_auth = $_SESSION['_keycloak_auth'] ?? null;
+			$claim = $_SESSION[self::KEYCLOAK_RENEWAL_CLAIM] ?? null;
+			$claimed = is_array($claim) && time() - (int) ($claim['time'] ?? 0) < self::KEYCLOAK_RENEWAL_CLAIM_TTL;
+			if (!WebAppAuthentication::isKeycloakRenewalDue($_keycloak_auth) ||
+				($claimed && !$_keycloak_auth->is_expired())) {
+				if (!$wasActive) {
+					session_write_close();
+				}
 
-			return true;
+				return true;
+			}
+			if (!$claimed) {
+				break;
+			}
+			// Another request is renewing and this one's token has expired:
+			// wait for that renewal (its claim ends with it, or expires).
+			session_write_close();
+			usleep(self::KEYCLOAK_RENEWAL_POLL);
+			if (!session_start()) {
+				error_log('Keycloak token renewal not awaited: the PHP session cannot be opened again');
+
+				return true;
+			}
 		}
 		$claimId = bin2hex(random_bytes(16));
 		$renewedBefore = $_keycloak_auth->get_last_refresh_time();
