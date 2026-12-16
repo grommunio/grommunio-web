@@ -160,36 +160,47 @@ Grommunio.advancesearch.KQLParser = Ext.extend(Object, {
 			map[keys[i]] = keys[i];
 		}
 
-		var hasOwn = Object.prototype.hasOwnProperty;
 		for ( i = 0; i < keys.length; i++ ) {
-			var label = labels[keys[i]];
-			if ( !this.isUsableAlias(label) ) {
-				continue;
-			}
-			var alias = String(label).toLowerCase();
-			if ( !hasOwn.call(map, alias) ) {
-				map[alias] = keys[i];
-			}
-			// Spellings that are equally valid input but neither toLowerCase nor
-			// the case-insensitive pattern arrives at by itself: the Turkish
-			// dotted/dotless i pairs never fold to the ASCII i (the combining dot
-			// is what a capital İ leaves behind in toLowerCase), and a Greek
-			// final sigma is typed as a plain one as often as not.
-			var variants = [
-				alias.replace(/i̇/g, 'i').replace(/ı/g, 'i'),
-				alias.replace(/i/g, 'İ'),
-				alias.replace(/i/g, 'i̇'),
-				alias.replace(/ς/g, 'σ')
-			];
-			for ( var v = 0; v < variants.length; v++ ) {
-				if ( variants[v] !== alias && !hasOwn.call(map, variants[v]) ) {
-					map[variants[v]] = keys[i];
-				}
-			}
+			this.addAlias(map, labels[keys[i]], keys[i]);
 		}
 
 		this.keywordAliasCache[cacheKey] = map;
 		return map;
+	},
+
+	/**
+	 * Adds a spelling of a prefix to an alias map, unless the map has it
+	 * already.
+	 * @param {Object} map Map of lower-cased alias to canonical key
+	 * @param {String} label The spelling
+	 * @param {String} key The canonical key it stands for
+	 * @private
+	 */
+	addAlias: function(map, label, key) {
+		if ( !this.isUsableAlias(label) ) {
+			return;
+		}
+		var hasOwn = Object.prototype.hasOwnProperty;
+		var alias = String(label).toLowerCase();
+		if ( !hasOwn.call(map, alias) ) {
+			map[alias] = key;
+		}
+		// Spellings that are equally valid input but neither toLowerCase nor
+		// the case-insensitive pattern arrives at by itself: the Turkish
+		// dotted/dotless i pairs never fold to the ASCII i (the combining dot
+		// is what a capital İ leaves behind in toLowerCase), and a Greek
+		// final sigma is typed as a plain one as often as not.
+		var variants = [
+			alias.replace(/i̇/g, 'i').replace(/ı/g, 'i'),
+			alias.replace(/i/g, 'İ'),
+			alias.replace(/i/g, 'i̇'),
+			alias.replace(/ς/g, 'σ')
+		];
+		for ( var v = 0; v < variants.length; v++ ) {
+			if ( variants[v] !== alias && !hasOwn.call(map, variants[v]) ) {
+				map[variants[v]] = key;
+			}
+		}
 	},
 
 	/**
