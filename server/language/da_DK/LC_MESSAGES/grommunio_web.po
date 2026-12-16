@@ -698,9 +698,8 @@ msgctxt "search.date"
 msgid "To"
 msgstr "Til"
 
-#this translation sounds wrong, it depends on context.
 msgid "Filter category…"
-msgstr "Slet kategori…"
+msgstr "Filtrer kategori…"
 
 msgid "Add Category"
 msgstr "Tilføj kategori"
