@@ -409,6 +409,7 @@ class ListModule extends Module {
 
 		$this->getDelegateFolderInfo($store);
 		$data = $this->filterPrivateItems($data);
+		$data['item'] = array_values($data['item']);
 
 		// remember which entryid's are send to the client
 		$searchResults = [];
