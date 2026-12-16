@@ -38,6 +38,24 @@ Grommunio.advancesearch.KQLParser = Ext.extend(Object, {
 	restrictionKeys: ['subject', 'from', 'to', 'cc', 'bcc', 'body', 'sender', 'attachment', 'category'],
 
 	/**
+	 * The fields that take the words Outlook accepts for a keyword, by the name
+	 * of the keyword in search_keywords.txt of gromox.
+	 * @property
+	 * @type Object
+	 */
+	searchKeywordFields: {
+		'subject': 'subject',
+		'from': 'from',
+		'to': 'to',
+		'cc': 'cc',
+		'bcc': 'bcc',
+		'body': 'body',
+		'attachment': 'attachment',
+		'attachmentnames': 'attachment',
+		'category': 'category'
+	},
+
+	/**
 	 * Characters that stop a translated label from being usable as a prefix:
 	 * whitespace and the KQL operators would break the token, and the rest are
 	 * regular expression metacharacters we would rather not see in an alias.
@@ -83,6 +101,19 @@ Grommunio.advancesearch.KQLParser = Ext.extend(Object, {
 		}
 
 		return this.keywordLabels;
+	},
+
+	/**
+	 * The words of search keywords that Outlook accepts in the language of the
+	 * user, each mapping to the name of its keyword.
+	 * @return {Object} Map of lower-cased word to keyword name
+	 */
+	getSearchKeywords: function() {
+		if ( typeof container === 'undefined' ) {
+			return {};
+		}
+
+		return container.getServerConfig().getSearchKeywords();
 	},
 
 	/**
@@ -162,6 +193,18 @@ Grommunio.advancesearch.KQLParser = Ext.extend(Object, {
 
 		for ( i = 0; i < keys.length; i++ ) {
 			this.addAlias(map, labels[keys[i]], keys[i]);
+		}
+
+		// The words Outlook knows come after the labels of grommunio Web.
+		var words = this.getSearchKeywords();
+		for ( var word in words ) {
+			if ( !Object.prototype.hasOwnProperty.call(words, word) ) {
+				continue;
+			}
+			var key = this.searchKeywordFields[words[word]];
+			if ( key && keys.indexOf(key) >= 0 ) {
+				this.addAlias(map, word, key);
+			}
 		}
 
 		this.keywordAliasCache[cacheKey] = map;
