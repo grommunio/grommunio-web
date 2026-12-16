@@ -866,6 +866,8 @@ Ext.apply(Grommunio, {
 		var oofStore = container.getOutOfOfficeStore();
 		oofStore.on('load', this.onOofStoreLoad, this, { single: true });
 
+		this.confirmDebuggingSetting();
+
 		// Reminder polling
 		container.getReminderStore().initializeReminderInterval();
 
@@ -1204,6 +1206,37 @@ Ext.apply(Grommunio, {
 		newStyle.id = sheet.id;
 		newStyle.textContent = parts.join('\n');
 		sheet.parentNode.replaceChild(newStyle, sheet);
+	},
+
+	/**
+	 * Ask whether to keep grommunio-web debugging enabled at login.
+	 * @private
+	 */
+	confirmDebuggingSetting: function()
+	{
+		var settingsModel = container.getSettingsModel();
+		var path = 'grommunio/v1/main/troubleshooting/debugging_gweb';
+		if (settingsModel.get(path) !== true) {
+			return;
+		}
+
+		// Use a separate dialog because the Out of Office check uses Ext.MessageBox.
+		new Grommunio.common.dialogs.CustomMessageBox({
+			title: _('Troubleshooting'),
+			msg: _('grommunio-web debugging is enabled. Would you like to keep it enabled?'),
+			customButtons: [{
+				text: _('Keep enabled'),
+				cls: 'grommunio-action'
+			},{
+				name: 'disable',
+				text: _('Turn off')
+			}],
+			fn: function(button) {
+				if (button.name === 'disable') {
+					settingsModel.set(path, false);
+				}
+			}
+		});
 	},
 
 	/**
