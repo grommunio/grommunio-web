@@ -135,6 +135,15 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 	 */
 	onLoad: function(store, record, options)
 	{
+		// Remember a live scroll block which added no records, so that it is not requested again
+		var restriction = options.add && options.params ? options.params.restriction : undefined;
+		var length = Ext.isFunction(store.getStoreLength) ? store.getStoreLength() : store.getCount();
+		if (restriction && restriction.start === length) {
+			this.exhaustedCursor = length;
+		} else {
+			delete this.exhaustedCursor;
+		}
+
 		// if grid view is destroyed then we shouldn't call this function.
 		// if reload/search is called than we don't want to scroll, and if load is called than we should scroll to top.
 		if (!Ext.isDefined(options.reload) && this.disableScrollToTop !== true && Ext.isDefined(this.scroller.dom) && options.actionType == 'list') {
@@ -350,7 +359,7 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 				// headers, fetched sent items) or hides the rows of collapsed
 				// conversations.
 				var cursor = Ext.isFunction(this.ds.getStoreLength) ? this.ds.getStoreLength() : this.ds.getCount();
-				if(cursor !== this.ds.totalLength) {
+				if(cursor !== this.ds.totalLength && cursor !== this.exhaustedCursor) {
 					this.fireEvent('livescrollstart', cursor);
 				}
 			}
