@@ -617,7 +617,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "openpgp",
-			"version": "6.3.2",
+			"version": "6.3.3",
 			"license": "LGPL-3.0-or-later",
 			"scope": "runtime",
 			"paths": [
@@ -626,7 +626,7 @@
 				"plugins/pgp/resources/vendor/openpgp.LICENSE"
 			],
 			"copyright": "Copyright (c) the OpenPGP.js contributors",
-			"purl": "pkg:npm/openpgp@6.3.2",
+			"purl": "pkg:npm/openpgp@6.3.3",
 			"website": "https://openpgpjs.org/"
 		},
 		{
@@ -687,7 +687,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "fflate",
-			"version": "0.8.3",
+			"version": "0.8.4",
 			"license": "MIT",
 			"scope": "runtime",
 			"paths": [
@@ -695,7 +695,7 @@
 				"plugins/pgp/resources/vendor/fflate.LICENSE"
 			],
 			"copyright": "Copyright (c) 2026 Arjun Barrett",
-			"purl": "pkg:npm/fflate@0.8.3",
+			"purl": "pkg:npm/fflate@0.8.4",
 			"website": "https://github.com/101arrowz/fflate"
 		},
 		{

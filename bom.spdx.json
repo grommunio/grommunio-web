@@ -3,7 +3,7 @@
 	"dataLicense": "CC0-1.0",
 	"SPDXID": "SPDXRef-DOCUMENT",
 	"name": "grommunio-web-5.2",
-	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-518b6393cce1318d",
+	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-222709be961bd473",
 	"creationInfo": {
 		"created": "2026-12-17T12:17:09Z",
 		"creators": [
@@ -2933,6 +2933,23 @@
 			]
 		},
 		{
+			"SPDXID": "SPDXRef-npm-eckey-utils-0.7.14",
+			"name": "eckey-utils",
+			"versionInfo": "0.7.14",
+			"downloadLocation": "NOASSERTION",
+			"filesAnalyzed": false,
+			"licenseConcluded": "ISC",
+			"licenseDeclared": "ISC",
+			"copyrightText": "NOASSERTION",
+			"externalRefs": [
+				{
+					"referenceCategory": "PACKAGE-MANAGER",
+					"referenceType": "purl",
+					"referenceLocator": "pkg:npm/eckey-utils@0.7.14"
+				}
+			]
+		},
+		{
 			"SPDXID": "SPDXRef-npm-electron-to-chromium-1.5.492",
 			"name": "electron-to-chromium",
 			"versionInfo": "1.5.492",
@@ -3256,9 +3273,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-fflate-0.8.3",
+			"SPDXID": "SPDXRef-npm-fflate-0.8.4",
 			"name": "fflate",
-			"versionInfo": "0.8.3",
+			"versionInfo": "0.8.4",
 			"downloadLocation": "https://github.com/101arrowz/fflate",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -3268,7 +3285,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/fflate@0.8.3"
+					"referenceLocator": "pkg:npm/fflate@0.8.4"
 				}
 			]
 		},
@@ -3902,9 +3919,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-openpgp-6.3.2",
+			"SPDXID": "SPDXRef-npm-openpgp-6.3.3",
 			"name": "openpgp",
-			"versionInfo": "6.3.2",
+			"versionInfo": "6.3.3",
 			"downloadLocation": "https://openpgpjs.org/",
 			"filesAnalyzed": false,
 			"licenseConcluded": "LGPL-3.0-or-later",
@@ -3914,7 +3931,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/openpgp@6.3.2"
+					"referenceLocator": "pkg:npm/openpgp@6.3.3"
 				}
 			]
 		},
@@ -6827,6 +6844,11 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
+			"spdxElementId": "SPDXRef-npm-eckey-utils-0.7.14",
+			"relationshipType": "BUILD_TOOL_OF",
+			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
+		},
+		{
 			"spdxElementId": "SPDXRef-npm-electron-to-chromium-1.5.492",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
@@ -6922,7 +6944,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-fflate-0.8.3",
+			"spdxElementId": "SPDXRef-npm-fflate-0.8.4",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7112,7 +7134,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-openpgp-6.3.2",
+			"spdxElementId": "SPDXRef-npm-openpgp-6.3.3",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},

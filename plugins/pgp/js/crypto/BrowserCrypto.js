@@ -541,6 +541,6 @@
 			return BrowserCrypto.fromBinaryString(atob(value));
 		}
 	}
-	BrowserCrypto.VERSION = '6.3.2';
+	BrowserCrypto.VERSION = '6.3.3';
 	return BrowserCrypto;
 });

@@ -5168,6 +5168,35 @@
 			]
 		},
 		{
+			"bom-ref": "pkg:npm/eckey-utils@0.7.14",
+			"type": "library",
+			"name": "eckey-utils",
+			"version": "0.7.14",
+			"scope": "excluded",
+			"licenses": [
+				{
+					"license": {
+						"id": "ISC"
+					}
+				}
+			],
+			"purl": "pkg:npm/eckey-utils@0.7.14",
+			"properties": [
+				{
+					"name": "grommunio:dependencyScope",
+					"value": "build"
+				},
+				{
+					"name": "grommunio:ecosystem",
+					"value": "npm"
+				},
+				{
+					"name": "grommunio:direct",
+					"value": "false"
+				}
+			]
+		},
+		{
 			"bom-ref": "pkg:npm/electron-to-chromium@1.5.492",
 			"type": "library",
 			"name": "electron-to-chromium",
@@ -5719,10 +5748,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/fflate@0.8.3",
+			"bom-ref": "pkg:npm/fflate@0.8.4",
 			"type": "library",
 			"name": "fflate",
-			"version": "0.8.3",
+			"version": "0.8.4",
 			"scope": "required",
 			"licenses": [
 				{
@@ -5732,7 +5761,7 @@
 				}
 			],
 			"copyright": "Copyright (c) 2026 Arjun Barrett",
-			"purl": "pkg:npm/fflate@0.8.3",
+			"purl": "pkg:npm/fflate@0.8.4",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -6836,10 +6865,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/openpgp@6.3.2",
+			"bom-ref": "pkg:npm/openpgp@6.3.3",
 			"type": "library",
 			"name": "openpgp",
-			"version": "6.3.2",
+			"version": "6.3.3",
 			"scope": "required",
 			"licenses": [
 				{
@@ -6849,7 +6878,7 @@
 				}
 			],
 			"copyright": "Copyright (c) the OpenPGP.js contributors",
-			"purl": "pkg:npm/openpgp@6.3.2",
+			"purl": "pkg:npm/openpgp@6.3.3",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -11859,11 +11888,11 @@
 				"pkg:npm/cssnano@9.9.0",
 				"pkg:npm/esbuild@0.28.2",
 				"pkg:npm/eslint@10.15.0",
-				"pkg:npm/fflate@0.8.3",
+				"pkg:npm/fflate@0.8.4",
 				"pkg:npm/globals@17.14.0",
 				"pkg:npm/glob@14.0.6",
 				"pkg:npm/html-minifier-terser@7.2.0",
-				"pkg:npm/openpgp@6.3.2",
+				"pkg:npm/openpgp@6.3.3",
 				"pkg:npm/postal-mime@4.2.1",
 				"pkg:npm/postcss-cli@12.0.0",
 				"pkg:npm/postcss-preset-env@11.6.3",
