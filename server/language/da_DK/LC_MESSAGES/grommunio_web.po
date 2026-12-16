@@ -100,7 +100,7 @@ msgstr[0] "{0} uge"
 msgstr[1] "{0} uger"
 
 msgid "The quick brown fox jumps over the lazy dog"
-msgstr "Den raske brune ræv hopper over den dovne hund"
+msgstr "Max og Walter spiste blåbærgrød og fik juice ved en hyggequiz"
 
 msgid "Sunday"
 msgstr "Søndag"
@@ -219,7 +219,7 @@ msgstr "{0} (Mellemrum)"
 msgid "This date is before the minimum date"
 msgstr "Denne dato er før startdatoen"
 
-#This translation is off, but I dont really understand the purpose of the message in english. the odd part is "skal være efter" which trnslates to "must be after"
+#This translation is off, but the message is not used in the UI (date in date picker ouside max range)
 msgid "This date is after the maximum date"
 msgstr "Datoen skal være efter den største dato"
 
@@ -346,7 +346,7 @@ msgid "Email addresses"
 msgstr "E-mailadresser"
 
 msgid "Email Address"
-msgstr "Email adresse"
+msgstr "E-mail adresse"
 
 msgid "Group details"
 msgstr "Gruppe detaljer"
@@ -698,6 +698,7 @@ msgctxt "search.date"
 msgid "To"
 msgstr "Til"
 
+#this translation sounds wrong, it depends on context.
 msgid "Filter category…"
 msgstr "Slet kategori…"
 
@@ -1468,10 +1469,10 @@ msgid "Delete the meeting request from the inbox when answering from the calenda
 msgstr "Slet mødeindkaldelsen fra indbakken, når du svarer fra kalenderen"
 
 msgid "Side-by-side mode"
-msgstr "Side-ved-side mode"
+msgstr "Side-ved-side"
 
 msgid "Overlay mode"
-msgstr "Overlag mode"
+msgstr "Overlagt"
 
 msgid "Calendar view settings"
 msgstr "Kalender visningsindstillinger"
@@ -4693,7 +4694,6 @@ msgstr "Mappeejer"
 msgid "Folder contact"
 msgstr "Mappekontakt"
 
-#The Translation here may not be correct, maybe it should be "Synlig mappe" in danish - it depends on the context in the UI
 msgid "Folder visible"
 msgstr "Mappe synlig"
 
@@ -5096,7 +5096,7 @@ msgid "Only in delegate's Sent Items"
 msgstr "Kun i den delegeredes sendte emner"
 
 msgid "Only in representee's Sent Items"
-msgstr "Kun i repræsentantens Sent Items"
+msgstr "Kun i repræsentantens sendte emner"
 
 msgid "Compose mail settings"
 msgstr "Indstillinger for redigering af email"
@@ -5189,11 +5189,13 @@ msgstr "Højre"
 msgid "Bottom"
 msgstr "Bund"
 
+#these translations show in a dropdown with &quot instead of ", so for now removed the "
 msgid "Into mailbox owner's wastebasket"
-msgstr "Til postkasseejerens mappe \"Slettede elementer\""
+msgstr "Til postkasseejerens Slettede elementer"
 
+#these translations show in a dropdown with &quot instead of ", so for now removed the "
 msgid "Into your wastebasket"
-msgstr "Til din mappe \"Slettede elementer\""
+msgstr "Til dine Slettede elementer"
 
 msgid "Location of preview pane"
 msgstr "Placering af forhåndsvisningsrude"
@@ -5696,7 +5698,7 @@ msgid "Mailbox Usage"
 msgstr "Postkasse forbrug"
 
 msgid "A quota is not set on your store."
-msgstr "Der er ikke sat en kvote på din butik."
+msgstr "Der er ikke sat en kvote på dit lager."
 
 msgid "{0} of mailbox space is used."
 msgstr "{0} af postkassen er brugt."
@@ -5705,7 +5707,7 @@ msgid "You have exceeded hard quota, you can not send or receive mails."
 msgstr "Du har overskredet hard quota, du kan ikke sende eller modtage mails."
 
 msgid "At {0} you won't be able to send mails."
-msgstr "På {0} vil du ikke kunne sende emails."
+msgstr "Ved {0} vil du ikke kunne sende emails."
 
 msgid "You can not send mails as you have exceeded soft quota, at {0} you won't be able to receive mails."
 msgstr "Du kan ikke sende mails, da du har overskredet den bløde kvote, ved {0} kan du ikke modtage mails."
@@ -7063,7 +7065,7 @@ msgid "First Sync time"
 msgstr "Første synkroniseringstid"
 
 msgid "Wipe Device"
-msgstr "Tør enhed af"
+msgstr "Slet enhed"
 
 msgid "Full resync"
 msgstr "Fuld resynkronisering"
