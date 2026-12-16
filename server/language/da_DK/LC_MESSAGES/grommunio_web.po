@@ -4984,7 +4984,7 @@ msgid "Show From field"
 msgstr "Vis fra-feltet"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Vis altid fra e-mail"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Kan ikke gemme, mens vedhæftet fil uploades"
@@ -5207,7 +5207,7 @@ msgid "Close original message on reply or forward"
 msgstr "Luk den oprindelige meddelelse efter du har svaret eller videresendt den"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Vis altid søgeresultat-detaljer"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Vis hurtige handlinger, når markøren holdes over et element på listen"
