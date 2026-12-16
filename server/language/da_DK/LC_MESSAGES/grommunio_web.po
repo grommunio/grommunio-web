@@ -100,7 +100,7 @@ msgstr[0] "{0} uge"
 msgstr[1] "{0} uger"
 
 msgid "The quick brown fox jumps over the lazy dog"
-msgstr "Den raske brune rev hopper over den dovne hund"
+msgstr "Max og Walter spiste blåbærgrød og fik juice ved en hyggequiz"
 
 msgid "Sunday"
 msgstr "Søndag"
@@ -219,6 +219,7 @@ msgstr "{0} (Mellemrum)"
 msgid "This date is before the minimum date"
 msgstr "Denne dato er før startdatoen"
 
+#This translation is off, but the message is not used in the UI (date in date picker ouside max range)
 msgid "This date is after the maximum date"
 msgstr "Datoen skal være efter den største dato"
 
@@ -330,7 +331,7 @@ msgid "false"
 msgstr "falsk"
 
 msgid "This field should be an e-mail address in the format \"user@example.com\""
-msgstr "Dette felt skal indeholde en email adresse i formatet \"bruger@domæne.dk\""
+msgstr "Dette felt skal indeholde en e-mail adresse i formatet \"bruger@domæne.dk\""
 
 msgid "This field should be a URL in the format \"{0}\""
 msgstr "Dette felt skal indeholde en URL i formatet \"{0}\""
@@ -345,7 +346,7 @@ msgid "Email addresses"
 msgstr "E-mailadresser"
 
 msgid "Email Address"
-msgstr "Email adresse"
+msgstr "E-mail adresse"
 
 msgid "Group details"
 msgstr "Gruppe detaljer"
@@ -698,7 +699,7 @@ msgid "To"
 msgstr "Til"
 
 msgid "Filter category…"
-msgstr "Slet kategori…"
+msgstr "Filtrer kategori…"
 
 msgid "Add Category"
 msgstr "Tilføj kategori"
@@ -1467,10 +1468,10 @@ msgid "Delete the meeting request from the inbox when answering from the calenda
 msgstr "Slet mødeindkaldelsen fra indbakken, når du svarer fra kalenderen"
 
 msgid "Side-by-side mode"
-msgstr "Side-ved-side mode"
+msgstr "Side-ved-side"
 
 msgid "Overlay mode"
-msgstr "Overlag mode"
+msgstr "Overlagt"
 
 msgid "Calendar view settings"
 msgstr "Kalender visningsindstillinger"
@@ -2157,7 +2158,7 @@ msgid "Please select a recipient"
 msgstr "Vælg en modtager"
 
 msgid "Mail and Post"
-msgstr "Mail og post"
+msgstr "E-mail og post"
 
 msgid "Contact"
 msgstr "Kontakt"
@@ -2591,7 +2592,7 @@ msgid "Copy email addresses"
 msgstr "Kopier e-mail-adresser"
 
 msgid "Send email"
-msgstr "Send email"
+msgstr "Send e-mail"
 
 msgid "Delete recipient from suggestion list"
 msgstr "Slet modtageren fra forslagslisten"
@@ -3113,7 +3114,7 @@ msgid "Loading from addresses"
 msgstr "Henter afsenderadresse"
 
 msgid "Forward Mail"
-msgstr "Videresend post"
+msgstr "Videresend e-mail"
 
 msgid "Please select a from address record."
 msgstr "Vælg en afsenderadresse."
@@ -3823,10 +3824,10 @@ msgid "Sort by: Full Name"
 msgstr "Sorter efter: Fulde navn"
 
 msgid "Sort by: Email Address 2"
-msgstr "Sorter efter: Email adresse 2"
+msgstr "Sorter efter: e-mail adresse 2"
 
 msgid "Sort by: Email Address 3"
-msgstr "Sorter efter: Email adresse 3"
+msgstr "Sorter efter: e-mail adresse 3"
 
 msgid "Mobile Phone"
 msgstr "Mobiltelefon"
@@ -4522,7 +4523,7 @@ msgid "Not enough permissions to open this folder."
 msgstr "Du har ikke tiltrækkelige rettigheder til at åbne denne mappe."
 
 msgid "Empty folder"
-msgstr "Tomme mapper"
+msgstr "Tøm mappe"
 
 msgid "Emptying {0}… (0%)"
 msgstr "Tømning af {0}… (0%)"
@@ -4587,7 +4588,7 @@ msgid "Free/Busy time, subject, location"
 msgstr "Fri/beskæftiget tid, emne, sted"
 
 msgid "Free/Busy time"
-msgstr "Fri/travl tid"
+msgstr "Fri/optaget tid"
 
 msgid "Unable to import:"
 msgstr "Kan ikke importere:"
@@ -4604,8 +4605,9 @@ msgstr "Mappen indeholder"
 msgid "Calendar Items"
 msgstr "Kalender elementer"
 
+#This is a somewhat akward phrasing in Danish, so the updated translation may be Improved further 
 msgid "Mail and Post Items"
-msgstr "Mail og post elementer"
+msgstr "E-mail og post elementer"
 
 msgid "Contacts Items"
 msgstr "Kontakt elementer"
@@ -4692,7 +4694,7 @@ msgid "Folder contact"
 msgstr "Mappekontakt"
 
 msgid "Folder visible"
-msgstr "Folder synlig"
+msgstr "Mappe synlig"
 
 msgid "Apply (copy) permissions recursively"
 msgstr "Anvend (kopier) tilladelser rekursivt"
@@ -4782,7 +4784,7 @@ msgid "Rename folder"
 msgstr "Omdøb mappe"
 
 msgid "Empty Junk Email"
-msgstr "Tøm uønsket e-mail"
+msgstr "Tøm Uønsket post"
 
 msgid "Empty Deleted Items"
 msgstr "Tøm slettede elementer"
@@ -4981,7 +4983,7 @@ msgid "Show From field"
 msgstr "Vis fra-feltet"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Vis altid fra e-mail"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Kan ikke gemme, mens vedhæftet fil uploades"
@@ -5093,7 +5095,7 @@ msgid "Only in delegate's Sent Items"
 msgstr "Kun i den delegeredes sendte emner"
 
 msgid "Only in representee's Sent Items"
-msgstr "Kun i repræsentantens Sent Items"
+msgstr "Kun i repræsentantens sendte emner"
 
 msgid "Compose mail settings"
 msgstr "Indstillinger for redigering af email"
@@ -5186,11 +5188,13 @@ msgstr "Højre"
 msgid "Bottom"
 msgstr "Bund"
 
+#these translations show in a dropdown with &quot instead of ", so for now removed the "
 msgid "Into mailbox owner's wastebasket"
-msgstr "Til postkasseejerens mappe \"Slettede elementer\""
+msgstr "Til postkasseejerens Slettede elementer"
 
+#these translations show in a dropdown with &quot instead of ", so for now removed the "
 msgid "Into your wastebasket"
-msgstr "Til din mappe \"Slettede elementer\""
+msgstr "Til dine Slettede elementer"
 
 msgid "Location of preview pane"
 msgstr "Placering af forhåndsvisningsrude"
@@ -5202,7 +5206,7 @@ msgid "Close original message on reply or forward"
 msgstr "Luk den oprindelige meddelelse efter du har svaret eller videresendt den"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Vis altid søgeresultat-detaljer"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Vis hurtige handlinger, når markøren holdes over et element på listen"
@@ -5382,7 +5386,7 @@ msgid "Huge"
 msgstr "Kæmpe"
 
 msgid "Move to Junk Folder"
-msgstr "Flyt til spam mappen"
+msgstr "Flyt til \"Uønsket post\" mappen"
 
 msgid "Not Junk Email"
 msgstr "Ikke spam-mail"
@@ -5391,7 +5395,7 @@ msgid "Message list"
 msgstr "Meddelelsesliste"
 
 msgid "Loading mail"
-msgstr "Henter mail"
+msgstr "Henter post"
 
 msgid "Conversation view"
 msgstr "Samtalevisning"
@@ -5693,7 +5697,7 @@ msgid "Mailbox Usage"
 msgstr "Postkasse forbrug"
 
 msgid "A quota is not set on your store."
-msgstr "Der er ikke sat en kvote på din butik."
+msgstr "Der er ikke sat en kvote på dit lager."
 
 msgid "{0} of mailbox space is used."
 msgstr "{0} af postkassen er brugt."
@@ -5702,7 +5706,7 @@ msgid "You have exceeded hard quota, you can not send or receive mails."
 msgstr "Du har overskredet hard quota, du kan ikke sende eller modtage mails."
 
 msgid "At {0} you won't be able to send mails."
-msgstr "På {0} vil du ikke kunne sende emails."
+msgstr "Ved {0} vil du ikke kunne sende emails."
 
 msgid "You can not send mails as you have exceeded soft quota, at {0} you won't be able to receive mails."
 msgstr "Du kan ikke sende mails, da du har overskredet den bløde kvote, ved {0} kan du ikke modtage mails."
@@ -7060,7 +7064,7 @@ msgid "First Sync time"
 msgstr "Første synkroniseringstid"
 
 msgid "Wipe Device"
-msgstr "Tør enhed af"
+msgstr "Slet enhed"
 
 msgid "Full resync"
 msgstr "Fuld resynkronisering"
@@ -9352,22 +9356,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Misdannede UTF-8-tegn, muligvis forkert kodet"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Denne fil er for stor til at hente. PHP memory_limit værdien ({0}) er for lav."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Flyt til \"Uønsket post\" og tilføj e-mail adressen til blokerede afsendere"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Flyt til \"Uønsket post\" og tilføj e-mail domænet til blokerede afsendere"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Blokeringsregel oprettet"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Kunne ikke oprette blokeringsregel"
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Kunne ikke oprette blokeringsregel for denne afsender"
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"
