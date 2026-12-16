@@ -50,6 +50,45 @@ $script = <<<'JS'
 	assert.equal(build([text('foo'), op('NOT')]), 'foo', 'trailing NOT is dropped');
 	assert.equal(build([op('NOT'), filter('unread')]), '', 'NOT of a toolbox filter is dropped');
 	assert.equal(build([text('a'), op('OR'), filter('subject', 'x y')]), 'a OR subject:"x y"');
+
+	// An operator without anything to work on is removed, a NOT in front of a chip or text stays.
+	const key = (t) => t.key || t.value;
+	const cleanup = (tokens) => {
+		const field = Object.assign(Object.create(proto), {tokens});
+		field.cleanupOperators();
+		return field.tokens.map(key).join(' ');
+	};
+	assert.equal(cleanup([op('NOT'), filter('attachment')]), 'NOT attachment');
+	assert.equal(cleanup([filter('unread'), op('NOT'), filter('attachment')]), 'unread NOT attachment');
+	assert.equal(cleanup([op('AND'), op('NOT'), filter('unread')]), 'NOT unread');
+	assert.equal(cleanup([text('a'), op('AND'), op('NOT'), text('b')]), 'a AND NOT b');
+	assert.equal(cleanup([op('NOT'), op('NOT'), text('a')]), 'NOT a');
+	assert.equal(cleanup([op('AND'), text('a'), op('OR'), op('AND'), text('b'), op('NOT')]), 'a OR b');
+	assert.equal(cleanup([op('NOT')]), '');
+
+	// A removed term takes its NOT along.
+	const remove = (tokens, index) => {
+		const field = Object.assign(Object.create(proto), {
+			tokens, tailInputEl: {dom: {value: 'x'}},
+			renderTokens() {}, syncHiddenInput() {}, fireEvent() {}, getFilterChips() {}, focusTailSilent() {}
+		});
+		field.removeTokenAt(index);
+		return field.tokens.map(key).join(' ');
+	};
+	assert.equal(remove([text('a'), op('NOT'), text('b'), op('AND'), text('c')], 2), 'a AND c');
+	assert.equal(remove([text('a'), op('NOT'), filter('unread'), op('AND'), filter('attachment')], 2), 'a AND attachment');
+	assert.equal(remove([op('NOT'), filter('unread'), op('AND'), filter('attachment')], 1), 'attachment');
+	assert.equal(remove([text('a'), op('AND'), op('NOT'), text('b')], 3), 'a');
+	assert.equal(remove([text('a'), op('NOT'), text('b')], 0), 'NOT b');
+	assert.equal(remove([text('a'), op('OR'), text('b')], 1), 'a b');
+
+	// A filter chip alone is something to search for, and tells whether it is negated.
+	const chips = (tokens) => Object.assign(Object.create(proto), {tokens});
+	assert.equal(chips([filter('unread')]).hasVirtualTokens(), true);
+	assert.equal(chips([text('a')]).hasVirtualTokens(), false);
+	assert.equal(chips([]).hasVirtualTokens(), false);
+	assert.equal(chips([op('NOT'), filter('attachment'), op('AND'), filter('unread')]).getVirtualTokens().map((t) => t.key + ' ' + t.negated).join(),
+		'attachment true,unread false');
 	console.log('ok');
 JS;
 

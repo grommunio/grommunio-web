@@ -985,9 +985,6 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 	onSelectCombo: function(combo, record)
 	{
 		this.setDateRangeRestriction(combo, record);
-		if (!this.syncing) {
-			this.afterUpdateRestriction();
-		}
 
 		// Sync date range combo → search bar date: chip
 		if (this.syncing) {
@@ -998,21 +995,19 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 		var searchTextField = this.ownerCt.searchToolbar.contextMainPanelToolbar.searchFieldContainer.searchTextField;
 		var dateValue = record.get('value');
 
-		// Remove existing date: chips
-		if (searchTextField.tokens) {
-			for (var i = searchTextField.tokens.length - 1; i >= 0; i--) {
-				if (searchTextField.tokens[i].type === 'filter' && searchTextField.tokens[i].key === 'date') {
-					searchTextField.removeTokenAt(i, true);
-				}
+		if (dateValue && dateValue !== 'all_dates') {
+			// a new range replaces the chip in place
+			searchTextField.insertFilter('date', dateValue, true);
+		} else if (searchTextField.tokens) {
+			// typed ranges may stand there more than once
+			while (searchTextField.getActiveFilterKeys().indexOf('date') !== -1) {
+				searchTextField.removeFilterChip('date', true);
 			}
 		}
 
-		// Add new date: chip if not "all_dates"
-		if (dateValue && dateValue !== 'all_dates') {
-			searchTextField.insertFilter('date', dateValue, true);
-		}
-
 		this.syncing = false;
+
+		this.afterUpdateRestriction();
 	},
 
 	/**
@@ -1025,9 +1020,6 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 	onFilterCheckBoxGroup: function(group, checked)
 	{
 		this.setFilterRestriction(group, checked);
-		if (!this.syncing) {
-			this.afterUpdateRestriction();
-		}
 
 		// Sync filter checkboxes → search bar chips
 		if (this.syncing) {
@@ -1049,19 +1041,26 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 			if (!chipKey) {
 				return;
 			}
+			var negated = searchTextField.isFilterNegated && searchTextField.isFilterNegated(chipKey);
 			if (checkedNames[checkbox.name]) {
 				if (activeKeys.indexOf(chipKey) === -1) {
 					searchTextField.insertFilter(chipKey, chipKey === 'unread' ? 'true' : '', true);
-				} else if (searchTextField.isFilterNegated && searchTextField.isFilterNegated(chipKey)) {
+				} else if (negated) {
 					// Filter exists but is negated (NOT Unread) — remove the negation
 					searchTextField.removeFilterNegation(chipKey, true);
 				}
+			} else if (negated) {
+				// A negated chip has no ticked box and stays
+				return;
 			} else {
 				searchTextField.removeFilterChip(chipKey, true);
 			}
+			this.searchCriteria['negated_extra_fields'].remove(chipKey);
 		}, this);
 
 		this.syncing = false;
+
+		this.afterUpdateRestriction();
 	},
 
 	/**
@@ -1074,9 +1073,6 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 	onMessageTypeCheckboxChange: function(group, checked)
 	{
 		this.setMessageClassRestriction(group, checked);
-		if (!this.syncing) {
-			this.afterUpdateRestriction();
-		}
 
 		// Sync message type checkboxes → search bar type: chips
 		if (this.syncing) {
@@ -1128,6 +1124,8 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 		}, this);
 
 		this.syncing = false;
+
+		this.afterUpdateRestriction();
 	},
 
 	/**
@@ -1380,18 +1378,15 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 	 *
 	 * In words: all terms must occur at least once, but it doesn't matter in which of the fields they occur.
 	 *
-	 * @param {String} textFieldValue value of search text field.
-	 * @return {Object} Object that will be passed as restriction to server.
+	 * @param {String} textFieldValue value of search text field, empty to search by the filters alone.
+	 * @return {Object} Object that will be passed as restriction to server, empty when there is nothing to search for.
 	 * @private
 	 */
 	createRestriction: function(textFieldValue)
 	{
-		if (Ext.isEmpty(textFieldValue)) {
-			return [];
-		}
-
+		var filterOnly = Ext.isEmpty(textFieldValue);
 		var searchFieldPreference = Ext.isArray(this.searchCriteria['search_fields']) ? this.searchCriteria['search_fields'].slice(0) : [];
-		var tokens = Grommunio.advancesearch.KQLParser.tokenize(textFieldValue);
+		var tokens = filterOnly ? false : Grommunio.advancesearch.KQLParser.tokenize(textFieldValue);
 		var usesAdvancedSyntax = Grommunio.advancesearch.KQLParser.usesExplicitSyntax(tokens);
 		var andRes = [];
 		if ( tokens ) {
@@ -1410,9 +1405,26 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 		var orResMessageClass = [];
 		var andResCategory = [];
 		var orFilters = [];
+		var hasAttachment = function() {
+			return Grommunio.core.data.RestrictionFactory.createResAnd([
+				Grommunio.core.data.RestrictionFactory.dataResProperty(
+					'hide_attachments',
+					Grommunio.core.mapi.Restrictions.RELOP_NE,
+					true
+				),
+				Grommunio.core.data.RestrictionFactory.createResSubRestriction(
+					'PR_MESSAGE_ATTACHMENTS',
+					Grommunio.core.data.RestrictionFactory.dataResProperty(
+						'PR_ATTACHMENT_HIDDEN',
+						Grommunio.core.mapi.Restrictions.RELOP_NE,
+						true
+					)
+				)
+			]);
+		};
 
 		Ext.iterate(this.searchCriteria, function(key, values) {
-			if ( !tokens ) {
+			if ( !tokens && !filterOnly ) {
 				// search field restriction
 				if(key === 'search_fields') {
 					Ext.each(values, function(value){
@@ -1431,24 +1443,7 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 			if (key === 'extra_fields') {
 				Ext.each(values, function(value) {
 					if (value === 'hasattach') {
-						orFilters.push(
-							Grommunio.core.data.RestrictionFactory.createResAnd([
-								Grommunio.core.data.RestrictionFactory.dataResProperty(
-									'hide_attachments',
-									Grommunio.core.mapi.Restrictions.RELOP_NE,
-									true
-								),
-								Grommunio.core.data.RestrictionFactory.createResSubRestriction(
-									'PR_MESSAGE_ATTACHMENTS',
-									Grommunio.core.data.RestrictionFactory.dataResProperty(
-										'PR_ATTACHMENT_HIDDEN',
-										Grommunio.core.mapi.Restrictions.RELOP_NE,
-										true
-									)
-								)
-							])
-						);
-
+						orFilters.push(hasAttachment());
 					}
 					if (value === 'message_flags') {
 						orFilters.push(
@@ -1473,6 +1468,12 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 						Grommunio.core.mapi.MessageFlags.MSGFLAG_READ
 					)
 				);
+			}
+
+			// Negated attachment filter (NOT Attachment = items without a visible attachment)
+			if (key === 'negated_extra_fields' && Ext.isArray(values) &&
+				values.indexOf('attachment') !== -1) {
+				orFilters.push(Grommunio.core.data.RestrictionFactory.createResNot(hasAttachment()));
 			}
 
 			// Date Range restriction
@@ -1580,6 +1581,11 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 			 * 			search filters
 			 */
 			andRes.push(Grommunio.core.data.RestrictionFactory.createResOr(orResSearchField));
+		}
+
+		if (filterOnly && Ext.isEmpty(andRes) && Ext.isEmpty(orFilters) && Ext.isEmpty(andResCategory) &&
+			Ext.isEmpty(this.messageTypeCheckboxGroup.getValue())) {
+			return [];
 		}
 
 		// Message class restriction which indicates which type of message you want to search.
