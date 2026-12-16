@@ -109,6 +109,13 @@ Grommunio.core.data.ListModuleStore = Ext.extend(Grommunio.core.data.IPMStore, {
 	 */
 	searchUpdateTimer: undefined,
 
+	/**
+	 * True when records were loaded while the search folder was still being filled.
+	 * @property
+	 * @type Boolean
+	 */
+	searchResultsPartial: false,
+
 	warned_about_twir: false,
 
 	/**
@@ -625,6 +632,7 @@ myStore.reload(lastOptions);
 
 		this.setUseSearchFolder(options.useSearchFolder);
 		this.setSubfolders(options.subfolders);
+		this.searchResultsPartial = false;
 
 		if(this.useSearchFolder) {
 			Ext.apply(options, {
@@ -727,6 +735,7 @@ myStore.reload(lastOptions);
 		// Clear the search data
 		this.setSearchEntryId(undefined);
 		this.hasSearchResults = false;
+		this.searchResultsPartial = false;
 
 		this.fireEvent('stopsearch', this, options);
 
@@ -853,13 +862,46 @@ myStore.reload(lastOptions);
 		this.setSearchStoreEntryId(searchResponse.search_store_entryid);
 
 		if(Grommunio.core.mapi.Search.isSearchRunning(searchData.searchState)) {
+			this.searchResultsPartial = true;
 			this.searchUpdateTimer = this.updateSearch.defer(
 				container.getSettingsModel().get('grommunio/v1/contexts/search/updatesearch_timeout'),
 				this
 			);
 		} else {
 			delete this.searchUpdateTimer;
+			if (this.searchResultsPartial) {
+				this.searchResultsPartial = false;
+				// Let the records of this response be applied first
+				this.reloadSearchResults.defer(1, this);
+			}
 		}
+	},
+
+	/**
+	 * Loads the records which are in the store again, from the first row
+	 * of the completed search folder.
+	 * @private
+	 */
+	reloadSearchResults: function()
+	{
+		if (!this.hasSearchResults) {
+			return;
+		}
+
+		if (this.isExecuting(Grommunio.core.Actions['updatelist'])) {
+			this.proxy.cancelRequests(Grommunio.core.Actions['updatelist']);
+		}
+
+		this.load({
+			actionType: Grommunio.core.Actions['list'],
+			reload: true,
+			params: {
+				restriction: {
+					start: 0,
+					limit: Math.max(this.getStoreLength(), container.getSettingsModel().get('grommunio/v1/main/page_size'))
+				}
+			}
+		});
 	},
 
 	/**
