@@ -52,6 +52,8 @@ Grommunio.settings.ui.SettingsGeneralCategory = Ext.extend(Grommunio.settings.ui
 				},{
 					xtype: 'grommunio.settingsquotainfowidget'
 				},{
+					xtype: 'grommunio.settingstroubleshootingwidget'
+				},{
 					xtype: 'grommunio.settingsversionwidget',
 					settingsContext: config.settingsContext
 				}, container.populateInsertionPoint('context.settings.category.general', this)
