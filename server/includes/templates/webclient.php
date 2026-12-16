@@ -44,6 +44,8 @@ $serverConfig = array_merge($serverConfig, [
 	'unloaded_plugins' => $GLOBALS['PluginManager']->getUnloadedPluginsInfo(),
 	'is_vcfimport_supported' => function_exists('mapi_vcftomapi'),
 	'is_icsimport_supported' => function_exists('mapi_mapitoical'),
+	'search_keywords' => function_exists('mapi_search_keywords') ?
+		mapi_search_keywords($Language->getSelectedIetf()) : [],
 	'color_schemes' => applyTranslation(json_decode(COLOR_SCHEMES)),
 	'default_categories' => json_decode(DEFAULT_CATEGORIES),
 	'category_color_palette' => CategoryList::getPalette(),

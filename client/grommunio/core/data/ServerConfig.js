@@ -475,6 +475,15 @@ Grommunio.core.data.ServerConfig = Ext.extend(Object, {
 	},
 
 	/**
+	 * @return {Object} The words of search keywords that Outlook accepts in the
+	 * language of the user, each mapping to the name of its keyword
+	 */
+	getSearchKeywords: function()
+	{
+		return this.meta.search_keywords || {};
+	},
+
+	/**
 	 * @return {String} Comma-separated list of attachment reminder keywords,
 	 * or empty string if the feature is disabled.
 	 */
