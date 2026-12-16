@@ -113,7 +113,9 @@ Grommunio.mail.KeyMapping = Ext.extend(Object, {
 				description: _('Toggle red/complete flag'),
 				category: _('Mail')
 			}
-		},{
+		}];
+
+		var contextMenuKeys = [{
 			key: Ext.EventObject.CONTEXT_MENU,
 			ctrl: false,
 			alt: false,
@@ -128,10 +130,22 @@ Grommunio.mail.KeyMapping = Ext.extend(Object, {
 
 		// These keys might need to be in mail-global handler
 		Grommunio.core.KeyMapMgr.register('grid.mapimessage.mail', mailGridKeys);
+		Grommunio.core.KeyMapMgr.register('grid.mapimessage.mail', contextMenuKeys);
+		Grommunio.core.KeyMapMgr.register('grid.mapimessage.search', mailGridKeys);
 
 		// Reply/Reply All/Forward/Edit as New Key handlers
 		Grommunio.core.KeyMapMgr.register('grid.mapimessage.mail', itemActionKeys);
 		Grommunio.core.KeyMapMgr.register('previewpanel.mail', itemActionKeys);
+
+		// Ctrl+F forwards a mail, on any other search result it still leads to the search box.
+		var searchItemActionKeys = itemActionKeys.map(function(binding) {
+			return binding.handler !== this.onForwardMail ? binding : Ext.apply({}, {
+				stopEvent: false,
+				handler: this.onForwardSearchResult
+			}, binding);
+		}, this);
+		Grommunio.core.KeyMapMgr.register('grid.mapimessage.search', searchItemActionKeys);
+		Grommunio.core.KeyMapMgr.register('previewpanel.searchresult', searchItemActionKeys);
 		Grommunio.core.KeyMapMgr.register('contentpanel.record.message.showmail', itemActionKeys);
 	},
 
@@ -165,13 +179,30 @@ Grommunio.mail.KeyMapping = Ext.extend(Object, {
 	 */
 	getSelectedRecord: function (component)
 	{
+		var record = false;
+
 		if(Ext.isDefined(component.record)) {
-			return component.record;
+			record = component.record;
 		} else if(Ext.isFunction(component.getSelectionModel)) {
-			return component.getSelectionModel().getSelected();
+			record = component.getSelectionModel().getSelected();
 		}
 
-		return false;
+		// Search results hold items of every kind, only a mail can be responded to.
+		if(record && this.getModel(component) instanceof Grommunio.advancesearch.AdvanceSearchContextModel && !this.isMailRecord(record)) {
+			return false;
+		}
+
+		return record;
+	},
+
+	/**
+	 * @param {Ext.data.Record} record The record to check.
+	 * @return {Boolean} True when the record is a mail.
+	 * @private
+	 */
+	isMailRecord: function (record)
+	{
+		return record.isMessageClass(['IPM.Note', 'IPM.Schedule.Meeting', 'REPORT.IPM', 'REPORT.IPM.Note'], true);
 	},
 
 	/**
@@ -241,6 +272,21 @@ Grommunio.mail.KeyMapping = Ext.extend(Object, {
 
 	/**
 	 * Event handler for the keydown event of the {@link Grommunio.core.KeyMap KeyMap} when the user wants to
+	 * forward a search result. The key is taken only when the result is a mail.
+	 * @param {Number} key Key code
+	 * @param {Ext.EventObject} event The event
+	 * @param {Ext.Component} component The component on which key event is fired.
+	 */
+	onForwardSearchResult: function(key, event, component)
+	{
+		if(this.getSelectedRecord(component)) {
+			event.stopEvent();
+			this.onForwardMail(key, event, component);
+		}
+	},
+
+	/**
+	 * Event handler for the keydown event of the {@link Grommunio.core.KeyMap KeyMap} when the user wants to
 	 * edit a sent item as a new item.
 	 * @param {Number} key Key code
 	 * @param {Ext.EventObject} event The event
@@ -264,7 +310,10 @@ Grommunio.mail.KeyMapping = Ext.extend(Object, {
 	 */
 	onReadUnreadToggle: function(key, event, component)
 	{
-		var records = component.model.getSelectedRecords();
+		var records = component.model.getSelectedRecords() || [];
+		if(component.model instanceof Grommunio.advancesearch.AdvanceSearchContextModel) {
+			records = records.filter(this.isMailRecord, this);
+		}
 		if(!Ext.isEmpty(records)) {
 			if (records[0].isRead()){
 				Grommunio.common.Actions.markAsRead(records, false);
@@ -285,7 +334,8 @@ Grommunio.mail.KeyMapping = Ext.extend(Object, {
 	{
 		var records = component.model.getSelectedRecords();
 		if(!Ext.isEmpty(records)) {
-			var currentFlagStatus = records[0].get('flag_status');
+			var currentFlagStatus;
+			var changed = [];
 			// Event is fired on grid for selected records so assuming that all records
 			// are from same store, as they are in same grid.
 			var store = records[0].getStore();
@@ -294,9 +344,13 @@ Grommunio.mail.KeyMapping = Ext.extend(Object, {
 				var record = records[i];
 
 				// If a record isn't an email, ignore setting the flag
-				if(record.isFaultyMessage() || !record.isMessageClass(['IPM.Note', 'IPM.Schedule.Meeting', 'REPORT.IPM', 'REPORT.IPM.Note'], true)) {
+				if(record.isFaultyMessage() || !this.isMailRecord(record)) {
 					// can not set flag for faulty record
 					continue;
+				}
+
+				if (!Ext.isDefined(currentFlagStatus)) {
+					currentFlagStatus = record.get('flag_status');
 				}
 
 				if (currentFlagStatus == Grommunio.core.mapi.FlagStatus.cleared) {
@@ -309,11 +363,12 @@ Grommunio.mail.KeyMapping = Ext.extend(Object, {
 					record.set('flag_status', Grommunio.core.mapi.FlagStatus.completed);
 					record.set('flag_icon', Grommunio.core.mapi.FlagIcon.clear);
 				}
+				changed.push(record);
 			}
 
-			// Save all modified records.
-			if(store) {
-				store.save(records);
+			// The store may hold other unsaved records of the selection, save the flagged ones only.
+			if(store && changed.length > 0) {
+				store.save(changed);
 			}
 		}
 	}
