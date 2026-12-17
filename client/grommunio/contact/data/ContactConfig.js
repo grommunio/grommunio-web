@@ -13,7 +13,7 @@ Ext.namespace('Grommunio.contact.data');
  */
 Grommunio.contact.data.config = {
 	/**
-	 * prefix options for the display name.
+	 * prefix options for the display name, as plain text: _() returns HTML.
 	 * @type Array
 	 */
 	Prefix: [
@@ -24,10 +24,10 @@ Grommunio.contact.data.config = {
 		[_('Mrs.')],
 		[_('Ms.')],
 		[_('Prof.')]
-	],
+	].map((option) => [Ext.util.Format.htmlDecode(option[0])]),
 
 	/**
-	 * suffix options for the display name.
+	 * suffix options for the display name, as plain text.
 	 * @type Array
 	 */
 	Suffix: [
@@ -37,7 +37,7 @@ Grommunio.contact.data.config = {
 		['III'],
 		[_('Jr.')],
 		[_('Sr.')]
-	],
+	].map((option) => [Ext.util.Format.htmlDecode(option[0])]),
 
 	/**
 	 * Carriage return (\r) value in UTF-8 hex format

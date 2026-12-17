@@ -29,10 +29,10 @@ Grommunio.calendar.settings.SettingsOverlayWidget = Ext.extend(Grommunio.setting
 			xtype: 'jsonstore',
 			fields: [ 'name', 'value' ],
 			data: [{
-				name: _('Side-by-side mode'),
+				name: Ext.util.Format.htmlDecode(_('Side-by-side mode')),
 				value: 'separate'
 			},{
-				name: _('Overlay mode'),
+				name: Ext.util.Format.htmlDecode(_('Overlay mode')),
 				value: 'merge'
 			}]
 		};

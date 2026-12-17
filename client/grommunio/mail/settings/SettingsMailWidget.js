@@ -46,10 +46,10 @@ Grommunio.mail.settings.SettingsMailWidget = Ext.extend(Grommunio.settings.ui.Se
 			autoDestroy: true,
 			fields: ['name', 'value'],
 			data: [{
-				'name': _('Into mailbox owner\'s wastebasket'),
+				'name': Ext.util.Format.htmlDecode(_('Into mailbox owner\'s wastebasket')),
 				'value': 4 // 4 = Stores deleted items in the mailbox owner's folder.
 			},{
-				'name': _('Into your wastebasket'),
+				'name': Ext.util.Format.htmlDecode(_('Into your wastebasket')),
 				'value': 8 // 8 = Stores deleted items in your folder.
 			}]
 		};
