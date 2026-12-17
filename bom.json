@@ -4,10 +4,10 @@
 	"version": 1,
 	"metadata": {
 		"component": {
-			"bom-ref": "pkg:generic/grommunio-web@5.2",
+			"bom-ref": "pkg:generic/grommunio-web@5.3",
 			"type": "application",
 			"name": "grommunio-web",
-			"version": "5.2",
+			"version": "5.3",
 			"description": "Main grommunio web client",
 			"licenses": [
 				{
@@ -16,7 +16,7 @@
 					}
 				}
 			],
-			"purl": "pkg:generic/grommunio-web@5.2",
+			"purl": "pkg:generic/grommunio-web@5.3",
 			"externalReferences": [
 				{
 					"type": "vcs",
@@ -11663,7 +11663,7 @@
 	],
 	"dependencies": [
 		{
-			"ref": "pkg:generic/grommunio-web@5.2",
+			"ref": "pkg:generic/grommunio-web@5.3",
 			"dependsOn": [
 				"pkg:composer/paragonie/constant_time_encoding@3.1.5",
 				"pkg:composer/phpfastcache/phpfastcache@9.3.1",
