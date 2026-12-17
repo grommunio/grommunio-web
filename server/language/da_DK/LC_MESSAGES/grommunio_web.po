@@ -1857,10 +1857,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Dette er en tilbagevendende opgaveanmodning. Vil du slette denne forekomst eller hele serien?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Tilbagevendende opgave"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Dette er en tilbagevendende opgave. Vil du kun slette denne forekomst eller alle forekomster?"
 
 msgid "Delete this occurrence"
 msgstr "Slet denne forekomst"
