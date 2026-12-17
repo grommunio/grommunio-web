@@ -130,7 +130,7 @@ msgid "Mon"
 msgstr "Seg"
 
 msgid "Tue"
-msgstr "Terça-feira"
+msgstr "Ter"
 
 msgid "Wed"
 msgstr "Qua"
@@ -142,7 +142,7 @@ msgid "Fri"
 msgstr "Sex"
 
 msgid "Sat"
-msgstr "Sábado"
+msgstr "Sáb"
 
 msgid "January"
 msgstr "janeiro"
@@ -885,7 +885,7 @@ msgstr "Novo horário para a reunião proposto"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y {0}"
+msgstr "l, j F Y {0}"
 
 msgid "Fwd"
 msgstr "ENC"
@@ -1195,7 +1195,7 @@ msgstr "Mostrar menos"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y {0}"
+msgstr "j F Y {0}"
 
 msgid "None"
 msgstr "Nenhum"
@@ -1392,19 +1392,19 @@ msgid "j M {0}"
 msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "l, j M Y {0}"
 
 msgid "All day: {0}"
 msgstr "O dia todo: {0}"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "l, j \\d\\e F \\d\\e Y"
+msgstr "l, j F Y"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F"
-msgstr "l, j \\de F"
+msgstr "l, j F"
 
 msgid "Organiser"
 msgstr "Organizador"
@@ -1857,10 +1857,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Esse é um pedido de Tarefa recorrente. Você deseja apagar somente essa ocorrência ou a série completa?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Tarefa recorrente"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Esta é uma tarefa recorrente. Você deseja excluir apenas esta ocorrência ou todas as ocorrências?"
 
 msgid "Delete this occurrence"
 msgstr "Excluir essa ocorrência"
@@ -2088,7 +2088,7 @@ msgid "New"
 msgstr "Novo"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(não consta na lista de categorias)"
 
 msgid "Rename category"
 msgstr "Renomear categoria"
@@ -2459,7 +2459,7 @@ msgid "Open the command palette"
 msgstr "Abrir a paleta de comandos"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Ctrl+Enter envia este item agora. Deseja enviá-lo?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Adicionar/Editar destinatário Cc"
@@ -4993,7 +4993,7 @@ msgid "Show From field"
 msgstr "Mostrar o campo De"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Sempre mostrar o campo De"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Não é possível salvar enquanto o anexo está sendo carregado"
@@ -5126,13 +5126,13 @@ msgid "Always request a read receipt"
 msgstr "Sempre solicitar a confirmação de leitura"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Sugerir destinatários para quem já enviei e-mails"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Sugerir também destinatários do catálogo de endereços e dos contatos"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Resolver o local como recurso"
 
 msgid "Activate attachment reminder"
 msgstr "Ativar lembrete de anexo"
@@ -5158,7 +5158,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Mostrar a conversa inteira no painel de leitura"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Mostrar conversas em {0}"
 
 msgid "Incoming mail"
 msgstr "E-Mail de entrada"
@@ -5220,7 +5220,7 @@ msgid "Close original message on reply or forward"
 msgstr "Fechar a mensagem original ao responder ou encaminhar"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Sempre mostrar os detalhes dos resultados da pesquisa"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Mostrar ações rápidas ao passar o cursor sobre um item da lista"
@@ -5229,7 +5229,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Mover itens excluídos em uma caixa de correio delegada"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Abrir links de e-mail com o grommunio Web"
 
 msgid "General mail settings"
 msgstr "Configurações gerais de E-mail"
@@ -5289,13 +5289,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "O horário informado é anterior à data de encerramento do expediente. Favor remarcar."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Mover para a pasta"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Essas pastas são exibidas quando você clica com o botão direito do mouse em uma mensagem e seleciona \"Mover para a pasta\"."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Nenhuma pasta selecionada"
 
 msgid "Safe Recipients"
 msgstr "Destinatários seguros"
@@ -5699,7 +5699,7 @@ msgid "Extended shortcuts on"
 msgstr "Atalhos estendidos em"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Perguntar antes de enviar um item com Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Essa alteração requer a recarga do grommunio Web"
@@ -5942,7 +5942,7 @@ msgstr "Uma solicitação de tarefa só pode ter um destinatário."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Esta tarefa ocorre no passado."
 
 msgid "Due date"
 msgstr "Prazo final"
@@ -6120,7 +6120,7 @@ msgid "The editor could not be found."
 msgstr "Não foi possível encontrar o editor."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "O que o assistente deve fazer com este e-mail? Se o e-mail ainda estiver vazio, descreva o e-mail a ser redigido."
 
 msgid "Write some text in the message first."
 msgstr "Escreva primeiro algum texto na mensagem."
@@ -6144,7 +6144,7 @@ msgid "Translated draft"
 msgstr "Rascunho traduzido"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Instrução própria"
 
 msgid "The message you were composing is no longer open."
 msgstr "A mensagem que você estava redigindo não está mais aberta."
@@ -6159,7 +6159,7 @@ msgid "Translate"
 msgstr "Traduzir"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Perguntar sobre este e-mail…"
 
 msgid "Suggest actions"
 msgstr "Sugerir ações"
@@ -6204,7 +6204,7 @@ msgid "Please open or select a message first."
 msgstr "Primeiro, abra ou selecione uma mensagem."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "O que você gostaria de saber sobre este e-mail?"
 
 msgid "Suggested actions"
 msgstr "Ações sugeridas"
@@ -6228,7 +6228,7 @@ msgid "Translation"
 msgstr "Tradução"
 
 msgid "Answer"
-msgstr ""
+msgstr "Resposta"
 
 msgid "No suggested actions were found for this message."
 msgstr "Nenhuma ação sugerida foi encontrada para esta mensagem."
@@ -6426,7 +6426,7 @@ msgid "Fix grammar & spelling"
 msgstr "Corrigir gramática e ortografia"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Instrução própria…"
 
 msgid "Archive"
 msgstr "Arquivo"
@@ -6465,13 +6465,13 @@ msgid "Share with"
 msgstr "Compartilhe com"
 
 msgid "User"
-msgstr ""
+msgstr "Usuário"
 
 msgid "Group"
-msgstr ""
+msgstr "Grupo"
 
 msgid "Other server"
-msgstr ""
+msgstr "Outro servidor"
 
 msgid "Share Details"
 msgstr "Compartilhar detalhes"
@@ -7266,7 +7266,7 @@ msgid "Invitation template"
 msgstr "Modelo de convite"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Notificação à página principal"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Ocorreu um erro desconhecido ao alterar a senha."
@@ -7302,7 +7302,7 @@ msgid "One or more fields does contain errors."
 msgstr "Um ou mais campos contêm erros."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "A senha não foi alterada. A nova senha não atende aos requisitos de senha."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "A senha é fraca. A senha deve conter letras maiúsculas, não maiúsculas e números. A senha deve ter de 8 a 20 caracteres."
@@ -8357,10 +8357,10 @@ msgstr "Nenhuma mensagem foi selecionada para a solicitação de IA."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "O perfil de IA \"%s\" não está definido. Verifique PLUGIN_AI_PROFILE_MAP e PLUGIN_AI_PROFILES no config.php do plug-in."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "O assistente de IA não está ativado para a sua conta."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "O assistente de IA ainda não está ativado. Defina PLUGIN_AI_ENABLE como true no config.php do plug-in."
@@ -8376,10 +8376,10 @@ msgid "The selected message could not be opened."
 msgstr "Não foi possível abrir a mensagem selecionada."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "O modelo gastou todo o seu orçamento de saída em raciocínio. Aumente o valor de PLUGIN_AI_MAX_OUTPUT_TOKENS ou diminua o de PLUGIN_AI_REASONING_EFFORT no config.php do plug-in."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "O serviço de IA se recusou a processar esta mensagem."
 
 msgid "connection error"
 msgstr "erro de conexão"
@@ -8405,13 +8405,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "O serviço de IA retornou um erro (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Digite uma instrução."
 
 msgid "There is no text to work with."
 msgstr "Não há texto para trabalhar."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Digite uma pergunta."
 
 msgid "Unknown AI feature."
 msgstr "Recurso de IA desconhecido."
@@ -8420,7 +8420,7 @@ msgid "The message appears to be empty."
 msgstr "A mensagem parece estar vazia."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Defina PLUGIN_AI_API_MODE como 'responses' no config.php do plug-in."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Esse backend fornece a integração padrão do WebDAV para arquivos."
@@ -8627,10 +8627,10 @@ msgid "Unable to look up recipients"
 msgstr "Não foi possível consultar os destinatários"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "O endereço do servidor de arquivos não é permitido. Entre em contato com o administrador do sistema."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Conexão recusada"
 
 msgid "Kendox certificate path is not configured."
 msgstr "O caminho do certificado Kendox não está configurado."
@@ -8668,7 +8668,7 @@ msgstr "A senha não foi alterada."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "A senha não foi alterada: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Erro ao alterar a senha. Verifique sua senha ou entre em contato com o administrador do sistema."
@@ -8730,7 +8730,7 @@ msgid "Certificate is already stored on the server"
 msgstr "O certificado já está armazenado no servidor"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "A mensagem não pôde ser assinada ou criptografada com S/MIME e não foi enviada."
 
 msgid "Unable to decrypt certificate"
 msgstr "Não é possível descriptografar o certificado"
@@ -9386,7 +9386,7 @@ msgstr "Não foi possível salvar as regras."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "A regra não pode mover ou copiar mensagens para a pasta \"%s\": a caixa de correio da regra não tem permissão para criar itens nessa pasta e você não pode conceder essa permissão."
 
 msgid "Could not load rules."
 msgstr "Não foi possível carregar as regras."
@@ -9395,7 +9395,7 @@ msgid "Task Request:"
 msgstr "Solicitação de tarefas:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "O login não está disponível: a configuração do Keycloak não pode ser carregada. Entre em contato com seu administrador."
 
 msgid "Sign in"
 msgstr "Fazer login"
@@ -9464,22 +9464,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Caracteres UTF-8 malformados, possivelmente codificados incorretamente"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Este arquivo é grande demais para ser baixado. O valor de memory_limit do PHP ({0}) está muito baixo."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Mover para a pasta de lixo eletrônico e adicionar o endereço de e-mail à lista negra"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Mover para a pasta de lixo eletrônico e adicionar o domínio à lista negra"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Regra da lista negra criada com sucesso"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Não foi possível criar a regra da lista negra."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Não foi possível criar uma regra de lista negra para este remetente."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

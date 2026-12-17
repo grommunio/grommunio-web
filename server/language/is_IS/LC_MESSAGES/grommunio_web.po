@@ -883,7 +883,7 @@ msgstr "Nýr fundartími lagður til"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y{0}"
+msgstr "l j. F Y {0}"
 
 msgid "Fwd"
 msgstr "FS"
@@ -1193,7 +1193,7 @@ msgstr "Sýna minna"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y{0}"
+msgstr "j. F Y {0}"
 
 msgid "None"
 msgstr "Ekkert"
@@ -1387,22 +1387,22 @@ msgid "Location: {0}"
 msgstr "Staðsetning: {0}"
 
 msgid "j M {0}"
-msgstr "j M{0}"
+msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y{0}"
+msgstr "l j. M Y {0}"
 
 msgid "All day: {0}"
 msgstr "Allan daginn: {0}"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "l jS F Y"
+msgstr "l j. F Y"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F"
-msgstr "l jS F"
+msgstr "l j. F"
 
 msgid "Organiser"
 msgstr "Skipuleggjandi"
@@ -1490,7 +1490,7 @@ msgstr "Sjálfgefinn tími áminninga heilsdagsbókana"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS"
-msgstr "jS"
+msgstr "j."
 
 msgid "{0} selected item"
 msgid_plural "{0} selected items"
@@ -1709,7 +1709,7 @@ msgstr "Nýtt viðfangsefni fundar"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y"
-msgstr "jS F Y"
+msgstr "j. F Y"
 
 msgid "Online meeting"
 msgstr "Fjarfundur"
@@ -1759,7 +1759,7 @@ msgid "{0} - {1}"
 msgstr "{0} - {1}"
 
 msgid "d/m/y {0}"
-msgstr "d/m/ár{0}"
+msgstr "d/m/y {0}"
 
 msgid "{0} - {1} (all day)"
 msgstr "{0} - {1} (heill dagur)"
@@ -1855,10 +1855,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Þetta er endurtekið verk. Viltu eyða aðeins þessu tilviki eða allri tímaröðinni?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Endurtekið verk"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Þetta er endurtekið verk. Viltu eyða aðeins þessu tilviki eða öllum tilvikum?"
 
 msgid "Delete this occurrence"
 msgstr "Eyða þessu tilviki"
@@ -2086,7 +2086,7 @@ msgid "New"
 msgstr "Búa til"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(ekki í flokkalistanum)"
 
 msgid "Rename category"
 msgstr "Endurnefna flokk"
@@ -2457,7 +2457,7 @@ msgid "Open the command palette"
 msgstr "Opna skipanaspjaldið"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Ctrl+Enter sendir þetta atriði núna. Viltu senda það?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Bæta við/breyta viðtakanda afrits"
@@ -3221,7 +3221,7 @@ msgid "Message body"
 msgstr "Skilaboðatexti"
 
 msgid "D, d-m-Y, {0}"
-msgstr "D, d-m-Y,{0}"
+msgstr "D, d-m-Y, {0}"
 
 msgid "{0} selected row"
 msgid_plural "{0} selected rows"
@@ -3238,10 +3238,10 @@ msgid "l d/m/Y"
 msgstr "l d/m/Y"
 
 msgid "l d/m/Y {0}"
-msgstr "l d/m/Y{0}"
+msgstr "l d/m/Y {0}"
 
 msgid "d-m-Y {0}"
-msgstr "d-m-Y{0}"
+msgstr "d-m-Y {0}"
 
 msgid "Unknown"
 msgstr "Óþekkt"
@@ -4054,7 +4054,7 @@ msgstr "aðra möppu"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F"
-msgstr "jS F"
+msgstr "j. F"
 
 msgid "Y"
 msgstr "Y"
@@ -4393,7 +4393,7 @@ msgid "d-m-Y G:i"
 msgstr "d-m-Y G:i"
 
 msgid "D {0}"
-msgstr "D{0}"
+msgstr "D {0}"
 
 msgid "D d-m"
 msgstr "D d-m"
@@ -4991,7 +4991,7 @@ msgid "Show From field"
 msgstr "Sýna reit fyrir sendanda"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Sýna alltaf reit fyrir sendanda"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Gat ekki vistað á meðan upphal viðhengis er í gangi"
@@ -5124,13 +5124,13 @@ msgid "Always request a read receipt"
 msgstr "Alltaf biðja um lestrarkvittun"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Stinga upp á viðtakendum sem ég hef áður sent póst til"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Stinga einnig upp á viðtakendum úr nafnaskránni og tengiliðum"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Fletta upp staðsetningu sem aðfangi"
 
 msgid "Activate attachment reminder"
 msgstr "Virkjaðu áminningu um viðhengi"
@@ -5156,7 +5156,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Sýna allt samtalið í lesrúðunni"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Sýna samtöl í {0}"
 
 msgid "Incoming mail"
 msgstr "Móttekin póstur"
@@ -5218,7 +5218,7 @@ msgid "Close original message on reply or forward"
 msgstr "Loka upprunalegum skilaboðum við svar eða áframsendingu"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Sýna alltaf nánari upplýsingar um leitarniðurstöður"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Sýna flýtiaðgerðir þegar bendillinn er yfir atriði í lista"
@@ -5227,7 +5227,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Færa atriði sem eytt er þegar unnið er sem rétthafi"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Opna tölvupósttengla með grommunio Web"
 
 msgid "General mail settings"
 msgstr "Almennar póststillingar"
@@ -5287,13 +5287,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "Tíminn sem þú skráðir er á undan tímasetningu fjarveru. Vinsamlegast endurstilltu tímann."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Færa í möppu"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Þessar möppur birtast þegar þú hægri-smellir á skilaboð og velur Færa í möppu."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Engar möppur valdar"
 
 msgid "Safe Recipients"
 msgstr "Öruggir viðtakendur"
@@ -5697,7 +5697,7 @@ msgid "Extended shortcuts on"
 msgstr "Framlengdir flýtileiðir á"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Spyrja áður en atriði er sent með Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Þessi breyting krefst endurhleðslu á grommunio Web"
@@ -5940,7 +5940,7 @@ msgstr "Verkbeiðni getur aðeins haft einn viðtakanda."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Þetta verk átti sér stað í fortíðinni."
 
 msgid "Due date"
 msgstr "Skiladagur"
@@ -6118,7 +6118,7 @@ msgid "The editor could not be found."
 msgstr "Ekki tókst að finna ritilinn."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Hvað á aðstoðin að gera við þennan tölvupóst? Ef tölvupósturinn er enn tómur skaltu lýsa tölvupóstinum sem á að skrifa."
 
 msgid "Write some text in the message first."
 msgstr "Skrifaðu fyrst einhvern texta í skilaboðin."
@@ -6142,7 +6142,7 @@ msgid "Translated draft"
 msgstr "Þýtt uppkast"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Eigin fyrirmæli"
 
 msgid "The message you were composing is no longer open."
 msgstr "Skilaboðin sem þú varst að semja eru ekki lengur opin."
@@ -6157,7 +6157,7 @@ msgid "Translate"
 msgstr "Þýða"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Spyrja um þennan tölvupóst…"
 
 msgid "Suggest actions"
 msgstr "Stinga upp á aðgerðum"
@@ -6202,7 +6202,7 @@ msgid "Please open or select a message first."
 msgstr "Opnaðu eða veldu skilaboð fyrst."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Hvað viltu vita um þennan tölvupóst?"
 
 msgid "Suggested actions"
 msgstr "Tillögur að aðgerðum"
@@ -6226,7 +6226,7 @@ msgid "Translation"
 msgstr "Þýðing"
 
 msgid "Answer"
-msgstr ""
+msgstr "Svar"
 
 msgid "No suggested actions were found for this message."
 msgstr "Engar tillögur að aðgerðum fundust fyrir þessi skilaboð."
@@ -6424,7 +6424,7 @@ msgid "Fix grammar & spelling"
 msgstr "Laga málfræði og stafsetningu"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Eigin fyrirmæli…"
 
 msgid "Archive"
 msgstr "Skjalasafn"
@@ -6463,13 +6463,13 @@ msgid "Share with"
 msgstr "Deila með"
 
 msgid "User"
-msgstr ""
+msgstr "Notandi"
 
 msgid "Group"
-msgstr ""
+msgstr "Hópur"
 
 msgid "Other server"
-msgstr ""
+msgstr "Annar netþjónn"
 
 msgid "Share Details"
 msgstr "Deila nánari upplýsingum"
@@ -7264,7 +7264,7 @@ msgid "Invitation template"
 msgstr "Sniðmát boðsbréfs"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Tilkynningar til yfirglugga"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Óþekkt villa kom upp við að breyta lykilorði."
@@ -7300,7 +7300,7 @@ msgid "One or more fields does contain errors."
 msgstr "Einn eða fleiri reitir innihalda villur."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Lykilorðinu var ekki breytt. Nýja lykilorðið uppfyllir ekki kröfur um lykilorð."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Auðkennið er veikt. Auðkennið ætti að innihalda stórstafi, smástafi og tölur. Auðkennið ætti að vera 8 til 20 stafir."
@@ -8355,10 +8355,10 @@ msgstr "Engin skilaboð voru valin fyrir gervigreindarbeiðnina."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "Gervigreindarprófíllinn \"%s\" er ekki skilgreindur. Athugaðu PLUGIN_AI_PROFILE_MAP og PLUGIN_AI_PROFILES í config.php viðbótarinnar."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "Gervigreindaraðstoðin er ekki virkjuð fyrir reikninginn þinn."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Gervigreindaraðstoðin er ekki enn virkjuð. Stilltu PLUGIN_AI_ENABLE á true í config.php viðbótarinnar."
@@ -8374,10 +8374,10 @@ msgid "The selected message could not be opened."
 msgstr "Ekki tókst að opna valin skilaboð."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Líkanið notaði alla úttaksheimild sína í rökhugsun. Hækkaðu PLUGIN_AI_MAX_OUTPUT_TOKENS eða lækkaðu PLUGIN_AI_REASONING_EFFORT í config.php viðbótarinnar."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "Gervigreindarþjónustan neitaði að vinna úr þessum skilaboðum."
 
 msgid "connection error"
 msgstr "tengingarvilla"
@@ -8403,13 +8403,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "Gervigreindarþjónustan skilaði villu (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Vinsamlegast sláðu inn fyrirmæli."
 
 msgid "There is no text to work with."
 msgstr "Það er enginn texti til að vinna með."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Vinsamlegast sláðu inn spurningu."
 
 msgid "Unknown AI feature."
 msgstr "Óþekktur gervigreindareiginleiki."
@@ -8418,7 +8418,7 @@ msgid "The message appears to be empty."
 msgstr "Skilaboðin virðast vera tóm."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Stilltu PLUGIN_AI_API_MODE á 'responses' í config.php viðbótarinnar."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Þessi bakendi veitir sjálfgefna WebDAV samþættingu fyrir skrár."
@@ -8625,10 +8625,10 @@ msgid "Unable to look up recipients"
 msgstr "Ekki tókst að fletta upp viðtakendum"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Vistfang skráaþjónsins er ekki leyft. Vinsamlegast hafðu samband við kerfisstjórann þinn."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Tengingu hafnað"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Slóð Kendox-vottorðs er ekki stillt."
@@ -8666,7 +8666,7 @@ msgstr "Lykilorð er ekki breytt."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Lykilorðinu var ekki breytt: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Villa við breytingu á lykilorði. Vinsamlegast staðfestu lykilorðið þitt eða hafðu samband við kerfisstjóra."
@@ -8728,7 +8728,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Vottorð er þegar geymt á þjóninum"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Ekki tókst að undirrita eða dulkóða skilaboðin með S/MIME og þau voru ekki send."
 
 msgid "Unable to decrypt certificate"
 msgstr "Ekki tókst að afkóða vottorð"
@@ -9384,7 +9384,7 @@ msgstr "Ekki tókst að vista reglur."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "Reglan getur ekki fært né afritað skilaboð í möppuna \"%s\": pósthólf hennar hefur ekki heimild til að búa til atriði þar og þú getur ekki veitt þá heimild."
 
 msgid "Could not load rules."
 msgstr "Gat ekki hlaðið reglur."
@@ -9393,7 +9393,7 @@ msgid "Task Request:"
 msgstr "Verkefnabeiðni:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Innskráning er ekki í boði: ekki er hægt að hlaða inn Keycloak-stillingunum. Vinsamlegast hafðu samband við kerfisstjórann þinn."
 
 msgid "Sign in"
 msgstr "Skráðu þig inn"
@@ -9462,22 +9462,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Gallaðir UTF-8 stafir, hugsanlega rangt kóðaðir"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Þessi skrá er of stór til að hlaða niður. Gildið á PHP memory_limit ({0}) er of lágt."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Færa í ruslpóst og bæta netfanginu á bannlista"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Færa í ruslpóst og bæta léninu á bannlista"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Bannlistaregla hefur verið búin til"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Ekki tókst að búa til bannlistaregluna."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Ekki tókst að búa til bannlistareglu fyrir þennan sendanda."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

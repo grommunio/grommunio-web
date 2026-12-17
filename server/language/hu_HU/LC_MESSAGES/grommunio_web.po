@@ -124,22 +124,22 @@ msgid "Saturday"
 msgstr "Szombat"
 
 msgid "Sun"
-msgstr "Vas"
+msgstr "V"
 
 msgid "Mon"
-msgstr "Hét"
+msgstr "H"
 
 msgid "Tue"
-msgstr "Kedd"
+msgstr "K"
 
 msgid "Wed"
-msgstr "Szer"
+msgstr "Sze"
 
 msgid "Thu"
-msgstr "Csüt"
+msgstr "Cs"
 
 msgid "Fri"
-msgstr "Pén"
+msgstr "P"
 
 msgid "Sat"
 msgstr "Szo"
@@ -889,7 +889,7 @@ msgstr "Új felajánlott értekezlet időpont"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y {0}"
+msgstr "Y. F j. l {0}"
 
 msgid "Fwd"
 msgstr "Továbbítás"
@@ -1203,7 +1203,7 @@ msgstr "Kevesebb megjelenítése"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y {0}"
+msgstr "Y. F j. {0}"
 
 msgid "None"
 msgstr "Nincs"
@@ -1401,14 +1401,14 @@ msgid "j M {0}"
 msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "Y. M j. l {0}"
 
 msgid "All day: {0}"
 msgstr "Egész nap: {0}"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "Y. F j. l, G:i"
+msgstr "Y. F j. l"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
@@ -1869,10 +1869,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Ez egy ismétlődő feladat kérés. Csak ezt az egy ismétlődést akarja törölni, vagy az egész sorozatot?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Ismétlődő feladat"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Ez egy ismétlődő feladat. Csak ezt az előfordulást szeretné törölni, vagy az összeset?"
 
 msgid "Delete this occurrence"
 msgstr "Törölje ezt az előfordulást"
@@ -2100,7 +2100,7 @@ msgid "New"
 msgstr "Új"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(nincs a kategórialistában)"
 
 msgid "Rename category"
 msgstr "Kategória átnevezése"
@@ -2471,7 +2471,7 @@ msgid "Open the command palette"
 msgstr "A parancspaletta megnyitása"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "A Ctrl+Enter azonnal elküldi ezt az elemet. El szeretné küldeni?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Cc címzett hozzáadása/módosítása"
@@ -4419,7 +4419,7 @@ msgid "D {0}"
 msgstr "D {0}"
 
 msgid "D d-m"
-msgstr "D d-m"
+msgstr "D m-d"
 
 msgid "D d-m G:i"
 msgstr "D m-d G:i"
@@ -5014,7 +5014,7 @@ msgid "Show From field"
 msgstr "Show From mező"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Mindig jelenítse meg a Feladó mezőt"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Nem lehet menteni, miközben a melléklet feltöltése folyamatban van"
@@ -5147,13 +5147,13 @@ msgid "Always request a read receipt"
 msgstr "Mindig kérjen olvasási visszaigazolást"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Olyan címzettek javaslása, akiknek korábban már küldtem levelet"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Címzettek javaslása a címjegyzékből és a névjegyekből is"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Helyszín azonosítása erőforrásként"
 
 msgid "Activate attachment reminder"
 msgstr "Melléklet emlékeztető aktiválása"
@@ -5179,7 +5179,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "A teljes beszélgetés megjelenítése az olvasóablakban"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Beszélgetések megjelenítése ebben a postafiókban: {0}"
 
 msgid "Incoming mail"
 msgstr "Bejövő levél"
@@ -5241,7 +5241,7 @@ msgid "Close original message on reply or forward"
 msgstr "Zárja be az eredeti üzenetet válasz küldése, vagy továbbítás után"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Mindig jelenítse meg a keresési eredmények részleteit"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Gyorsműveletek megjelenítése, amikor az egérmutató egy listaelem fölött van"
@@ -5250,7 +5250,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "A meghatalmazottként törölt elemek áthelyezése"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "E-mail-linkek megnyitása a grommunio Web segítségével"
 
 msgid "General mail settings"
 msgstr "Általános levelezési beállítások"
@@ -5310,13 +5310,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "A megadott időpont a házon kívüli dátum előtt van. Adjon meg új időpontot."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Áthelyezés mappába"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Ezek a mappák jelennek meg, ha jobb gombbal egy üzenetre kattint, és az \"Áthelyezés mappába\" menüpontot választja."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Nincs kiválasztott mappa"
 
 msgid "Safe Recipients"
 msgstr "Megbízható címzettek"
@@ -5720,7 +5720,7 @@ msgid "Extended shortcuts on"
 msgstr "Kibővített parancsikonok a"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Megerősítés kérése, mielőtt a Ctrl+Enter elküld egy elemet"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Ez a változás megköveteli a grommunio Web újratöltését"
@@ -5963,7 +5963,7 @@ msgstr "A feladat kiosztásnak csak egy címzettje lehet."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "A feladat időpontja a múltban van."
 
 msgid "Due date"
 msgstr "Határidő"
@@ -6141,7 +6141,7 @@ msgid "The editor could not be found."
 msgstr "A szerkesztő nem található."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Mit tegyen az asszisztens ezzel az e-maillel? Ha az e-mail még üres, írja le, milyen e-mailt kell megírni."
 
 msgid "Write some text in the message first."
 msgstr "Először írjon valamilyen szöveget az üzenetbe."
@@ -6165,7 +6165,7 @@ msgid "Translated draft"
 msgstr "Lefordított piszkozat"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Saját utasítás"
 
 msgid "The message you were composing is no longer open."
 msgstr "A szerkesztett üzenet már nincs megnyitva."
@@ -6180,7 +6180,7 @@ msgid "Translate"
 msgstr "Fordítás"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Kérdés feltevése erről az e-mailről…"
 
 msgid "Suggest actions"
 msgstr "Műveletek javaslása"
@@ -6225,7 +6225,7 @@ msgid "Please open or select a message first."
 msgstr "Először nyisson meg vagy válasszon ki egy üzenetet."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Mit szeretne tudni erről az e-mailről?"
 
 msgid "Suggested actions"
 msgstr "Javasolt műveletek"
@@ -6249,7 +6249,7 @@ msgid "Translation"
 msgstr "Fordítás"
 
 msgid "Answer"
-msgstr ""
+msgstr "Válasz"
 
 msgid "No suggested actions were found for this message."
 msgstr "Ehhez az üzenethez nem található javasolt művelet."
@@ -6447,7 +6447,7 @@ msgid "Fix grammar & spelling"
 msgstr "Nyelvtan és helyesírás javítása"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Saját utasítás…"
 
 msgid "Archive"
 msgstr "Archívum"
@@ -6486,13 +6486,13 @@ msgid "Share with"
 msgstr "Megosztás ezzel"
 
 msgid "User"
-msgstr ""
+msgstr "Felhasználó"
 
 msgid "Group"
-msgstr ""
+msgstr "Csoport"
 
 msgid "Other server"
-msgstr ""
+msgstr "Másik szerver"
 
 msgid "Share Details"
 msgstr "Részletek megosztása"
@@ -7287,7 +7287,7 @@ msgid "Invitation template"
 msgstr "Meghívó sablon"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Szülőablak-értesítés"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Ismeretlen hiba történt a jelszó módosítása közben."
@@ -7323,7 +7323,7 @@ msgid "One or more fields does contain errors."
 msgstr "Egy vagy több mező hibát tartalmaz."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "A jelszó nem változott. Az új jelszó nem felel meg a jelszóra vonatkozó követelményeknek."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "A jelszó gyenge. A jelszónak nagybetűket, kisbetűket és számokat kell tartalmaznia. A jelszónak 8-20 karakterből kell állnia."
@@ -8378,10 +8378,10 @@ msgstr "Nem lett üzenet kiválasztva az MI-kéréshez."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "A(z) \"%s\" MI-profil nincs meghatározva. Ellenőrizze a PLUGIN_AI_PROFILE_MAP és a PLUGIN_AI_PROFILES beállítást a bővítmény config.php fájljában."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "Az MI-asszisztens nincs engedélyezve az Ön fiókja számára."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Az MI-asszisztens még nincs engedélyezve. Állítsa a PLUGIN_AI_ENABLE értékét true-ra a bővítmény config.php fájljában."
@@ -8397,10 +8397,10 @@ msgid "The selected message could not be opened."
 msgstr "A kijelölt üzenetet nem sikerült megnyitni."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "A modell a teljes kimeneti korlátját gondolkodásra használta fel. Növelje a PLUGIN_AI_MAX_OUTPUT_TOKENS értékét, vagy csökkentse a PLUGIN_AI_REASONING_EFFORT értékét a bővítmény config.php fájljában."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "Az MI-szolgáltatás elutasította az üzenet feldolgozását."
 
 msgid "connection error"
 msgstr "kapcsolódási hiba"
@@ -8426,13 +8426,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "Az MI-szolgáltatás hibát adott vissza (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Kérjük, adjon meg egy utasítást."
 
 msgid "There is no text to work with."
 msgstr "Nincs feldolgozható szöveg."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Kérjük, írjon be egy kérdést."
 
 msgid "Unknown AI feature."
 msgstr "Ismeretlen MI-funkció."
@@ -8441,7 +8441,7 @@ msgid "The message appears to be empty."
 msgstr "Úgy tűnik, az üzenet üres."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Állítsa a PLUGIN_AI_API_MODE értékét 'responses'-ra a bővítmény config.php fájljában."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Ez a háttértár biztosítja az alapértelmezett WebDAV integrációt a Fájlok számára."
@@ -8648,10 +8648,10 @@ msgid "Unable to look up recipients"
 msgstr "A címzettek lekérdezése nem lehetséges"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "A fájlkiszolgáló címe nem megengedett. Kérjük, forduljon a rendszergazdához."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Kapcsolat megtagadva"
 
 msgid "Kendox certificate path is not configured."
 msgstr "A Kendox tanúsítvány elérési útja nincs beállítva."
@@ -8689,7 +8689,7 @@ msgstr "A jelszó nem változik."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "A jelszó nem változott: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Hiba történt a jelszó megváltoztatásakor. Kérjük, ellenőrizze a jelszavát, vagy vegye fel a kapcsolatot a rendszergazdával."
@@ -8751,7 +8751,7 @@ msgid "Certificate is already stored on the server"
 msgstr "A tanúsítvány már tárolva van a kiszolgálón"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Az üzenetet nem sikerült S/MIME használatával aláírni vagy titkosítani, ezért nem lett elküldve."
 
 msgid "Unable to decrypt certificate"
 msgstr "Nem sikerült visszafejteni a tanúsítványt"
@@ -9407,7 +9407,7 @@ msgstr "Nem tudta elmenteni a szabályokat."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "A szabály nem tud üzeneteket áthelyezni vagy másolni a(z) \"%s\" mappába: a postafiókja nem hozhat létre elemeket abban a mappában, és Ön sem adhat erre engedélyt."
 
 msgid "Could not load rules."
 msgstr "Nem sikerült betölteni a szabályokat."
@@ -9416,7 +9416,7 @@ msgid "Task Request:"
 msgstr "Feladatkérés:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "A bejelentkezés nem elérhető: a Keycloak-konfiguráció nem tölthető be. Kérjük, forduljon a rendszergazdához."
 
 msgid "Sign in"
 msgstr "Bejelentkezés"
@@ -9485,22 +9485,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Rosszul formázott UTF-8 karakterek, esetleg helytelenül kódolva"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Ez a fájl túl nagy ahhoz, hogy letölthető legyen. A PHP memory_limit értéke ({0}) túl alacsony."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Levélszemét mappába mozgatás és az e-mail-cím feketelistára vétele"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Levélszemét mappába mozgatás és a domain feketelistára vétele"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "A feketelista-szabály sikeresen létrejött"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Nem sikerült létrehozni a feketelista-szabályt."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Nem lehet feketelista-szabályt létrehozni erre a feladóra."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

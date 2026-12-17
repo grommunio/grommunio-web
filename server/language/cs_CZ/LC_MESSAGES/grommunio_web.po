@@ -900,7 +900,7 @@ msgstr "Nově navrhovaný čas schůzky"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y {0}"
+msgstr "l j. F Y {0}"
 
 msgid "Fwd"
 msgstr "Fwd"
@@ -1211,7 +1211,7 @@ msgstr "Zobrazit méně"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y {0}"
+msgstr "j. F Y {0}"
 
 msgid "None"
 msgstr "Žádný"
@@ -1405,10 +1405,10 @@ msgid "Location: {0}"
 msgstr "Místo: {0}"
 
 msgid "j M {0}"
-msgstr "j M {0}"
+msgstr "j. n. {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "l j. n. Y {0}"
 
 msgid "All day: {0}"
 msgstr "Po celý den: {0}"
@@ -1444,7 +1444,7 @@ msgid "Importance"
 msgstr "Důležitost"
 
 msgid "M j"
-msgstr "M j"
+msgstr "j. n."
 
 msgid "j"
 msgstr "j"
@@ -1874,10 +1874,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Toto je opakované zadání úkolu. Chcete odstranit pouze toto, anebo celou sérii?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Opakovaný úkol"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Toto je opakovaný úkol. Chcete odstranit pouze tento výskyt, nebo všechny výskyty?"
 
 msgid "Delete this occurrence"
 msgstr "Odstranit pouze toto"
@@ -2108,7 +2108,7 @@ msgid "New"
 msgstr "Nové"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(není v seznamu kategorií)"
 
 msgid "Rename category"
 msgstr "Přejmenovat kategorii"
@@ -2480,7 +2480,7 @@ msgid "Open the command palette"
 msgstr "Otevřít paletu příkazů"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Klávesová zkratka Ctrl+Enter tuto položku ihned odešle. Chcete ji odeslat?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Přidat/upravit příjemce Cc"
@@ -5033,7 +5033,7 @@ msgid "Show From field"
 msgstr "Zobrazit pole Od"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Vždy zobrazovat pole Od"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Nelze uložit při nahrávání přílohy"
@@ -5166,13 +5166,13 @@ msgid "Always request a read receipt"
 msgstr "Vždy vyžádat potvrzení o přečtení"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Navrhovat příjemce z dříve odeslaných zpráv"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Navrhovat příjemce také z adresáře a kontaktů"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Rozpoznat místo jako zdroj"
 
 msgid "Activate attachment reminder"
 msgstr "Aktivujte připomenutí přílohy"
@@ -5198,7 +5198,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Zobrazovat celou konverzaci v podokně čtení"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Zobrazit konverzace v {0}"
 
 msgid "Incoming mail"
 msgstr "Doručená pošta"
@@ -5260,7 +5260,7 @@ msgid "Close original message on reply or forward"
 msgstr "Zavření původní zprávy při odpovědi nebo přeposlání"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Vždy zobrazovat podrobnosti výsledků vyhledávání"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Zobrazovat rychlé akce při najetí myší na položku seznamu"
@@ -5269,7 +5269,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Kam přesouvat položky odstraňované v delegované poštovní schránce"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Otevírat e-mailové odkazy v grommunio Web"
 
 msgid "General mail settings"
 msgstr "Hlavní nastavení pošty"
@@ -5329,13 +5329,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "Zadaný čas předchází datu zahájení nepřítomnosti. Zvolte prosím jiný termín."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Přesunout do složky"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Tyto složky se nabízejí, když kliknete pravým tlačítkem myši na zprávu a vyberete možnost „Přesunout do složky“."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Nebyly vybrány žádné složky"
 
 msgid "Safe Recipients"
 msgstr "Bezpeční příjemci"
@@ -5739,7 +5739,7 @@ msgid "Extended shortcuts on"
 msgstr "Rozšířené zkratky na"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Dotázat se před odesláním položky pomocí Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Tato změna vyžaduje opětovné načtení aplikace grommunio Web"
@@ -5986,7 +5986,7 @@ msgstr "Žádost o úkol může mít pouze jednoho příjemce."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Tento úkol spadá do minulosti."
 
 msgid "Due date"
 msgstr "Datum dokončení"
@@ -6164,7 +6164,7 @@ msgid "The editor could not be found."
 msgstr "Editor nebyl nalezen."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Co by měl asistent s tímto e-mailem udělat? Pokud je e-mail stále prázdný, popište, jaký e-mail je třeba napsat."
 
 msgid "Write some text in the message first."
 msgstr "Nejprve do zprávy napište nějaký text."
@@ -6188,7 +6188,7 @@ msgid "Translated draft"
 msgstr "Přeložený koncept"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Vlastní pokyn"
 
 msgid "The message you were composing is no longer open."
 msgstr "Zpráva, kterou jste psali, již není otevřená."
@@ -6203,7 +6203,7 @@ msgid "Translate"
 msgstr "Přeložit"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Zeptat se na tento e-mail…"
 
 msgid "Suggest actions"
 msgstr "Navrhnout akce"
@@ -6248,7 +6248,7 @@ msgid "Please open or select a message first."
 msgstr "Nejprve otevřete nebo vyberte zprávu."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Co chcete o tomto e-mailu vědět?"
 
 msgid "Suggested actions"
 msgstr "Navrhované akce"
@@ -6272,7 +6272,7 @@ msgid "Translation"
 msgstr "Překlad"
 
 msgid "Answer"
-msgstr ""
+msgstr "Odpověď"
 
 msgid "No suggested actions were found for this message."
 msgstr "Pro tuto zprávu nebyly nalezeny žádné navrhované akce."
@@ -6470,7 +6470,7 @@ msgid "Fix grammar & spelling"
 msgstr "Opravit gramatiku a pravopis"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Vlastní pokyn…"
 
 msgid "Archive"
 msgstr "Archiv"
@@ -6509,13 +6509,13 @@ msgid "Share with"
 msgstr "Sdílet s"
 
 msgid "User"
-msgstr ""
+msgstr "Uživatel"
 
 msgid "Group"
-msgstr ""
+msgstr "Skupina"
 
 msgid "Other server"
-msgstr ""
+msgstr "Jiný server"
 
 msgid "Share Details"
 msgstr "Sdílet podrobnosti"
@@ -7310,7 +7310,7 @@ msgid "Invitation template"
 msgstr "Šablona pozvánky"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Oznamování nadřazené stránce"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Při změně hesla došlo k neznámé chybě."
@@ -7346,7 +7346,7 @@ msgid "One or more fields does contain errors."
 msgstr "Jedno nebo více polí obsahuje chyby."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Heslo nebylo změněno. Nové heslo nesplňuje požadavky na heslo."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Heslo je slabé. Heslo by mělo obsahovat velká a malá písmena a číslice. Heslo by mělo mít 8 až 20 znaků."
@@ -8401,10 +8401,10 @@ msgstr "Pro požadavek AI nebyla vybrána žádná zpráva."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "Profil AI „%s“ není definován. Zkontrolujte PLUGIN_AI_PROFILE_MAP a PLUGIN_AI_PROFILES v souboru config.php zásuvného modulu."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "Asistent AI není pro váš účet povolen."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Asistent AI ještě není povolen. Nastavte PLUGIN_AI_ENABLE na true v souboru config.php zásuvného modulu."
@@ -8420,10 +8420,10 @@ msgid "The selected message could not be opened."
 msgstr "Vybranou zprávu nebylo možné otevřít."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Model spotřeboval celý limit výstupu na uvažování. Zvyšte hodnotu PLUGIN_AI_MAX_OUTPUT_TOKENS nebo snižte hodnotu PLUGIN_AI_REASONING_EFFORT v souboru config.php zásuvného modulu."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "Služba AI odmítla tuto zprávu zpracovat."
 
 msgid "connection error"
 msgstr "chyba připojení"
@@ -8449,13 +8449,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "Služba AI vrátila chybu (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Zadejte prosím pokyn."
 
 msgid "There is no text to work with."
 msgstr "Není k dispozici žádný text ke zpracování."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Zadejte prosím dotaz."
 
 msgid "Unknown AI feature."
 msgstr "Neznámá funkce AI."
@@ -8464,7 +8464,7 @@ msgid "The message appears to be empty."
 msgstr "Zpráva se zdá být prázdná."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Nastavte PLUGIN_AI_API_MODE na 'responses' v souboru config.php zásuvného modulu."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Tento backend poskytuje výchozí integraci WebDAV pro soubory."
@@ -8671,10 +8671,10 @@ msgid "Unable to look up recipients"
 msgstr "Příjemce se nepodařilo vyhledat"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Adresa souborového serveru není povolena. Obraťte se prosím na správce systému."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Připojení odmítnuto"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Cesta k certifikátu Kendox není nakonfigurována."
@@ -8712,7 +8712,7 @@ msgstr "Heslo se nemění."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Heslo nebylo změněno: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Došlo k chybě při změně hesla. Zkontrolujte prosím své heslo nebo se obraťte na správce systému."
@@ -8774,7 +8774,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Certifikát je již uložen na serveru"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Zprávu nebylo možné podepsat ani zašifrovat pomocí S/MIME, a proto nebyla odeslána."
 
 msgid "Unable to decrypt certificate"
 msgstr "Nelze dešifrovat certifikát"
@@ -9432,7 +9432,7 @@ msgstr "Pravidla se nepodařilo uložit."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "Pravidlo nemůže přesouvat ani kopírovat zprávy do složky „%s“: jeho poštovní schránka tam nesmí vytvářet položky a vy toto oprávnění nemůžete udělit."
 
 msgid "Could not load rules."
 msgstr "Nelze načíst pravidla."
@@ -9441,7 +9441,7 @@ msgid "Task Request:"
 msgstr "Požadavek na úkol:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Přihlášení není k dispozici: nelze načíst konfiguraci Keycloak. Obraťte se prosím na svého správce."
 
 msgid "Sign in"
 msgstr "Přihlásit se"
@@ -9510,22 +9510,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Chybné znaky UTF-8, pravděpodobně nesprávně kódované"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Tento soubor je příliš velký na stažení. Hodnota PHP memory_limit ({0}) je příliš nízká."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Přesunout do složky Nevyžádané a přidat e-mailovou adresu na černou listinu"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Přesunout do složky Nevyžádané a přidat doménu na černou listinu"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Pravidlo černé listiny bylo úspěšně vytvořeno"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Nelze vytvořit pravidlo černé listiny."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Nelze vytvořit pravidlo černé listiny pro tohoto odesílatele."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

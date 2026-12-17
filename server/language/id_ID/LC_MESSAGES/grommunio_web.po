@@ -62,42 +62,42 @@ msgstr[1] "{0} byte"
 msgid "{0} KB"
 msgid_plural "{0} KB"
 msgstr[0] "{0} KB"
-msgstr[1] ""
+msgstr[1] "{0} KB"
 
 msgid "{0} MB"
 msgid_plural "{0} MB"
 msgstr[0] "{0} MB"
-msgstr[1] ""
+msgstr[1] "{0} MB"
 
 msgid "{0} GB"
 msgid_plural "{0} GB"
 msgstr[0] "{0} GB"
-msgstr[1] ""
+msgstr[1] "{0} GB"
 
 msgid "{0} TB"
 msgid_plural "{0} TB"
 msgstr[0] "{0} TB"
-msgstr[1] ""
+msgstr[1] "{0} TB"
 
 msgid "{0} minute"
 msgid_plural "{0} minutes"
 msgstr[0] "{0} menit"
-msgstr[1] ""
+msgstr[1] "{0} menit"
 
 msgid "{0} hour"
 msgid_plural "{0} hours"
 msgstr[0] "{0} jam"
-msgstr[1] ""
+msgstr[1] "{0} jam"
 
 msgid "{0} day"
 msgid_plural "{0} days"
 msgstr[0] "{0} hari"
-msgstr[1] ""
+msgstr[1] "{0} hari"
 
 msgid "{0} week"
 msgid_plural "{0} weeks"
 msgstr[0] "{0} minggu"
-msgstr[1] ""
+msgstr[1] "{0} minggu"
 
 msgid "The quick brown fox jumps over the lazy dog"
 msgstr "Rubah cokelat yang lincah melompati anjing malas"
@@ -819,7 +819,7 @@ msgctxt "recurrence"
 msgid "every {0} day"
 msgid_plural "every {0} days"
 msgstr[0] "setiap {0} hari"
-msgstr[1] ""
+msgstr[1] "setiap {0} hari"
 
 msgctxt "recurrence"
 msgid "every week"
@@ -830,7 +830,7 @@ msgctxt "recurrence"
 msgid "every {0} week"
 msgid_plural "every {0} weeks"
 msgstr[0] "setiap {0} minggu"
-msgstr[1] ""
+msgstr[1] "setiap {0} minggu"
 
 #. TRANSLATORS: {0} is the frequency ('every week'), {1} the list of weekdays
 msgid "{0} on {1}"
@@ -845,7 +845,7 @@ msgctxt "recurrence"
 msgid "every {0} month"
 msgid_plural "every {0} months"
 msgstr[0] "setiap {0} bulan"
-msgstr[1] ""
+msgstr[1] "setiap {0} bulan"
 
 msgctxt "recurrence"
 msgid "every year"
@@ -856,7 +856,7 @@ msgctxt "recurrence"
 msgid "every {0} year"
 msgid_plural "every {0} years"
 msgstr[0] "setiap {0} tahun"
-msgstr[1] ""
+msgstr[1] "setiap {0} tahun"
 
 msgid "Occurs {0} effective {1} from {2} to {3}."
 msgstr "Terjadi {0}, berlaku mulai {1}, dari {2} hingga {3}."
@@ -867,12 +867,12 @@ msgstr "Terjadi {0}, berlaku mulai {1}."
 msgid "Occurs {0} effective {1} for {2} occurrence from {3} to {4}."
 msgid_plural "Occurs {0} effective {1} for {2} occurrences from {3} to {4}."
 msgstr[0] "Terjadi {0}, berlaku mulai {1}, sebanyak {2} kali dari {3} hingga {4}."
-msgstr[1] ""
+msgstr[1] "Terjadi {0}, berlaku mulai {1}, sebanyak {2} kali dari {3} hingga {4}."
 
 msgid "Occurs {0} effective {1} for {2} occurrence."
 msgid_plural "Occurs {0} effective {1} for {2} occurrences."
 msgstr[0] "Terjadi {0}, berlaku mulai {1}, sebanyak {2} kali."
-msgstr[1] ""
+msgstr[1] "Terjadi {0}, berlaku mulai {1}, sebanyak {2} kali."
 
 msgid "Occurs {0} effective {1} until {2} from {3} to {4}."
 msgstr "Terjadi {0}, berlaku mulai {1}, hingga {2}, dari {3} hingga {4}."
@@ -885,7 +885,7 @@ msgstr "Usulan Waktu Rapat Baru"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y {0}"
+msgstr "l, j F Y {0}"
 
 msgid "Fwd"
 msgstr "Fwd"
@@ -1188,14 +1188,14 @@ msgstr "Apakah Anda ingin memperbarui lokasi \"{0}\" dengan lokasi baru \"{1}\"?
 msgid "{0} more notice"
 msgid_plural "{0} more notices"
 msgstr[0] "{0} pemberitahuan lainnya"
-msgstr[1] ""
+msgstr[1] "{0} pemberitahuan lainnya"
 
 msgid "Show less"
 msgstr "Tampilkan lebih sedikit"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y {0}"
+msgstr "j F Y {0}"
 
 msgid "None"
 msgstr "Tidak ada"
@@ -1392,19 +1392,19 @@ msgid "j M {0}"
 msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "l, j M Y {0}"
 
 msgid "All day: {0}"
 msgstr "Sepanjang hari: {0}"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "l jS F Y"
+msgstr "l, j F Y"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F"
-msgstr "l jS F"
+msgstr "l, j F"
 
 msgid "Organiser"
 msgstr "Penyelenggara"
@@ -1492,12 +1492,12 @@ msgstr "Waktu pengingat default untuk janji temu sepanjang hari"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS"
-msgstr "jS"
+msgstr "j"
 
 msgid "{0} selected item"
 msgid_plural "{0} selected items"
 msgstr[0] "{0} item dipilih"
-msgstr[1] ""
+msgstr[1] "{0} item dipilih"
 
 msgid "New Appointment"
 msgstr "Janji Temu Baru"
@@ -1711,7 +1711,7 @@ msgstr "Subjek janji temu baru"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y"
-msgstr "jS F Y"
+msgstr "j F Y"
 
 msgid "Online meeting"
 msgstr "Rapat daring"
@@ -1857,10 +1857,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Ini adalah permintaan tugas berulang. Apakah Anda ingin menghapus hanya kejadian ini atau serinya?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Tugas Berulang"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Ini adalah tugas berulang. Apakah Anda ingin menghapus hanya kejadian ini atau semua kejadian?"
 
 msgid "Delete this occurrence"
 msgstr "Hapus kejadian ini"
@@ -1892,7 +1892,7 @@ msgstr "Anda tidak memiliki hak akses yang memadai untuk menghapus item dalam fo
 msgid "You have insufficient privileges to delete one of the selected items."
 msgid_plural "You have insufficient privileges to delete {0} of the selected items."
 msgstr[0] "Anda tidak memiliki hak akses yang memadai untuk menghapus {0} dari item yang dipilih."
-msgstr[1] ""
+msgstr[1] "Anda tidak memiliki hak akses yang memadai untuk menghapus {0} dari item yang dipilih."
 
 msgid "Notify recipients"
 msgstr "Beri tahu penerima"
@@ -1969,12 +1969,12 @@ msgstr "Lampiran tidak dapat disimpan."
 msgid "This attachment could not be saved: {0}"
 msgid_plural "These attachments could not be saved: {0}"
 msgstr[0] "Lampiran berikut tidak dapat disimpan: {0}"
-msgstr[1] ""
+msgstr[1] "Lampiran berikut tidak dapat disimpan: {0}"
 
 msgid "{0} attachment was saved."
 msgid_plural "{0} attachments were saved."
 msgstr[0] "{0} lampiran telah disimpan."
-msgstr[1] ""
+msgstr[1] "{0} lampiran telah disimpan."
 
 msgid "Save attachments"
 msgstr "Simpan lampiran"
@@ -2088,7 +2088,7 @@ msgid "New"
 msgstr "Baru"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(tidak termasuk dalam daftar kategori)"
 
 msgid "Rename category"
 msgstr "Ubah nama kategori"
@@ -2249,7 +2249,7 @@ msgstr "Filter folder"
 msgid "There is {0} message selected."
 msgid_plural "There are {0} messages selected."
 msgstr[0] "Ada {0} pesan yang dipilih."
-msgstr[1] ""
+msgstr[1] "Ada {0} pesan yang dipilih."
 
 msgid "Folder '{0}' selected."
 msgstr "Folder '{0}' dipilih."
@@ -2459,7 +2459,7 @@ msgid "Open the command palette"
 msgstr "Buka palet perintah"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Ctrl+Enter akan mengirimkan item ini sekarang. Apakah Anda ingin mengirimkannya?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Tambahkan/Edit penerima Cc"
@@ -2727,7 +2727,7 @@ msgstr "Belum didukung saat ini."
 msgid "There is {0} reminder"
 msgid_plural "There are {0} reminders"
 msgstr[0] "Ada {0} pengingat"
-msgstr[1] ""
+msgstr[1] "Ada {0} pengingat"
 
 msgid "Reminders"
 msgstr "Pengingat"
@@ -2764,7 +2764,7 @@ msgctxt "reminder.dialog"
 msgid "{0} reminder is selected."
 msgid_plural "{0} reminders are selected."
 msgstr[0] "{0} pengingat dipilih."
-msgstr[1] ""
+msgstr[1] "{0} pengingat dipilih."
 
 msgid "Restore Softdeleted Items"
 msgstr "Pulihkan Item yang Dihapus Sementara"
@@ -2802,7 +2802,7 @@ msgstr "Apakah Anda yakin ingin memulihkan semua item?"
 msgid "Total {0} recoverable item"
 msgid_plural "Total {0} recoverable items"
 msgstr[0] "Total {0} item yang dapat dipulihkan"
-msgstr[1] ""
+msgstr[1] "Total {0} item yang dapat dipulihkan"
 
 msgid "Deleted On"
 msgstr "Dihapus Pada"
@@ -3228,7 +3228,7 @@ msgstr "D, d-m-Y, {0}"
 msgid "{0} selected row"
 msgid_plural "{0} selected rows"
 msgstr[0] "{0} baris dipilih"
-msgstr[1] ""
+msgstr[1] "{0} baris dipilih"
 
 msgid "Reminder is set on: {0}, {1}"
 msgstr "Pengingat diatur pada: {0}, {1}"
@@ -4056,7 +4056,7 @@ msgstr "folder lain"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F"
-msgstr "jS F"
+msgstr "j F"
 
 msgid "Y"
 msgstr "Y"
@@ -4433,7 +4433,7 @@ msgstr "Masalah koneksi"
 msgid "Could not connect to server, retrying in {0} second"
 msgid_plural "Could not connect to server, retrying in {0} seconds"
 msgstr[0] "Tidak dapat terhubung ke server, mencoba kembali dalam {0} detik"
-msgstr[1] ""
+msgstr[1] "Tidak dapat terhubung ke server, mencoba kembali dalam {0} detik"
 
 msgid "Click to retry now"
 msgstr "Klik untuk mencoba lagi sekarang"
@@ -4516,7 +4516,7 @@ msgstr "Folder tidak ditemukan"
 msgid "The following required folder is missing in the hierarchy: {0}"
 msgid_plural "The following required folders are missing in the hierarchy: {0}"
 msgstr[0] "Folder wajib berikut tidak ditemukan dalam hierarki: {0}"
-msgstr[1] ""
+msgstr[1] "Folder wajib berikut tidak ditemukan dalam hierarki: {0}"
 
 msgid "Loading model from server failed"
 msgstr "Gagal memuat model dari server"
@@ -4548,12 +4548,12 @@ msgstr "Mengosongkan {0}… ({1}%)"
 msgid "There is {0} unread message in the folder {1} of {2}"
 msgid_plural "There are {0} unread messages in the folder {1} of {2}"
 msgstr[0] "Terdapat {0} pesan belum dibaca di folder {1} milik {2}"
-msgstr[1] ""
+msgstr[1] "Terdapat {0} pesan belum dibaca di folder {1} milik {2}"
 
 msgid "There is {0} unread message in the folder {1}"
 msgid_plural "There are {0} unread messages in the folder {1}"
 msgstr[0] "Terdapat {0} pesan belum dibaca di folder {1}"
-msgstr[1] ""
+msgstr[1] "Terdapat {0} pesan belum dibaca di folder {1}"
 
 msgid "New mail from {0}"
 msgstr "Email baru dari {0}"
@@ -4567,12 +4567,12 @@ msgstr "Di folder {0}"
 msgid "{0} new message in folder {1} of {2}"
 msgid_plural "{0} new messages in folder {1} of {2}"
 msgstr[0] "{0} pesan baru di folder {1} milik {2}"
-msgstr[1] ""
+msgstr[1] "{0} pesan baru di folder {1} milik {2}"
 
 msgid "{0} new message in folder {1}"
 msgid_plural "{0} new messages in folder {1}"
 msgstr[0] "{0} pesan baru di folder {1}"
-msgstr[1] ""
+msgstr[1] "{0} pesan baru di folder {1}"
 
 msgid "Publishing Editor"
 msgstr "Editor Penerbitan"
@@ -4993,7 +4993,7 @@ msgid "Show From field"
 msgstr "Tampilkan bidang Dari"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Selalu tampilkan bidang Dari"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Tidak dapat menyimpan saat lampiran sedang diunggah"
@@ -5126,13 +5126,13 @@ msgid "Always request a read receipt"
 msgstr "Selalu minta tanda terima telah dibaca"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Sarankan penerima yang pernah saya kirimi email sebelumnya"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Sarankan juga penerima dari buku alamat dan kontak"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Cocokkan lokasi dengan sumber daya"
 
 msgid "Activate attachment reminder"
 msgstr "Aktifkan pengingat lampiran"
@@ -5158,7 +5158,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Tampilkan seluruh percakapan di panel baca"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Tampilkan percakapan dalam {0}"
 
 msgid "Incoming mail"
 msgstr "Email masuk"
@@ -5220,7 +5220,7 @@ msgid "Close original message on reply or forward"
 msgstr "Tutup pesan asli saat membalas atau meneruskan"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Selalu tampilkan detail hasil pencarian"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Tampilkan tindakan cepat saat mengarahkan kursor ke item daftar"
@@ -5229,7 +5229,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Pindahkan item yang dihapus di penyimpanan delegasi"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Buka tautan email dengan grommunio Web"
 
 msgid "General mail settings"
 msgstr "Pengaturan umum email"
@@ -5289,13 +5289,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "Waktu yang Anda masukkan lebih awal daripada tanggal di luar kantor. Harap jadwalkan ulang."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Pindahkan ke Folder"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Folder-folder ini ditampilkan saat Anda mengklik kanan sebuah pesan dan memilih Pindahkan ke Folder."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Tidak ada folder yang dipilih"
 
 msgid "Safe Recipients"
 msgstr "Penerima Aman"
@@ -5699,7 +5699,7 @@ msgid "Extended shortcuts on"
 msgstr "Pintasan diperluas diaktifkan"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Tanyakan sebelum mengirim item dengan Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Perubahan ini memerlukan pemuatan ulang grommunio Web"
@@ -5770,7 +5770,7 @@ msgstr "Cari pengaturan"
 msgid "{0} setting matches"
 msgid_plural "{0} settings match"
 msgstr[0] "{0} pengaturan cocok"
-msgstr[1] ""
+msgstr[1] "{0} pengaturan cocok"
 
 msgid "No settings match"
 msgstr "Tidak ada pengaturan yang cocok"
@@ -5841,7 +5841,7 @@ msgstr "Perubahan pada tugas yang ditugaskan"
 msgid "Please note that the assigned task will be overwritten when the assignee makes changes."
 msgid_plural "Please note that the assigned tasks will be overwritten when the assignee makes changes."
 msgstr[0] "Harap diperhatikan bahwa tugas yang ditugaskan akan ditimpa ketika penerima tugas melakukan perubahan."
-msgstr[1] ""
+msgstr[1] "Harap diperhatikan bahwa tugas yang ditugaskan akan ditimpa ketika penerima tugas melakukan perubahan."
 
 msgid "Delete confirmation"
 msgstr "Konfirmasi penghapusan"
@@ -5849,12 +5849,12 @@ msgstr "Konfirmasi penghapusan"
 msgid "Deleting the item will also delete the original item."
 msgid_plural "Deleting the items will also delete the original items."
 msgstr[0] "Menghapus item juga akan menghapus item asli."
-msgstr[1] ""
+msgstr[1] "Menghapus item juga akan menghapus item asli."
 
 msgid "Do you want to delete the item?"
 msgid_plural "Do you want to delete the items?"
 msgstr[0] "Apakah Anda ingin menghapus item?"
-msgstr[1] ""
+msgstr[1] "Apakah Anda ingin menghapus item?"
 
 msgid "Sort by: Priority"
 msgstr "Urutkan berdasarkan: Prioritas"
@@ -5942,7 +5942,7 @@ msgstr "Permintaan tugas hanya dapat memiliki satu penerima."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Tugas ini telah berlalu."
 
 msgid "Due date"
 msgstr "Tanggal jatuh tempo"
@@ -6120,7 +6120,7 @@ msgid "The editor could not be found."
 msgstr "Editor tidak dapat ditemukan."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Apa yang harus dilakukan asisten dengan email ini? Jika email tersebut masih kosong, jelaskan isi email yang akan ditulis."
 
 msgid "Write some text in the message first."
 msgstr "Tulis terlebih dahulu teks dalam pesan."
@@ -6144,7 +6144,7 @@ msgid "Translated draft"
 msgstr "Draf yang diterjemahkan"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Instruksi khusus"
 
 msgid "The message you were composing is no longer open."
 msgstr "Pesan yang sedang Anda tulis tidak lagi terbuka."
@@ -6159,7 +6159,7 @@ msgid "Translate"
 msgstr "Terjemahkan"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Tanyakan tentang email ini…"
 
 msgid "Suggest actions"
 msgstr "Sarankan tindakan"
@@ -6204,7 +6204,7 @@ msgid "Please open or select a message first."
 msgstr "Harap buka atau pilih pesan terlebih dahulu."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Apa yang ingin Anda ketahui tentang email ini?"
 
 msgid "Suggested actions"
 msgstr "Tindakan yang disarankan"
@@ -6228,7 +6228,7 @@ msgid "Translation"
 msgstr "Terjemahan"
 
 msgid "Answer"
-msgstr ""
+msgstr "Jawaban"
 
 msgid "No suggested actions were found for this message."
 msgstr "Tidak ada tindakan yang disarankan ditemukan untuk pesan ini."
@@ -6426,7 +6426,7 @@ msgid "Fix grammar & spelling"
 msgstr "Perbaiki tata bahasa dan ejaan"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Instruksi khusus…"
 
 msgid "Archive"
 msgstr "Arsipkan"
@@ -6465,13 +6465,13 @@ msgid "Share with"
 msgstr "Bagikan dengan"
 
 msgid "User"
-msgstr ""
+msgstr "Pengguna"
 
 msgid "Group"
-msgstr ""
+msgstr "Grup"
 
 msgid "Other server"
-msgstr ""
+msgstr "Server lain"
 
 msgid "Share Details"
 msgstr "Detail Berbagi"
@@ -7266,7 +7266,7 @@ msgid "Invitation template"
 msgstr "Templat undangan"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Notifikasi Induk"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Terjadi kesalahan yang tidak diketahui saat mengubah kata sandi."
@@ -7302,7 +7302,7 @@ msgid "One or more fields does contain errors."
 msgstr "Satu atau beberapa kolom berisi kesalahan."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Kata sandi tidak diubah. Kata sandi baru tidak memenuhi persyaratan kata sandi."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Kata sandi lemah. Kata sandi harus berisi huruf kapital, huruf kecil, dan angka. Kata sandi harus terdiri atas 8 hingga 20 karakter."
@@ -8357,10 +8357,10 @@ msgstr "Tidak ada pesan yang dipilih untuk permintaan AI."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "Profil AI \"%s\" tidak didefinisikan. Periksa PLUGIN_AI_PROFILE_MAP dan PLUGIN_AI_PROFILES dalam config.php plugin."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "Asisten AI tidak diaktifkan untuk akun Anda."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Asisten AI belum diaktifkan. Atur PLUGIN_AI_ENABLE menjadi true dalam config.php plugin."
@@ -8376,10 +8376,10 @@ msgid "The selected message could not be opened."
 msgstr "Pesan yang dipilih tidak dapat dibuka."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Model telah menghabiskan seluruh anggaran keluarannya untuk penalaran. Naikkan PLUGIN_AI_MAX_OUTPUT_TOKENS atau turunkan PLUGIN_AI_REASONING_EFFORT dalam config.php plugin."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "Layanan AI menolak untuk memproses pesan ini."
 
 msgid "connection error"
 msgstr "kesalahan koneksi"
@@ -8405,13 +8405,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "Layanan AI mengembalikan kesalahan (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Silakan masukkan instruksi."
 
 msgid "There is no text to work with."
 msgstr "Tidak ada teks untuk diproses."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Silakan masukkan pertanyaan."
 
 msgid "Unknown AI feature."
 msgstr "Fitur AI tidak dikenal."
@@ -8420,7 +8420,7 @@ msgid "The message appears to be empty."
 msgstr "Pesan tampaknya kosong."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Atur PLUGIN_AI_API_MODE menjadi 'responses' dalam config.php plugin."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Backend ini menyediakan integrasi WebDAV default untuk Files."
@@ -8627,10 +8627,10 @@ msgid "Unable to look up recipients"
 msgstr "Tidak dapat mencari penerima"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Alamat server file tidak diizinkan. Silakan hubungi administrator sistem Anda."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Koneksi ditolak"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Path sertifikat Kendox belum dikonfigurasi."
@@ -8668,7 +8668,7 @@ msgstr "Kata sandi tidak diubah."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Kata sandi tidak diubah: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Kesalahan saat mengubah kata sandi. Harap verifikasi kata sandi Anda atau hubungi administrator sistem."
@@ -8730,7 +8730,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Sertifikat sudah tersimpan di server"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Pesan tidak dapat ditandatangani atau dienkripsi dengan S/MIME dan tidak terkirim."
 
 msgid "Unable to decrypt certificate"
 msgstr "Tidak dapat mendekripsi sertifikat"
@@ -9386,7 +9386,7 @@ msgstr "Tidak dapat menyimpan aturan."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "Aturan ini tidak dapat memindahkan atau menyalin pesan ke folder \"%s\": kotak suratnya tidak diizinkan untuk membuat item di sana, dan Anda tidak dapat memberikan izin tersebut."
 
 msgid "Could not load rules."
 msgstr "Tidak dapat memuat aturan."
@@ -9395,7 +9395,7 @@ msgid "Task Request:"
 msgstr "Permintaan Tugas:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Login tidak tersedia: konfigurasi Keycloak tidak dapat dimuat. Silakan hubungi administrator Anda."
 
 msgid "Sign in"
 msgstr "Masuk"
@@ -9464,22 +9464,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Karakter UTF-8 tidak terbentuk dengan benar, kemungkinan pengodean tidak benar"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "File ini terlalu besar untuk diunduh. Nilai PHP memory_limit ({0}) terlalu rendah."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Pindahkan ke Folder Email Sampah dan tambahkan alamat email ke daftar hitam"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Pindahkan ke Folder Email Sampah dan tambahkan domain ke daftar hitam"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Aturan daftar hitam berhasil dibuat"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Tidak dapat membuat aturan daftar hitam."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Tidak dapat membuat aturan daftar hitam untuk pengirim ini."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

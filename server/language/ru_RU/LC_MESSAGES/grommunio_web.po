@@ -900,7 +900,7 @@ msgstr "Предложено новое время собрания"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y {0}"
+msgstr "l j F Y {0}"
 
 msgid "Fwd"
 msgstr "Fwd"
@@ -1211,7 +1211,7 @@ msgstr "Показать меньше"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y {0}"
+msgstr "j F Y {0}"
 
 msgid "None"
 msgstr "Нет"
@@ -1408,7 +1408,7 @@ msgid "j M {0}"
 msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "l j M Y {0}"
 
 msgid "All day: {0}"
 msgstr "Весь день: {0}"
@@ -1420,7 +1420,7 @@ msgstr "l j F Y"
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F"
-msgstr "l j F Y"
+msgstr "l j F"
 
 msgid "Organiser"
 msgstr "Организатор"
@@ -1778,13 +1778,13 @@ msgid "{0} - {1}"
 msgstr "{0} - {1}"
 
 msgid "d/m/y {0}"
-msgstr "д/м/г {0}"
+msgstr "d/m/y {0}"
 
 msgid "{0} - {1} (all day)"
 msgstr "{0} - {1} (весь день)"
 
 msgid "d/m/y"
-msgstr "д/м/г"
+msgstr "d/m/y"
 
 msgid "Select one…"
 msgstr "Выбор…"
@@ -1874,10 +1874,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Это повторяющаяся задача. Вы хотите удалить только это событие или весь их ряд?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Повторяющаяся задача"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Это повторяющаяся задача. Вы хотите удалить только это событие или все события?"
 
 msgid "Delete this occurrence"
 msgstr "Удалить это событие"
@@ -2108,7 +2108,7 @@ msgid "New"
 msgstr "Создать"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(отсутствует в списке категорий)"
 
 msgid "Rename category"
 msgstr "Переименовать категорию"
@@ -2480,7 +2480,7 @@ msgid "Open the command palette"
 msgstr "Открыть палитру команд"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Нажатие Ctrl+Enter приведёт к немедленной отправке этого элемента. Вы хотите отправить его?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Добавить/редактировать получателя Cc"
@@ -5026,7 +5026,7 @@ msgid "Show From field"
 msgstr "Показать поле «От»"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Всегда показывать поле «От»"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Нельзя сохранять, пока не загружены вложения"
@@ -5159,13 +5159,13 @@ msgid "Always request a read receipt"
 msgstr "Всегда отправлять запрос на прочтение"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Предлагать получателей из ранее отправленных писем"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Также предлагать получателей из адресной книги и контактов"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Определять место как ресурс"
 
 msgid "Activate attachment reminder"
 msgstr "Активировать напоминание о вложении"
@@ -5191,7 +5191,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Показывать всю беседу в области чтения"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Показывать беседы в {0}"
 
 msgid "Incoming mail"
 msgstr "Входящая почта"
@@ -5253,7 +5253,7 @@ msgid "Close original message on reply or forward"
 msgstr "Закрывать текущее письмо при ответе или пересылке"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Всегда показывать подробности в результатах поиска"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Показывать быстрые действия при наведении на элемент списка"
@@ -5262,7 +5262,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Куда перемещать элементы, удалённые из делегированного почтового ящика"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Открывать почтовые ссылки в grommunio Web"
 
 msgid "General mail settings"
 msgstr "Общие параметры письма"
@@ -5322,13 +5322,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "Время, которое вы ввели, находится до даты статуса «Нет в офисе». Пожалуйста, перенесите время."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Переместить в папку"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Эти папки предлагаются при щелчке правой кнопкой мыши по сообщению и выборе пункта «Переместить в папку»."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Папки не выбраны"
 
 msgid "Safe Recipients"
 msgstr "Безопасные получатели"
@@ -5732,7 +5732,7 @@ msgid "Extended shortcuts on"
 msgstr "Расширенные ярлыки на"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Спрашивать перед отправкой элемента с помощью Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Это изменение требует перезагрузки grommunio Web"
@@ -5979,7 +5979,7 @@ msgstr "Отправить задачу можно только одному п�
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Эта задача относится к прошлому."
 
 msgid "Due date"
 msgstr "Срок"
@@ -6157,7 +6157,7 @@ msgid "The editor could not be found."
 msgstr "Не удалось найти редактор."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Что должен сделать помощник с этим письмом? Если письмо пока пустое, опишите, какое письмо нужно написать."
 
 msgid "Write some text in the message first."
 msgstr "Сначала введите текст сообщения."
@@ -6181,7 +6181,7 @@ msgid "Translated draft"
 msgstr "Переведённый черновик"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Собственная инструкция"
 
 msgid "The message you were composing is no longer open."
 msgstr "Сообщение, которое вы составляли, больше не открыто."
@@ -6196,7 +6196,7 @@ msgid "Translate"
 msgstr "Перевести"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Задать вопрос об этом письме…"
 
 msgid "Suggest actions"
 msgstr "Предложить действия"
@@ -6241,7 +6241,7 @@ msgid "Please open or select a message first."
 msgstr "Сначала откройте или выберите сообщение."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Что бы вы хотели узнать об этом письме?"
 
 msgid "Suggested actions"
 msgstr "Предлагаемые действия"
@@ -6265,7 +6265,7 @@ msgid "Translation"
 msgstr "Перевод"
 
 msgid "Answer"
-msgstr ""
+msgstr "Ответ"
 
 msgid "No suggested actions were found for this message."
 msgstr "Для этого сообщения не найдено предлагаемых действий."
@@ -6463,7 +6463,7 @@ msgid "Fix grammar & spelling"
 msgstr "Исправить грамматику и орфографию"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Собственная инструкция…"
 
 msgid "Archive"
 msgstr "Архив"
@@ -6502,13 +6502,13 @@ msgid "Share with"
 msgstr "Общий доступ с"
 
 msgid "User"
-msgstr ""
+msgstr "Пользователь"
 
 msgid "Group"
-msgstr ""
+msgstr "Группа"
 
 msgid "Other server"
-msgstr ""
+msgstr "Другой сервер"
 
 msgid "Share Details"
 msgstr "Общий доступ"
@@ -7303,7 +7303,7 @@ msgid "Invitation template"
 msgstr "Шаблон приглашения"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Уведомления родительского окна"
 
 msgid "An unknown error occurred while changing password."
 msgstr "При смене пароля произошла неизвестная ошибка."
@@ -7339,7 +7339,7 @@ msgid "One or more fields does contain errors."
 msgstr "Одно или несколько полей содержат ошибки."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Пароль не изменен. Новый пароль не соответствует требованиям к паролю."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Пароль слабый. Пароль должен содержать заглавные и строчные буквы, а также цифры. Длина пароля должна составлять от 8 до 20 символов."
@@ -8394,10 +8394,10 @@ msgstr "Для запроса к ИИ не выбрано сообщение."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "Профиль ИИ «%s» не определён. Проверьте PLUGIN_AI_PROFILE_MAP и PLUGIN_AI_PROFILES в файле config.php плагина."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "ИИ-помощник не включён для вашей учётной записи."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "ИИ-помощник ещё не включён. Установите для PLUGIN_AI_ENABLE значение true в файле config.php плагина."
@@ -8413,10 +8413,10 @@ msgid "The selected message could not be opened."
 msgstr "Не удалось открыть выбранное сообщение."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Модель израсходовала весь лимит вывода на рассуждения. Увеличьте значение PLUGIN_AI_MAX_OUTPUT_TOKENS или уменьшите значение PLUGIN_AI_REASONING_EFFORT в файле config.php плагина."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "Сервис ИИ отказался обрабатывать это сообщение."
 
 msgid "connection error"
 msgstr "ошибка подключения"
@@ -8442,13 +8442,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "Служба ИИ вернула ошибку (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Пожалуйста, введите инструкцию."
 
 msgid "There is no text to work with."
 msgstr "Нет текста для обработки."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Пожалуйста, введите вопрос."
 
 msgid "Unknown AI feature."
 msgstr "Неизвестная функция ИИ."
@@ -8457,7 +8457,7 @@ msgid "The message appears to be empty."
 msgstr "Похоже, сообщение пустое."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Установите для PLUGIN_AI_API_MODE значение 'responses' в файле config.php плагина."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Этот бэкэнд обеспечивает стандартную интеграцию WebDAV для Файлов."
@@ -8664,10 +8664,10 @@ msgid "Unable to look up recipients"
 msgstr "Невозможно выполнить поиск получателей"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Адрес файлового сервера недопустим. Пожалуйста, обратитесь к системному администратору."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Соединение отклонено"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Путь к сертификату Kendox не настроен."
@@ -8705,7 +8705,7 @@ msgstr "Пароль не изменен."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Пароль не изменен: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Ошибка при смене пароля. Проверьте пароль или обратитесь к системному администратору."
@@ -8767,7 +8767,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Сертификат уже хранится на сервере"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Сообщение не удалось подписать или зашифровать с помощью S/MIME, и оно не было отправлено."
 
 msgid "Unable to decrypt certificate"
 msgstr "Невозможно расшифровать сертификат"
@@ -9425,7 +9425,7 @@ msgstr "Не удалось сохранить правила."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "Правило не может перемещать или копировать сообщения в папку «%s»: почтовому ящику этого правила запрещено создавать в ней элементы, и вы не можете предоставить такое право."
 
 msgid "Could not load rules."
 msgstr "Не удалось загрузить правила."
@@ -9434,7 +9434,7 @@ msgid "Task Request:"
 msgstr "Запрос Задания:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Вход в систему недоступен: не удаётся загрузить конфигурацию Keycloak. Пожалуйста, обратитесь к администратору."
 
 msgid "Sign in"
 msgstr "Войти"
@@ -9503,22 +9503,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Искаженной символов UTF-8, возможно неверная кодировка"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Этот файл слишком велик для скачивания. Значение параметра PHP memory_limit ({0}) слишком мало."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Отправить в папку «Нежел. почта» и добавить адрес электронной почты в чёрный список"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Отправить в папку «Нежел. почта» и добавить домен в чёрный список"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Правило чёрного списка успешно создано"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Не удалось создать правило чёрного списка."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Не удалось создать правило чёрного списка для этого отправителя."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

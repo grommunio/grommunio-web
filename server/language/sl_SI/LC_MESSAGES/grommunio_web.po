@@ -915,7 +915,7 @@ msgstr "Predlagan novi čas sestanka"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y {0}"
+msgstr "l, j. F Y {0}"
 
 msgid "Fwd"
 msgstr "Posreduj"
@@ -1227,7 +1227,7 @@ msgstr "Pokaži manj"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y {0}"
+msgstr "j. F Y {0}"
 
 msgid "None"
 msgstr "Nič"
@@ -1424,19 +1424,19 @@ msgid "j M {0}"
 msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "l, j. M Y {0}"
 
 msgid "All day: {0}"
 msgstr "Ves dan: {0}"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "1 jS F Y"
+msgstr "l, j. F Y"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F"
-msgstr "1 jS F"
+msgstr "l, j. F"
 
 msgid "Organiser"
 msgstr "Organizator"
@@ -1524,7 +1524,7 @@ msgstr "Privzeti čas opomnika za celodnevni sestanek"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS"
-msgstr "jS"
+msgstr "j."
 
 msgid "{0} selected item"
 msgid_plural "{0} selected items"
@@ -1745,7 +1745,7 @@ msgstr "Zadeva novega sestanka"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y"
-msgstr "jS F Y"
+msgstr "j. F Y"
 
 msgid "Online meeting"
 msgstr "Spletni sestanek"
@@ -1891,10 +1891,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "To je zahteva za ponavljajočo nalogo. Ali želite izbrisati samo to ponavljanje ali serijo ponavljanj?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Ponavljajoča naloga"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "To je ponavljajoča naloga. Ali želite izbrisati samo to ponavljanje ali vsa ponavljanja?"
 
 msgid "Delete this occurrence"
 msgstr "Izbriši to ponavljanje"
@@ -2128,7 +2128,7 @@ msgid "New"
 msgstr "Novo"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(ni na seznamu kategorij)"
 
 msgid "Rename category"
 msgstr "Preimenuj kategorijo"
@@ -2501,7 +2501,7 @@ msgid "Open the command palette"
 msgstr "Odpri paleto ukazov"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Bližnjica Ctrl+Enter takoj pošlje ta element. Ali ga želite poslati?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Dodaj/upravi prejemnika Cc"
@@ -3287,7 +3287,7 @@ msgid "d-m-Y"
 msgstr "d-m-Y"
 
 msgid "l d/m/Y"
-msgstr "1 d/m/L"
+msgstr "l d/m/Y"
 
 msgid "l d/m/Y {0}"
 msgstr "l d/m/Y {0}"
@@ -4110,7 +4110,7 @@ msgstr "drugo mapo"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F"
-msgstr "jS F"
+msgstr "j. F"
 
 msgid "Y"
 msgstr "Y"
@@ -5059,7 +5059,7 @@ msgid "Show From field"
 msgstr "Prikaži polje Iz"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Vedno prikaži polje Od"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Ni mogoče shraniti med nalaganjem priponke"
@@ -5192,13 +5192,13 @@ msgid "Always request a read receipt"
 msgstr "Vedno zahtevaj potrdilo o branju"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Predlagaj prejemnike iz prej poslanih sporočil"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Predlagaj prejemnike tudi iz imenika in stikov"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Prepoznaj lokacijo kot vir"
 
 msgid "Activate attachment reminder"
 msgstr "Aktiviraj opomnik za prilogo"
@@ -5224,7 +5224,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Pokaži celoten pogovor v podoknu za branje"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Prikaži pogovore v {0}"
 
 msgid "Incoming mail"
 msgstr "Dohodna pošta"
@@ -5286,7 +5286,7 @@ msgid "Close original message on reply or forward"
 msgstr "Zapri izvirno sporočilo ob odgovoru ali posredovanju"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Vedno prikaži podrobnosti rezultatov iskanja"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Pokaži hitra dejanja, ko je kazalec miške nad elementom seznama"
@@ -5295,7 +5295,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Premikanje elementov, ki jih izbrišete kot pooblaščenec"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Odpiraj e-poštne povezave v grommunio Web"
 
 msgid "General mail settings"
 msgstr "Splošne nastavitve sporočila"
@@ -5355,13 +5355,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "Čas, ki ste ga vnesli, je pred datumom začetka odsotnosti. Izberite drug čas."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Premakni v mapo"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Te mape so na voljo, ko z desnim gumbom miške kliknete sporočilo in izberete »Premakni v mapo«."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Ni izbranih map"
 
 msgid "Safe Recipients"
 msgstr "Varni prejemniki"
@@ -5765,7 +5765,7 @@ msgid "Extended shortcuts on"
 msgstr "Razširjene bližnjice na"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Vprašaj pred pošiljanjem elementa s tipkama Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Ta sprememba zahteva ponovno nalaganje programa grommunio Web"
@@ -6016,7 +6016,7 @@ msgstr "Zahteva za opravilo ima lahko samo enega prejemnika."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Ta naloga je v preteklosti."
 
 msgid "Due date"
 msgstr "Datum zapadlosti"
@@ -6194,7 +6194,7 @@ msgid "The editor could not be found."
 msgstr "Urejevalnika ni mogoče najti."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Kaj naj pomočnik stori s tem e-poštnim sporočilom? Če je e-poštno sporočilo še prazno, opišite, kakšno sporočilo naj napiše."
 
 msgid "Write some text in the message first."
 msgstr "Najprej vnesite nekaj besedila v sporočilo."
@@ -6218,7 +6218,7 @@ msgid "Translated draft"
 msgstr "Prevedeni osnutek"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Lastno navodilo"
 
 msgid "The message you were composing is no longer open."
 msgstr "Sporočilo, ki ste ga sestavljali, ni več odprto."
@@ -6233,7 +6233,7 @@ msgid "Translate"
 msgstr "Prevedi"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Vprašaj o tem e-poštnem sporočilu…"
 
 msgid "Suggest actions"
 msgstr "Predlagaj dejanja"
@@ -6278,7 +6278,7 @@ msgid "Please open or select a message first."
 msgstr "Najprej odprite ali izberite sporočilo."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Kaj bi radi izvedeli o tem e-poštnem sporočilu?"
 
 msgid "Suggested actions"
 msgstr "Predlagana dejanja"
@@ -6302,7 +6302,7 @@ msgid "Translation"
 msgstr "Prevod"
 
 msgid "Answer"
-msgstr ""
+msgstr "Odgovor"
 
 msgid "No suggested actions were found for this message."
 msgstr "Za to sporočilo ni predlaganih dejanj."
@@ -6500,7 +6500,7 @@ msgid "Fix grammar & spelling"
 msgstr "Popravi slovnico in črkovanje"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Lastno navodilo…"
 
 msgid "Archive"
 msgstr "Arhiv"
@@ -6539,13 +6539,13 @@ msgid "Share with"
 msgstr "Delite z"
 
 msgid "User"
-msgstr ""
+msgstr "Uporabnik"
 
 msgid "Group"
-msgstr ""
+msgstr "Skupina"
 
 msgid "Other server"
-msgstr ""
+msgstr "Drugi strežnik"
 
 msgid "Share Details"
 msgstr "Delite podrobnosti"
@@ -7340,7 +7340,7 @@ msgid "Invitation template"
 msgstr "Predloga vabila"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Obveščanje nadrejene strani"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Med spreminjanjem gesla je prišlo do neznane napake."
@@ -7376,7 +7376,7 @@ msgid "One or more fields does contain errors."
 msgstr "Eno ali več polj vsebuje napake."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Geslo ni spremenjeno. Novo geslo ne izpolnjuje zahtev za geslo."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Geslo je šibko. Geslo mora vsebovati velike in male črke ter številke. Geslo mora imeti od 8 do 20 znakov."
@@ -8431,10 +8431,10 @@ msgstr "Za zahtevo UI ni bilo izbrano nobeno sporočilo."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "Profil UI »%s« ni opredeljen. Preverite PLUGIN_AI_PROFILE_MAP in PLUGIN_AI_PROFILES v config.php vstavka."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "Pomočnik UI za vaš račun ni omogočen."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Pomočnik UI še ni omogočen. Nastavite PLUGIN_AI_ENABLE na true v config.php vstavka."
@@ -8450,10 +8450,10 @@ msgid "The selected message could not be opened."
 msgstr "Izbranega sporočila ni mogoče odpreti."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Model je celotno omejitev izpisa porabil za sklepanje. Povečajte PLUGIN_AI_MAX_OUTPUT_TOKENS ali zmanjšajte PLUGIN_AI_REASONING_EFFORT v config.php vstavka."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "Storitev UI je zavrnila obdelavo tega sporočila."
 
 msgid "connection error"
 msgstr "napaka povezave"
@@ -8479,13 +8479,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "Storitev UI je vrnila napako (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Vnesite navodilo."
 
 msgid "There is no text to work with."
 msgstr "Ni besedila za obdelavo."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Vnesite vprašanje."
 
 msgid "Unknown AI feature."
 msgstr "Neznana funkcija UI."
@@ -8494,7 +8494,7 @@ msgid "The message appears to be empty."
 msgstr "Videti je, da je sporočilo prazno."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Nastavite PLUGIN_AI_API_MODE na 'responses' v config.php vstavka."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Ta zaledni strežnik zagotavlja privzeto integracijo WebDAV za datoteke."
@@ -8701,10 +8701,10 @@ msgid "Unable to look up recipients"
 msgstr "Prejemnikov ni mogoče poiskati"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Naslov datotečnega strežnika ni dovoljen. Obrnite se na skrbnika sistema."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Povezava zavrnjena"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Pot certifikata Kendox ni nastavljena."
@@ -8742,7 +8742,7 @@ msgstr "Geslo ni spremenjeno."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Geslo ni spremenjeno: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Napaka pri spreminjanju gesla. Preverite geslo ali se obrnite na skrbnika sistema."
@@ -8804,7 +8804,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Potrdilo je že shranjeno v strežniku"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Sporočila ni bilo mogoče podpisati ali šifrirati s S/MIME in zato ni bilo poslano."
 
 msgid "Unable to decrypt certificate"
 msgstr "Ni mogoče dešifrirati potrdila"
@@ -9464,7 +9464,7 @@ msgstr "Pravil ni bilo mogoče shraniti."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "Pravilo ne more premakniti ali kopirati sporočil v mapo »%s«: njegov nabiralnik tam ne sme ustvarjati elementov, vi pa tega ne morete dovoliti."
 
 msgid "Could not load rules."
 msgstr "Pravil ni bilo mogoče naložiti."
@@ -9473,7 +9473,7 @@ msgid "Task Request:"
 msgstr "Zahteva za nalogo:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Prijava ni na voljo: konfiguracije Keycloak ni mogoče naložiti. Obrnite se na svojega skrbnika."
 
 msgid "Sign in"
 msgstr "Prijava"
@@ -9542,22 +9542,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Napačno oblikovani znaki UTF-8, morda nepravilno kodirani"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Ta datoteka je prevelika za prenos. Vrednost PHP memory_limit ({0}) je premajhna."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Premakni v mapo Vsiljena pošta in dodaj e-poštni naslov na črni seznam"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Premakni v mapo Vsiljena pošta in dodaj domeno na črni seznam"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Pravilo za črni seznam je bilo uspešno ustvarjeno"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Pravila za črni seznam ni mogoče ustvariti."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Za tega pošiljatelja ni mogoče ustvariti pravila za črni seznam."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

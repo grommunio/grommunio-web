@@ -114,25 +114,25 @@ msgid "Saturday"
 msgstr "토요일"
 
 msgid "Sun"
-msgstr "Sun"
+msgstr "일"
 
 msgid "Mon"
 msgstr "월"
 
 msgid "Tue"
-msgstr "화요일"
+msgstr "화"
 
 msgid "Wed"
-msgstr "수요일"
+msgstr "수"
 
 msgid "Thu"
-msgstr "목요일"
+msgstr "목"
 
 msgid "Fri"
 msgstr "금"
 
 msgid "Sat"
-msgstr "Sat"
+msgstr "토"
 
 msgid "January"
 msgstr "1월"
@@ -869,7 +869,7 @@ msgstr "새로운 회의 시간 제안"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y {0}"
+msgstr "Y년 n월 j일 l {0}"
 
 msgid "Fwd"
 msgstr "전달"
@@ -1178,7 +1178,7 @@ msgstr "간략히 보기"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y {0}"
+msgstr "Y년 n월 j일 {0}"
 
 msgid "None"
 msgstr "없음"
@@ -1375,19 +1375,19 @@ msgid "j M {0}"
 msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "Y년 n월 j일 l {0}"
 
 msgid "All day: {0}"
 msgstr "하루 종일: {0}"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "l jS F Y"
+msgstr "Y년 n월 j일 l"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F"
-msgstr "l jS F"
+msgstr "n월 j일 l"
 
 msgid "Organiser"
 msgstr "주최자"
@@ -1475,7 +1475,7 @@ msgstr "기본 하루 종일 약속 알림 시간"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS"
-msgstr "jS"
+msgstr "j일"
 
 msgid "{0} selected item"
 msgid_plural "{0} selected items"
@@ -1693,7 +1693,7 @@ msgstr "새 약속 제목"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y"
-msgstr "jS F Y"
+msgstr "Y년 n월 j일"
 
 msgid "Online meeting"
 msgstr "온라인 회의"
@@ -1743,7 +1743,7 @@ msgid "{0} - {1}"
 msgstr "{0} - {1}"
 
 msgid "d/m/y {0}"
-msgstr "D/M/Y {0}"
+msgstr "d/m/y {0}"
 
 msgid "{0} - {1} (all day)"
 msgstr "{0} - {1}(하루 종일)"
@@ -1839,10 +1839,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "반복 작업 요청입니다. 이 항목만 삭제하시겠습니까, 아니면 시리즈 전체를 삭제하시겠습니까?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "반복 작업"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "반복 작업입니다. 이 발생만 삭제하시겠습니까, 아니면 모든 발생을 삭제하시겠습니까?"
 
 msgid "Delete this occurrence"
 msgstr "이 발생 삭제"
@@ -2067,7 +2067,7 @@ msgid "New"
 msgstr "신규"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(카테고리 목록에 없음)"
 
 msgid "Rename category"
 msgstr "카테고리 이름 변경"
@@ -2437,7 +2437,7 @@ msgid "Open the command palette"
 msgstr "명령 팔레트 열기"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Ctrl+Enter를 누르면 이 항목을 지금 보냅니다. 보내시겠습니까?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "참조 받는 사람 추가/수정"
@@ -4028,7 +4028,7 @@ msgstr "다른 폴더"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F"
-msgstr "jS F"
+msgstr "n월 j일"
 
 msgid "Y"
 msgstr "Y"
@@ -4959,7 +4959,7 @@ msgid "Show From field"
 msgstr "필드에서 표시"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "항상 보낸 사람 주소 표시"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "첨부 파일을 업로드하는 동안에는 저장할 수 없습니다."
@@ -5092,13 +5092,13 @@ msgid "Always request a read receipt"
 msgstr "항상 읽기 영수증 요청하기"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "이전에 메일을 보낸 받는 사람 추천"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "주소록과 연락처에서도 받는 사람 추천"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "위치를 리소스로 확인"
 
 msgid "Activate attachment reminder"
 msgstr "첨부파일 알림 활성화"
@@ -5124,7 +5124,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "읽기 창에 전체 대화 표시"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "{0}에서 대화 표시"
 
 msgid "Incoming mail"
 msgstr "수신 메일"
@@ -5186,7 +5186,7 @@ msgid "Close original message on reply or forward"
 msgstr "답장 또는 전달 시 원본 메시지 닫기"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "검색 결과 세부 정보 항상 표시"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "목록 항목 위에 마우스를 올리면 빠른 작업 표시"
@@ -5195,7 +5195,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "대리인으로서 삭제한 항목의 이동 위치"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "grommunio Web에서 이메일 링크 열기"
 
 msgid "General mail settings"
 msgstr "일반 메일 설정"
@@ -5255,13 +5255,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "입력하신 시간이 휴무일 이전입니다. 일정을 다시 잡으세요."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "폴더로 이동"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "메시지를 마우스 오른쪽 버튼으로 클릭하고 '폴더로 이동'을 선택하면 이 폴더들이 표시됩니다."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "선택된 폴더 없음"
 
 msgid "Safe Recipients"
 msgstr "안전한 수신자"
@@ -5665,7 +5665,7 @@ msgid "Extended shortcuts on"
 msgstr "확장된 바로 가기"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Ctrl+Enter로 항목을 보내기 전에 확인"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "이 변경 사항을 적용하려면 grommunio Web을 다시 로드해야 합니다."
@@ -5904,7 +5904,7 @@ msgstr "작업 요청에는 수신자가 한 명만 있을 수 있습니다."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "이 작업은 과거에 발생했습니다."
 
 msgid "Due date"
 msgstr "마감일"
@@ -6082,7 +6082,7 @@ msgid "The editor could not be found."
 msgstr "편집기를 찾을 수 없습니다."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "어시스턴트가 이 메일로 무엇을 해야 합니까? 메일이 아직 비어 있으면 작성할 메일을 설명하세요."
 
 msgid "Write some text in the message first."
 msgstr "먼저 메일에 내용을 입력하세요."
@@ -6106,7 +6106,7 @@ msgid "Translated draft"
 msgstr "초안을 번역했습니다"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "사용자 지정 지침"
 
 msgid "The message you were composing is no longer open."
 msgstr "작성 중이던 메일이 더 이상 열려 있지 않습니다."
@@ -6121,7 +6121,7 @@ msgid "Translate"
 msgstr "번역"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "이 메일에 대해 질문…"
 
 msgid "Suggest actions"
 msgstr "작업 제안"
@@ -6166,7 +6166,7 @@ msgid "Please open or select a message first."
 msgstr "먼저 메일을 열거나 선택하세요."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "이 메일에 대해 무엇을 알고 싶으십니까?"
 
 msgid "Suggested actions"
 msgstr "제안된 작업"
@@ -6190,7 +6190,7 @@ msgid "Translation"
 msgstr "번역"
 
 msgid "Answer"
-msgstr ""
+msgstr "답변"
 
 msgid "No suggested actions were found for this message."
 msgstr "이 메일에 대해 제안된 작업을 찾을 수 없습니다."
@@ -6388,7 +6388,7 @@ msgid "Fix grammar & spelling"
 msgstr "문법 및 맞춤법 수정"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "사용자 지정 지침…"
 
 msgid "Archive"
 msgstr "아카이브"
@@ -6427,13 +6427,13 @@ msgid "Share with"
 msgstr "공유 대상"
 
 msgid "User"
-msgstr ""
+msgstr "사용자"
 
 msgid "Group"
-msgstr ""
+msgstr "그룹"
 
 msgid "Other server"
-msgstr ""
+msgstr "다른 서버"
 
 msgid "Share Details"
 msgstr "세부 정보 공유"
@@ -7228,7 +7228,7 @@ msgid "Invitation template"
 msgstr "초대장 템플릿"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "상위 창 알림"
 
 msgid "An unknown error occurred while changing password."
 msgstr "비밀번호를 변경하는 동안 알 수 없는 오류가 발생했습니다."
@@ -7264,7 +7264,7 @@ msgid "One or more fields does contain errors."
 msgstr "하나 이상의 필드에 오류가 있습니다."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "비밀번호가 변경되지 않았습니다. 새 비밀번호가 비밀번호 요구 사항을 충족하지 않습니다."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "비밀번호가 약합니다. 비밀번호는 대문자, 대문자가 아닌 문자 및 숫자를 포함해야 합니다. 비밀번호는 8~20자로 구성되어야 합니다."
@@ -8319,10 +8319,10 @@ msgstr "AI 요청에 대해 선택된 메일이 없습니다."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "AI 프로필 \"%s\"이(가) 정의되어 있지 않습니다. 플러그인 config.php에서 PLUGIN_AI_PROFILE_MAP 및 PLUGIN_AI_PROFILES를 확인하세요."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "계정에 AI 어시스턴트가 활성화되어 있지 않습니다."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "AI 어시스턴트가 아직 활성화되지 않았습니다. 플러그인 config.php에서 PLUGIN_AI_ENABLE을 true로 설정하세요."
@@ -8338,10 +8338,10 @@ msgid "The selected message could not be opened."
 msgstr "선택한 메일을 열 수 없습니다."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "모델이 출력 한도를 모두 추론에 사용했습니다. 플러그인 config.php에서 PLUGIN_AI_MAX_OUTPUT_TOKENS 값을 높이거나 PLUGIN_AI_REASONING_EFFORT 값을 낮추세요."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "AI 서비스가 이 메시지의 처리를 거부했습니다."
 
 msgid "connection error"
 msgstr "연결 오류"
@@ -8367,13 +8367,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "AI 서비스에서 오류가 반환되었습니다(HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "지침을 입력하세요."
 
 msgid "There is no text to work with."
 msgstr "처리할 텍스트가 없습니다."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "질문을 입력하세요."
 
 msgid "Unknown AI feature."
 msgstr "알 수 없는 AI 기능입니다."
@@ -8382,7 +8382,7 @@ msgid "The message appears to be empty."
 msgstr "메일이 비어 있는 것 같습니다."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "플러그인 config.php에서 PLUGIN_AI_API_MODE를 'responses'로 설정하세요."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "이 백엔드는 파일에 대한 기본 WebDAV 통합 기능을 제공합니다."
@@ -8589,10 +8589,10 @@ msgid "Unable to look up recipients"
 msgstr "수신자를 조회할 수 없습니다"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "파일 서버 주소가 허용되지 않습니다. 시스템 관리자에게 문의하세요."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "연결이 거부되었습니다"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Kendox 인증서 경로가 구성되지 않았습니다."
@@ -8630,7 +8630,7 @@ msgstr "비밀번호는 변경되지 않습니다."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "비밀번호가 변경되지 않았습니다: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "비밀번호 변경 중 오류가 발생했습니다. 비밀번호를 다시 확인하거나 시스템 관리자에게 문의해 주십시오."
@@ -8692,7 +8692,7 @@ msgid "Certificate is already stored on the server"
 msgstr "인증서가 이미 서버에 저장되어 있습니다."
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "메시지를 S/MIME으로 서명하거나 암호화할 수 없어 전송되지 않았습니다."
 
 msgid "Unable to decrypt certificate"
 msgstr "인증서를 해독할 수 없습니다."
@@ -9346,7 +9346,7 @@ msgstr "규칙을 저장할 수 없습니다."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "이 규칙은 메시지를 \"%s\" 폴더로 이동하거나 복사할 수 없습니다. 규칙의 사서함에 해당 폴더에서 항목을 만들 권한이 없으며, 이 권한을 부여할 수도 없습니다."
 
 msgid "Could not load rules."
 msgstr "규칙을 로드할 수 없습니다."
@@ -9355,7 +9355,7 @@ msgid "Task Request:"
 msgstr "작업 요청:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "로그인할 수 없습니다: Keycloak 구성을 불러올 수 없습니다. 관리자에게 문의하세요."
 
 msgid "Sign in"
 msgstr "로그인"
@@ -9424,22 +9424,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "잘못 인코딩되었을 가능성이 있는 잘못된 UTF-8 문자"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "이 파일은 너무 커서 다운로드할 수 없습니다. PHP memory_limit 값({0})이 너무 낮습니다."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "정크 폴더로 이동하고 이메일 주소를 블랙리스트에 추가"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "정크 폴더로 이동하고 도메인을 블랙리스트에 추가"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "블랙리스트 규칙이 성공적으로 생성되었습니다"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "블랙리스트 규칙을 생성할 수 없습니다."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "이 발신자에 대한 블랙리스트 규칙을 생성할 수 없습니다."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"
