@@ -8,7 +8,7 @@
 <!DOCTYPE plugin SYSTEM "manifest.dtd">
 <plugin version="2">
 	<info>
-		<version>1.5</version>
+		<version>1.6</version>
 		<name>passwd</name>
 		<title>Change Password</title>
 		<author>grommunio</author>
