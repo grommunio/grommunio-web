@@ -3,9 +3,9 @@
 	"dataLicense": "CC0-1.0",
 	"SPDXID": "SPDXRef-DOCUMENT",
 	"name": "grommunio-web-5.2",
-	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-c84ca7598cc27240",
+	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-f1d17597c949714b",
 	"creationInfo": {
-		"created": "2026-12-17T12:17:10Z",
+		"created": "2026-12-17T12:17:11Z",
 		"creators": [
 			"Tool: tools/build-bom.mjs",
 			"Organization: grommunio GmbH"
@@ -5444,9 +5444,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-vendored-dompurify-3.4.12",
+			"SPDXID": "SPDXRef-vendored-dompurify-3.5.0",
 			"name": "dompurify",
-			"versionInfo": "3.4.12",
+			"versionInfo": "3.5.0",
 			"downloadLocation": "https://github.com/cure53/DOMPurify",
 			"filesAnalyzed": false,
 			"licenseConcluded": "Apache-2.0 OR MPL-2.0",
@@ -5456,7 +5456,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/dompurify@3.4.12"
+					"referenceLocator": "pkg:npm/dompurify@3.5.0"
 				}
 			]
 		},
@@ -5760,9 +5760,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-vendored-tinymce-8.10.2",
+			"SPDXID": "SPDXRef-vendored-tinymce-8.12.0",
 			"name": "tinymce",
-			"versionInfo": "8.10.2",
+			"versionInfo": "8.12.0",
 			"downloadLocation": "https://www.tiny.cloud/",
 			"filesAnalyzed": false,
 			"licenseConcluded": "GPL-2.0-or-later",
@@ -5772,7 +5772,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/tinymce@8.10.2"
+					"referenceLocator": "pkg:npm/tinymce@8.12.0"
 				}
 			]
 		},
@@ -7515,7 +7515,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-vendored-dompurify-3.4.12",
+			"spdxElementId": "SPDXRef-vendored-dompurify-3.5.0",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7645,7 +7645,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-vendored-tinymce-8.10.2",
+			"spdxElementId": "SPDXRef-vendored-tinymce-8.12.0",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},

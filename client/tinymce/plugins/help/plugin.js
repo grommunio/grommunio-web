@@ -1,5 +1,5 @@
 /**
- * TinyMCE version 8.10.2 (2026-11-11)
+ * TinyMCE version 8.12.0 (2026-12-16)
  */
 
 (function () {
@@ -321,7 +321,6 @@
         copy.sort(comparator);
         return copy;
     };
-    isFunction(Array.from) ? Array.from : (x) => nativeSlice.call(x);
 
     // There are many variations of Object iteration that are faster than the 'for-in' style:
     // http://jsperf.com/object-keys-iteration/107
@@ -419,6 +418,7 @@
         editor.ui.registry.addButton('help', {
             icon: 'help',
             tooltip: 'Help',
+            shortcut: 'Alt+0',
             onAction: dialogOpener,
             context: 'any'
         });
