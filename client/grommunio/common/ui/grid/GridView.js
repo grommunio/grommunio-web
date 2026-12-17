@@ -218,10 +218,13 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 
 		var rows = this.getRows();
 		for (var i = 0; i < rows.length; i++) {
-			if (rows[i].offsetTop + rows[i].offsetHeight > scrollTop) {
-				if (this.renderedRecordIds[i]) {
-					anchor.recordId = this.renderedRecordIds[i];
-					anchor.delta = scrollTop - rows[i].offsetTop;
+			var row = rows[i];
+			if (row.offsetTop + row.offsetHeight > scrollTop) {
+				var recordId = this.renderedRecordIds[row.rowIndex ?? i];
+				if (recordId) {
+					anchor.recordId = recordId;
+					anchor.groupBodyId = row.parentNode.id;
+					anchor.delta = scrollTop - row.offsetTop;
 				}
 				break;
 			}
@@ -248,7 +251,7 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 		if (anchor.recordId) {
 			var index = this.grid.store.indexOfId(anchor.recordId);
 			if (index > -1) {
-				var row = this.getRow(index);
+				var row = this.getRow(index, anchor.groupBodyId);
 				if (row) {
 					top = row.offsetTop + anchor.delta;
 				}
@@ -524,9 +527,6 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 			return true;
 		}
 
-		if (checked && this.enableGrouping) {
-			checked = false;
-		}
 		Grommunio.common.ui.grid.GridView.superclass.onShowGroupsClick.apply(this, arguments);
 
 		var imgTag = mi.el.child('img');

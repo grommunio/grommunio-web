@@ -185,8 +185,8 @@ Grommunio.mail.MailStore = Ext.extend(Grommunio.core.data.ListModuleStore, {
 			return false;
 		}
 
-		// Search results and filtered (e.g. unread only) lists are shown flat.
-		if (this.hasSearchResults || this.hasFilterApplied) {
+		// Search, filtered lists and category groups show individual messages.
+		if (this.hasSearchResults || this.hasFilterApplied || this.groupField === 'categories') {
 			return false;
 		}
 
@@ -218,6 +218,17 @@ Grommunio.mail.MailStore = Ext.extend(Grommunio.core.data.ListModuleStore, {
 			return false;
 		}
 		return (Grommunio.core.EntryId.compareEntryIds(this.entryId, inbox.get('entryid')));
+	},
+
+	/**
+	 * Expose individual messages in category groups as soon as grouping changes.
+	 */
+	applyGrouping: function()
+	{
+		if (this.groupField === 'categories' && this.snapshot) {
+			this.regroupConversations();
+		}
+		return Grommunio.mail.MailStore.superclass.applyGrouping.apply(this, arguments);
 	},
 
 	/**

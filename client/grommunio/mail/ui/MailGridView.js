@@ -24,7 +24,7 @@ Grommunio.mail.ui.MailGridView = Ext.extend(Grommunio.common.ui.grid.GridView, {
 	},
 
 	/**
-	 * Add the folding control to date and sender groups.
+	 * Add the folding control to date, sender and category groups.
 	 * @private
 	 */
 	doGroupStart: function(buffer, group)
@@ -34,7 +34,8 @@ Grommunio.mail.ui.MailGridView = Ext.extend(Grommunio.common.ui.grid.GridView, {
 			'client_submit_time',
 			'deferred_send_time',
 			'last_modification_time',
-			'sent_representing_name'
+			'sent_representing_name',
+			'categories'
 		];
 		group.collapsible = collapsibleFields.includes(this.getGroupField());
 		if (group.collapsible) {
@@ -43,6 +44,269 @@ Grommunio.mail.ui.MailGridView = Ext.extend(Grommunio.common.ui.grid.GridView, {
 		}
 
 		Grommunio.mail.ui.MailGridView.superclass.doGroupStart.apply(this, arguments);
+	},
+
+	isAllowGrouping: function(dataIndex)
+	{
+		return dataIndex === 'categories' ||
+			Grommunio.mail.ui.MailGridView.superclass.isAllowGrouping.call(this, dataIndex);
+	},
+
+	isGroupingByCategory: function()
+	{
+		return this.canGroup() && this.getGroupField() === 'categories';
+	},
+
+	getGroups: function()
+	{
+		var groups = Grommunio.mail.ui.MailGridView.superclass.getGroups.call(this);
+		if (this.isGroupingByCategory()) {
+			// The live-scroll mask can also sit directly inside the grid body.
+			return Array.prototype.filter.call(groups, function(group) {
+				return group.nodeType === 1 && group.classList.contains('x-grid-group');
+			});
+		}
+		return groups;
+	},
+
+	beforeMenuShow: function()
+	{
+		Grommunio.mail.ui.MailGridView.superclass.beforeMenuShow.apply(this, arguments);
+		var item = this.hmenu.items.get('showGroups');
+		if (item && this.cm.getDataIndex(this.hdCtxIndex) === 'categories') {
+			item.setChecked(this.isGroupingByCategory(), true);
+		}
+	},
+
+	/**
+	 * Render the same store record in each of its category groups. Keep the
+	 * store indexes for row events and reuse the rendered HTML for each copy.
+	 * @private
+	 */
+	doRender: function(columns, records, store, startRow, colCount, stripe)
+	{
+		if (!this.isGroupingByCategory()) {
+			this.categoryRowIndexes = null;
+			return Grommunio.mail.ui.MailGridView.superclass.doRender.apply(this, arguments);
+		}
+
+		var groups = new Map();
+		var rowHtml = records.map(function(record, index) {
+			var categories = Grommunio.common.categories.Util.getCategories(record).filter(Boolean);
+			new Set(categories.length ? categories : ['']).forEach(function(category) {
+				if (!groups.has(category)) {
+					groups.set(category, []);
+				}
+				groups.get(category).push(index);
+			});
+
+			return Ext.grid.GridView.prototype.doRender.call(this, columns, [record], store, startRow + index, colCount, stripe);
+		}, this);
+
+		var sort = store.getSortState();
+		var direction = sort?.field === 'categories' && String(sort.direction).toUpperCase() === 'DESC' ? -1 : 1;
+		var categories = Array.from(groups.keys()).sort(function(a, b) {
+			return direction * a.localeCompare(b);
+		});
+		var buffer = [];
+		var width = 'width:' + this.getTotalWidth() + ';';
+		this.categoryRowIndexes = [];
+		categories.forEach(function(category) {
+			var groupId = this.getGroupId(category);
+			if (!Ext.isDefined(this.state[groupId])) {
+				this.state[groupId] = !this.startCollapsed;
+			}
+			this.doGroupStart(buffer, {
+				groupId: groupId,
+				text: category || Ext.util.Format.htmlDecode(_('(None)')),
+				cls: this.state[groupId] ? '' : 'x-grid-group-collapsed',
+				style: width
+			});
+			groups.get(category).forEach(function(index) {
+				buffer.push(rowHtml[index]);
+				this.categoryRowIndexes.push(startRow + index);
+			}, this);
+			this.doGroupEnd(buffer);
+		}, this);
+
+		return buffer.join('');
+	},
+
+	/**
+	 * Associate each rendered occurrence with its canonical row index so
+	 * selection, previews, and message actions all use the same store record.
+	 * @private
+	 */
+	processRows: function()
+	{
+		var activeRow = this.activeCategoryRow;
+		var activeId = activeRow && this.renderedRecordIds?.[activeRow.rowIndex];
+		var activeGroup = activeRow?.parentNode?.id;
+
+		Grommunio.mail.ui.MailGridView.superclass.processRows.apply(this, arguments);
+
+		this.categoryRowsByIndex = null;
+		this.activeCategoryRow = null;
+		if (this.categoryRowIndexes) {
+			this.categoryRowsByIndex = [];
+			this.getRows().forEach(function(row, position) {
+				var index = this.categoryRowIndexes[position];
+				row.rowIndex = index;
+				this.categoryRowsByIndex[index] ??= [];
+				this.categoryRowsByIndex[index].push(row);
+			}, this);
+			if (activeId && activeGroup) {
+				var rows = this.categoryRowsByIndex[this.ds.indexOfId(activeId)] || [];
+				this.activeCategoryRow = rows.find(function(row) {
+					return row.parentNode.id === activeGroup;
+				});
+			}
+		}
+	},
+
+	getRow: function(index, groupBodyId)
+	{
+		if (!this.categoryRowsByIndex) {
+			return Grommunio.mail.ui.MailGridView.superclass.getRow.call(this, index);
+		}
+
+		var rows = this.categoryRowsByIndex[index] || [];
+		if (groupBodyId) {
+			var matchingRow = rows.find(function(row) {
+				return row.parentNode.id === groupBodyId && this.isCategoryRowVisible(row);
+			}, this);
+			if (matchingRow) {
+				return matchingRow;
+			}
+		}
+		if (rows.includes(this.activeCategoryRow) && this.isCategoryRowVisible(this.activeCategoryRow)) {
+			return this.activeCategoryRow;
+		}
+		return rows.find(this.isCategoryRowVisible) || rows[0];
+	},
+
+	isCategoryRowVisible: function(row)
+	{
+		return !row.parentNode.parentNode.classList.contains('x-grid-group-collapsed');
+	},
+
+	getVisibleCategoryRows: function()
+	{
+		return this.getRows().filter(this.isCategoryRowVisible);
+	},
+
+	addRowClass: function(index, cls)
+	{
+		if (!this.categoryRowsByIndex) {
+			Grommunio.mail.ui.MailGridView.superclass.addRowClass.apply(this, arguments);
+			return;
+		}
+		(this.categoryRowsByIndex[index] || []).forEach(function(row) {
+			this.fly(row).addClass(cls);
+		}, this);
+	},
+
+	removeRowClass: function(index, cls)
+	{
+		if (!this.categoryRowsByIndex) {
+			Grommunio.mail.ui.MailGridView.superclass.removeRowClass.apply(this, arguments);
+			return;
+		}
+		(this.categoryRowsByIndex[index] || []).forEach(function(row) {
+			this.fly(row).removeClass(cls);
+		}, this);
+	},
+
+	onRowOver: function(event, target)
+	{
+		if (!this.categoryRowsByIndex) {
+			Grommunio.mail.ui.MailGridView.superclass.onRowOver.apply(this, arguments);
+			return;
+		}
+		var row = this.findRow(target);
+		if (row) {
+			this.fly(row).addClass(this.rowOverCls);
+		}
+	},
+
+	onRowOut: function(event, target)
+	{
+		if (!this.categoryRowsByIndex) {
+			Grommunio.mail.ui.MailGridView.superclass.onRowOut.apply(this, arguments);
+			return;
+		}
+		var row = this.findRow(target);
+		if (row && !event.within(row, true)) {
+			this.fly(row).removeClass(this.rowOverCls);
+		}
+	},
+
+	/**
+	 * An update can change several occurrences or move them to new groups.
+	 * @private
+	 */
+	refreshRow: function()
+	{
+		if (this.isGroupingByCategory()) {
+			this.categoryRefreshTask ??= new Ext.util.DelayedTask(this.refreshCategoryGroups, this);
+			this.categoryRefreshTask.delay(1);
+			return;
+		}
+		Grommunio.mail.ui.MailGridView.superclass.refreshRow.apply(this, arguments);
+	},
+
+	onAdd: function()
+	{
+		var anchor = this.isGroupingByCategory() && this.getScrollAnchor();
+		Grommunio.mail.ui.MailGridView.superclass.onAdd.apply(this, arguments);
+		if (anchor) {
+			this.restoreScrollAnchor(anchor);
+		}
+	},
+
+	onRemove: function(store, record, index, isUpdate)
+	{
+		if (!this.categoryRowsByIndex) {
+			Grommunio.mail.ui.MailGridView.superclass.onRemove.apply(this, arguments);
+			return;
+		}
+		if (isUpdate !== true) {
+			this.fireEvent('beforerowremoved', this, index, record);
+		}
+		if (index >= 0) {
+			(this.categoryRowsByIndex[index] || []).forEach(function(row) {
+				var body = row.parentNode;
+				Ext.removeNode(row);
+				if (!body.firstChild) {
+					Ext.removeNode(body.parentNode);
+				}
+			});
+			this.categoryRowIndexes = this.categoryRowIndexes.filter(function(rowIndex) {
+				return rowIndex !== index;
+			}).map(function(rowIndex) {
+				return rowIndex > index ? rowIndex - 1 : rowIndex;
+			});
+			this.processRows(0, true);
+			this.applyEmptyText();
+		}
+		if (isUpdate !== true) {
+			this.fireEvent('rowremoved', this, index, record);
+		}
+	},
+
+	refreshCategoryGroups: function()
+	{
+		if (this.isGroupingByCategory()) {
+			var anchor = this.getScrollAnchor();
+			this.refresh();
+			this.restoreScrollAnchor(anchor);
+		}
+	},
+
+	destroy: function()
+	{
+		this.categoryRefreshTask?.cancel();
+		Grommunio.mail.ui.MailGridView.superclass.destroy.apply(this, arguments);
 	},
 
 	/**
