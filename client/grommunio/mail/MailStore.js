@@ -221,6 +221,30 @@ Grommunio.mail.MailStore = Ext.extend(Grommunio.core.data.ListModuleStore, {
 	},
 
 	/**
+	 * Ext fires no 'remove' event for a record its filter hides, like an item of a
+	 * collapsed conversation, so such a record was neither regrouped nor destroyed on save.
+	 * @param {Ext.data.Record|Ext.data.Record[]} record The record(s) to remove
+	 */
+	remove: function(record)
+	{
+		if (Array.isArray(record) || !this.snapshot || this.data.indexOf(record) !== -1 ||
+		    this.snapshot.indexOf(record) === -1) {
+			Grommunio.mail.MailStore.superclass.remove.apply(this, arguments);
+			return;
+		}
+
+		record.join(null);
+		this.snapshot.remove(record);
+		if (this.pruneModifiedRecords) {
+			this.modified.remove(record);
+		}
+		// The record has no row, views get index -1
+		this.fireEvent('remove', this, record, -1);
+		// A failed destroy inserts the record again at this index
+		record.lastIndex = 0;
+	},
+
+	/**
 	 * Schedules a (buffered) {@link #regroupConversations} run. Used for events
 	 * that can fire in quick succession, like the removal of multiple records.
 	 * @private
