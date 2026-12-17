@@ -212,6 +212,8 @@ Grommunio.common.rules.dialogs.RulesExceptionContainer = Ext.extend(Grommunio.co
 
       if (Ext.isFunction(activeItem.getCondition)) {
         exception = activeItem.getCondition();
+      } else if (panel.unknownCondition) {
+        exception = panel.unknownCondition;
       }
 
       // On the first iteration, "at least" and "at most" exceptions overwrite

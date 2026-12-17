@@ -169,6 +169,8 @@ Grommunio.common.rules.dialogs.RulesConditionContainer = Ext.extend(Grommunio.co
 
 			if (Ext.isFunction(activeItem.getCondition)) {
 				condition = activeItem.getCondition();
+			} else if (panel.unknownCondition) {
+				condition = panel.unknownCondition;
 			}
 
 			// On the first iteration, "at least" and "at most" conditions overwrite
