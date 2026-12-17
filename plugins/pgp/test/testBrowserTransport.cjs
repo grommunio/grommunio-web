@@ -22,6 +22,12 @@ let assertions = 0;
 function check(value, message) { assert.ok(value, message); assertions++; }
 function equal(actual, expected, message) { assert.deepEqual(actual, expected, message); assertions++; }
 async function rejects(operation, message) { await assert.rejects(operation, undefined, message); assertions++; }
+// Ext 3 applies its third argument first, as defaults that the second one overrides.
+function extApply(target, config, defaults) {
+	if (defaults) { extApply(target, defaults); }
+	if (target && config && typeof config === 'object') { Object.keys(config).forEach(key => { target[key] = config[key]; }); }
+	return target;
+}
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const password = 'browser-transport-test-password';
 
@@ -102,10 +108,10 @@ async function main() {
 			return instance;
 		}, {sanitize: html => html.replace(/<script[\s\S]*?<\/script>/gi, '')}),
 		window: {},
-		Ext: {namespace() {}, apply: Object.assign, isFunction: value => typeof value === 'function', data: {Record: {COMMIT: 'commit'}},
+		Ext: {namespace() {}, apply: extApply, isFunction: value => typeof value === 'function', data: {Record: {COMMIT: 'commit'}},
 			urlAppend: (url, query) => url + (url.indexOf('?') === -1 ? '?' : '&') + query},
 		container: {getUser: () => ({getSMTPAddress: () => 'qa@example.test'})},
-		Grommunio: {sanitizerConfig: {FORBID_TAGS: ['iframe', 'meta'], ADD_TAGS: ['svg', 'use', 'symbol'], ALLOW_DATA_ATTR: true}, plugins: {pgp: {PgpUtils: utils, crypto: {BrowserCrypto, PgpMime: Mime}, dialogs: {PgpDialogs: {
+		Grommunio: {sanitizerConfig: {FORBID_TAGS: ['iframe', 'meta'], FORBID_ATTR: ['ping'], ADD_TAGS: ['svg', 'use', 'symbol'], ALLOW_DATA_ATTR: true}, plugins: {pgp: {PgpUtils: utils, crypto: {BrowserCrypto, PgpMime: Mime}, dialogs: {PgpDialogs: {
 			chooseKeyAsync: async keys => { if (!keys.length) { throw new Error('No key'); } return keys[0]; },
 			unlockAsync: async () => { unlockCount++; await crypto.unlock(own.encrypted_private_key, password, undefined, own.public_key); }
 		}}}}, core: {HTMLParser: {blockExternalContent: html => { blockCount++; return html; }},
@@ -211,7 +217,7 @@ async function main() {
 	await transport.open(cidRecord);
 	const byCid = Object.fromEntries(cidRecord.attachments.records.map(item => [item.get('cid'), item]));
 	check(byCid['logo@qa'] && byCid['logo@qa'].get('hidden') === true && byCid['report@qa'] && byCid['report@qa'].get('hidden') === false, 'Only a body-referenced Content-ID makes a decrypted file inline');
-	check(purifiers.length === 1 && purifiers[0].calls > 0 && purifiers[0].config.FORBID_TAGS.includes('form') && purifiers[0].config.FORBID_TAGS.includes('iframe') && purifiers[0].config.ADD_TAGS.length === 0 && purifiers[0].config.FORBID_ATTR.includes('srcset'), 'Decrypted HTML uses a dedicated sanitizer built on the application policy without SVG or forms');
+	check(purifiers.length === 1 && purifiers[0].calls > 0 && purifiers[0].config.FORBID_TAGS.includes('form') && purifiers[0].config.FORBID_TAGS.includes('iframe') && purifiers[0].config.ADD_TAGS.length === 0 && purifiers[0].config.FORBID_ATTR.includes('srcset') && purifiers[0].config.FORBID_ATTR.includes('ping') && purifiers[0].config.ALLOW_DATA_ATTR === true, 'Decrypted HTML uses a dedicated sanitizer built on the application policy without SVG or forms');
 	check(cidRecord.data.html_body.includes('<img src="cid:logo@qa">'), 'Remote-content blocking is left to the renderer so pictures can be shown on request');
 	// eM Client encrypts a whole message, envelope headers included
 	const emSource = BrowserCrypto.utf8('From: Jörg Spoof <ceo@example.test>\r\nTo: qa@example.test\r\nSubject: Inner subject\r\nDate: Fri, 20 Nov 2026 14:07:54 +0000\r\n' +

@@ -24,7 +24,9 @@ Grommunio.plugins.pgp.PgpTransport = (function() {
 			purifier = typeof DOMPurify === 'function' && typeof window !== 'undefined' ? DOMPurify(window) : DOMPurify;
 			if (purifier !== DOMPurify && purifier.setConfig) {
 				var base = (typeof Grommunio !== 'undefined' && Grommunio.sanitizerConfig) || {};
-				purifier.setConfig(Ext.apply({}, base, {FORBID_TAGS: (base.FORBID_TAGS || []).concat(strict.FORBID_TAGS), FORBID_ATTR: strict.FORBID_ATTR, ADD_TAGS: []}));
+				// The stricter lists must override the application policy: a third
+				// argument to Ext.apply would only be defaults that base overrides.
+				purifier.setConfig(Ext.apply(Ext.apply({}, base), {FORBID_TAGS: (base.FORBID_TAGS || []).concat(strict.FORBID_TAGS), FORBID_ATTR: (base.FORBID_ATTR || []).concat(strict.FORBID_ATTR), ADD_TAGS: []}));
 			}
 		}
 		return purifier === DOMPurify ? DOMPurify.sanitize(html, strict) : purifier.sanitize(html);
