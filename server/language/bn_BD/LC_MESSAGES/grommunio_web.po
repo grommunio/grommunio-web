@@ -6110,6 +6110,72 @@ msgstr "কোনো টাস্ক নেই।"
 msgid "Tasks / To-Do"
 msgstr "টাস্ক / করণীয়"
 
+msgid "Activity Stream"
+msgstr "কার্যকলাপ স্ট্রিম"
+
+msgid "Enable Activity Stream"
+msgstr "কার্যকলাপ স্ট্রিম সক্ষম করুন"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "বাল্ক ও মার্কেটিং বার্তা (নিউজলেটার, সেবা বিজ্ঞপ্তি)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "মেইলিং তালিকা ও বিতরণ তালিকা থেকে আসা বার্তা"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "যে বার্তাগুলোর To বা Cc ফিল্ডে আমার নাম (বা আমার কোনো অ্যালিয়াস) নেই"
+
+msgid "Never move messages from (address or domain):"
+msgstr "এখান থেকে আসা বার্তা কখনও সরাবেন না (ঠিকানা বা ডোমেইন):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "মিলিত বার্তাগুলো ইনবক্স থেকে সরান…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "কার্যকলাপ স্ট্রিমের সেটিংস লোড করা যায়নি।"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "নিয়ম \"{0}\" হাতে পরিবর্তন করা হয়েছে (নিজস্ব শর্ত, ব্যতিক্রম বা অ্যাকশন), তাই এখানে এটি পরিবর্তন করা হয় না। সেটিংস → নিয়ম-এ গিয়ে এটি সম্পাদনা করুন।"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "অন্তত এক ধরনের বার্তা নির্বাচন করুন অথবা কার্যকলাপ স্ট্রিম বন্ধ করুন।"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ব্যতিক্রমের তালিকায় অবৈধ এন্ট্রি: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "কার্যকলাপ স্ট্রিমের সেটিংস সংরক্ষণ করা যায়নি।"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "প্রথমে কার্যকলাপ স্ট্রিম চালু করুন এবং সেটিংস প্রয়োগ করুন।"
+
+msgid "Apply your changes first."
+msgstr "প্রথমে আপনার পরিবর্তনগুলো প্রয়োগ করুন।"
+
+msgid "Could not move the messages."
+msgstr "বার্তাগুলো সরানো যায়নি।"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "ইনবক্সে কোনো মিলিত বার্তা নেই।"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "ইনবক্স থেকে {0}টি বার্তা \"{1}\" ফোল্ডারে সরাবেন?"
+msgstr[1] "ইনবক্স থেকে {0}টি বার্তা \"{1}\" ফোল্ডারে সরাবেন?"
+
+msgid "Moving… {0} of {1}"
+msgstr "সরানো হচ্ছে… {1}টির মধ্যে {0}টি"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0}টি বার্তা \"{1}\" ফোল্ডারে সরানো হয়েছে।"
+msgstr[1] "{0}টি বার্তা \"{1}\" ফোল্ডারে সরানো হয়েছে।"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0}টি বার্তা সরানো যায়নি, আবার চেষ্টা করুন।"
+msgstr[1] "{0}টি বার্তা সরানো যায়নি, আবার চেষ্টা করুন।"
+
 msgid "AI Assistant"
 msgstr "এআই সহকারী"
 

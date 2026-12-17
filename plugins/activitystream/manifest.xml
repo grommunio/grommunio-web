@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+  SPDX-FileCopyrightText: Copyright 2026 WISE Group
+  SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<!DOCTYPE plugin SYSTEM "manifest.dtd">
+<plugin version="2">
+	<info>
+		<version>1.4</version>
+		<name>activitystream</name>
+		<title>Activity Stream</title>
+		<author>WISE Group</author>
+		<authorURL>https://wise-group.com</authorURL>
+		<description>Moves newsletters, notifications and mailing-list mail from the Inbox to a folder of its own.</description>
+	</info>
+	<config>
+		<configfile>config.php</configfile>
+	</config>
+	<optional/>
+	<components>
+		<component>
+			<files>
+				<server>
+					<serverfile>php/plugin.activitystream.php</serverfile>
+					<serverfile type="module" module="activitystreammodule">php/class.activitystreammodule.php</serverfile>
+				</server>
+				<client>
+					<clientfile load="release">js/activitystream.js</clientfile>
+					<clientfile load="debug">js/activitystream-debug.js</clientfile>
+					<clientfile load="source">js/ActivityStreamPlugin.js</clientfile>
+				</client>
+			</files>
+		</component>
+	</components>
+</plugin>

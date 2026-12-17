@@ -6110,6 +6110,72 @@ msgstr "Hakuna kazi."
 msgid "Tasks / To-Do"
 msgstr "Kazi / Za kufanya"
 
+msgid "Activity Stream"
+msgstr "Mtiririko wa Shughuli"
+
+msgid "Enable Activity Stream"
+msgstr "Washa Mtiririko wa Shughuli"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Jumbe za kutumwa kwa wingi na za masoko (majarida, arifa za huduma)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Jumbe kutoka kwa orodha za barua pepe na orodha za usambazaji"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Jumbe ambazo hazinitaji mimi (au majina yangu mbadala) katika sehemu ya Kwa au Cc"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Usihamishe kamwe jumbe kutoka kwa (anwani au kikoa):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Hamisha jumbe zinazolingana kutoka Kikasha…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Haikuweza kupakia mipangilio ya Mtiririko wa Shughuli."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Kanuni \"{0}\" imebadilishwa kwa mkono (ina masharti, isipokuwa au vitendo vyake yenyewe), kwa hivyo haibadilishwi hapa. Ihariri katika Mipangilio → Kanuni."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Chagua angalau aina moja ya jumbe au uzime Mtiririko wa Shughuli."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Ingizo batili katika orodha ya isipokuwa: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Haikuweza kuhifadhi mipangilio ya Mtiririko wa Shughuli."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Washa kwanza Mtiririko wa Shughuli kisha utumie mipangilio."
+
+msgid "Apply your changes first."
+msgstr "Tumia mabadiliko yako kwanza."
+
+msgid "Could not move the messages."
+msgstr "Haikuweza kuhamisha jumbe."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Hakuna jumbe zinazolingana katika Kikasha."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Je, ungependa kuhamisha ujumbe {0} kutoka Kikasha hadi folda \"{1}\"?"
+msgstr[1] "Je, ungependa kuhamisha jumbe {0} kutoka Kikasha hadi folda \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Inahamisha… {0} kati ya {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "Ujumbe {0} umehamishwa hadi folda \"{1}\"."
+msgstr[1] "Jumbe {0} zimehamishwa hadi folda \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Ujumbe {0} haukuweza kuhamishwa, jaribu tena."
+msgstr[1] "Jumbe {0} hazikuweza kuhamishwa, jaribu tena."
+
 msgid "AI Assistant"
 msgstr "Msaidizi wa AI"
 

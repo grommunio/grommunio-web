@@ -6067,6 +6067,69 @@ msgstr "Бурычлар юк."
 msgid "Tasks / To-Do"
 msgstr "Бурычлар / Эшләнәсе эшләр"
 
+msgid "Activity Stream"
+msgstr "Активлык агымы"
+
+msgid "Enable Activity Stream"
+msgstr "Активлык агымын кабызу"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Массакүләм һәм маркетинг хатлары (яңалыклар таратмалары, хезмәт хәбәрнамәләре)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Почта һәм тарату исемлекләреннән килгән хатлар"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "To яки Cc кырында минем исемем (яки псевдонимнарым) булмаган хатлар"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Бу җибәрүчеләрдән килгән хатларны беркайчан да күчермәскә (адрес яки домен):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Туры килгән хатларны Кергән хатлардан күчерү…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Активлык агымы көйләүләрен йөкләп булмады."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "«{0}» кагыйдәсе кул белән үзгәртелгән (үз шартлары, искәрмәләре яки гамәлләре), шуңа күрә монда үзгәртелми. Аны «Көйләүләр → Кагыйдәләр» бүлегендә үзгәртегез."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Ким дигәндә бер хат төрен сайлагыз яки Активлык агымын сүндерегез."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Искәрмәләрдә дөрес булмаган язма: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Активлык агымы көйләүләрен саклап булмады."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Башта Активлык агымын кабызыгыз һәм көйләүләрне кулланыгыз."
+
+msgid "Apply your changes first."
+msgstr "Башта үзгәрешләрегезне кулланыгыз."
+
+msgid "Could not move the messages."
+msgstr "Хатларны күчереп булмады."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Кергән хатларда туры килгән хатлар юк."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} хатны Кергән хатлардан «{1}» папкасына күчерергәме?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Күчерелә… {1} хаттан {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} хат «{1}» папкасына күчерелде."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} хатны күчереп булмады, яңадан тырышып карагыз."
+
 msgid "AI Assistant"
 msgstr "ЯИ ярдәмчесе"
 

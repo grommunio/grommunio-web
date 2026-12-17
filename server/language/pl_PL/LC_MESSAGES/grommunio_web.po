@@ -6153,6 +6153,75 @@ msgstr "Brak zadań."
 msgid "Tasks / To-Do"
 msgstr "Zadania / Zadania do wykonania"
 
+msgid "Activity Stream"
+msgstr "Strumień aktywności"
+
+msgid "Enable Activity Stream"
+msgstr "Włącz Strumień aktywności"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Wiadomości masowe i marketingowe (newslettery, powiadomienia z serwisów)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Wiadomości z list mailingowych i dystrybucyjnych"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Wiadomości, w których nie ma mnie (ani moich aliasów) w polu Do ani DW"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Nie przenoś wiadomości od (adres lub domena):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Przenieś pasujące wiadomości ze Skrzynki odbiorczej…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Nie udało się odczytać ustawień Strumienia aktywności."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Reguła „{0}” została zmieniona ręcznie (ma własne warunki, wyjątki lub akcje), więc nie jest tu zmieniana. Edytuj ją w Ustawienia → Reguły."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Zaznacz co najmniej jeden rodzaj wiadomości albo wyłącz Strumień aktywności."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Nieprawidłowy wpis w wyjątkach: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Nie udało się zapisać ustawień Strumienia aktywności."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Najpierw włącz Strumień aktywności i zastosuj ustawienia."
+
+msgid "Apply your changes first."
+msgstr "Najpierw zastosuj zmiany."
+
+msgid "Could not move the messages."
+msgstr "Nie udało się przenieść wiadomości."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "W Skrzynce odbiorczej nie ma pasujących wiadomości."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Przenieść {0} wiadomość ze Skrzynki odbiorczej do folderu „{1}”?"
+msgstr[1] "Przenieść {0} wiadomości ze Skrzynki odbiorczej do folderu „{1}”?"
+msgstr[2] "Przenieść {0} wiadomości ze Skrzynki odbiorczej do folderu „{1}”?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Przenoszenie… {0} z {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "Przeniesiono {0} wiadomość do folderu „{1}”."
+msgstr[1] "Przeniesiono {0} wiadomości do folderu „{1}”."
+msgstr[2] "Przeniesiono {0} wiadomości do folderu „{1}”."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Nie udało się przenieść {0} wiadomości, spróbuj ponownie."
+msgstr[1] "Nie udało się przenieść {0} wiadomości, spróbuj ponownie."
+msgstr[2] "Nie udało się przenieść {0} wiadomości, spróbuj ponownie."
+
 msgid "AI Assistant"
 msgstr "Asystent AI"
 

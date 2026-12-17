@@ -6110,6 +6110,72 @@ msgstr "పనులు లేవు."
 msgid "Tasks / To-Do"
 msgstr "పనులు / చేయవలసినవి"
 
+msgid "Activity Stream"
+msgstr "కార్యాచరణ స్ట్రీమ్"
+
+msgid "Enable Activity Stream"
+msgstr "కార్యాచరణ స్ట్రీమ్‌ను ప్రారంభించండి"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "బల్క్ మరియు మార్కెటింగ్ సందేశాలు (వార్తాలేఖలు, సేవా నోటిఫికేషన్‌లు)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "మెయిలింగ్ జాబితాలు మరియు పంపిణీ జాబితాల నుండి వచ్చిన సందేశాలు"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "To లేదా Cc ఫీల్డ్‌లో నా పేరు (లేదా నా అలియాస్‌లు) లేని సందేశాలు"
+
+msgid "Never move messages from (address or domain):"
+msgstr "వీటి నుండి వచ్చే సందేశాలను ఎప్పుడూ తరలించవద్దు (చిరునామా లేదా డొమైన్):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "సరిపోలే సందేశాలను ఇన్‌బాక్స్ నుండి తరలించండి…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "కార్యాచరణ స్ట్రీమ్ సెట్టింగ్‌లను లోడ్ చేయలేకపోయాము."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "\"{0}\" నియమం చేతితో మార్చబడింది (సొంత షరతులు, మినహాయింపులు లేదా చర్యలు), కాబట్టి ఇది ఇక్కడ మార్చబడదు. దీన్ని సెట్టింగ్‌లు → నియమాలు కింద సవరించండి."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "కనీసం ఒక రకమైన సందేశాన్ని ఎంచుకోండి లేదా కార్యాచరణ స్ట్రీమ్‌ను ఆఫ్ చేయండి."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "మినహాయింపులలో చెల్లని ఎంట్రీ: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "కార్యాచరణ స్ట్రీమ్ సెట్టింగ్‌లను సేవ్ చేయలేకపోయాము."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "ముందుగా కార్యాచరణ స్ట్రీమ్‌ను ఆన్ చేసి, సెట్టింగ్‌లను వర్తింపజేయండి."
+
+msgid "Apply your changes first."
+msgstr "ముందుగా మీ మార్పులను వర్తింపజేయండి."
+
+msgid "Could not move the messages."
+msgstr "సందేశాలను తరలించలేకపోయాము."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "ఇన్‌బాక్స్‌లో సరిపోలే సందేశాలు ఏవీ లేవు."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} సందేశాన్ని ఇన్‌బాక్స్ నుండి \"{1}\" ఫోల్డర్‌కు తరలించాలా?"
+msgstr[1] "{0} సందేశాలను ఇన్‌బాక్స్ నుండి \"{1}\" ఫోల్డర్‌కు తరలించాలా?"
+
+msgid "Moving… {0} of {1}"
+msgstr "తరలిస్తోంది… {1}లో {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} సందేశం \"{1}\" ఫోల్డర్‌కు తరలించబడింది."
+msgstr[1] "{0} సందేశాలు \"{1}\" ఫోల్డర్‌కు తరలించబడ్డాయి."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} సందేశాన్ని తరలించలేకపోయాము, మళ్ళీ ప్రయత్నించండి."
+msgstr[1] "{0} సందేశాలను తరలించలేకపోయాము, మళ్ళీ ప్రయత్నించండి."
+
 msgid "AI Assistant"
 msgstr "AI సహాయకుడు"
 

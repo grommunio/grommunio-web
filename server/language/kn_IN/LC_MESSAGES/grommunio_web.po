@@ -6110,6 +6110,72 @@ msgstr "ಯಾವುದೇ ಕಾರ್ಯಗಳಿಲ್ಲ."
 msgid "Tasks / To-Do"
 msgstr "ಕಾರ್ಯಗಳು / ಮಾಡಬೇಕಾದವು"
 
+msgid "Activity Stream"
+msgstr "ಚಟುವಟಿಕೆ ಸ್ಟ್ರೀಮ್"
+
+msgid "Enable Activity Stream"
+msgstr "ಚಟುವಟಿಕೆ ಸ್ಟ್ರೀಮ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "ಬಲ್ಕ್ ಮತ್ತು ಮಾರ್ಕೆಟಿಂಗ್ ಸಂದೇಶಗಳು (ಸುದ್ದಿಪತ್ರಗಳು, ಸೇವಾ ಅಧಿಸೂಚನೆಗಳು)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "ಮೇಲಿಂಗ್ ಪಟ್ಟಿಗಳು ಮತ್ತು ವಿತರಣಾ ಪಟ್ಟಿಗಳಿಂದ ಬಂದ ಸಂದೇಶಗಳು"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "ಇವರಿಗೆ ಅಥವಾ Cc ಕ್ಷೇತ್ರದಲ್ಲಿ ನನ್ನ ಹೆಸರು (ಅಥವಾ ನನ್ನ ಯಾವುದೇ ಅಲಿಯಾಸ್) ಇಲ್ಲದ ಸಂದೇಶಗಳು"
+
+msgid "Never move messages from (address or domain):"
+msgstr "ಇವುಗಳಿಂದ ಬರುವ ಸಂದೇಶಗಳನ್ನು ಎಂದಿಗೂ ಸ್ಥಳಾಂತರಿಸಬೇಡಿ (ವಿಳಾಸ ಅಥವಾ ಡೊಮೇನ್):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "ಹೊಂದಿಕೆಯಾಗುವ ಸಂದೇಶಗಳನ್ನು ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದ ಸ್ಥಳಾಂತರಿಸಿ…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "ಚಟುವಟಿಕೆ ಸ್ಟ್ರೀಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "\"{0}\" ನಿಯಮವನ್ನು ಕೈಯಾರೆ ಬದಲಾಯಿಸಲಾಗಿದೆ (ಸ್ವಂತ ಷರತ್ತುಗಳು, ವಿನಾಯಿತಿಗಳು ಅಥವಾ ಕ್ರಿಯೆಗಳು), ಆದ್ದರಿಂದ ಅದನ್ನು ಇಲ್ಲಿ ಬದಲಾಯಿಸಲಾಗುವುದಿಲ್ಲ. ಅದನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ನಿಯಮಗಳು ಅಡಿಯಲ್ಲಿ ಸಂಪಾದಿಸಿ."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "ಕನಿಷ್ಠ ಒಂದು ರೀತಿಯ ಸಂದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಚಟುವಟಿಕೆ ಸ್ಟ್ರೀಮ್ ಅನ್ನು ಆಫ್ ಮಾಡಿ."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ವಿನಾಯಿತಿಗಳಲ್ಲಿ ಅಮಾನ್ಯ ನಮೂದು: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "ಚಟುವಟಿಕೆ ಸ್ಟ್ರೀಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "ಮೊದಲು ಚಟುವಟಿಕೆ ಸ್ಟ್ರೀಮ್ ಅನ್ನು ಆನ್ ಮಾಡಿ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅನ್ವಯಿಸಿ."
+
+msgid "Apply your changes first."
+msgstr "ಮೊದಲು ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಅನ್ವಯಿಸಿ."
+
+msgid "Could not move the messages."
+msgstr "ಸಂದೇಶಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "ಇನ್‌ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಯಾವುದೇ ಹೊಂದಿಕೆಯಾಗುವ ಸಂದೇಶಗಳಿಲ್ಲ."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} ಸಂದೇಶವನ್ನು ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದ \"{1}\" ಫೋಲ್ಡರ್‌ಗೆ ಸ್ಥಳಾಂತರಿಸಬೇಕೆ?"
+msgstr[1] "{0} ಸಂದೇಶಗಳನ್ನು ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದ \"{1}\" ಫೋಲ್ಡರ್‌ಗೆ ಸ್ಥಳಾಂತರಿಸಬೇಕೆ?"
+
+msgid "Moving… {0} of {1}"
+msgstr "ಸ್ಥಳಾಂತರಿಸಲಾಗುತ್ತಿದೆ… {1} ರಲ್ಲಿ {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} ಸಂದೇಶವನ್ನು \"{1}\" ಫೋಲ್ಡರ್‌ಗೆ ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ."
+msgstr[1] "{0} ಸಂದೇಶಗಳನ್ನು \"{1}\" ಫೋಲ್ಡರ್‌ಗೆ ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} ಸಂದೇಶವನ್ನು ಸ್ಥಳಾಂತರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+msgstr[1] "{0} ಸಂದೇಶಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
 msgid "AI Assistant"
 msgstr "AI ಸಹಾಯಕ"
 

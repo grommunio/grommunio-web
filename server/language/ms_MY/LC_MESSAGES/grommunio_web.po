@@ -6110,6 +6110,72 @@ msgstr "Tiada tugas."
 msgid "Tasks / To-Do"
 msgstr "Tugas / Perlu Dibuat"
 
+msgid "Activity Stream"
+msgstr "Aliran Aktiviti"
+
+msgid "Enable Activity Stream"
+msgstr "Dayakan Aliran Aktiviti"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Mesej pukal dan pemasaran (surat berita, pemberitahuan perkhidmatan)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Mesej daripada senarai mel dan senarai edaran"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Mesej yang tidak mempunyai saya (atau alias saya) dalam medan Kepada atau Salinan"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Jangan sekali-kali alihkan mesej daripada (alamat atau domain):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Alihkan mesej yang sepadan dari Peti Masuk…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Tidak dapat memuatkan tetapan Aliran Aktiviti."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Peraturan \"{0}\" telah diubah secara manual (syarat, pengecualian atau tindakan tersendiri), jadi ia tidak diubah di sini. Edit peraturan itu di Tetapan → Peraturan."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Pilih sekurang-kurangnya satu jenis mesej atau matikan Aliran Aktiviti."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Entri tidak sah dalam pengecualian: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Tidak dapat menyimpan tetapan Aliran Aktiviti."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Hidupkan Aliran Aktiviti dan gunakan tetapan terlebih dahulu."
+
+msgid "Apply your changes first."
+msgstr "Gunakan perubahan anda terlebih dahulu."
+
+msgid "Could not move the messages."
+msgstr "Tidak dapat mengalihkan mesej."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Tiada mesej yang sepadan dalam Peti Masuk."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Alihkan {0} mesej dari Peti Masuk ke folder \"{1}\"?"
+msgstr[1] "Alihkan {0} mesej dari Peti Masuk ke folder \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Mengalihkan… {0} daripada {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} mesej telah dialihkan ke folder \"{1}\"."
+msgstr[1] "{0} mesej telah dialihkan ke folder \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} mesej tidak dapat dialihkan, cuba lagi."
+msgstr[1] "{0} mesej tidak dapat dialihkan, cuba lagi."
+
 msgid "AI Assistant"
 msgstr "Pembantu AI"
 

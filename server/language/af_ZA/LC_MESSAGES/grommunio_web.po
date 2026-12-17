@@ -6110,6 +6110,72 @@ msgstr "Geen take nie."
 msgid "Tasks / To-Do"
 msgstr "Take / Om te doen"
 
+msgid "Activity Stream"
+msgstr "Aktiwiteitstroom"
+
+msgid "Enable Activity Stream"
+msgstr "Aktiveer Aktiwiteitstroom"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Massa- en bemarkingsboodskappe (nuusbriewe, dienskennisgewings)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Boodskappe van poslyste en verspreidingslyste"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Boodskappe waarin ek (of my aliasse) nie in die Aan- of Cc-veld is nie"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Moet nooit boodskappe skuif van hierdie afsenders nie (adres of domein):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Skuif ooreenstemmende boodskappe uit die Inkassie…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Kon nie die Aktiwiteitstroom-instellings laai nie."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Die reël \"{0}\" is met die hand verander (eie voorwaardes, uitsonderings of aksies), so dit word nie hier verander nie. Wysig dit onder Instellings → Reëls."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Kies minstens een soort boodskap of skakel Aktiwiteitstroom af."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Ongeldige inskrywing in die uitsonderings: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Kon nie die Aktiwiteitstroom-instellings stoor nie."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Skakel eers Aktiwiteitstroom aan en pas die instellings toe."
+
+msgid "Apply your changes first."
+msgstr "Pas eers jou veranderinge toe."
+
+msgid "Could not move the messages."
+msgstr "Kon nie die boodskappe skuif nie."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Daar is geen ooreenstemmende boodskappe in die Inkassie nie."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Skuif {0} boodskap uit die Inkassie na die vouer \"{1}\"?"
+msgstr[1] "Skuif {0} boodskappe uit die Inkassie na die vouer \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Skuif… {0} van {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} boodskap is na die vouer \"{1}\" geskuif."
+msgstr[1] "{0} boodskappe is na die vouer \"{1}\" geskuif."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} boodskap kon nie geskuif word nie, probeer weer."
+msgstr[1] "{0} boodskappe kon nie geskuif word nie, probeer weer."
+
 msgid "AI Assistant"
 msgstr "KI-assistent"
 

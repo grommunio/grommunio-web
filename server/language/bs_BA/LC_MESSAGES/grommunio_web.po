@@ -6110,6 +6110,72 @@ msgstr "Nema zadataka."
 msgid "Tasks / To-Do"
 msgstr "Zadaci / Obaveze"
 
+msgid "Activity Stream"
+msgstr "Tok aktivnosti"
+
+msgid "Enable Activity Stream"
+msgstr "Omogući tok aktivnosti"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Masovne i marketinške poruke (bilteni, obavještenja servisa)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Poruke s mailing lista i distribucijskih lista"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Poruke koje ne sadrže mene (ni moje aliase) u polju Za ili Kopija"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Nikada ne premještaj poruke od (adresa ili domena):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Premjesti odgovarajuće poruke iz ulazne pošte…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Nije moguće učitati postavke toka aktivnosti."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Pravilo \"{0}\" je ručno izmijenjeno (vlastiti uslovi, izuzeci ili radnje), pa se ovdje ne mijenja. Uredite ga pod Postavke → Pravila."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Odaberite barem jednu vrstu poruka ili isključite tok aktivnosti."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Neispravan unos u izuzecima: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Nije moguće sačuvati postavke toka aktivnosti."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Prvo uključite tok aktivnosti i primijenite postavke."
+
+msgid "Apply your changes first."
+msgstr "Prvo primijenite svoje izmjene."
+
+msgid "Could not move the messages."
+msgstr "Nije moguće premjestiti poruke."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "U ulaznoj pošti nema odgovarajućih poruka."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Premjestiti {0} poruku iz ulazne pošte u folder \"{1}\"?"
+msgstr[1] "Premjestiti poruke ({0}) iz ulazne pošte u folder \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Premještanje… {0} od {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} poruka je premještena u folder \"{1}\"."
+msgstr[1] "Poruke ({0}) su premještene u folder \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} poruku nije moguće premjestiti, pokušajte ponovo."
+msgstr[1] "Nije moguće premjestiti poruke ({0}), pokušajte ponovo."
+
 msgid "AI Assistant"
 msgstr "AI asistent"
 

@@ -6111,6 +6111,72 @@ msgstr "بدون وظایف"
 msgid "Tasks / To-Do"
 msgstr "وظایف / کارها"
 
+msgid "Activity Stream"
+msgstr "جریان فعالیت"
+
+msgid "Enable Activity Stream"
+msgstr "فعال کردن جریان فعالیت"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "پیام‌های انبوه و تبلیغاتی (خبرنامه‌ها، اعلان‌های سرویس)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "پیام‌های فهرست‌های پستی و فهرست‌های توزیع"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "پیام‌هایی که نام من (یا نام‌های مستعارم) در قسمت To یا Cc آن‌ها وجود ندارد"
+
+msgid "Never move messages from (address or domain):"
+msgstr "پیام‌های این فرستندگان هرگز منتقل نشود (آدرس یا دامنه):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "انتقال پیام‌های منطبق از صندوق ورودی…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "تنظیمات جریان فعالیت بارگیری نشد."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "قانون «{0}» به‌صورت دستی تغییر کرده است (شرایط، استثنائات یا اقدامات سفارشی)، بنابراین اینجا تغییر داده نمی‌شود. آن را از تنظیمات → قوانین ویرایش کنید."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "دست‌کم یک نوع پیام را انتخاب کنید یا جریان فعالیت را خاموش کنید."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ورودی نامعتبر در استثنائات: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "تنظیمات جریان فعالیت ذخیره نشد."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "ابتدا جریان فعالیت را روشن کنید و تنظیمات را اعمال کنید."
+
+msgid "Apply your changes first."
+msgstr "ابتدا تغییرات خود را اعمال کنید."
+
+msgid "Could not move the messages."
+msgstr "پیام‌ها منتقل نشدند."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "هیچ پیام منطبقی در صندوق ورودی وجود ندارد."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} پیام از صندوق ورودی به پوشهٔ «{1}» منتقل شود؟"
+msgstr[1] "{0} پیام از صندوق ورودی به پوشهٔ «{1}» منتقل شود؟"
+
+msgid "Moving… {0} of {1}"
+msgstr "در حال انتقال… {0} از {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} پیام به پوشهٔ «{1}» منتقل شد."
+msgstr[1] "{0} پیام به پوشهٔ «{1}» منتقل شد."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} پیام منتقل نشد، دوباره تلاش کنید."
+msgstr[1] "{0} پیام منتقل نشد، دوباره تلاش کنید."
+
 msgid "AI Assistant"
 msgstr "دستیار هوش مصنوعی"
 

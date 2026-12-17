@@ -6118,6 +6118,72 @@ msgstr "Geen taken."
 msgid "Tasks / To-Do"
 msgstr "Taken / To-Do"
 
+msgid "Activity Stream"
+msgstr "Activiteitenstroom"
+
+msgid "Enable Activity Stream"
+msgstr "Activiteitenstroom inschakelen"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Bulk- en marketingberichten (nieuwsbrieven, servicemeldingen)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Berichten van mailinglijsten en distributielijsten"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Berichten die mij (of mijn aliassen) niet in het Aan- of CC-veld bevatten"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Berichten nooit verplaatsen van (adres of domein):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Overeenkomende berichten uit Postvak In verplaatsen…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Kon de Activiteitenstroom-instellingen niet laden."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "De regel \"{0}\" is handmatig gewijzigd (eigen voorwaarden, uitzonderingen of acties) en wordt daarom hier niet gewijzigd. Bewerk deze onder Opties → Regels."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Selecteer ten minste één soort bericht of schakel Activiteitenstroom uit."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Ongeldige invoer in de uitzonderingen: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Kon de Activiteitenstroom-instellingen niet opslaan."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Schakel eerst Activiteitenstroom in en pas de instellingen toe."
+
+msgid "Apply your changes first."
+msgstr "Pas eerst uw wijzigingen toe."
+
+msgid "Could not move the messages."
+msgstr "Kon de berichten niet verplaatsen."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Er zijn geen overeenkomende berichten in Postvak In."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} bericht uit Postvak In naar de map \"{1}\" verplaatsen?"
+msgstr[1] "{0} berichten uit Postvak In naar de map \"{1}\" verplaatsen?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Verplaatsen… {0} van {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} bericht naar de map \"{1}\" verplaatst."
+msgstr[1] "{0} berichten naar de map \"{1}\" verplaatst."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} bericht kon niet worden verplaatst, probeer het opnieuw."
+msgstr[1] "{0} berichten konden niet worden verplaatst, probeer het opnieuw."
+
 msgid "AI Assistant"
 msgstr "AI-assistent"
 

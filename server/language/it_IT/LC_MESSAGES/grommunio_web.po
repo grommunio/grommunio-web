@@ -6115,6 +6115,72 @@ msgstr "Nessuna attività."
 msgid "Tasks / To-Do"
 msgstr "Attività / Da fare"
 
+msgid "Activity Stream"
+msgstr "Flusso attività"
+
+msgid "Enable Activity Stream"
+msgstr "Abilita il Flusso attività"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Messaggi di massa e di marketing (newsletter, notifiche di servizio)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Messaggi da mailing list e liste di distribuzione"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Messaggi che non hanno il mio nome (né i miei alias) nel campo A o Cc"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Non spostare mai i messaggi da (indirizzo o dominio):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Sposta i messaggi corrispondenti dalla Posta in arrivo…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Impossibile caricare le impostazioni del Flusso attività."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "La regola \"{0}\" è stata modificata manualmente (condizioni, eccezioni o azioni proprie), quindi non viene modificata qui. Modificarla in Impostazioni → Regole."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Selezionare almeno un tipo di messaggio o disattivare il Flusso attività."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Voce non valida nelle eccezioni: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Impossibile salvare le impostazioni del Flusso attività."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Attivare prima il Flusso attività e applicare le impostazioni."
+
+msgid "Apply your changes first."
+msgstr "Applicare prima le modifiche."
+
+msgid "Could not move the messages."
+msgstr "Impossibile spostare i messaggi."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Nessun messaggio corrispondente nella Posta in arrivo."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Spostare {0} messaggio dalla Posta in arrivo alla cartella \"{1}\"?"
+msgstr[1] "Spostare {0} messaggi dalla Posta in arrivo alla cartella \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Spostamento… {0} di {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} messaggio spostato nella cartella \"{1}\"."
+msgstr[1] "{0} messaggi spostati nella cartella \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Impossibile spostare {0} messaggio, riprovare."
+msgstr[1] "Impossibile spostare {0} messaggi, riprovare."
+
 msgid "AI Assistant"
 msgstr "Assistente IA"
 

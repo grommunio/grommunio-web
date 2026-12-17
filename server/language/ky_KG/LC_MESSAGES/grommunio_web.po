@@ -6110,6 +6110,72 @@ msgstr "Тапшырмалар жок."
 msgid "Tasks / To-Do"
 msgstr "Тапшырмалар / Иштер тизмеси"
 
+msgid "Activity Stream"
+msgstr "Активдүүлүк агымы"
+
+msgid "Enable Activity Stream"
+msgstr "Активдүүлүк агымын күйгүзүү"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Массалык жана маркетингдик билдирүүлөр (маалымат бюллетендери, кызматтык билдирмелер)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Почта жана таратуу тизмелеринен келген билдирүүлөр"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Жөнөтүү (To) же Көчүрмө (Cc) талааларында менин атым (же алиастарым) жок билдирүүлөр"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Бул жөнөтүүчүлөрдөн келген билдирүүлөрдү эч качан жылдырбоо (дарек же домен):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Дал келген билдирүүлөрдү Кирүүчү каттардан жылдыруу…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Активдүүлүк агымынын жөндөөлөрүн жүктөп болбоду."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "«{0}» эрежеси кол менен өзгөртүлгөн (өз шарттары, өзгөчө учурлары же аракеттери), ошондуктан бул жерде өзгөртүлбөйт. Аны Жөндөөлөр → Эрежелер бөлүмүндө түзөтүңүз."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Жок дегенде бир билдирүү түрүн тандаңыз же Активдүүлүк агымын өчүрүңүз."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Өзгөчө учурлардагы жараксыз жазуу: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Активдүүлүк агымынын жөндөөлөрүн сактап болбоду."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Адегенде Активдүүлүк агымын күйгүзүп, жөндөөлөрдү колдонуңуз."
+
+msgid "Apply your changes first."
+msgstr "Адегенде өзгөртүүлөрүңүздү колдонуңуз."
+
+msgid "Could not move the messages."
+msgstr "Билдирүүлөрдү жылдырып болбоду."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Кирүүчү каттарда дал келген билдирүүлөр жок."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} билдирүүнү Кирүүчү каттардан «{1}» папкасына жылдырасызбы?"
+msgstr[1] "{0} билдирүүнү Кирүүчү каттардан «{1}» папкасына жылдырасызбы?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Жылдырылууда… {1} ичинен {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} билдирүү «{1}» папкасына жылдырылды."
+msgstr[1] "{0} билдирүү «{1}» папкасына жылдырылды."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} билдирүүнү жылдырып болбоду, кайра аракет кылыңыз."
+msgstr[1] "{0} билдирүүнү жылдырып болбоду, кайра аракет кылыңыз."
+
 msgid "AI Assistant"
 msgstr "ЖИ жардамчысы"
 

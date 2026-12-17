@@ -6110,6 +6110,72 @@ msgstr "Non hai tarefas."
 msgid "Tasks / To-Do"
 msgstr "Tarefas / Pendentes"
 
+msgid "Activity Stream"
+msgstr "Fluxo de actividade"
+
+msgid "Enable Activity Stream"
+msgstr "Activar o Fluxo de actividade"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Mensaxes masivas e de márketing (boletíns, notificacións de servizos)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Mensaxes de listas de correo e de distribución"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Mensaxes que non teñen o meu nome (nin os meus alias) no campo Para ou Cc"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Non mover nunca as mensaxes de (enderezo ou dominio):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Mover as mensaxes coincidentes da Caixa de entrada…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Non se puido cargar a configuración do Fluxo de actividade."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "A regra \"{0}\" modificouse manualmente (condicións, excepcións ou accións propias), polo que non se cambia aquí. Edítaa en Configuración → Regras."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Selecciona polo menos un tipo de mensaxe ou desactiva o Fluxo de actividade."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Entrada non válida nas excepcións: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Non se puido gardar a configuración do Fluxo de actividade."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Activa primeiro o Fluxo de actividade e aplica a configuración."
+
+msgid "Apply your changes first."
+msgstr "Aplica primeiro os teus cambios."
+
+msgid "Could not move the messages."
+msgstr "Non se puideron mover as mensaxes."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Non hai mensaxes coincidentes na Caixa de entrada."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Queres mover {0} mensaxe da Caixa de entrada ao cartafol \"{1}\"?"
+msgstr[1] "Queres mover {0} mensaxes da Caixa de entrada ao cartafol \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Movendo… {0} de {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "Moveuse {0} mensaxe ao cartafol \"{1}\"."
+msgstr[1] "Movéronse {0} mensaxes ao cartafol \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Non se puido mover {0} mensaxe, téntao de novo."
+msgstr[1] "Non se puideron mover {0} mensaxes, téntao de novo."
+
 msgid "AI Assistant"
 msgstr "Asistente de IA"
 

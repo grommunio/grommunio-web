@@ -6110,6 +6110,72 @@ msgstr "কোনো কাম নাই।"
 msgid "Tasks / To-Do"
 msgstr "কামসমূহ / কৰিবলগীয়া"
 
+msgid "Activity Stream"
+msgstr "কাৰ্যকলাপ প্ৰবাহ"
+
+msgid "Enable Activity Stream"
+msgstr "কাৰ্যকলাপ প্ৰবাহ সক্ষম কৰক"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "বাল্ক আৰু মাৰ্কেটিং বাৰ্তা (নিউজলেটাৰ, সেৱাৰ অধিসূচনা)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "মেইলিং তালিকা আৰু বিতৰণ তালিকাৰ পৰা অহা বাৰ্তা"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "যিবোৰ বাৰ্তাৰ To বা Cc ফিল্ডত মোৰ নাম (বা মোৰ কোনো উপনাম) নাই"
+
+msgid "Never move messages from (address or domain):"
+msgstr "ইয়াৰ পৰা অহা বাৰ্তা কেতিয়াও স্থানান্তৰ নকৰিব (ঠিকনা বা ডমেইন):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "মিল থকা বাৰ্তাসমূহ ইনবক্সৰ পৰা স্থানান্তৰ কৰক…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "কাৰ্যকলাপ প্ৰবাহৰ ছেটিংছ লোড কৰিব পৰা নগ'ল।"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "নিয়ম \"{0}\" হাতেৰে সলনি কৰা হৈছে (নিজৰ চৰ্ত, ব্যতিক্ৰম বা কাৰ্য), সেয়েহে ইয়াক ইয়াত সলনি কৰা নহয়। ইয়াক ছেটিংছ → নিয়মসমূহ অংশত সম্পাদনা কৰক।"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "অন্ততঃ এবিধ বাৰ্তা বাছনি কৰক বা কাৰ্যকলাপ প্ৰবাহ বন্ধ কৰক।"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ব্যতিক্ৰমসমূহত অবৈধ প্ৰৱিষ্টি: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "কাৰ্যকলাপ প্ৰবাহৰ ছেটিংছ সংৰক্ষণ কৰিব নোৱাৰিল।"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "প্ৰথমে কাৰ্যকলাপ প্ৰবাহ সক্ৰিয় কৰক আৰু ছেটিংছ প্ৰয়োগ কৰক।"
+
+msgid "Apply your changes first."
+msgstr "প্ৰথমে আপোনাৰ সলনিসমূহ প্ৰয়োগ কৰক।"
+
+msgid "Could not move the messages."
+msgstr "বাৰ্তাসমূহ স্থানান্তৰ কৰিব পৰা নগ'ল।"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "ইনবক্সত মিল থকা কোনো বাৰ্তা নাই।"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "ইনবক্সৰ পৰা {0} টা বাৰ্তা \"{1}\" ফোল্ডাৰলৈ স্থানান্তৰ কৰিবনে?"
+msgstr[1] "ইনবক্সৰ পৰা {0} টা বাৰ্তা \"{1}\" ফোল্ডাৰলৈ স্থানান্তৰ কৰিবনে?"
+
+msgid "Moving… {0} of {1}"
+msgstr "স্থানান্তৰ কৰি আছে… {1}ৰ ভিতৰত {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} টা বাৰ্তা \"{1}\" ফোল্ডাৰলৈ স্থানান্তৰ কৰা হ'ল।"
+msgstr[1] "{0} টা বাৰ্তা \"{1}\" ফোল্ডাৰলৈ স্থানান্তৰ কৰা হ'ল।"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} টা বাৰ্তা স্থানান্তৰ কৰিব পৰা নগ'ল, পুনৰ চেষ্টা কৰক।"
+msgstr[1] "{0} টা বাৰ্তা স্থানান্তৰ কৰিব পৰা নগ'ল, পুনৰ চেষ্টা কৰক।"
+
 msgid "AI Assistant"
 msgstr "AI সহায়ক"
 

@@ -6111,6 +6111,72 @@ msgstr "Engin verk."
 msgid "Tasks / To-Do"
 msgstr "Verkskrá / Aðgerðalisti"
 
+msgid "Activity Stream"
+msgstr "Virknistreymi"
+
+msgid "Enable Activity Stream"
+msgstr "Virkja Virknistreymi"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Fjöldapóstur og markaðsskilaboð (fréttabréf, þjónustutilkynningar)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Skilaboð frá póstlistum og dreifingarlistum"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Skilaboð þar sem ég (eða samnefni mín) er ekki í til- eða afritsreit (to/cc)"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Aldrei færa skilaboð frá (vistfang eða lén):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Færa samsvarandi skilaboð úr Innhólfi…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Ekki tókst að hlaða stillingum Virknistreymis."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Reglunni \"{0}\" var breytt handvirkt (eigin skilyrði, frávik eða aðgerðir), svo henni er ekki breytt hér. Breyttu henni undir Stillingar → Reglur."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Veldu að minnsta kosti eina tegund skilaboða eða slökktu á Virknistreymi."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Ógild færsla í frávikum: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Ekki tókst að vista stillingar Virknistreymis."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Kveiktu fyrst á Virknistreymi og notaðu stillingarnar."
+
+msgid "Apply your changes first."
+msgstr "Notaðu breytingarnar þínar fyrst."
+
+msgid "Could not move the messages."
+msgstr "Ekki tókst að færa skilaboðin."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Engin samsvarandi skilaboð eru í Innhólfi."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Færa {0} skilaboð úr Innhólfi í möppuna \"{1}\"?"
+msgstr[1] "Færa {0} skilaboð úr Innhólfi í möppuna \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Færi… {0} af {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} skilaboð færð í möppuna \"{1}\"."
+msgstr[1] "{0} skilaboð færð í möppuna \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Ekki tókst að færa {0} skilaboð, reyndu aftur."
+msgstr[1] "Ekki tókst að færa {0} skilaboð, reyndu aftur."
+
 msgid "AI Assistant"
 msgstr "Gervigreindaraðstoð"
 

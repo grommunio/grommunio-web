@@ -6150,6 +6150,75 @@ msgstr "Ніяких завдань."
 msgid "Tasks / To-Do"
 msgstr "Завдання / До справи"
 
+msgid "Activity Stream"
+msgstr "Стрічка активності"
+
+msgid "Enable Activity Stream"
+msgstr "Увімкнути стрічку активності"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Масові та рекламні повідомлення (розсилки новин, сповіщення сервісів)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Повідомлення зі списків і груп розсилки"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Повідомлення, у яких мене (або моїх псевдонімів) немає в полі «Кому» або «Копія»"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Ніколи не переміщувати повідомлення від (адреса або домен):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Перемістити відповідні повідомлення з папки «Вхідні»…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Не вдалося завантажити налаштування стрічки активності."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Правило «{0}» було змінено вручну (власні умови, винятки або дії), тому тут воно не змінюється. Змініть його в розділі Налаштування → Правила."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Виберіть принаймні один тип повідомлень або вимкніть стрічку активності."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Неприпустимий запис у винятках: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Не вдалося зберегти налаштування стрічки активності."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Спочатку увімкніть стрічку активності та застосуйте налаштування."
+
+msgid "Apply your changes first."
+msgstr "Спочатку застосуйте зміни."
+
+msgid "Could not move the messages."
+msgstr "Не вдалося перемістити повідомлення."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "У папці «Вхідні» немає відповідних повідомлень."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Перемістити {0} повідомлення з папки «Вхідні» до папки «{1}»?"
+msgstr[1] "Перемістити {0} повідомлення з папки «Вхідні» до папки «{1}»?"
+msgstr[2] "Перемістити {0} повідомлень з папки «Вхідні» до папки «{1}»?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Переміщення… {0} з {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "Переміщено {0} повідомлення до папки «{1}»."
+msgstr[1] "Переміщено {0} повідомлення до папки «{1}»."
+msgstr[2] "Переміщено {0} повідомлень до папки «{1}»."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Не вдалося перемістити {0} повідомлення, спробуйте ще раз."
+msgstr[1] "Не вдалося перемістити {0} повідомлення, спробуйте ще раз."
+msgstr[2] "Не вдалося перемістити {0} повідомлень, спробуйте ще раз."
+
 msgid "AI Assistant"
 msgstr "Помічник ШІ"
 

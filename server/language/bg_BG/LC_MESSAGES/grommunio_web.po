@@ -6110,6 +6110,72 @@ msgstr "Няма задачи."
 msgid "Tasks / To-Do"
 msgstr "Задачи / За изпълнение"
 
+msgid "Activity Stream"
+msgstr "Поток на активността"
+
+msgid "Enable Activity Stream"
+msgstr "Активиране на потока на активността"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Масови и маркетингови съобщения (бюлетини, сервизни известия)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Съобщения от пощенски списъци и списъци за разпространение"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Съобщения, в които ме няма (нито мои псевдоними) в полето „Към“ или „Копие“"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Никога да не се преместват съобщения от (адрес или домейн):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Преместване на съответстващите съобщения от „Входящи“…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Не можаха да се заредят настройките на потока на активността."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Правилото „{0}“ е променено ръчно (собствени условия, изключения или действия), затова не се променя тук. Редактирайте го в „Настройки“ → „Правила“."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Изберете поне един вид съобщения или изключете потока на активността."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Невалиден запис в изключенията: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Не можаха да се запишат настройките на потока на активността."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Първо включете потока на активността и приложете настройките."
+
+msgid "Apply your changes first."
+msgstr "Първо приложете промените."
+
+msgid "Could not move the messages."
+msgstr "Съобщенията не можаха да бъдат преместени."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "В папка „Входящи“ няма съответстващи съобщения."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Да се премести ли {0} съобщение от „Входящи“ в папка „{1}“?"
+msgstr[1] "Да се преместят ли {0} съобщения от „Входящи“ в папка „{1}“?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Преместване… {0} от {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} съобщение е преместено в папка „{1}“."
+msgstr[1] "{0} съобщения са преместени в папка „{1}“."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} съобщение не можа да бъде преместено, опитайте отново."
+msgstr[1] "{0} съобщения не можаха да бъдат преместени, опитайте отново."
+
 msgid "AI Assistant"
 msgstr "AI асистент"
 

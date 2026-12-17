@@ -6110,6 +6110,72 @@ msgstr "ບໍ່ມີໜ້າວຽກ."
 msgid "Tasks / To-Do"
 msgstr "ໜ້າວຽກ / ສິ່ງທີ່ຕ້ອງເຮັດ"
 
+msgid "Activity Stream"
+msgstr "ກະແສກິດຈະກຳ"
+
+msgid "Enable Activity Stream"
+msgstr "ເປີດໃຊ້ກະແສກິດຈະກຳ"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "ຂໍ້ຄວາມທີ່ສົ່ງເປັນຈຳນວນຫຼາຍ ແລະ ຂໍ້ຄວາມການຕະຫຼາດ (ຈົດໝາຍຂ່າວ, ການແຈ້ງເຕືອນຈາກບໍລິການ)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "ຂໍ້ຄວາມຈາກລາຍຊື່ສົ່ງອີເມວ ແລະ ລາຍຊື່ແຈກຢາຍ"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "ຂໍ້ຄວາມທີ່ບໍ່ມີຂ້ອຍ (ຫຼື ຊື່ແທນຂອງຂ້ອຍ) ໃນຊ່ອງເຖິງ ຫຼື ສຳເນົາເຖິງ"
+
+msgid "Never move messages from (address or domain):"
+msgstr "ບໍ່ຕ້ອງຍ້າຍຂໍ້ຄວາມຈາກ (ທີ່ຢູ່ ຫຼື ໂດເມນ):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "ຍ້າຍຂໍ້ຄວາມທີ່ກົງກັນອອກຈາກກ່ອງຈົດໝາຍເຂົ້າ…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "ບໍ່ສາມາດໂຫຼດການຕັ້ງຄ່າກະແສກິດຈະກຳໄດ້."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "ກົດລະບຽບ \"{0}\" ຖືກປ່ຽນແປງດ້ວຍຕົນເອງ (ມີເງື່ອນໄຂ, ຂໍ້ຍົກເວັ້ນ ຫຼື ການກະທຳຂອງຕົນເອງ), ສະນັ້ນຈຶ່ງບໍ່ຖືກປ່ຽນແປງຢູ່ບ່ອນນີ້. ແກ້ໄຂໄດ້ທີ່ ການຕັ້ງຄ່າ → ກົດລະບຽບ."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "ເລືອກປະເພດຂໍ້ຄວາມຢ່າງໜ້ອຍໜຶ່ງປະເພດ ຫຼື ປິດກະແສກິດຈະກຳ."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ລາຍການບໍ່ຖືກຕ້ອງໃນຂໍ້ຍົກເວັ້ນ: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "ບໍ່ສາມາດບັນທຶກການຕັ້ງຄ່າກະແສກິດຈະກຳໄດ້."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "ເປີດກະແສກິດຈະກຳ ແລະ ນຳໃຊ້ການຕັ້ງຄ່າກ່ອນ."
+
+msgid "Apply your changes first."
+msgstr "ນຳໃຊ້ການປ່ຽນແປງຂອງທ່ານກ່ອນ."
+
+msgid "Could not move the messages."
+msgstr "ບໍ່ສາມາດຍ້າຍຂໍ້ຄວາມໄດ້."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "ບໍ່ມີຂໍ້ຄວາມທີ່ກົງກັນໃນກ່ອງຈົດໝາຍເຂົ້າ."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "ຍ້າຍຂໍ້ຄວາມ {0} ລາຍການຈາກກ່ອງຈົດໝາຍເຂົ້າໄປທີ່ໂຟນເດີ \"{1}\" ບໍ່?"
+msgstr[1] "ຍ້າຍຂໍ້ຄວາມ {0} ລາຍການຈາກກ່ອງຈົດໝາຍເຂົ້າໄປທີ່ໂຟນເດີ \"{1}\" ບໍ່?"
+
+msgid "Moving… {0} of {1}"
+msgstr "ກຳລັງຍ້າຍ… {0} ຈາກ {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "ຍ້າຍຂໍ້ຄວາມ {0} ລາຍການໄປທີ່ໂຟນເດີ \"{1}\" ແລ້ວ."
+msgstr[1] "ຍ້າຍຂໍ້ຄວາມ {0} ລາຍການໄປທີ່ໂຟນເດີ \"{1}\" ແລ້ວ."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "ບໍ່ສາມາດຍ້າຍຂໍ້ຄວາມ {0} ລາຍການໄດ້, ກະລຸນາລອງໃໝ່."
+msgstr[1] "ບໍ່ສາມາດຍ້າຍຂໍ້ຄວາມ {0} ລາຍການໄດ້, ກະລຸນາລອງໃໝ່."
+
 msgid "AI Assistant"
 msgstr "ຜູ້ຊ່ວຍ AI"
 

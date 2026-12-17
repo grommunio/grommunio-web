@@ -6215,6 +6215,81 @@ msgstr "Níl aon tascanna."
 msgid "Tasks / To-Do"
 msgstr "Tascanna / Le Déanamh"
 
+msgid "Activity Stream"
+msgstr "Sruth Gníomhaíochta"
+
+msgid "Enable Activity Stream"
+msgstr "Cumasaigh an Sruth Gníomhaíochta"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Teachtaireachtaí mórchóir agus margaíochta (nuachtlitreacha, fógraí seirbhíse)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Teachtaireachtaí ó liostaí seoltaí agus ó liostaí dáileacháin"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Teachtaireachtaí nach bhfuil mé (ná m'ailiasanna) iontu sa réimse Chuig ná Cc"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Ná bog teachtaireachtaí riamh ó (seoladh nó fearann):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Bog teachtaireachtaí comhoiriúnacha ón mBosca Isteach…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Níorbh fhéidir socruithe an tSrutha Gníomhaíochta a lódáil."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Athraíodh an riail \"{0}\" de láimh (a coinníollacha, a heisceachtaí nó a gníomhartha féin), mar sin ní athraítear anseo í. Cuir in eagar í faoi Socruithe → Rialacha."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Roghnaigh cineál teachtaireachta amháin ar a laghad nó múch an Sruth Gníomhaíochta."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Iontráil neamhbhailí sna heisceachtaí: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Níorbh fhéidir socruithe an tSrutha Gníomhaíochta a shábháil."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Cuir an Sruth Gníomhaíochta ar siúl agus cuir na socruithe i bhfeidhm ar dtús."
+
+msgid "Apply your changes first."
+msgstr "Cuir d'athruithe i bhfeidhm ar dtús."
+
+msgid "Could not move the messages."
+msgstr "Níorbh fhéidir na teachtaireachtaí a bhogadh."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Níl aon teachtaireachtaí comhoiriúnacha sa Bhosca Isteach."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Bog {0} teachtaireacht ón mBosca Isteach chuig an bhfillteán \"{1}\"?"
+msgstr[1] "Bog {0} theachtaireacht ón mBosca Isteach chuig an bhfillteán \"{1}\"?"
+msgstr[2] "Bog {0} theachtaireacht ón mBosca Isteach chuig an bhfillteán \"{1}\"?"
+msgstr[3] "Bog {0} dteachtaireacht ón mBosca Isteach chuig an bhfillteán \"{1}\"?"
+msgstr[4] "Bog {0} teachtaireacht ón mBosca Isteach chuig an bhfillteán \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Á mbogadh… {0} de {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "Bogadh {0} teachtaireacht chuig an bhfillteán \"{1}\"."
+msgstr[1] "Bogadh {0} theachtaireacht chuig an bhfillteán \"{1}\"."
+msgstr[2] "Bogadh {0} theachtaireacht chuig an bhfillteán \"{1}\"."
+msgstr[3] "Bogadh {0} dteachtaireacht chuig an bhfillteán \"{1}\"."
+msgstr[4] "Bogadh {0} teachtaireacht chuig an bhfillteán \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Níorbh fhéidir {0} teachtaireacht a bhogadh, bain triail as arís."
+msgstr[1] "Níorbh fhéidir {0} theachtaireacht a bhogadh, bain triail as arís."
+msgstr[2] "Níorbh fhéidir {0} theachtaireacht a bhogadh, bain triail as arís."
+msgstr[3] "Níorbh fhéidir {0} dteachtaireacht a bhogadh, bain triail as arís."
+msgstr[4] "Níorbh fhéidir {0} teachtaireacht a bhogadh, bain triail as arís."
+
 msgid "AI Assistant"
 msgstr "Cúntóir IS"
 

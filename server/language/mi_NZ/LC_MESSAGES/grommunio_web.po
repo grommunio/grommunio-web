@@ -6104,6 +6104,72 @@ msgstr "Kāore he mahi."
 msgid "Tasks / To-Do"
 msgstr "Ngā mahi / Hei mahi"
 
+msgid "Activity Stream"
+msgstr "Awa Ngohe"
+
+msgid "Enable Activity Stream"
+msgstr "Whakahohe i te Awa Ngohe"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Ngā karere papatipu, whakatairanga hoki (ngā pānui pitopito kōrero, ngā whakamōhiotanga ratonga)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Ngā karere mai i ngā rārangi īmēra me ngā rārangi tohatoha"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Ngā karere kāore tōku ingoa (me ōku ingoa kē) i te mara Ki, Cc rānei"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Kaua rawa e nuku i ngā karere mai i (wāhitau, rohe rānei):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Nukuhia ngā karere e hāngai ana mai i te Pouakaroto…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Kāore i taea te uta i ngā tautuhinga o te Awa Ngohe."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "I panonitia ā-ringa te ture \"{0}\" (ōna ake here, okotahi, hohenga rānei), nō reira kāore e panonitia ki konei. Whakatikahia i Ngā tautuhinga → Ngā ture."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Kōwhiria kia kotahi neke atu te momo karere, me whakaweto rānei te Awa Ngohe."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "He tāurunga hē kei ngā okotahi: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Kāore i taea te penapena i ngā tautuhinga o te Awa Ngohe."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Tuatahi, whakahohea te Awa Ngohe, ā, whakahāngaitia ngā tautuhinga."
+
+msgid "Apply your changes first."
+msgstr "Tuatahi, whakahāngaitia ō panonitanga."
+
+msgid "Could not move the messages."
+msgstr "Kāore i taea te nuku i ngā karere."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Kāore he karere e hāngai ana i te Pouakaroto."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Me nuku {0} karere i te Pouakaroto ki te kōpaki \"{1}\"?"
+msgstr[1] "Me nuku {0} karere i te Pouakaroto ki te kōpaki \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Kei te nuku… {0} o {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "Kua nukuhia {0} karere ki te kōpaki \"{1}\"."
+msgstr[1] "Kua nukuhia {0} karere ki te kōpaki \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Kāore i taea te nuku {0} karere, whakamātau anō."
+msgstr[1] "Kāore i taea te nuku {0} karere, whakamātau anō."
+
 msgid "AI Assistant"
 msgstr "Kaiāwhina atamai hangahanga"
 

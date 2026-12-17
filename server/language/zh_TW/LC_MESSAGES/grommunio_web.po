@@ -6075,6 +6075,69 @@ msgstr "沒有任務"
 msgid "Tasks / To-Do"
 msgstr "任務 / 待辦事項"
 
+msgid "Activity Stream"
+msgstr "活動串流"
+
+msgid "Enable Activity Stream"
+msgstr "啟用活動串流"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "大量寄送與行銷郵件（電子報、服務通知）"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "來自郵寄清單和通訊群組的郵件"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "收件人或副本欄位中沒有我（或我的別名）的郵件"
+
+msgid "Never move messages from (address or domain):"
+msgstr "永不移動來自下列寄件者的郵件（地址或網域）："
+
+msgid "Move matching messages from the Inbox…"
+msgstr "移動收件夾中符合條件的郵件…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "無法載入活動串流設定。"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "規則「{0}」已被手動變更（自訂條件、例外或動作），因此不會在此變更。請在「設定 → 規則」中編輯。"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "請至少選擇一種郵件類型，或關閉活動串流。"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "例外情況中有無效的項目：{0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "無法儲存活動串流設定。"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "請先開啟活動串流並套用設定。"
+
+msgid "Apply your changes first."
+msgstr "請先套用您的變更。"
+
+msgid "Could not move the messages."
+msgstr "無法移動郵件。"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "收件夾中沒有符合條件的郵件。"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "要將 {0} 封郵件從收件夾移至資料夾「{1}」嗎？"
+
+msgid "Moving… {0} of {1}"
+msgstr "正在移動… {0}/{1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "已將 {0} 封郵件移至資料夾「{1}」。"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "有 {0} 封郵件無法移動，請再試一次。"
+
 msgid "AI Assistant"
 msgstr "AI 助理"
 
