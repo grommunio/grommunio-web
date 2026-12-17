@@ -107,7 +107,7 @@ msgid "Monday"
 msgstr "دوشنبه"
 
 msgid "Tuesday"
-msgstr "سه شنبه"
+msgstr "سه‌شنبه"
 
 msgid "Wednesday"
 msgstr "چهارشنبه"
@@ -122,25 +122,25 @@ msgid "Saturday"
 msgstr "شنبه"
 
 msgid "Sun"
-msgstr "خورشید"
+msgstr "یکشنبه"
 
 msgid "Mon"
 msgstr "دوشنبه"
 
 msgid "Tue"
-msgstr "سه شنبه"
+msgstr "سه‌شنبه"
 
 msgid "Wed"
 msgstr "چهارشنبه"
 
 msgid "Thu"
-msgstr "پنج شنبه"
+msgstr "پنجشنبه"
 
 msgid "Fri"
 msgstr "جمعه"
 
 msgid "Sat"
-msgstr "نشست"
+msgstr "شنبه"
 
 msgid "January"
 msgstr "ژانویه"
@@ -155,16 +155,16 @@ msgid "April"
 msgstr "آوریل"
 
 msgid "May"
-msgstr "می"
+msgstr "مه"
 
 msgid "June"
-msgstr "جون"
+msgstr "ژوئن"
 
 msgid "July"
-msgstr "جولای"
+msgstr "ژوئیه"
 
 msgid "August"
-msgstr "آگوست"
+msgstr "اوت"
 
 msgid "September"
 msgstr "سپتامبر"

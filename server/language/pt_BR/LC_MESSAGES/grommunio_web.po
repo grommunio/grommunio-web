@@ -130,7 +130,7 @@ msgid "Mon"
 msgstr "Seg"
 
 msgid "Tue"
-msgstr "Terça-feira"
+msgstr "Ter"
 
 msgid "Wed"
 msgstr "Qua"
@@ -142,7 +142,7 @@ msgid "Fri"
 msgstr "Sex"
 
 msgid "Sat"
-msgstr "Sábado"
+msgstr "Sáb"
 
 msgid "January"
 msgstr "janeiro"

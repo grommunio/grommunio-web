@@ -124,22 +124,22 @@ msgid "Saturday"
 msgstr "Szombat"
 
 msgid "Sun"
-msgstr "Vas"
+msgstr "V"
 
 msgid "Mon"
-msgstr "Hét"
+msgstr "H"
 
 msgid "Tue"
-msgstr "Kedd"
+msgstr "K"
 
 msgid "Wed"
-msgstr "Szer"
+msgstr "Sze"
 
 msgid "Thu"
-msgstr "Csüt"
+msgstr "Cs"
 
 msgid "Fri"
-msgstr "Pén"
+msgstr "P"
 
 msgid "Sat"
 msgstr "Szo"

@@ -105,7 +105,7 @@ msgid "Sunday"
 msgstr "Diumenge"
 
 msgid "Monday"
-msgstr "Dilliuns"
+msgstr "Dilluns"
 
 msgid "Tuesday"
 msgstr "Dimarts"
@@ -123,7 +123,7 @@ msgid "Saturday"
 msgstr "Dissabte"
 
 msgid "Sun"
-msgstr "Sol"
+msgstr "Dg"
 
 msgid "Mon"
 msgstr "Dl"
@@ -138,10 +138,10 @@ msgid "Thu"
 msgstr "Dj"
 
 msgid "Fri"
-msgstr "dv"
+msgstr "Dv"
 
 msgid "Sat"
-msgstr "ds"
+msgstr "Ds"
 
 msgid "January"
 msgstr "Gener"
@@ -162,7 +162,7 @@ msgid "June"
 msgstr "Juny"
 
 msgid "July"
-msgstr "juliol"
+msgstr "Juliol"
 
 msgid "August"
 msgstr "Agost"

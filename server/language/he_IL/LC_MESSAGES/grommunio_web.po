@@ -122,22 +122,22 @@ msgid "Saturday"
 msgstr "יום שבת"
 
 msgid "Sun"
-msgstr "שֶׁמֶש"
+msgstr "יום א'"
 
 msgid "Mon"
-msgstr "יום שני"
+msgstr "יום ב'"
 
 msgid "Tue"
-msgstr "ג'"
+msgstr "יום ג'"
 
 msgid "Wed"
-msgstr "לְהִתְחַתֵן"
+msgstr "יום ד'"
 
 msgid "Thu"
 msgstr "יום ה'"
 
 msgid "Fri"
-msgstr "שישי"
+msgstr "יום ו'"
 
 msgid "Sat"
 msgstr "שבת"

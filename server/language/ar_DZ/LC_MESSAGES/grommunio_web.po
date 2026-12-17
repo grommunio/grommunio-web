@@ -140,13 +140,13 @@ msgid "Sunday"
 msgstr "الأحد"
 
 msgid "Monday"
-msgstr "الأثنين"
+msgstr "الاثنين"
 
 msgid "Tuesday"
 msgstr "الثلاثاء"
 
 msgid "Wednesday"
-msgstr "الإربعاء"
+msgstr "الأربعاء"
 
 msgid "Thursday"
 msgstr "الخميس"
@@ -158,7 +158,7 @@ msgid "Saturday"
 msgstr "السبت"
 
 msgid "Sun"
-msgstr "احد"
+msgstr "أحد"
 
 msgid "Mon"
 msgstr "اثنين"
@@ -167,7 +167,7 @@ msgid "Tue"
 msgstr "ثلاثاء"
 
 msgid "Wed"
-msgstr "اربعاء"
+msgstr "أربعاء"
 
 msgid "Thu"
 msgstr "خميس"
@@ -179,40 +179,40 @@ msgid "Sat"
 msgstr "سبت"
 
 msgid "January"
-msgstr "كانون الثاني"
+msgstr "جانفي"
 
 msgid "February"
-msgstr "شباط"
+msgstr "فيفري"
 
 msgid "March"
-msgstr "آذار"
+msgstr "مارس"
 
 msgid "April"
-msgstr "نيسان"
+msgstr "أفريل"
 
 msgid "May"
-msgstr "أيّار"
+msgstr "ماي"
 
 msgid "June"
-msgstr "حزيران"
+msgstr "جوان"
 
 msgid "July"
-msgstr "تموز"
+msgstr "جويلية"
 
 msgid "August"
-msgstr "آب"
+msgstr "أوت"
 
 msgid "September"
-msgstr "أيلول"
+msgstr "سبتمبر"
 
 msgid "October"
-msgstr "تشرين الأول"
+msgstr "أكتوبر"
 
 msgid "November"
-msgstr "تشرين الثاني"
+msgstr "نوفمبر"
 
 msgid "December"
-msgstr "كانون الأول"
+msgstr "ديسمبر"
 
 msgid "Page {A} of {0}"
 msgstr "الصفحة {A} من {0}"

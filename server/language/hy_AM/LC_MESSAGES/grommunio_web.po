@@ -136,7 +136,7 @@ msgid "Thu"
 msgstr "Հնգ"
 
 msgid "Fri"
-msgstr "Ուրբ"
+msgstr "Ուր"
 
 msgid "Sat"
 msgstr "Շբթ"

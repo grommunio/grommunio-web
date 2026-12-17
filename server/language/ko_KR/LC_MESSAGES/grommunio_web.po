@@ -114,25 +114,25 @@ msgid "Saturday"
 msgstr "토요일"
 
 msgid "Sun"
-msgstr "Sun"
+msgstr "일"
 
 msgid "Mon"
 msgstr "월"
 
 msgid "Tue"
-msgstr "화요일"
+msgstr "화"
 
 msgid "Wed"
-msgstr "수요일"
+msgstr "수"
 
 msgid "Thu"
-msgstr "목요일"
+msgstr "목"
 
 msgid "Fri"
 msgstr "금"
 
 msgid "Sat"
-msgstr "Sat"
+msgstr "토"
 
 msgid "January"
 msgstr "1월"

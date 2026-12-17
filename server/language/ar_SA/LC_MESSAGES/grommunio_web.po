@@ -144,22 +144,22 @@ msgid "Monday"
 msgstr "الاثنين"
 
 msgid "Tuesday"
-msgstr "يوم الثلاثاء"
+msgstr "الثلاثاء"
 
 msgid "Wednesday"
 msgstr "الأربعاء"
 
 msgid "Thursday"
-msgstr "يوم الخميس"
+msgstr "الخميس"
 
 msgid "Friday"
-msgstr "جمعة"
+msgstr "الجمعة"
 
 msgid "Saturday"
 msgstr "السبت"
 
 msgid "Sun"
-msgstr "شمس"
+msgstr "الأحد"
 
 msgid "Mon"
 msgstr "الاثنين"
@@ -168,7 +168,7 @@ msgid "Tue"
 msgstr "الثلاثاء"
 
 msgid "Wed"
-msgstr "تزوج"
+msgstr "الأربعاء"
 
 msgid "Thu"
 msgstr "الخميس"
@@ -177,7 +177,7 @@ msgid "Fri"
 msgstr "الجمعة"
 
 msgid "Sat"
-msgstr "قعد"
+msgstr "السبت"
 
 msgid "January"
 msgstr "يناير"
@@ -186,13 +186,13 @@ msgid "February"
 msgstr "فبراير"
 
 msgid "March"
-msgstr "يمشي"
+msgstr "مارس"
 
 msgid "April"
 msgstr "أبريل"
 
 msgid "May"
-msgstr "يمكن"
+msgstr "مايو"
 
 msgid "June"
 msgstr "يونيو"

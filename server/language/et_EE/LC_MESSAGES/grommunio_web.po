@@ -104,46 +104,46 @@ msgid "The quick brown fox jumps over the lazy dog"
 msgstr "Kiire pruun rebane hüppab üle laisa koera"
 
 msgid "Sunday"
-msgstr "Pühapäeval"
+msgstr "Pühapäev"
 
 msgid "Monday"
-msgstr "Esmaspäeval"
+msgstr "Esmaspäev"
 
 msgid "Tuesday"
-msgstr "Teisipäeval"
+msgstr "Teisipäev"
 
 msgid "Wednesday"
-msgstr "Kolmapäeval"
+msgstr "Kolmapäev"
 
 msgid "Thursday"
-msgstr "Neljapäeval"
+msgstr "Neljapäev"
 
 msgid "Friday"
-msgstr "Reedel"
+msgstr "Reede"
 
 msgid "Saturday"
 msgstr "Laupäev"
 
 msgid "Sun"
-msgstr "Pühap"
+msgstr "P"
 
 msgid "Mon"
-msgstr "Esmasp"
+msgstr "E"
 
 msgid "Tue"
-msgstr "Teisip"
+msgstr "T"
 
 msgid "Wed"
-msgstr "Kolmap"
+msgstr "K"
 
 msgid "Thu"
-msgstr "Neljap"
+msgstr "N"
 
 msgid "Fri"
-msgstr "Reede"
+msgstr "R"
 
 msgid "Sat"
-msgstr "Laup"
+msgstr "L"
 
 msgid "January"
 msgstr "Jaanuar"
