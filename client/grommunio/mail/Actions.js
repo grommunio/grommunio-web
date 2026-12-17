@@ -355,6 +355,60 @@ Grommunio.mail.Actions = {
 	},
 
 	/**
+	 * The folders the context menu offers to move messages to. Folders which are
+	 * not in the hierarchy, like those of a store which is not opened, are left out.
+	 * @return {Grommunio.hierarchy.data.MAPIFolderRecord[]} The folders
+	 */
+	getQuickMoveFolders: function()
+	{
+		var hierarchyStore = container.getHierarchyStore();
+		var value = container.getSettingsModel().get('grommunio/v1/contexts/mail/quick_move_folders') || '';
+		var folders = [];
+
+		Ext.each(value.split(';'), function(entryid) {
+			var folder = Ext.isEmpty(entryid) ? undefined : hierarchyStore.getFolder(entryid);
+			if (folder) {
+				folders.push(folder);
+			}
+		});
+
+		return folders;
+	},
+
+	/**
+	 * Move messages into a folder, with the rights checks of a drag and drop move.
+	 * @param {Grommunio.core.data.IPMRecord[]} records The messages to move
+	 * @param {Grommunio.hierarchy.data.MAPIFolderRecord} folder The folder to move them to
+	 */
+	moveRecords: function(records, folder)
+	{
+		var store = records[0].getStore();
+		records = Grommunio.common.Actions.resolveRecords(records.clone(), store);
+		if (Ext.isEmpty(records)) {
+			return;
+		}
+
+		if (!folder.hasCreateRights()) {
+			container.getNotifier().notify('error', _("Insufficient privileges"),
+				_("You have insufficient privileges to move and copy this item. Ask the folder owner to grant you permissions or contact your system administrator."));
+			return;
+		}
+
+		var sourceFolder = container.getHierarchyStore().getFolder(records[0].get('parent_entryid'));
+		if (sourceFolder && !sourceFolder.hasDeleteOwnRights()) {
+			Grommunio.common.Actions.showMessageBox(records, folder, store);
+			return;
+		}
+
+		Ext.each(records, function(record) {
+			record.moveTo(folder);
+		});
+		Grommunio.common.Actions.ensureStoreReloadOnEmpty(store);
+		store.save(records);
+		Grommunio.common.data.FolderSuggestions.remember(records, folder);
+	},
+
+	/**
 	 * Function will redirect to signature widget which belongs to {@link Grommunio.mail.settings.SettingsSignaturesWidget SettingsSignaturesWidget}.
 	 */
 	redirectToSignatureWidget: function()

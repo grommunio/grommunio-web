@@ -204,6 +204,17 @@ Grommunio.mail.ui.MailGridContextMenu = Ext.extend(Grommunio.core.ui.menu.Condit
 			scope: this
 		},{
 			xtype: 'grommunio.conditionalitem',
+			text: _('Move to Folder'),
+			cls: 'k-unclickable',
+			iconCls: 'icon_folder_note',
+			hideOnClick: false,
+			beforeShow: this.onQuickMoveBeforeShow,
+			menu: {
+				items: []
+			},
+			scope: this
+		},{
+			xtype: 'grommunio.conditionalitem',
 			text: _('Move to Junk Folder'),
 			cls: 'k-unclickable',
 			iconCls: 'icon_folder_default_junk',
@@ -458,6 +469,75 @@ Grommunio.mail.ui.MailGridContextMenu = Ext.extend(Grommunio.core.ui.menu.Condit
 			var defaultFolder = this.model.getDefaultFolder();
 			item.setVisible(defaultFolder.isSpecialFolder('junk'));
 		}
+	},
+
+	/**
+	 * Fill the 'Move to Folder' submenu with the folders chosen for quick moves,
+	 * leaving out the folder the messages are in.
+	 * @param {Grommunio.core.ui.menu.ConditionalItem} item The item which is about to be shown
+	 * @param {Grommunio.core.data.IPMRecord[]} records The records of this menu
+	 * @private
+	 */
+	onQuickMoveBeforeShow: function(item, records)
+	{
+		var menu = item.menu;
+		var record = Array.isArray(records) ? records[0] : records;
+		var parentEntryId = record ? record.get('parent_entryid') : undefined;
+
+		menu.removeAll();
+		Ext.each(Grommunio.mail.Actions.getQuickMoveFolders(), function(folder) {
+			if (parentEntryId && Grommunio.core.EntryId.compareEntryIds(folder.get('entryid'), parentEntryId)) {
+				return;
+			}
+
+			menu.add({
+				text: Ext.util.Format.htmlEncode(folder.getFullyQualifiedDisplayName()),
+				iconCls: Grommunio.common.ui.IconClass.getIconClass(folder),
+				folder: folder,
+				handler: this.onQuickMove,
+				scope: this
+			});
+		}, this);
+
+		if (menu.items.getCount() > 0) {
+			menu.add('-');
+		}
+		menu.add({
+			text: _('Select Folder') + '...',
+			iconCls: 'icon_folder_create',
+			handler: this.onQuickMoveChooseFolder,
+			scope: this
+		});
+	},
+
+	/**
+	 * Move the records of this menu into the folder of the clicked item.
+	 * @param {Ext.menu.Item} item The item which was clicked
+	 * @private
+	 */
+	onQuickMove: function(item)
+	{
+		Grommunio.mail.Actions.moveRecords(this.records, item.folder);
+	},
+
+	/**
+	 * Let the user pick a folder and move the records of this menu into it.
+	 * @private
+	 */
+	onQuickMoveChooseFolder: function()
+	{
+		var records = this.records;
+
+		Grommunio.hierarchy.Actions.openFolderSelectionContent({
+			IPMFilter: 'IPF.Note',
+			hideTodoList: true,
+			callback: function(folder) {
+				if (folder) {
+					Grommunio.mail.Actions.moveRecords(records, folder);
+				}
+			},
+			scope: this
+		});
 	},
 
 	/**
