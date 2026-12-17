@@ -90,12 +90,12 @@ the lock file into `resources/vendor/pgp-vendor.js`, with local license files.
 There are no CDN imports. The build verifies the expected dependency versions.
 The globals are `openpgp`, `PostalMime` and `fflate.{zipSync,unzipSync}`.
 
-- [OpenPGP.js 6.3.2](https://github.com/openpgpjs/openpgpjs/releases/tag/v6.3.2)
+- [OpenPGP.js 6.3.3](https://github.com/openpgpjs/openpgpjs/releases/tag/v6.3.3)
   (LGPL-3.0-or-later), including the fix for
   [CVE-2025-47934](https://github.com/openpgpjs/openpgpjs/security/advisories/GHSA-8qff-qr5q-5pr8).
 - [postal-mime 4.2.1](https://github.com/postalsys/postal-mime/releases/tag/v4.2.1)
   (MIT), for local body/attachment extraction, not cryptographic framing.
-- [fflate 0.8.3](https://github.com/101arrowz/fflate/releases/tag/v0.8.3) (MIT),
+- [fflate 0.8.4](https://github.com/101arrowz/fflate/releases/tag/v0.8.4) (MIT),
   for local attachment ZIP downloads.
 
 `node plugins/pgp/test/testBrowserCrypto.cjs` tests the real pinned library

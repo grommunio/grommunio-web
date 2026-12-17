@@ -74,10 +74,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:composer/phpfastcache/phpfastcache@9.2.4",
+			"bom-ref": "pkg:composer/phpfastcache/phpfastcache@9.3.1",
 			"type": "library",
 			"name": "phpfastcache/phpfastcache",
-			"version": "9.2.4",
+			"version": "9.3.1",
 			"scope": "required",
 			"licenses": [
 				{
@@ -86,7 +86,7 @@
 					}
 				}
 			],
-			"purl": "pkg:composer/phpfastcache/phpfastcache@9.2.4",
+			"purl": "pkg:composer/phpfastcache/phpfastcache@9.3.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -702,10 +702,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/%40colordx/core@7.3.0",
+			"bom-ref": "pkg:npm/%40colordx/core@7.6.0",
 			"type": "library",
 			"name": "@colordx/core",
-			"version": "7.3.0",
+			"version": "7.6.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -714,7 +714,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/%40colordx/core@7.3.0",
+			"purl": "pkg:npm/%40colordx/core@7.6.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -3283,10 +3283,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/%40eslint-community/regexpp@4.12.3",
+			"bom-ref": "pkg:npm/%40eslint-community/regexpp@4.12.4",
 			"type": "library",
 			"name": "@eslint-community/regexpp",
-			"version": "4.12.3",
+			"version": "4.12.4",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -3295,7 +3295,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/%40eslint-community/regexpp@4.12.3",
+			"purl": "pkg:npm/%40eslint-community/regexpp@4.12.4",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -3312,10 +3312,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/%40eslint/config-array@0.23.6",
+			"bom-ref": "pkg:npm/%40eslint/config-array@0.23.7",
 			"type": "library",
 			"name": "@eslint/config-array",
-			"version": "0.23.6",
+			"version": "0.23.7",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -3324,7 +3324,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/%40eslint/config-array@0.23.6",
+			"purl": "pkg:npm/%40eslint/config-array@0.23.7",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -3863,39 +3863,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/%40types/esrecurse@4.3.1",
-			"type": "library",
-			"name": "@types/esrecurse",
-			"version": "4.3.1",
-			"scope": "excluded",
-			"licenses": [
-				{
-					"license": {
-						"id": "MIT"
-					}
-				}
-			],
-			"purl": "pkg:npm/%40types/esrecurse@4.3.1",
-			"properties": [
-				{
-					"name": "grommunio:dependencyScope",
-					"value": "build"
-				},
-				{
-					"name": "grommunio:ecosystem",
-					"value": "npm"
-				},
-				{
-					"name": "grommunio:direct",
-					"value": "false"
-				}
-			]
-		},
-		{
-			"bom-ref": "pkg:npm/%40types/estree@1.0.10",
+			"bom-ref": "pkg:npm/%40types/estree@1.0.11",
 			"type": "library",
 			"name": "@types/estree",
-			"version": "1.0.10",
+			"version": "1.0.11",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -3904,7 +3875,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/%40types/estree@1.0.10",
+			"purl": "pkg:npm/%40types/estree@1.0.11",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -3979,10 +3950,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/acorn@8.19.0",
+			"bom-ref": "pkg:npm/acorn@8.19.2",
 			"type": "library",
 			"name": "acorn",
-			"version": "8.19.0",
+			"version": "8.19.2",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -3991,7 +3962,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/acorn@8.19.0",
+			"purl": "pkg:npm/acorn@8.19.2",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4095,10 +4066,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/autoprefixer@10.7.0",
+			"bom-ref": "pkg:npm/autoprefixer@10.7.1",
 			"type": "library",
 			"name": "autoprefixer",
-			"version": "10.7.0",
+			"version": "10.7.1",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4107,7 +4078,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/autoprefixer@10.7.0",
+			"purl": "pkg:npm/autoprefixer@10.7.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4153,10 +4124,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/baseline-browser-mapping@2.11.39",
+			"bom-ref": "pkg:npm/baseline-browser-mapping@2.11.44",
 			"type": "library",
 			"name": "baseline-browser-mapping",
-			"version": "2.11.39",
+			"version": "2.11.44",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4165,7 +4136,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/baseline-browser-mapping@2.11.39",
+			"purl": "pkg:npm/baseline-browser-mapping@2.11.44",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4211,10 +4182,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/brace-expansion@5.0.13",
+			"bom-ref": "pkg:npm/brace-expansion@5.1.6",
 			"type": "library",
 			"name": "brace-expansion",
-			"version": "5.0.13",
+			"version": "5.1.6",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4223,7 +4194,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/brace-expansion@5.0.13",
+			"purl": "pkg:npm/brace-expansion@5.1.6",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4356,39 +4327,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/caniuse-api@4.0.0",
-			"type": "library",
-			"name": "caniuse-api",
-			"version": "4.0.0",
-			"scope": "excluded",
-			"licenses": [
-				{
-					"license": {
-						"id": "MIT"
-					}
-				}
-			],
-			"purl": "pkg:npm/caniuse-api@4.0.0",
-			"properties": [
-				{
-					"name": "grommunio:dependencyScope",
-					"value": "build"
-				},
-				{
-					"name": "grommunio:ecosystem",
-					"value": "npm"
-				},
-				{
-					"name": "grommunio:direct",
-					"value": "false"
-				}
-			]
-		},
-		{
-			"bom-ref": "pkg:npm/caniuse-lite@1.0.30001826",
+			"bom-ref": "pkg:npm/caniuse-lite@1.0.30001835",
 			"type": "library",
 			"name": "caniuse-lite",
-			"version": "1.0.30001826",
+			"version": "1.0.30001835",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4397,7 +4339,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/caniuse-lite@1.0.30001826",
+			"purl": "pkg:npm/caniuse-lite@1.0.30001835",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4588,10 +4530,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/cross-spawn@7.0.6",
+			"bom-ref": "pkg:npm/cross-spawn@7.1.2",
 			"type": "library",
 			"name": "cross-spawn",
-			"version": "7.0.6",
+			"version": "7.1.2",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4600,7 +4542,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/cross-spawn@7.0.6",
+			"purl": "pkg:npm/cross-spawn@7.1.2",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4878,10 +4820,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/cssnano@9.9.0",
+			"bom-ref": "pkg:npm/cssnano@10.1.1",
 			"type": "library",
 			"name": "cssnano",
-			"version": "9.9.0",
+			"version": "10.1.1",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4890,7 +4832,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/cssnano@9.9.0",
+			"purl": "pkg:npm/cssnano@10.1.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5168,10 +5110,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/electron-to-chromium@1.5.492",
+			"bom-ref": "pkg:npm/eckey-utils@0.7.14",
 			"type": "library",
-			"name": "electron-to-chromium",
-			"version": "1.5.492",
+			"name": "eckey-utils",
+			"version": "0.7.14",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5180,7 +5122,36 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/electron-to-chromium@1.5.492",
+			"purl": "pkg:npm/eckey-utils@0.7.14",
+			"properties": [
+				{
+					"name": "grommunio:dependencyScope",
+					"value": "build"
+				},
+				{
+					"name": "grommunio:ecosystem",
+					"value": "npm"
+				},
+				{
+					"name": "grommunio:direct",
+					"value": "false"
+				}
+			]
+		},
+		{
+			"bom-ref": "pkg:npm/electron-to-chromium@1.5.511",
+			"type": "library",
+			"name": "electron-to-chromium",
+			"version": "1.5.511",
+			"scope": "excluded",
+			"licenses": [
+				{
+					"license": {
+						"id": "ISC"
+					}
+				}
+			],
+			"purl": "pkg:npm/electron-to-chromium@1.5.511",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5342,10 +5313,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/eslint-scope@9.1.2",
+			"bom-ref": "pkg:npm/eslint-scope@9.1.3",
 			"type": "library",
 			"name": "eslint-scope",
-			"version": "9.1.2",
+			"version": "9.1.3",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5354,7 +5325,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/eslint-scope@9.1.2",
+			"purl": "pkg:npm/eslint-scope@9.1.3",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5429,10 +5400,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/eslint@10.15.0",
+			"bom-ref": "pkg:npm/eslint@10.17.0",
 			"type": "library",
 			"name": "eslint",
-			"version": "10.15.0",
+			"version": "10.17.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5441,7 +5412,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/eslint@10.15.0",
+			"purl": "pkg:npm/eslint@10.17.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5500,35 +5471,6 @@
 				}
 			],
 			"purl": "pkg:npm/esquery@1.7.0",
-			"properties": [
-				{
-					"name": "grommunio:dependencyScope",
-					"value": "build"
-				},
-				{
-					"name": "grommunio:ecosystem",
-					"value": "npm"
-				},
-				{
-					"name": "grommunio:direct",
-					"value": "false"
-				}
-			]
-		},
-		{
-			"bom-ref": "pkg:npm/esrecurse@4.3.0",
-			"type": "library",
-			"name": "esrecurse",
-			"version": "4.3.0",
-			"scope": "excluded",
-			"licenses": [
-				{
-					"license": {
-						"id": "BSD-2-Clause"
-					}
-				}
-			],
-			"purl": "pkg:npm/esrecurse@4.3.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5719,10 +5661,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/fflate@0.8.3",
+			"bom-ref": "pkg:npm/fflate@0.8.4",
 			"type": "library",
 			"name": "fflate",
-			"version": "0.8.3",
+			"version": "0.8.4",
 			"scope": "required",
 			"licenses": [
 				{
@@ -5732,7 +5674,7 @@
 				}
 			],
 			"copyright": "Copyright (c) 2026 Arjun Barrett",
-			"purl": "pkg:npm/fflate@0.8.3",
+			"purl": "pkg:npm/fflate@0.8.4",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5850,10 +5792,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/flatted@3.4.4",
+			"bom-ref": "pkg:npm/flatted@3.6.1",
 			"type": "library",
 			"name": "flatted",
-			"version": "3.4.4",
+			"version": "3.6.1",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5862,7 +5804,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/flatted@3.4.4",
+			"purl": "pkg:npm/flatted@3.6.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5995,10 +5937,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/globals@17.14.0",
+			"bom-ref": "pkg:npm/globals@17.15.0",
 			"type": "library",
 			"name": "globals",
-			"version": "17.14.0",
+			"version": "17.15.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -6007,36 +5949,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/globals@17.14.0",
-			"properties": [
-				{
-					"name": "grommunio:dependencyScope",
-					"value": "build"
-				},
-				{
-					"name": "grommunio:ecosystem",
-					"value": "npm"
-				},
-				{
-					"name": "grommunio:direct",
-					"value": "true"
-				}
-			]
-		},
-		{
-			"bom-ref": "pkg:npm/glob@14.0.6",
-			"type": "library",
-			"name": "glob",
-			"version": "14.0.6",
-			"scope": "excluded",
-			"licenses": [
-				{
-					"license": {
-						"id": "BlueOak-1.0.0"
-					}
-				}
-			],
-			"purl": "pkg:npm/glob@14.0.6",
+			"purl": "pkg:npm/globals@17.15.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -6517,35 +6430,6 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/lru-cache@11.5.3",
-			"type": "library",
-			"name": "lru-cache",
-			"version": "11.5.3",
-			"scope": "excluded",
-			"licenses": [
-				{
-					"license": {
-						"id": "BlueOak-1.0.0"
-					}
-				}
-			],
-			"purl": "pkg:npm/lru-cache@11.5.3",
-			"properties": [
-				{
-					"name": "grommunio:dependencyScope",
-					"value": "build"
-				},
-				{
-					"name": "grommunio:ecosystem",
-					"value": "npm"
-				},
-				{
-					"name": "grommunio:direct",
-					"value": "false"
-				}
-			]
-		},
-		{
 			"bom-ref": "pkg:npm/mdn-data@2.0.28",
 			"type": "library",
 			"name": "mdn-data",
@@ -6604,10 +6488,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/minimatch@11.0.9",
+			"bom-ref": "pkg:npm/minimatch@11.0.13",
 			"type": "library",
 			"name": "minimatch",
-			"version": "11.0.9",
+			"version": "11.0.13",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -6616,36 +6500,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/minimatch@11.0.9",
-			"properties": [
-				{
-					"name": "grommunio:dependencyScope",
-					"value": "build"
-				},
-				{
-					"name": "grommunio:ecosystem",
-					"value": "npm"
-				},
-				{
-					"name": "grommunio:direct",
-					"value": "false"
-				}
-			]
-		},
-		{
-			"bom-ref": "pkg:npm/minipass@7.1.3",
-			"type": "library",
-			"name": "minipass",
-			"version": "7.1.3",
-			"scope": "excluded",
-			"licenses": [
-				{
-					"license": {
-						"id": "BlueOak-1.0.0"
-					}
-				}
-			],
-			"purl": "pkg:npm/minipass@7.1.3",
+			"purl": "pkg:npm/minimatch@11.0.13",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -6778,10 +6633,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/node-releases@2.0.65",
+			"bom-ref": "pkg:npm/node-releases@2.0.69",
 			"type": "library",
 			"name": "node-releases",
-			"version": "2.0.65",
+			"version": "2.0.69",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -6790,7 +6645,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/node-releases@2.0.65",
+			"purl": "pkg:npm/node-releases@2.0.69",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -6836,10 +6691,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/openpgp@6.3.2",
+			"bom-ref": "pkg:npm/openpgp@6.3.3",
 			"type": "library",
 			"name": "openpgp",
-			"version": "6.3.2",
+			"version": "6.3.3",
 			"scope": "required",
 			"licenses": [
 				{
@@ -6849,7 +6704,7 @@
 				}
 			],
 			"copyright": "Copyright (c) the OpenPGP.js contributors",
-			"purl": "pkg:npm/openpgp@6.3.2",
+			"purl": "pkg:npm/openpgp@6.3.3",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -7071,35 +6926,6 @@
 				}
 			],
 			"purl": "pkg:npm/path-key@3.1.1",
-			"properties": [
-				{
-					"name": "grommunio:dependencyScope",
-					"value": "build"
-				},
-				{
-					"name": "grommunio:ecosystem",
-					"value": "npm"
-				},
-				{
-					"name": "grommunio:direct",
-					"value": "false"
-				}
-			]
-		},
-		{
-			"bom-ref": "pkg:npm/path-scurry@3.0.0",
-			"type": "library",
-			"name": "path-scurry",
-			"version": "3.0.0",
-			"scope": "excluded",
-			"licenses": [
-				{
-					"license": {
-						"id": "BlueOak-1.0.0"
-					}
-				}
-			],
-			"purl": "pkg:npm/path-scurry@3.0.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -8175,10 +8001,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/postcss@8.5.33",
+			"bom-ref": "pkg:npm/postcss@8.5.35",
 			"type": "library",
 			"name": "postcss",
-			"version": "8.5.33",
+			"version": "8.5.35",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -8187,7 +8013,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/postcss@8.5.33",
+			"purl": "pkg:npm/postcss@8.5.35",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -8523,10 +8349,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/source-map-js@1.2.4",
+			"bom-ref": "pkg:npm/source-map-js@1.3.0",
 			"type": "library",
 			"name": "source-map-js",
-			"version": "1.2.4",
+			"version": "1.3.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -8535,7 +8361,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/source-map-js@1.2.4",
+			"purl": "pkg:npm/source-map-js@1.3.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -8726,10 +8552,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/terser@5.51.3",
+			"bom-ref": "pkg:npm/terser@5.51.4",
 			"type": "library",
 			"name": "terser",
-			"version": "5.51.3",
+			"version": "5.51.4",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -8738,7 +8564,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/terser@5.51.3",
+			"purl": "pkg:npm/terser@5.51.4",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -9074,10 +8900,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/yargs-parser@22.0.0",
+			"bom-ref": "pkg:npm/yargs-parser@22.0.1",
 			"type": "library",
 			"name": "yargs-parser",
-			"version": "22.0.0",
+			"version": "22.0.1",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -9086,7 +8912,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/yargs-parser@22.0.0",
+			"purl": "pkg:npm/yargs-parser@22.0.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -9103,10 +8929,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/yargs@18.2.0",
+			"bom-ref": "pkg:npm/yargs@18.2.1",
 			"type": "library",
 			"name": "yargs",
-			"version": "18.2.0",
+			"version": "18.2.1",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -9115,7 +8941,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/yargs@18.2.0",
+			"purl": "pkg:npm/yargs@18.2.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -10062,10 +9888,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/dompurify@3.4.12",
+			"bom-ref": "pkg:npm/dompurify@3.5.0",
 			"type": "library",
 			"name": "dompurify",
-			"version": "3.4.12",
+			"version": "3.5.0",
 			"scope": "required",
 			"licenses": [
 				{
@@ -10073,7 +9899,7 @@
 				}
 			],
 			"copyright": "Copyright (c) Cure53 and other contributors",
-			"purl": "pkg:npm/dompurify@3.4.12",
+			"purl": "pkg:npm/dompurify@3.5.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -10104,10 +9930,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/dompurify@3.4.18",
+			"bom-ref": "pkg:npm/dompurify@3.5.1",
 			"type": "library",
 			"name": "dompurify",
-			"version": "3.4.18",
+			"version": "3.5.1",
 			"scope": "required",
 			"licenses": [
 				{
@@ -10115,7 +9941,7 @@
 				}
 			],
 			"copyright": "Copyright (c) Cure53 and other contributors",
-			"purl": "pkg:npm/dompurify@3.4.18",
+			"purl": "pkg:npm/dompurify@3.5.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -10437,10 +10263,10 @@
 			]
 		},
 		{
-			"bom-ref": "vendored:fluentui-system-icons@1.1.347",
+			"bom-ref": "vendored:fluentui-system-icons@1.1.348",
 			"type": "library",
 			"name": "fluentui-system-icons",
-			"version": "1.1.347",
+			"version": "1.1.348",
 			"scope": "required",
 			"licenses": [
 				{
@@ -10601,10 +10427,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/leaflet-geosearch@5.3.0",
+			"bom-ref": "pkg:npm/leaflet-geosearch@5.4.0",
 			"type": "library",
 			"name": "leaflet-geosearch",
-			"version": "5.3.0",
+			"version": "5.4.0",
 			"scope": "required",
 			"licenses": [
 				{
@@ -10612,7 +10438,7 @@
 				}
 			],
 			"copyright": "Copyright (c) 2010 - 2016 Stephan Meijer",
-			"purl": "pkg:npm/leaflet-geosearch@5.3.0",
+			"purl": "pkg:npm/leaflet-geosearch@5.4.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -11494,10 +11320,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/tinymce@8.10.2",
+			"bom-ref": "pkg:npm/tinymce@8.12.0",
 			"type": "library",
 			"name": "tinymce",
-			"version": "8.10.2",
+			"version": "8.12.0",
 			"scope": "required",
 			"licenses": [
 				{
@@ -11507,7 +11333,7 @@
 				}
 			],
 			"copyright": "Copyright (c) Tiny Technologies, Inc.",
-			"purl": "pkg:npm/tinymce@8.10.2",
+			"purl": "pkg:npm/tinymce@8.12.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -11840,7 +11666,7 @@
 			"ref": "pkg:generic/grommunio-web@5.2",
 			"dependsOn": [
 				"pkg:composer/paragonie/constant_time_encoding@3.1.5",
-				"pkg:composer/phpfastcache/phpfastcache@9.2.4",
+				"pkg:composer/phpfastcache/phpfastcache@9.3.1",
 				"pkg:composer/phpseclib/phpseclib@4.0.4",
 				"pkg:composer/psr/cache@3.0.0",
 				"pkg:composer/psr/log@1.1.4",
@@ -11856,21 +11682,20 @@
 				"external:gromox-php-mapi@NOASSERTION",
 				"external:mapi-header-php@2.4",
 				"pkg:npm/%40eslint/js@10.0.1",
-				"pkg:npm/cssnano@9.9.0",
+				"pkg:npm/cssnano@10.1.1",
 				"pkg:npm/esbuild@0.28.2",
-				"pkg:npm/eslint@10.15.0",
-				"pkg:npm/fflate@0.8.3",
-				"pkg:npm/globals@17.14.0",
-				"pkg:npm/glob@14.0.6",
+				"pkg:npm/eslint@10.17.0",
+				"pkg:npm/fflate@0.8.4",
+				"pkg:npm/globals@17.15.0",
 				"pkg:npm/html-minifier-terser@7.2.0",
-				"pkg:npm/openpgp@6.3.2",
+				"pkg:npm/openpgp@6.3.3",
 				"pkg:npm/postal-mime@4.2.1",
 				"pkg:npm/postcss-cli@12.0.0",
 				"pkg:npm/postcss-preset-env@11.6.3",
 				"pkg:npm/postcss-svgo@9.1.0",
-				"pkg:npm/postcss@8.5.33",
+				"pkg:npm/postcss@8.5.35",
 				"pkg:npm/svgo@4.1.0",
-				"pkg:npm/terser@5.51.3",
+				"pkg:npm/terser@5.51.4",
 				"php:ext-bcmath@NOASSERTION",
 				"php:ext-curl@NOASSERTION",
 				"php:ext-dom@NOASSERTION",
@@ -11899,18 +11724,18 @@
 				"vendored:adobe-cmap-resources@snapshot-20140317",
 				"vendored:compact-icc-profiles@bdd8466",
 				"pkg:npm/docx-preview@0.4.1",
-				"pkg:npm/dompurify@3.4.12",
-				"pkg:npm/dompurify@3.4.18",
+				"pkg:npm/dompurify@3.5.0",
+				"pkg:npm/dompurify@3.5.1",
 				"vendored:ext-ux-form-field-passwordmeter@0.1",
 				"vendored:ext-ux-form-metaform@1.3",
 				"vendored:ext-ux-form-tinymcetextarea@4.0.1",
 				"vendored:ext-ux-printer@NOASSERTION",
 				"pkg:generic/extjs@3.4.1.1",
 				"vendored:fira-mono@3.206",
-				"vendored:fluentui-system-icons@1.1.347",
+				"vendored:fluentui-system-icons@1.1.348",
 				"vendored:foxit-standard-pdf-fonts@6.5.438",
 				"pkg:npm/jszip@3.10.2",
-				"pkg:npm/leaflet-geosearch@5.3.0",
+				"pkg:npm/leaflet-geosearch@5.4.0",
 				"pkg:npm/leaflet@1.9.4",
 				"vendored:liberation-fonts@1.07.4",
 				"vendored:nemid-php@0.1+git20120512.8bd9249",
@@ -11925,7 +11750,7 @@
 				"vendored:roboto@3.015",
 				"vendored:sheetjs-xlsx@0.20.3",
 				"pkg:npm/tinymce-i18n@8",
-				"pkg:npm/tinymce@8.10.2",
+				"pkg:npm/tinymce@8.12.0",
 				"pkg:npm/tokenizr@2.2.1",
 				"pkg:npm/video.js@8.24.1",
 				"pkg:npm/videojs-font@4.2.0",

@@ -3,9 +3,9 @@
 	"dataLicense": "CC0-1.0",
 	"SPDXID": "SPDXRef-DOCUMENT",
 	"name": "grommunio-web-5.2",
-	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-af9fa91f4cab0ae2",
+	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.2-f1d17597c949714b",
 	"creationInfo": {
-		"created": "2026-12-14T17:11:51Z",
+		"created": "2026-12-17T12:17:11Z",
 		"creators": [
 			"Tool: tools/build-bom.mjs",
 			"Organization: grommunio GmbH"
@@ -40,9 +40,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-composer-phpfastcache-phpfastcache-9.2.4",
+			"SPDXID": "SPDXRef-composer-phpfastcache-phpfastcache-9.3.1",
 			"name": "phpfastcache/phpfastcache",
-			"versionInfo": "9.2.4",
+			"versionInfo": "9.3.1",
 			"downloadLocation": "https://www.phpfastcache.com",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -52,7 +52,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:composer/phpfastcache/phpfastcache@9.2.4"
+					"referenceLocator": "pkg:composer/phpfastcache/phpfastcache@9.3.1"
 				}
 			]
 		},
@@ -315,9 +315,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm--colordx-core-7.3.0",
+			"SPDXID": "SPDXRef-npm--colordx-core-7.6.0",
 			"name": "@colordx/core",
-			"versionInfo": "7.3.0",
+			"versionInfo": "7.6.0",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -327,7 +327,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/%40colordx/core@7.3.0"
+					"referenceLocator": "pkg:npm/%40colordx/core@7.6.0"
 				}
 			]
 		},
@@ -1828,9 +1828,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm--eslint-community-regexpp-4.12.3",
+			"SPDXID": "SPDXRef-npm--eslint-community-regexpp-4.12.4",
 			"name": "@eslint-community/regexpp",
-			"versionInfo": "4.12.3",
+			"versionInfo": "4.12.4",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -1840,14 +1840,14 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/%40eslint-community/regexpp@4.12.3"
+					"referenceLocator": "pkg:npm/%40eslint-community/regexpp@4.12.4"
 				}
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm--eslint-config-array-0.23.6",
+			"SPDXID": "SPDXRef-npm--eslint-config-array-0.23.7",
 			"name": "@eslint/config-array",
-			"versionInfo": "0.23.6",
+			"versionInfo": "0.23.7",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "Apache-2.0",
@@ -1857,7 +1857,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/%40eslint/config-array@0.23.6"
+					"referenceLocator": "pkg:npm/%40eslint/config-array@0.23.7"
 				}
 			]
 		},
@@ -2168,26 +2168,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm--types-esrecurse-4.3.1",
-			"name": "@types/esrecurse",
-			"versionInfo": "4.3.1",
-			"downloadLocation": "NOASSERTION",
-			"filesAnalyzed": false,
-			"licenseConcluded": "MIT",
-			"licenseDeclared": "MIT",
-			"copyrightText": "NOASSERTION",
-			"externalRefs": [
-				{
-					"referenceCategory": "PACKAGE-MANAGER",
-					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/%40types/esrecurse@4.3.1"
-				}
-			]
-		},
-		{
-			"SPDXID": "SPDXRef-npm--types-estree-1.0.10",
+			"SPDXID": "SPDXRef-npm--types-estree-1.0.11",
 			"name": "@types/estree",
-			"versionInfo": "1.0.10",
+			"versionInfo": "1.0.11",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -2197,7 +2180,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/%40types/estree@1.0.10"
+					"referenceLocator": "pkg:npm/%40types/estree@1.0.11"
 				}
 			]
 		},
@@ -2236,9 +2219,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-acorn-8.19.0",
+			"SPDXID": "SPDXRef-npm-acorn-8.19.2",
 			"name": "acorn",
-			"versionInfo": "8.19.0",
+			"versionInfo": "8.19.2",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -2248,7 +2231,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/acorn@8.19.0"
+					"referenceLocator": "pkg:npm/acorn@8.19.2"
 				}
 			]
 		},
@@ -2304,9 +2287,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-autoprefixer-10.7.0",
+			"SPDXID": "SPDXRef-npm-autoprefixer-10.7.1",
 			"name": "autoprefixer",
-			"versionInfo": "10.7.0",
+			"versionInfo": "10.7.1",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -2316,7 +2299,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/autoprefixer@10.7.0"
+					"referenceLocator": "pkg:npm/autoprefixer@10.7.1"
 				}
 			]
 		},
@@ -2338,9 +2321,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-baseline-browser-mapping-2.11.39",
+			"SPDXID": "SPDXRef-npm-baseline-browser-mapping-2.11.44",
 			"name": "baseline-browser-mapping",
-			"versionInfo": "2.11.39",
+			"versionInfo": "2.11.44",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "Apache-2.0",
@@ -2350,7 +2333,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/baseline-browser-mapping@2.11.39"
+					"referenceLocator": "pkg:npm/baseline-browser-mapping@2.11.44"
 				}
 			]
 		},
@@ -2372,9 +2355,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-brace-expansion-5.0.13",
+			"SPDXID": "SPDXRef-npm-brace-expansion-5.1.6",
 			"name": "brace-expansion",
-			"versionInfo": "5.0.13",
+			"versionInfo": "5.1.6",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -2384,7 +2367,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/brace-expansion@5.0.13"
+					"referenceLocator": "pkg:npm/brace-expansion@5.1.6"
 				}
 			]
 		},
@@ -2457,26 +2440,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-caniuse-api-4.0.0",
-			"name": "caniuse-api",
-			"versionInfo": "4.0.0",
-			"downloadLocation": "NOASSERTION",
-			"filesAnalyzed": false,
-			"licenseConcluded": "MIT",
-			"licenseDeclared": "MIT",
-			"copyrightText": "NOASSERTION",
-			"externalRefs": [
-				{
-					"referenceCategory": "PACKAGE-MANAGER",
-					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/caniuse-api@4.0.0"
-				}
-			]
-		},
-		{
-			"SPDXID": "SPDXRef-npm-caniuse-lite-1.0.30001826",
+			"SPDXID": "SPDXRef-npm-caniuse-lite-1.0.30001835",
 			"name": "caniuse-lite",
-			"versionInfo": "1.0.30001826",
+			"versionInfo": "1.0.30001835",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "CC-BY-4.0",
@@ -2486,7 +2452,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/caniuse-lite@1.0.30001826"
+					"referenceLocator": "pkg:npm/caniuse-lite@1.0.30001835"
 				}
 			]
 		},
@@ -2593,9 +2559,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-cross-spawn-7.0.6",
+			"SPDXID": "SPDXRef-npm-cross-spawn-7.1.2",
 			"name": "cross-spawn",
-			"versionInfo": "7.0.6",
+			"versionInfo": "7.1.2",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -2605,7 +2571,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/cross-spawn@7.0.6"
+					"referenceLocator": "pkg:npm/cross-spawn@7.1.2"
 				}
 			]
 		},
@@ -2763,9 +2729,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-cssnano-9.9.0",
+			"SPDXID": "SPDXRef-npm-cssnano-10.1.1",
 			"name": "cssnano",
-			"versionInfo": "9.9.0",
+			"versionInfo": "10.1.1",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -2775,7 +2741,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/cssnano@9.9.0"
+					"referenceLocator": "pkg:npm/cssnano@10.1.1"
 				}
 			]
 		},
@@ -2933,9 +2899,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-electron-to-chromium-1.5.492",
-			"name": "electron-to-chromium",
-			"versionInfo": "1.5.492",
+			"SPDXID": "SPDXRef-npm-eckey-utils-0.7.14",
+			"name": "eckey-utils",
+			"versionInfo": "0.7.14",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "ISC",
@@ -2945,7 +2911,24 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/electron-to-chromium@1.5.492"
+					"referenceLocator": "pkg:npm/eckey-utils@0.7.14"
+				}
+			]
+		},
+		{
+			"SPDXID": "SPDXRef-npm-electron-to-chromium-1.5.511",
+			"name": "electron-to-chromium",
+			"versionInfo": "1.5.511",
+			"downloadLocation": "NOASSERTION",
+			"filesAnalyzed": false,
+			"licenseConcluded": "ISC",
+			"licenseDeclared": "ISC",
+			"copyrightText": "NOASSERTION",
+			"externalRefs": [
+				{
+					"referenceCategory": "PACKAGE-MANAGER",
+					"referenceType": "purl",
+					"referenceLocator": "pkg:npm/electron-to-chromium@1.5.511"
 				}
 			]
 		},
@@ -3035,9 +3018,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-eslint-scope-9.1.2",
+			"SPDXID": "SPDXRef-npm-eslint-scope-9.1.3",
 			"name": "eslint-scope",
-			"versionInfo": "9.1.2",
+			"versionInfo": "9.1.3",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "BSD-2-Clause",
@@ -3047,7 +3030,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/eslint-scope@9.1.2"
+					"referenceLocator": "pkg:npm/eslint-scope@9.1.3"
 				}
 			]
 		},
@@ -3086,9 +3069,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-eslint-10.15.0",
+			"SPDXID": "SPDXRef-npm-eslint-10.17.0",
 			"name": "eslint",
-			"versionInfo": "10.15.0",
+			"versionInfo": "10.17.0",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -3098,7 +3081,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/eslint@10.15.0"
+					"referenceLocator": "pkg:npm/eslint@10.17.0"
 				}
 			]
 		},
@@ -3133,23 +3116,6 @@
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
 					"referenceLocator": "pkg:npm/esquery@1.7.0"
-				}
-			]
-		},
-		{
-			"SPDXID": "SPDXRef-npm-esrecurse-4.3.0",
-			"name": "esrecurse",
-			"versionInfo": "4.3.0",
-			"downloadLocation": "NOASSERTION",
-			"filesAnalyzed": false,
-			"licenseConcluded": "BSD-2-Clause",
-			"licenseDeclared": "BSD-2-Clause",
-			"copyrightText": "NOASSERTION",
-			"externalRefs": [
-				{
-					"referenceCategory": "PACKAGE-MANAGER",
-					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/esrecurse@4.3.0"
 				}
 			]
 		},
@@ -3256,9 +3222,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-fflate-0.8.3",
+			"SPDXID": "SPDXRef-npm-fflate-0.8.4",
 			"name": "fflate",
-			"versionInfo": "0.8.3",
+			"versionInfo": "0.8.4",
 			"downloadLocation": "https://github.com/101arrowz/fflate",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -3268,7 +3234,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/fflate@0.8.3"
+					"referenceLocator": "pkg:npm/fflate@0.8.4"
 				}
 			]
 		},
@@ -3324,9 +3290,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-flatted-3.4.4",
+			"SPDXID": "SPDXRef-npm-flatted-3.6.1",
 			"name": "flatted",
-			"versionInfo": "3.4.4",
+			"versionInfo": "3.6.1",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "ISC",
@@ -3336,7 +3302,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/flatted@3.4.4"
+					"referenceLocator": "pkg:npm/flatted@3.6.1"
 				}
 			]
 		},
@@ -3409,9 +3375,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-globals-17.14.0",
+			"SPDXID": "SPDXRef-npm-globals-17.15.0",
 			"name": "globals",
-			"versionInfo": "17.14.0",
+			"versionInfo": "17.15.0",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -3421,24 +3387,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/globals@17.14.0"
-				}
-			]
-		},
-		{
-			"SPDXID": "SPDXRef-npm-glob-14.0.6",
-			"name": "glob",
-			"versionInfo": "14.0.6",
-			"downloadLocation": "NOASSERTION",
-			"filesAnalyzed": false,
-			"licenseConcluded": "BlueOak-1.0.0",
-			"licenseDeclared": "BlueOak-1.0.0",
-			"copyrightText": "NOASSERTION",
-			"externalRefs": [
-				{
-					"referenceCategory": "PACKAGE-MANAGER",
-					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/glob@14.0.6"
+					"referenceLocator": "pkg:npm/globals@17.15.0"
 				}
 			]
 		},
@@ -3715,23 +3664,6 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-lru-cache-11.5.3",
-			"name": "lru-cache",
-			"versionInfo": "11.5.3",
-			"downloadLocation": "NOASSERTION",
-			"filesAnalyzed": false,
-			"licenseConcluded": "BlueOak-1.0.0",
-			"licenseDeclared": "BlueOak-1.0.0",
-			"copyrightText": "NOASSERTION",
-			"externalRefs": [
-				{
-					"referenceCategory": "PACKAGE-MANAGER",
-					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/lru-cache@11.5.3"
-				}
-			]
-		},
-		{
 			"SPDXID": "SPDXRef-npm-mdn-data-2.0.28",
 			"name": "mdn-data",
 			"versionInfo": "2.0.28",
@@ -3766,9 +3698,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-minimatch-11.0.9",
+			"SPDXID": "SPDXRef-npm-minimatch-11.0.13",
 			"name": "minimatch",
-			"versionInfo": "11.0.9",
+			"versionInfo": "11.0.13",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "BlueOak-1.0.0",
@@ -3778,24 +3710,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/minimatch@11.0.9"
-				}
-			]
-		},
-		{
-			"SPDXID": "SPDXRef-npm-minipass-7.1.3",
-			"name": "minipass",
-			"versionInfo": "7.1.3",
-			"downloadLocation": "NOASSERTION",
-			"filesAnalyzed": false,
-			"licenseConcluded": "BlueOak-1.0.0",
-			"licenseDeclared": "BlueOak-1.0.0",
-			"copyrightText": "NOASSERTION",
-			"externalRefs": [
-				{
-					"referenceCategory": "PACKAGE-MANAGER",
-					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/minipass@7.1.3"
+					"referenceLocator": "pkg:npm/minimatch@11.0.13"
 				}
 			]
 		},
@@ -3868,9 +3783,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-node-releases-2.0.65",
+			"SPDXID": "SPDXRef-npm-node-releases-2.0.69",
 			"name": "node-releases",
-			"versionInfo": "2.0.65",
+			"versionInfo": "2.0.69",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -3880,7 +3795,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/node-releases@2.0.65"
+					"referenceLocator": "pkg:npm/node-releases@2.0.69"
 				}
 			]
 		},
@@ -3902,9 +3817,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-openpgp-6.3.2",
+			"SPDXID": "SPDXRef-npm-openpgp-6.3.3",
 			"name": "openpgp",
-			"versionInfo": "6.3.2",
+			"versionInfo": "6.3.3",
 			"downloadLocation": "https://openpgpjs.org/",
 			"filesAnalyzed": false,
 			"licenseConcluded": "LGPL-3.0-or-later",
@@ -3914,7 +3829,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/openpgp@6.3.2"
+					"referenceLocator": "pkg:npm/openpgp@6.3.3"
 				}
 			]
 		},
@@ -4034,23 +3949,6 @@
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
 					"referenceLocator": "pkg:npm/path-key@3.1.1"
-				}
-			]
-		},
-		{
-			"SPDXID": "SPDXRef-npm-path-scurry-3.0.0",
-			"name": "path-scurry",
-			"versionInfo": "3.0.0",
-			"downloadLocation": "NOASSERTION",
-			"filesAnalyzed": false,
-			"licenseConcluded": "BlueOak-1.0.0",
-			"licenseDeclared": "BlueOak-1.0.0",
-			"copyrightText": "NOASSERTION",
-			"externalRefs": [
-				{
-					"referenceCategory": "PACKAGE-MANAGER",
-					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/path-scurry@3.0.0"
 				}
 			]
 		},
@@ -4667,9 +4565,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-postcss-8.5.33",
+			"SPDXID": "SPDXRef-npm-postcss-8.5.35",
 			"name": "postcss",
-			"versionInfo": "8.5.33",
+			"versionInfo": "8.5.35",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -4679,7 +4577,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/postcss@8.5.33"
+					"referenceLocator": "pkg:npm/postcss@8.5.35"
 				}
 			]
 		},
@@ -4871,9 +4769,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-source-map-js-1.2.4",
+			"SPDXID": "SPDXRef-npm-source-map-js-1.3.0",
 			"name": "source-map-js",
-			"versionInfo": "1.2.4",
+			"versionInfo": "1.3.0",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "BSD-3-Clause",
@@ -4883,7 +4781,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/source-map-js@1.2.4"
+					"referenceLocator": "pkg:npm/source-map-js@1.3.0"
 				}
 			]
 		},
@@ -4990,9 +4888,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-terser-5.51.3",
+			"SPDXID": "SPDXRef-npm-terser-5.51.4",
 			"name": "terser",
-			"versionInfo": "5.51.3",
+			"versionInfo": "5.51.4",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "BSD-2-Clause",
@@ -5002,7 +4900,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/terser@5.51.3"
+					"referenceLocator": "pkg:npm/terser@5.51.4"
 				}
 			]
 		},
@@ -5194,9 +5092,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-yargs-parser-22.0.0",
+			"SPDXID": "SPDXRef-npm-yargs-parser-22.0.1",
 			"name": "yargs-parser",
-			"versionInfo": "22.0.0",
+			"versionInfo": "22.0.1",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "ISC",
@@ -5206,14 +5104,14 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/yargs-parser@22.0.0"
+					"referenceLocator": "pkg:npm/yargs-parser@22.0.1"
 				}
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-yargs-18.2.0",
+			"SPDXID": "SPDXRef-npm-yargs-18.2.1",
 			"name": "yargs",
-			"versionInfo": "18.2.0",
+			"versionInfo": "18.2.1",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -5223,7 +5121,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/yargs@18.2.0"
+					"referenceLocator": "pkg:npm/yargs@18.2.1"
 				}
 			]
 		},
@@ -5546,9 +5444,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-vendored-dompurify-3.4.12",
+			"SPDXID": "SPDXRef-vendored-dompurify-3.5.0",
 			"name": "dompurify",
-			"versionInfo": "3.4.12",
+			"versionInfo": "3.5.0",
 			"downloadLocation": "https://github.com/cure53/DOMPurify",
 			"filesAnalyzed": false,
 			"licenseConcluded": "Apache-2.0 OR MPL-2.0",
@@ -5558,14 +5456,14 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/dompurify@3.4.12"
+					"referenceLocator": "pkg:npm/dompurify@3.5.0"
 				}
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-vendored-dompurify-3.4.18",
+			"SPDXID": "SPDXRef-vendored-dompurify-3.5.1",
 			"name": "dompurify",
-			"versionInfo": "3.4.18",
+			"versionInfo": "3.5.1",
 			"downloadLocation": "https://github.com/cure53/DOMPurify",
 			"filesAnalyzed": false,
 			"licenseConcluded": "Apache-2.0 OR MPL-2.0",
@@ -5575,7 +5473,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/dompurify@3.4.18"
+					"referenceLocator": "pkg:npm/dompurify@3.5.1"
 				}
 			]
 		},
@@ -5647,9 +5545,9 @@
 			"copyrightText": "Copyright (c) The Mozilla Foundation and Telefonica S.A."
 		},
 		{
-			"SPDXID": "SPDXRef-vendored-fluentui-system-icons-1.1.347",
+			"SPDXID": "SPDXRef-vendored-fluentui-system-icons-1.1.348",
 			"name": "fluentui-system-icons",
-			"versionInfo": "1.1.347",
+			"versionInfo": "1.1.348",
 			"downloadLocation": "https://github.com/microsoft/fluentui-system-icons",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -5684,9 +5582,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-vendored-leaflet-geosearch-5.3.0",
+			"SPDXID": "SPDXRef-vendored-leaflet-geosearch-5.4.0",
 			"name": "leaflet-geosearch",
-			"versionInfo": "5.3.0",
+			"versionInfo": "5.4.0",
 			"downloadLocation": "https://github.com/smeijer/leaflet-geosearch",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT AND Apache-2.0",
@@ -5696,7 +5594,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/leaflet-geosearch@5.3.0"
+					"referenceLocator": "pkg:npm/leaflet-geosearch@5.4.0"
 				}
 			]
 		},
@@ -5862,9 +5760,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-vendored-tinymce-8.10.2",
+			"SPDXID": "SPDXRef-vendored-tinymce-8.12.0",
 			"name": "tinymce",
-			"versionInfo": "8.10.2",
+			"versionInfo": "8.12.0",
 			"downloadLocation": "https://www.tiny.cloud/",
 			"filesAnalyzed": false,
 			"licenseConcluded": "GPL-2.0-or-later",
@@ -5874,7 +5772,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/tinymce@8.10.2"
+					"referenceLocator": "pkg:npm/tinymce@8.12.0"
 				}
 			]
 		},
@@ -5972,7 +5870,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-composer-phpfastcache-phpfastcache-9.2.4",
+			"spdxElementId": "SPDXRef-composer-phpfastcache-phpfastcache-9.3.1",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6057,7 +5955,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm--colordx-core-7.3.0",
+			"spdxElementId": "SPDXRef-npm--colordx-core-7.6.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6502,12 +6400,12 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm--eslint-community-regexpp-4.12.3",
+			"spdxElementId": "SPDXRef-npm--eslint-community-regexpp-4.12.4",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm--eslint-config-array-0.23.6",
+			"spdxElementId": "SPDXRef-npm--eslint-config-array-0.23.7",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6602,12 +6500,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm--types-esrecurse-4.3.1",
-			"relationshipType": "BUILD_TOOL_OF",
-			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
-		},
-		{
-			"spdxElementId": "SPDXRef-npm--types-estree-1.0.10",
+			"spdxElementId": "SPDXRef-npm--types-estree-1.0.11",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6622,7 +6515,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-acorn-8.19.0",
+			"spdxElementId": "SPDXRef-npm-acorn-8.19.2",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6642,7 +6535,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-autoprefixer-10.7.0",
+			"spdxElementId": "SPDXRef-npm-autoprefixer-10.7.1",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6652,7 +6545,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-baseline-browser-mapping-2.11.39",
+			"spdxElementId": "SPDXRef-npm-baseline-browser-mapping-2.11.44",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6662,7 +6555,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-brace-expansion-5.0.13",
+			"spdxElementId": "SPDXRef-npm-brace-expansion-5.1.6",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6687,12 +6580,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-caniuse-api-4.0.0",
-			"relationshipType": "BUILD_TOOL_OF",
-			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
-		},
-		{
-			"spdxElementId": "SPDXRef-npm-caniuse-lite-1.0.30001826",
+			"spdxElementId": "SPDXRef-npm-caniuse-lite-1.0.30001835",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6727,7 +6615,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-cross-spawn-7.0.6",
+			"spdxElementId": "SPDXRef-npm-cross-spawn-7.1.2",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6777,7 +6665,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-cssnano-9.9.0",
+			"spdxElementId": "SPDXRef-npm-cssnano-10.1.1",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6827,7 +6715,12 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-electron-to-chromium-1.5.492",
+			"spdxElementId": "SPDXRef-npm-eckey-utils-0.7.14",
+			"relationshipType": "BUILD_TOOL_OF",
+			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
+		},
+		{
+			"spdxElementId": "SPDXRef-npm-electron-to-chromium-1.5.511",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6857,7 +6750,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-eslint-scope-9.1.2",
+			"spdxElementId": "SPDXRef-npm-eslint-scope-9.1.3",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6872,7 +6765,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-eslint-10.15.0",
+			"spdxElementId": "SPDXRef-npm-eslint-10.17.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6883,11 +6776,6 @@
 		},
 		{
 			"spdxElementId": "SPDXRef-npm-esquery-1.7.0",
-			"relationshipType": "BUILD_TOOL_OF",
-			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
-		},
-		{
-			"spdxElementId": "SPDXRef-npm-esrecurse-4.3.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6922,7 +6810,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-fflate-0.8.3",
+			"spdxElementId": "SPDXRef-npm-fflate-0.8.4",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6942,7 +6830,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-flatted-3.4.4",
+			"spdxElementId": "SPDXRef-npm-flatted-3.6.1",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6967,12 +6855,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-globals-17.14.0",
-			"relationshipType": "BUILD_TOOL_OF",
-			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
-		},
-		{
-			"spdxElementId": "SPDXRef-npm-glob-14.0.6",
+			"spdxElementId": "SPDXRef-npm-globals-17.15.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7057,11 +6940,6 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-lru-cache-11.5.3",
-			"relationshipType": "BUILD_TOOL_OF",
-			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
-		},
-		{
 			"spdxElementId": "SPDXRef-npm-mdn-data-2.0.28",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
@@ -7072,12 +6950,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-minimatch-11.0.9",
-			"relationshipType": "BUILD_TOOL_OF",
-			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
-		},
-		{
-			"spdxElementId": "SPDXRef-npm-minipass-7.1.3",
+			"spdxElementId": "SPDXRef-npm-minimatch-11.0.13",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7102,7 +6975,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-node-releases-2.0.65",
+			"spdxElementId": "SPDXRef-npm-node-releases-2.0.69",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7112,7 +6985,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-openpgp-6.3.2",
+			"spdxElementId": "SPDXRef-npm-openpgp-6.3.3",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7148,11 +7021,6 @@
 		},
 		{
 			"spdxElementId": "SPDXRef-npm-path-key-3.1.1",
-			"relationshipType": "BUILD_TOOL_OF",
-			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
-		},
-		{
-			"spdxElementId": "SPDXRef-npm-path-scurry-3.0.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7337,7 +7205,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-postcss-8.5.33",
+			"spdxElementId": "SPDXRef-npm-postcss-8.5.35",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7397,7 +7265,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-source-map-js-1.2.4",
+			"spdxElementId": "SPDXRef-npm-source-map-js-1.3.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7432,7 +7300,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-terser-5.51.3",
+			"spdxElementId": "SPDXRef-npm-terser-5.51.4",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7492,12 +7360,12 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-yargs-parser-22.0.0",
+			"spdxElementId": "SPDXRef-npm-yargs-parser-22.0.1",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-yargs-18.2.0",
+			"spdxElementId": "SPDXRef-npm-yargs-18.2.1",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7647,12 +7515,12 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-vendored-dompurify-3.4.12",
+			"spdxElementId": "SPDXRef-vendored-dompurify-3.5.0",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-vendored-dompurify-3.4.18",
+			"spdxElementId": "SPDXRef-vendored-dompurify-3.5.1",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7687,7 +7555,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-vendored-fluentui-system-icons-1.1.347",
+			"spdxElementId": "SPDXRef-vendored-fluentui-system-icons-1.1.348",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7702,7 +7570,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-vendored-leaflet-geosearch-5.3.0",
+			"spdxElementId": "SPDXRef-vendored-leaflet-geosearch-5.4.0",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -7777,7 +7645,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-vendored-tinymce-8.10.2",
+			"spdxElementId": "SPDXRef-vendored-tinymce-8.12.0",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},

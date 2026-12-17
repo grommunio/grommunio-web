@@ -78,7 +78,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "tinymce",
-			"version": "8.10.2",
+			"version": "8.12.0",
 			"license": "GPL-2.0-or-later",
 			"scope": "runtime",
 			"paths": [
@@ -91,7 +91,7 @@
 				"client/tinymce/plugins/ (29 upstream plugins: accordion, advlist, anchor, autolink, autoresize, autosave, charmap, code, codesample, directionality, emoticons, fullscreen, help, image, importcss, insertdatetime, link, lists, media, nonbreaking, pagebreak, preview, quickbars, save, searchreplace, table, visualblocks, visualchars, wordcount)"
 			],
 			"copyright": "Copyright (c) Tiny Technologies, Inc.",
-			"purl": "pkg:npm/tinymce@8.10.2",
+			"purl": "pkg:npm/tinymce@8.12.0",
 			"website": "https://www.tiny.cloud/"
 		},
 		{
@@ -110,7 +110,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "dompurify",
-			"version": "3.4.12",
+			"version": "3.5.0",
 			"license": "Apache-2.0 OR MPL-2.0",
 			"scope": "runtime",
 			"paths": [
@@ -118,14 +118,14 @@
 				"client/tinymce/tinymce.min.js (inlined)"
 			],
 			"copyright": "Copyright (c) Cure53 and other contributors",
-			"purl": "pkg:npm/dompurify@3.4.12",
+			"purl": "pkg:npm/dompurify@3.5.0",
 			"website": "https://github.com/cure53/DOMPurify"
 		},
 		{
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "dompurify",
-			"version": "3.4.18",
+			"version": "3.5.1",
 			"license": "Apache-2.0 OR MPL-2.0",
 			"scope": "runtime",
 			"paths": [
@@ -135,7 +135,7 @@
 				"client/dompurify/purify.min.js.map"
 			],
 			"copyright": "Copyright (c) Cure53 and other contributors",
-			"purl": "pkg:npm/dompurify@3.4.18",
+			"purl": "pkg:npm/dompurify@3.5.1",
 			"website": "https://github.com/cure53/DOMPurify"
 		},
 		{
@@ -491,7 +491,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "fluentui-system-icons",
-			"version": "1.1.347",
+			"version": "1.1.348",
 			"license": "MIT",
 			"scope": "runtime",
 			"paths": [
@@ -522,7 +522,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "leaflet-geosearch",
-			"version": "5.3.0",
+			"version": "5.4.0",
 			"license": "MIT AND Apache-2.0",
 			"scope": "runtime",
 			"paths": [
@@ -531,7 +531,7 @@
 				"plugins/maps/resources/css/geocoder.css"
 			],
 			"copyright": "Copyright (c) 2010 - 2016 Stephan Meijer",
-			"purl": "pkg:npm/leaflet-geosearch@5.3.0",
+			"purl": "pkg:npm/leaflet-geosearch@5.4.0",
 			"website": "https://github.com/smeijer/leaflet-geosearch"
 		},
 		{
@@ -617,7 +617,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "openpgp",
-			"version": "6.3.2",
+			"version": "6.3.3",
 			"license": "LGPL-3.0-or-later",
 			"scope": "runtime",
 			"paths": [
@@ -626,7 +626,7 @@
 				"plugins/pgp/resources/vendor/openpgp.LICENSE"
 			],
 			"copyright": "Copyright (c) the OpenPGP.js contributors",
-			"purl": "pkg:npm/openpgp@6.3.2",
+			"purl": "pkg:npm/openpgp@6.3.3",
 			"website": "https://openpgpjs.org/"
 		},
 		{
@@ -687,7 +687,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "fflate",
-			"version": "0.8.3",
+			"version": "0.8.4",
 			"license": "MIT",
 			"scope": "runtime",
 			"paths": [
@@ -695,7 +695,7 @@
 				"plugins/pgp/resources/vendor/fflate.LICENSE"
 			],
 			"copyright": "Copyright (c) 2026 Arjun Barrett",
-			"purl": "pkg:npm/fflate@0.8.3",
+			"purl": "pkg:npm/fflate@0.8.4",
 			"website": "https://github.com/101arrowz/fflate"
 		},
 		{
