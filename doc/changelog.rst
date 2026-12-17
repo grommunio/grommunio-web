@@ -359,9 +359,11 @@ Enhancements:
 Changes:
 
 * mapi-header-php 2.5 is required; it forwards meeting requests and notifies
-  the organizer itself, reads the local day on which a regenerating task was
-  completed and defines the attachment flags that keep images shown in the
-  text out of the attachment list
+  the organizer itself, deletes a single occurrence of a recurring task
+  (with 2.4 this fails), takes the interval of weekly regenerating tasks in
+  weeks, reads the local day on which a regenerating task was completed and
+  defines the attachment flags that keep images shown in the text out of
+  the attachment list
 * grommunio Web's own log files are gone together with LOG_FILE_DIR,
   LOG_USER_LEVEL, LOG_USERS and LOG_SUCCESSFUL_LOGINS; grommunio Web logs
   through the PHP error log, which the supplied PHP-FPM pool sends to syslog
