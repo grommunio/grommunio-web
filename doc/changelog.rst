@@ -50,6 +50,9 @@ Enhancements:
   composer, also on an empty draft (PLUGIN_AI_ENABLE_ASK)
 * Files: files and folders can be shared with users on other servers
   (federated cloud IDs such as user@cloud.example.com)
+* Search is done by the server (gromox full-text index) instead of the
+  SQLite index of grommunio-index; SQLITE_INDEX_PATH and the MAX_FTS_*
+  settings are gone. Text search ignores case and accents.
 
 Changes:
 

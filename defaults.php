@@ -156,17 +156,6 @@ if (!defined("ENABLE_RESPONSE_COMPRESSION")) {
 	define("ENABLE_RESPONSE_COMPRESSION", true);
 }
 
-// Type of full-text search engine in sqlite
-if (!defined("SQLITE_FTS_ENGINE")) {
-	define("SQLITE_FTS_ENGINE", "fts5");
-}
-
-// Tokenizer for sqlite full text search engine
-// can be simple, unicode61, icu, ascii, porter
-if (!defined("SQLITE_FTS_TOKENIZER")) {
-	define("SQLITE_FTS_TOKENIZER", "unicode61");
-}
-
 /*
  * When set to true this enable the filtering of the HTML body using DOMPurify.
  */
@@ -724,33 +713,10 @@ if (!defined("PASTE_STRIP_STYLES")) {
 }
 
 /*
- * Defaults for sqlite search index
- */
-if (!defined("MAX_FTS_RESULT_ITEMS")) {
-	define("MAX_FTS_RESULT_ITEMS", 1000);
-}
-
-// Maximum number of search terms in a single FTS query (0 = unlimited).
-if (!defined("MAX_FTS_QUERY_TERMS")) {
-	define("MAX_FTS_QUERY_TERMS", 20);
-}
-
-// Maximum wall-clock time (seconds) for a single search operation.
-// When exceeded the search is aborted gracefully. 0 = no dedicated limit
-// (falls back to global max_execution_time).
-if (!defined("MAX_FTS_EXECUTION_TIME")) {
-	define("MAX_FTS_EXECUTION_TIME", 10);
-}
-
-/*
  * The following options are taken from the debug.php
  */
 if (!defined("DEBUG_LOADER")) {
 	define("DEBUG_LOADER", LOAD_RELEASE);
-}
-// Enable additional logging around the SQLite full-text search pipeline when troubleshooting search issues.
-if (!defined("DEBUG_FULLTEXT_SEARCH")) {
-	define("DEBUG_FULLTEXT_SEARCH", false);
 }
 if (!defined("DEBUG_JSONOUT")) {
 	define("DEBUG_JSONOUT", false);

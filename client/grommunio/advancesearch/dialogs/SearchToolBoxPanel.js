@@ -1419,7 +1419,8 @@ Grommunio.advancesearch.dialogs.SearchToolBoxPanel = Ext.extend(Ext.Panel, {
 						orResSearchField.push(
 							Grommunio.core.data.RestrictionFactory.dataResContent(
 								value,
-								Grommunio.core.mapi.Restrictions.FL_SUBSTRING | Grommunio.core.mapi.Restrictions.FL_IGNORECASE,
+								Grommunio.core.mapi.Restrictions.FL_SUBSTRING | Grommunio.core.mapi.Restrictions.FL_IGNORECASE |
+								Grommunio.core.mapi.Restrictions.FL_IGNORENONSPACE,
 								textFieldValue
 							)
 						);

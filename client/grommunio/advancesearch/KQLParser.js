@@ -38,6 +38,24 @@ Grommunio.advancesearch.KQLParser = Ext.extend(Object, {
 	restrictionKeys: ['subject', 'from', 'to', 'cc', 'bcc', 'body', 'sender', 'attachment', 'category'],
 
 	/**
+	 * The fields that take the words Outlook accepts for a keyword, by the name
+	 * of the keyword in search_keywords.txt of gromox.
+	 * @property
+	 * @type Object
+	 */
+	searchKeywordFields: {
+		'subject': 'subject',
+		'from': 'from',
+		'to': 'to',
+		'cc': 'cc',
+		'bcc': 'bcc',
+		'body': 'body',
+		'attachment': 'attachment',
+		'attachmentnames': 'attachment',
+		'category': 'category'
+	},
+
+	/**
 	 * Characters that stop a translated label from being usable as a prefix:
 	 * whitespace and the KQL operators would break the token, and the rest are
 	 * regular expression metacharacters we would rather not see in an alias.
@@ -83,6 +101,19 @@ Grommunio.advancesearch.KQLParser = Ext.extend(Object, {
 		}
 
 		return this.keywordLabels;
+	},
+
+	/**
+	 * The words of search keywords that Outlook accepts in the language of the
+	 * user, each mapping to the name of its keyword.
+	 * @return {Object} Map of lower-cased word to keyword name
+	 */
+	getSearchKeywords: function() {
+		if ( typeof container === 'undefined' ) {
+			return {};
+		}
+
+		return container.getServerConfig().getSearchKeywords();
 	},
 
 	/**
@@ -160,36 +191,59 @@ Grommunio.advancesearch.KQLParser = Ext.extend(Object, {
 			map[keys[i]] = keys[i];
 		}
 
-		var hasOwn = Object.prototype.hasOwnProperty;
 		for ( i = 0; i < keys.length; i++ ) {
-			var label = labels[keys[i]];
-			if ( !this.isUsableAlias(label) ) {
+			this.addAlias(map, labels[keys[i]], keys[i]);
+		}
+
+		// The words Outlook knows come after the labels of grommunio Web.
+		var words = this.getSearchKeywords();
+		for ( var word in words ) {
+			if ( !Object.prototype.hasOwnProperty.call(words, word) ) {
 				continue;
 			}
-			var alias = String(label).toLowerCase();
-			if ( !hasOwn.call(map, alias) ) {
-				map[alias] = keys[i];
-			}
-			// Spellings that are equally valid input but neither toLowerCase nor
-			// the case-insensitive pattern arrives at by itself: the Turkish
-			// dotted/dotless i pairs never fold to the ASCII i (the combining dot
-			// is what a capital İ leaves behind in toLowerCase), and a Greek
-			// final sigma is typed as a plain one as often as not.
-			var variants = [
-				alias.replace(/i̇/g, 'i').replace(/ı/g, 'i'),
-				alias.replace(/i/g, 'İ'),
-				alias.replace(/i/g, 'i̇'),
-				alias.replace(/ς/g, 'σ')
-			];
-			for ( var v = 0; v < variants.length; v++ ) {
-				if ( variants[v] !== alias && !hasOwn.call(map, variants[v]) ) {
-					map[variants[v]] = keys[i];
-				}
+			var key = this.searchKeywordFields[words[word]];
+			if ( key && keys.indexOf(key) >= 0 ) {
+				this.addAlias(map, word, key);
 			}
 		}
 
 		this.keywordAliasCache[cacheKey] = map;
 		return map;
+	},
+
+	/**
+	 * Adds a spelling of a prefix to an alias map, unless the map has it
+	 * already.
+	 * @param {Object} map Map of lower-cased alias to canonical key
+	 * @param {String} label The spelling
+	 * @param {String} key The canonical key it stands for
+	 * @private
+	 */
+	addAlias: function(map, label, key) {
+		if ( !this.isUsableAlias(label) ) {
+			return;
+		}
+		var hasOwn = Object.prototype.hasOwnProperty;
+		var alias = String(label).toLowerCase();
+		if ( !hasOwn.call(map, alias) ) {
+			map[alias] = key;
+		}
+		// Spellings that are equally valid input but neither toLowerCase nor
+		// the case-insensitive pattern arrives at by itself: the Turkish
+		// dotted/dotless i pairs never fold to the ASCII i (the combining dot
+		// is what a capital İ leaves behind in toLowerCase), and a Greek
+		// final sigma is typed as a plain one as often as not.
+		var variants = [
+			alias.replace(/i̇/g, 'i').replace(/ı/g, 'i'),
+			alias.replace(/i/g, 'İ'),
+			alias.replace(/i/g, 'i̇'),
+			alias.replace(/ς/g, 'σ')
+		];
+		for ( var v = 0; v < variants.length; v++ ) {
+			if ( variants[v] !== alias && !hasOwn.call(map, variants[v]) ) {
+				map[variants[v]] = key;
+			}
+		}
 	},
 
 	/**
@@ -802,7 +856,8 @@ Grommunio.advancesearch.KQLParser = Ext.extend(Object, {
 	createStringRestriction: function(prop, value) {
 		return Grommunio.core.data.RestrictionFactory.dataResContent(
 			prop,
-			Grommunio.core.mapi.Restrictions.FL_SUBSTRING | Grommunio.core.mapi.Restrictions.FL_IGNORECASE,
+			Grommunio.core.mapi.Restrictions.FL_SUBSTRING | Grommunio.core.mapi.Restrictions.FL_IGNORECASE |
+			Grommunio.core.mapi.Restrictions.FL_IGNORENONSPACE,
 			value
 		);
 	},

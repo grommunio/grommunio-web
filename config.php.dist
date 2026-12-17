@@ -130,9 +130,6 @@
 	// Path used for client(domain) define data such as themes, icons ...
 	define("APPDATA_DIR", "appdata");
 
-	// Path used for full text index of every user
-	define("SQLITE_INDEX_PATH", "/var/lib/grommunio-web/sqlite-index");
-
 	// General grommunio Web theme. This will be loaded by default for every user
 	// (if the theme is installed as a plugin)
 	// Users can override the 'logged-in' theme in the settings.
@@ -224,9 +221,6 @@
 	// Messages a mailbox may submit per minute. Sending is one click, so this only
 	// ever stops a script replaying the request; 0 turns the limit off.
 	define("MAX_SUBMITS_PER_MINUTE", 20);
-
-	// Uncomment to log detailed full-text search diagnostics to the PHP error log.
-	//define("DEBUG_FULLTEXT_SEARCH", true);
 
 	/**************************************\
 	* Languages                            *
