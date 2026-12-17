@@ -1,65 +1,393 @@
-grommunio-web 5.2.x (development)
-=================================
+grommunio-web 5.3 (2026-12-17)
+==============================
 
 Fixes:
 
-* Rules that move or copy messages into another mailbox ran only when
-  their own mailbox had been given access there by hand; saving such a rule
-  now grants it the right to create items in the target folder
-* AI assistant: GPT-6 and current Claude models work again; the connection
-  test checks the fast model; streamed errors are translated
-* Option labels no longer wrap under their button in longer translations
-  (e.g. the 12h/24h clock setting in Dutch)
-* Files reopened its root folder instead of the last used one, and every
-  page load saved settings
-* Text set in medium weight (buttons, form labels) showed in the regular
-  weight; Roboto and Fira Mono now include their medium weight
-* Removing a single setting made the next request rebuild the To-do list
-  over the whole mailbox, which stalled large mailboxes for up to half a minute
-* OpenPGP: signed or encrypted messages could not be sent with wmime 1.3
-  ("Install the Gromox OpenPGP MIME transport update")
-* Reloading the Files hierarchy or updating the Files plugin emptied the
-  shared Redis database, wiping the spam filter's learned data and the
-  ActiveSync state; the Files cache now uses its own database
-  (PLUGIN_FILES_REDIS_DATABASE, default 1)
-* Files: refreshing the file list showed the cached listing for up to
-  PLUGIN_FILES_CACHE_TTL instead of the folder's current content
-* Files: folders made outside grommunio Web (accepted shares, the Files web
-  app, sync clients) were listed but could not be opened, and were missing
-  from the folder trees and pickers
+* With Keycloak configured, a user name and password posted directly to the
+  login page or the authenticate service still opened a session, bypassing
+  Keycloak and its second factor; such logins are now refused, and when
+  keycloak.json cannot be read the login page says so instead of offering
+  the password form
+* Names and subjects were put into the page as markup, so one written as
+  HTML code ran script code: sender names in the hover card, folder and
+  category names in the advanced search results and its category filter,
+  sender, attendee and delegate names in meeting and task response notices,
+  the rules menu and the read receipt prompt, and subjects and folder names
+  in the calendar print views; they are shown as text now, every printed
+  item has its body sanitized and can no longer run template code, and
+  sender initials such as "<O" no longer break the preview header
+* Files: any user could enter a Files server address that made the web
+  server send requests to its own local services (admin API, gromox) and
+  pass the answers back; link-local, multicast and reserved addresses are
+  now refused and this server is reached on port 443 only;
+  PLUGIN_FILES_ALLOWED_HOSTS exempts listed hosts (e.g. a file server on
+  this machine on another port), PLUGIN_FILES_BLOCK_PRIVATE_NETWORKS also
+  refuses private networks
+* Files: the TLS certificates of WebDAV file servers (Nextcloud, ownCloud)
+  were not verified; every file server is now checked against the system
+  trust store, except for this server itself, and a failed check is
+  reported; file servers with a self-signed certificate have to be listed in
+  PLUGIN_FILES_UNVERIFIED_HOSTS
+* S/MIME: signed mail arrived as a lone smime.p7s with an invalid signature,
+  and the protected part carried the envelope headers, Bcc included, for
+  every recipient to read; only the message content is now signed and
+  encrypted, as Outlook does; a message that could not be signed or
+  encrypted (e.g. with the certificate not unlocked) went out unprotected
+  and is now not sent, with a notice to the user
+* OpenPGP: decrypted HTML mail kept its style elements, forms, buttons, SVG
+  and MathML; the plugin's stricter sanitizer rules now apply and remove
+  them
+* Kendox: InfoShare received X500 addresses (/O=.../CN=RECIPIENTS/...)
+  instead of SMTP addresses for local senders and recipients; the InfoShare
+  identity used for an upload came from the browser's request and is now
+  that of the logged-in user
+* Files (Seafile): an account saved without SSL still connected with TLS;
+  the server path accepts only a plain path, tokens that would add request
+  headers are refused, and a failed connection is reported without the curl
+  error, which allowed probing the ports of other hosts
+* The supplied nginx configuration let paths such as /web../ reach files
+  under /usr/share; the location now ends with a slash and /web is
+  redirected to /web/
+* On PHP 8.6 every page that loads translations failed with an empty error
+  500; the translation cache in shared memory now uses the key 0x150412de
+  (an old segment under 0x950412de can be removed with ipcrm -M), and a
+  cache that cannot be attached falls back to reading the catalogues from
+  disk
+* Emptying a folder of 500 items or more deleted them permanently; they are
+  now soft-deleted and can be restored, as in smaller folders
+* Rules that move or copy messages into another mailbox were switched off on
+  their first message unless their own mailbox had been given access there
+  by hand; saving such a rule now grants it the right to create items in the
+  target folder, and names the folder when the user may not grant that right
 * Rules saved in their dialog in the settings took effect only after Apply;
   saving, deleting, switching on or off and reordering rules now apply at
   once, and deleting a rule asks first
-* OpenPGP: attachments of signed or encrypted messages showed only after
-  switching tabs; they now show as soon as the message is decoded
+* Removing a single setting made the next request rebuild the To-do list
+  over the whole mailbox, which stalled large mailboxes for up to half a
+  minute
+* Mail sent from an alias of the user's own or of another mailbox went out
+  under that mailbox's primary address; the alias now stays the sender
+* Replies and forwards sent from a shared or delegated mailbox took over the
+  original message's Reply-To, receipt requests and received-by properties
+* Mails sent on behalf of another mailbox landed twice in its Sent Items
+  when both the delegate Sent Items setting and the gromox msgcopy setting
+  of that mailbox filed a copy; the copy gromox files is kept
+* Automatic replies without a subject of their own were titled just "Out of
+  Office" in the user's language (e.g. "Abwesend"); the subject now stays
+  empty unless one is typed, so the server titles the reply "Automatic
+  reply: <subject>" like Exchange; a subject saved by an earlier version
+  stays until it is cleared in the settings
+* The quota bar and the over-quota message did not use the send and receive
+  quotas that gromox stores; they do now, and the lower of the receive quota
+  and the storage limit counts as the hard quota
+* Moving a recipient or attendee to another field (e.g. from To to Cc, or
+  from required to optional) after the item had been saved was not stored
+* Changing only the attendees of a sent meeting sent the update to every
+  attendee; the organizer is again offered to send it only to the added or
+  removed attendees
+* Signatures: picking another signature while composing added it above the
+  current one instead of replacing it, in plain-text mails as well; in
+  replies and forwards the picked signature goes above the quoted message,
+  or at the end once the quoted text was edited
+* Replies and forwards lost the formatting that the quoted mail set in its
+  style sheet; paragraph indents that Outlook sets inline were dropped when
+  its mails were shown or quoted, and hanging indents lost the first
+  characters of their first line; blank lines typed after bold or italic
+  text vanished in the sent mail
+* Images shown in the text of a message were listed as attachments when it
+  was forwarded
+* Items created in grommunio Web were saved without a creation time
+* Recipients kept both in the global address book and in the personal
+  contacts opened the Check Names dialog, even for a full address; the
+  address book entry is now used, as in Outlook
+* A recipient field holding only spaces turned them into an empty recipient
+  when left with Tab; blank input is neither resolved nor looked up for
+  suggestions
+* Search: the quick search never matched the companies of a contact, and
+  such a search made gromox examine every message instead of using its
+  index; results shown while a search was still running could miss the
+  newest hits and repeated rows when scrolled, and are now loaded again once
+  the search has finished; a result list scrolled to its end asked the
+  server for the same rows eight times a second until the page was reloaded
+* Search: results lacked the flag column of the mail list, so flags could
+  not be seen or set there; choosing a category in the search panel left the
+  results empty until Enter was pressed; searching another user's folders
+  came back empty when a private item, which is hidden there, was among the
+  hits
+* Advanced search: Select Category offered an old per-user category list
+  instead of the mailbox categories edited in Manage Categories; names that
+  are only set on items or typed into a search are marked "(not in category
+  list)", there and in Manage Categories
+* Mail list with infinite scroll: a reload after scrolling down added the
+  last loaded block again instead of refreshing what was loaded, and a
+  failed or cancelled block left its loading row in place and stopped
+  further scrolling
+* Conversations: marking a collapsed conversation read kept its header bold,
+  deleting a collapsed conversation never reached the server and moving it
+  left its header behind; headers could lose their expand arrow, participant
+  names and attachment icon after the mail list reloaded; Copy/Move in the
+  context menu of a conversation header takes the whole conversation, like
+  Delete
+* OpenPGP: signed or encrypted messages could not be sent with wmime 1.3
+  ("Install the Gromox OpenPGP MIME transport update"); attachments of
+  signed or encrypted messages showed only after switching tabs and now show
+  as soon as the message is decoded; encrypted mail that eM Client sends
+  through Exchange Web Services showed only an encrypted.eml.pgp attachment
+  and is now decrypted like any OpenPGP/MIME message
+* Files: reloading the hierarchy or updating the plugin emptied the shared
+  Redis database, wiping the spam filter's learned data and the ActiveSync
+  state; the Files cache now uses its own database
+  (PLUGIN_FILES_REDIS_DATABASE, default 1)
+* Files: the root folder opened instead of the last used one, and every page
+  load saved settings; refreshing the file list showed the cached listing
+  for up to PLUGIN_FILES_CACHE_TTL instead of the folder's current content;
+  folders made outside grommunio Web (accepted shares, the Files web app,
+  sync clients) were listed but could not be opened, and were missing from
+  the folder trees and pickers; downloading a file larger than PHP's
+  memory_limit failed and is now disabled, with the limit named in the
+  tooltip of the file name
+* AI assistant: current Claude models did not work, current Gemini models
+  were sent a temperature they do not take, and the answers of Mistral's
+  reasoning models were not read; requests now follow the current Claude,
+  Gemini, Groq and Mistral APIs; the thinking of reasoning models no longer
+  shows in the answer, and an answer used up by reasoning or refused by the
+  service is reported as such instead of coming back empty; the connection
+  test also checks the fast model, and the window names the model used (the
+  fast one for translations); errors during a streamed answer are shown in
+  the user's language
+* Folder permissions: copying permissions to subfolders applied only what
+  had been changed in the dialog, and nothing when nothing had been changed;
+  it now applies all of the folder's permissions; permissions of users
+  deleted from the directory showed as unknown and could not be removed,
+  they are now listed as deleted and can be removed; free/busy rights were
+  offered for additional calendars, where they do not apply, and are now
+  offered on the main calendar only, as in Outlook
+* Calendars without a colour of their own got a random one, which changed at
+  every reload and differed for every user of a shared calendar, and colours
+  picked for a calendar could be forgotten at the next reload; the default
+  colour now follows from the calendar itself, and picked colours are kept
+* Calendar: right-clicking an empty spot raised a script error; the field
+  that opens when typing on a selected time slot swallowed Ctrl+V and
+  Ctrl+A, passed Delete to the calendar and had no context menu, and Ctrl+V
+  on a selected slot now opens it with the pasted text unless an appointment
+  was copied; appointments without a stored duration ended at their start
+  time after being moved by drag and drop; tentative days were not hatched
+  in the month view
+* Changing the start of a recurrence that ends after a number of occurrences
+  switched it to end by a date
+* Tasks: overdue tasks were no longer shown in red and completed tasks no
+  longer in grey; moving to another page of a filtered task list (Active,
+  Upcoming, Completed, Overdue) dropped the filter; Outlook could not make
+  tasks created in grommunio Web recurring (its Recurrence button was
+  disabled); a task whose start date lay after its due date broke the task
+  dialog
+* Recurring tasks that regenerate after completion counted the next due date
+  from the UTC day of completion, which could be a day off in the user's
+  time zone; they count from the local day now (mapi-header-php 2.3 and
+  older still use the UTC day)
+* Contacts: the File as choices were split from the display name, its last
+  word taken as the surname ("Svensson Berg" was filed as "Berg, Anna
+  Svensson"); they now come from the name fields and follow changes to them
+* Business cards did not show the selection and showed a photo only once the
+  contact had been opened; note icons were cut off instead of scrolling
+* Rows with categories in the contact and task lists were taller than the
+  others
+* Mail settings: the Blocked Senders, Safe Senders and Safe Recipients
+  sections had a fixed height that did not fit their description; they now
+  grow with it, the address field has its own row above the list, and Delete
+  and Delete all sit below it
+* The rule dialog did not scroll, so added conditions, actions and
+  exceptions covered its Save and Cancel buttons
+* Tooltips, drop-down lists, buttons and message boxes came out a fraction
+  of a pixel too narrow and wrapped their last character or line, long
+  tooltips were cut off, and line breaks in message box texts showed as
+  spaces; a drop-down in a hidden part of a dialog (e.g. the importance of a
+  rule exception) shrank to its arrow; tooltips now wrap long texts and fit
+  their text more closely
+* Option labels no longer wrap under their button in longer translations
+  (e.g. the 12h/24h clock setting in Dutch)
+* Text set in medium weight (buttons, form labels) showed in the regular
+  weight; Roboto and Fira Mono now include their medium weight
+* Dark mode: the labels of the Sign and Encrypt buttons were dark on a dark
+  background
+* Ctrl+F in a dialog window, such as the message options or folder
+  properties, jumped to the search box of the view behind it; the key is now
+  left to the browser there
+* The option to use subject prefixes in accordance with RFC 5256/5322 was
+  hidden when the user interface was in English; it is shown in every
+  language
+* Settings: the lines of the About section wrap instead of running past the
+  edge of the window
+* Password change: a change answered with a 307 or 308 redirect was reported
+  as an error although the password had been changed, and the message for a
+  weak password named a rule (8 to 20 characters with capital and small
+  letters and numbers) that the check does not apply; it now says that the
+  new password does not meet the requirements, and when the Admin API
+  refuses a new password its reason is shown instead of a generic error
+* The editor's menus and dialogs were in English for 14 user interface
+  languages, among them French, Hebrew, Hungarian, Korean, Portuguese,
+  Swedish and Chinese; Slovak, Romanian, Vietnamese, Thai and further
+  languages now get their editor translation as well
+* Dates were shown wrongly in many languages: format letters translated as
+  words (Arabic, Chinese, Greek, Hebrew, Russian), am/pm in place of the
+  year (Catalan, French, Spanish), seconds, hours or a stray I or R in place
+  of the weekday, day or year, English ordinal suffixes, times run into the
+  year, and wrong or misspelt weekday and month names (Arabic, Persian,
+  Hebrew, Korean, Portuguese, Estonian, Traditional Chinese and others);
+  printouts and the quote header of replies show their dates as intended
+* The names of the calendar colour schemes and of the standard categories
+  showed in English whatever the user's language
+* Apostrophes, quotes and ampersands in translated texts showed as HTML
+  codes (such as &#39;) in some places: the chosen delete option in the mail
+  settings, the overlay mode of the calendar, the name prefixes and suffixes
+  of contacts, the attachment drop area, the category list, the command
+  palette and the AI assistant's settings and notices
 
 Enhancements:
 
-* Calendar files (.ics) attached to a mail open as an appointment that can be
-  reviewed and edited before it is saved to a calendar
-* AI assistant: IONOS AI Model Hub, OpenAI Responses API and reasoning
-  effort settings; presets on current models
-* AI assistant: provider, model and features can be set per user, domain
-  or organisation (PLUGIN_AI_PROFILES, PLUGIN_AI_PROFILE_MAP)
+* Search is done by the server (gromox full-text index) instead of the
+  SQLite index of grommunio-index; text search ignores case and accents
+* Tasks: a task can recur (Recurrence button in the task dialog), also as a
+  regenerating task that is created anew some time after the previous one is
+  completed; deleting a recurring task that does not regenerate asks whether
+  to delete only this occurrence or all occurrences; a recurring task
+  without a due date gets today; the dialog is laid out like Outlook's with
+  the due date below the start date, warns when the start or due date lies
+  in the past, moves the start date along with an earlier due date and sets
+  a new reminder to the start of the working day
+* Calendar files (.ics) attached to a mail open as an appointment that can
+  be reviewed and edited before it is saved to a calendar
+* Conversation view: it can be switched off for single mailboxes, e.g. to
+  keep the inbox of a shared mailbox flat; dragging a conversation header to
+  a folder moves or copies the whole conversation; headers show the
+  categories of all their messages, and their add-category button
+  categorizes the whole conversation
+* Mail: the context menu has a Move to Folder submenu with folders chosen in
+  the mail settings and a choice of any other folder
+* Mail: Move to Junk Folder in the context menu can also block the sender's
+  address or domain of a single message with a rule that moves their mail to
+  the Junk E-Mail folder
+* Mail list: with Show in groups, groups by date or by sender can be
+  collapsed and expanded from their header, also with the keyboard; the
+  mails of an expanded conversation stay in the date group of the
+  conversation
+* Search: the field also takes the prefixes Outlook uses in the user's
+  language (e.g. "anlage:" next to "Anhang:"), with the PHP MAPI extension
+  of a gromox newer than 3.14
+* Search: "Always show search results details" (general mail settings) shows
+  the beginning of the text and the folder of each result also when the
+  reading pane is at the bottom or switched off; calendar search results
+  list the start and end of each appointment
+* Tracking pixels: the blocked tracking elements of a message can be allowed
+  for that message from the notice in the preview; they are still never
+  passed on in replies and forwards
+* Compose settings: suggestions of addresses mail was sent to before can be
+  switched off, leaving those from the address book and contacts; "Always
+  show from email" shows the From field in new mails, filled with the user's
+  address or, when a shared mailbox is selected, with that mailbox's address
+* "Resolve location as resource" (compose mail settings): when a meeting
+  request is sent, a location that matches exactly one room or equipment in
+  the address book adds it to the meeting as a resource
+* Calendar: the day and week views shade a day that an appointment takes up
+  completely by its Show as status, as the scheduling view does (filled when
+  busy or out of office, hatched when tentative, dotted when working
+  elsewhere)
+* Meeting scheduling: hovering over a busy block shows its time and, with
+  sufficient permissions on that calendar, the subject
+* Contacts: the business cards are a responsive grid with photo or coloured
+  initials, name, title, company, email address and phone numbers, in light
+  and dark mode; they list all contacts, and the letter index scrolls to the
+  first contact filed under a letter instead of filtering
+* Contacts, tasks and notes load further items when scrolled down, like the
+  mail list, in the lists, the business cards and the note icons, keeping
+  the chosen letter, task filter or last seven days
+* Contact pictures are cropped and scaled down like the profile picture
+  before they are saved; large camera photos were stored as they were, and
+  ActiveSync and other clients dropped them
+* Notes: a note with a category takes the colour of its last category in the
+  list, the icon view and the editor; picking a note colour afterwards
+  overrides it
+* Mails copied into a Notes folder with the Copy/Move dialog become notes
+  with the mail's text, linked to the mail, which stays in its folder
+* Primary text is black instead of dark grey; the high contrast theme, and
+  every light or dark theme when the system asks for more contrast, shows
+  all text at full contrast with stronger borders
 * The text of checkbox and option labels can be selected and copied;
   clicking a label still toggles its option
-* Swiss German (Schwiizertüütsch) as a user interface language
-* Files: uploads are streamed to the WebDAV server instead of read into
-  memory; PLUGIN_FILES_MAX_UPLOAD_SIZE sets the panel's own upload limit
+* AI assistant: GPT-6 and the OpenAI Responses API (PLUGIN_AI_API_MODE), the
+  IONOS AI Model Hub as a provider and reasoning settings
+  (PLUGIN_AI_REASONING_EFFORT, PLUGIN_AI_REASONING_EFFORT_FAST,
+  PLUGIN_AI_REASONING_MODEL); presets on current models with a fast model
+  each, Gemini 3.6 Flash by default
+* AI assistant: provider, model and features can be set per user, domain or
+  organisation (PLUGIN_AI_PROFILES, PLUGIN_AI_PROFILE_MAP)
 * AI assistant: questions about an email and own instructions in the
   composer, also on an empty draft (PLUGIN_AI_ENABLE_ASK)
+* Files: uploads are streamed to the WebDAV server instead of read into
+  memory; PLUGIN_FILES_MAX_UPLOAD_SIZE sets the panel's own upload limit (by
+  default the mail attachment limit), which nginx's client_max_body_size for
+  grommunio Web (50M as shipped) must allow; PHP's upload limits do not
+  apply to it
 * Files: files and folders can be shared with users on other servers
   (federated cloud IDs such as user@cloud.example.com)
-* Search is done by the server (gromox full-text index) instead of the
-  SQLite index of grommunio-index; SQLITE_INDEX_PATH and the MAX_FTS_*
-  settings are gone. Text search ignores case and accents.
+* Files: PLUGIN_FILES_ONLYOFFICE_APP names the Nextcloud app that serves the
+  office editor, so connectors such as Euro-Office ("eurooffice") work as
+  well
+* Parent Notification plugin (optional): when grommunio Web runs in an
+  iframe of a page of the same origin, notifications such as new mail and
+  reminders are passed to that page; it is off for users unless
+  PLUGIN_PARENTNOTIFICATION_USER_DEFAULT_ENABLE is set,
+  PLUGIN_PARENTNOTIFICATION_PATH must name the path of that page (it is
+  empty by default, so nothing is passed on), and
+  PLUGIN_PARENTNOTIFICATION_CATEGORIES picks the notifications
+* Swiss German (Schwiizertüütsch) as a user interface language
+* Translations: the new strings, among them the recurring task dialog, are
+  translated in every established catalogue; Swedish corrected (terms used
+  consistently, grammar, punctuation and quotation marks), Croatian, Danish,
+  Estonian and German updated, and German calls an occurrence of a series
+  "Serienelement" instead of "Wiederholung"; Afrikaans, Albanian, Amharic,
+  Armenian, Assamese, Azerbaijani, Basque, Belarusian, Bengali, Bosnian,
+  Bulgarian, Burmese, Galician, Georgian, Gujarati, Hindi, Kannada, Kazakh,
+  Khmer, Kyrgyz, Lao, Latvian, Lithuanian, Macedonian, Malay, Malayalam,
+  Marathi, Mongolian, Nepali, Odia, Punjabi, Romanian, Serbian for Bosnia
+  and Herzegovina, Sindhi, Sinhala, Slovak, Swahili, Tamil, Telugu, Thai,
+  Urdu, Uzbek, Vietnamese, Welsh and Zulu, which held only a few dozen
+  strings, now cover the whole interface, date and time formats included;
+  Irish, Maori, Maltese, Luxembourgish, Turkmen, Tatar, Quechua, Filipino
+  and Serbian (Cyrillic and Latin script), which were offered but shown in
+  English, are translated
 
 Changes:
 
-* mapi-header-php 2.4 is required
+* mapi-header-php 2.4 is required; it forwards meeting requests and notifies
+  the organizer itself
+* grommunio Web's own log files are gone together with LOG_FILE_DIR,
+  LOG_USER_LEVEL, LOG_USERS and LOG_SUCCESSFUL_LOGINS; grommunio Web logs
+  through the PHP error log, which the supplied PHP-FPM pool sends to syslog
+  under the identifier grommunio-web (journalctl -t grommunio-web, facility
+  local0), and the pool switches display_errors off
+* SQLITE_INDEX_PATH, SQLITE_FTS_ENGINE, SQLITE_FTS_TOKENIZER, the MAX_FTS_*
+  settings and DEBUG_FULLTEXT_SEARCH are gone with the SQLite search index,
+  and /var/lib/grommunio-web/sqlite-index is no longer used
+* Functions and values deprecated in PHP 8.5 are no longer used; the shipped
+  nginx configuration no longer sets session.sid_bits_per_character
+  (deprecated since PHP 8.4)
+* Ctrl+Enter asks before it sends an item; the question can be turned off in
+  its dialog and back on under Settings > Keyboard Shortcuts
 * Opening email links with grommunio Web is offered in the mail settings
   instead of being requested at every start
-
+* OpenPGP: Back up private key moved into the Private key menu; Export
+  public key is a plain button again
+* pdf.js 6.5.438, TinyMCE 8.12.0 (security fixes), DOMPurify 3.5.1,
+  OpenPGP.js 6.3.3 with fflate 0.8.4, postal-mime 4.2.1 (security fix),
+  Video.js 8.24.1, docx-preview 0.4.1, JSZip 3.10.2, Tokenizr 2.2.1 and
+  leaflet-geosearch 5.4.0; phpfastcache 9.3.1 in the Files plugin and
+  phpseclib 4.0.4 in the Kendox plugin; css-tree is no longer bundled
+* Roboto 3.015, Fira Mono 3.206 and Fluent UI System Icons 1.1.348, with
+  several icons redrawn (copy, folder, mail, reply, forward, search, delete,
+  junk folder and others)
+* Building needs postcss-svgo, which now optimises the SVG images in the
+  stylesheets before cssnano; cssnano 10 and ESLint 10.17
 
 grommunio-web 5.2 (2026-10-10)
 ==============================

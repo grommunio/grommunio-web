@@ -6,7 +6,7 @@
 <!DOCTYPE plugin SYSTEM "manifest.dtd">
 <plugin version="2">
 	<info>
-		<version>3.2</version>
+		<version>3.3</version>
 		<name>kendox</name>
 		<title>Kendox InfoShare plugin</title>
 		<author>grommunio GmbH</author>
