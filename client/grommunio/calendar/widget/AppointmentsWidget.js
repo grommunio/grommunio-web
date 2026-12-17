@@ -432,19 +432,19 @@ Grommunio.calendar.widget.AppointmentsWidget = Ext.extend(Grommunio.core.ui.widg
 			if (record.get('exception') === true) {
 				recurringIcon =
 					'&nbsp;<span ext:qwidth="300" ext:qtip="' + recurringPattern + '">' +
-						'<img src="' + Grommunio.calendar.ui.IconCache.getExceptionIcon().src + '" alt="' + Ext.util.Format.htmlEncode(_('Exception')) + '"/>' +
+						'<img src="' + Grommunio.calendar.ui.IconCache.getExceptionIcon().src + '" alt="' + _('Exception') + '"/>' +
 					'</span>';
 			} else {
 				recurringIcon =
 					'&nbsp;<span ext:qwidth="300" ext:qtip="' + recurringPattern + '">' +
-						'<img src="' + Grommunio.calendar.ui.IconCache.getRecurringIcon().src + '" alt="' + Ext.util.Format.htmlEncode(_('Recurring')) + '"/>' +
+						'<img src="' + Grommunio.calendar.ui.IconCache.getRecurringIcon().src + '" alt="' + _('Recurring') + '"/>' +
 					'</span>';
 			}
 		}
 
 		var privateIcon = '';
 		if (record.get('private') === true) {
-			privateIcon = '&nbsp;<img src="' + Grommunio.calendar.ui.IconCache.getPrivateIcon().src + '" alt="' + Ext.util.Format.htmlEncode(_('Private')) + '"/>';
+			privateIcon = '&nbsp;<img src="' + Grommunio.calendar.ui.IconCache.getPrivateIcon().src + '" alt="' + _('Private') + '"/>';
 		}
 
 		var dayStart = new Date().clearTime();

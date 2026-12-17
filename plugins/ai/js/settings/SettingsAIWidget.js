@@ -200,11 +200,11 @@ Grommunio.plugins.ai.settings.SettingsAIWidget = Ext.extend(Grommunio.settings.u
 
 		// Provider status (read-only, no key).
 		if (server.configured) {
-			this.providerField.setValue(Ext.util.Format.htmlEncode(
-				String.format(_('{0} · model {1}'), server.provider || '', server.model || '')));
+			this.providerField.setValue(String.format(_('{0} · model {1}'),
+				Ext.util.Format.htmlEncode(server.provider || ''), Ext.util.Format.htmlEncode(server.model || '')));
 		} else {
 			this.providerField.setValue('<span class="k-ai-status-dot k-ai-bad"></span>' +
-				Ext.util.Format.htmlEncode(server.reason || _('Not configured. Ask your administrator to set up a provider.')));
+				(server.reason ? Ext.util.Format.htmlEncode(server.reason) : _('Not configured. Ask your administrator to set up a provider.')));
 			this.testBtn.setDisabled(true);
 		}
 
@@ -294,7 +294,7 @@ Grommunio.plugins.ai.settings.SettingsAIWidget = Ext.extend(Grommunio.settings.u
 	 */
 	onTestConnection: function()
 	{
-		this.statusField.setValue('<span class="k-ai-status-dot"></span>' + Ext.util.Format.htmlEncode(_('Testing…')));
+		this.statusField.setValue('<span class="k-ai-status-dot"></span>' + _('Testing…'));
 
 		container.getRequest().singleRequest(
 			'pluginaimodule',
@@ -302,10 +302,10 @@ Grommunio.plugins.ai.settings.SettingsAIWidget = Ext.extend(Grommunio.settings.u
 			{},
 			new Grommunio.plugins.ai.data.AIResponseHandler({
 				successCallback: function(response) {
+					var encode = Ext.util.Format.htmlEncode;
 					this.statusField.setValue('<span class="k-ai-status-dot k-ai-ok"></span>' +
-						Ext.util.Format.htmlEncode(String.format(
-							_('Connected to {0} ({1}) — {2} ms'),
-							response.provider || '', response.model || '', response.latency_ms || 0)));
+						String.format(_('Connected to {0} ({1}) — {2} ms'),
+							encode(response.provider || ''), encode(response.model || ''), encode(response.latency_ms || 0)));
 				},
 				errorCallback: function(message) {
 					this.statusField.setValue('<span class="k-ai-status-dot k-ai-bad"></span>' +
