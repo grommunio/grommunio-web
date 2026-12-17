@@ -86,8 +86,6 @@ path = [
   "plugins/*/php/composer.json",
   "plugins/*/php/composer.lock",
   "plugins/*/php/.htaccess",
-  "plugins/*/package.json",
-  "plugins/*/package-lock.json",
   "plugins/*/test/*.crt",
   "tools/README.md",
 ]
