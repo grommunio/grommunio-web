@@ -6113,6 +6113,72 @@ msgstr "Görev yok."
 msgid "Tasks / To-Do"
 msgstr "Görevler / Yapılacaklar"
 
+msgid "Activity Stream"
+msgstr "Etkinlik Akışı"
+
+msgid "Enable Activity Stream"
+msgstr "Etkinlik Akışı'nı etkinleştir"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Toplu ve pazarlama mesajları (bültenler, hizmet bildirimleri)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Posta ve dağıtım listelerinden gelen mesajlar"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Kime veya Bilgi alanında adımın (veya takma adlarımın) bulunmadığı mesajlar"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Şu gönderenlerden gelen mesajlar asla taşınmasın (adres veya alan adı):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Eşleşen mesajları Gelen Kutusu'ndan taşı…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Etkinlik Akışı ayarları yüklenemedi."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "\"{0}\" kuralı elle değiştirilmiş (özel koşullar, istisnalar veya eylemler), bu nedenle burada değiştirilmiyor. Kuralı Ayarlar → Kurallar altından düzenleyin."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "En az bir mesaj türü seçin veya Etkinlik Akışı'nı kapatın."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "İstisnalarda geçersiz giriş: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Etkinlik Akışı ayarları kaydedilemedi."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Önce Etkinlik Akışı'nı açın ve ayarları uygulayın."
+
+msgid "Apply your changes first."
+msgstr "Önce değişikliklerinizi uygulayın."
+
+msgid "Could not move the messages."
+msgstr "Mesajlar taşınamadı."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Gelen Kutusu'nda eşleşen mesaj yok."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} mesaj Gelen Kutusu'ndan \"{1}\" klasörüne taşınsın mı?"
+msgstr[1] "{0} mesaj Gelen Kutusu'ndan \"{1}\" klasörüne taşınsın mı?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Taşınıyor… {0}/{1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} mesaj \"{1}\" klasörüne taşındı."
+msgstr[1] "{0} mesaj \"{1}\" klasörüne taşındı."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} mesaj taşınamadı, tekrar deneyin."
+msgstr[1] "{0} mesaj taşınamadı, tekrar deneyin."
+
 msgid "AI Assistant"
 msgstr "Yapay Zeka Asistanı"
 

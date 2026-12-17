@@ -6110,6 +6110,72 @@ msgstr "කාර්යයන් නැත."
 msgid "Tasks / To-Do"
 msgstr "කාර්යයන් / කළ යුතු දේ"
 
+msgid "Activity Stream"
+msgstr "ක්‍රියාකාරකම් ප්‍රවාහය"
+
+msgid "Enable Activity Stream"
+msgstr "ක්‍රියාකාරකම් ප්‍රවාහය සබල කරන්න"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "තොග සහ අලෙවිකරණ පණිවිඩ (පුවත් හසුන්, සේවා දැනුම්දීම්)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "තැපැල් ලැයිස්තු සහ බෙදාහැරීමේ ලැයිස්තුවලින් ලැබෙන පණිවිඩ"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "වෙත හෝ Cc ක්ෂේත්‍රයේ මගේ නම (හෝ මගේ අන්වර්ථ නාම) නැති පණිවිඩ"
+
+msgid "Never move messages from (address or domain):"
+msgstr "මෙම යවන්නන්ගෙන් ලැබෙන පණිවිඩ කිසිවිටෙක ගෙන නොයන්න (ලිපිනය හෝ වසම):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "ගැළපෙන පණිවිඩ එන ලිපි වෙතින් ගෙන යන්න…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "ක්‍රියාකාරකම් ප්‍රවාහයේ සැකසීම් පූරණය කළ නොහැකි විය."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "\"{0}\" රීතිය අතින් වෙනස් කර ඇත (තමන්ගේම කොන්දේසි, ව්‍යතිරේක හෝ ක්‍රියා), එබැවින් එය මෙහි වෙනස් නොකෙරේ. එය සැකසීම් → රීති යටතේ සංස්කරණය කරන්න."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "අවම වශයෙන් එක් පණිවිඩ වර්ගයක් තෝරන්න, නැතහොත් ක්‍රියාකාරකම් ප්‍රවාහය අක්‍රිය කරන්න."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ව්‍යතිරේකවල අවලංගු ඇතුළත් කිරීමක්: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "ක්‍රියාකාරකම් ප්‍රවාහයේ සැකසීම් සුරැකිය නොහැකි විය."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "පළමුව ක්‍රියාකාරකම් ප්‍රවාහය සක්‍රිය කර සැකසීම් යොදන්න."
+
+msgid "Apply your changes first."
+msgstr "පළමුව ඔබගේ වෙනස්කම් යොදන්න."
+
+msgid "Could not move the messages."
+msgstr "පණිවිඩ ගෙන යාමට නොහැකි විය."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "එන ලිපි තුළ ගැළපෙන පණිවිඩ කිසිවක් නැත."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "පණිවිඩ {0}ක් එන ලිපි වෙතින් \"{1}\" ෆෝල්ඩරයට ගෙන යන්නද?"
+msgstr[1] "පණිවිඩ {0}ක් එන ලිපි වෙතින් \"{1}\" ෆෝල්ඩරයට ගෙන යන්නද?"
+
+msgid "Moving… {0} of {1}"
+msgstr "ගෙන යමින්… {1} න් {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "පණිවිඩ {0}ක් \"{1}\" ෆෝල්ඩරයට ගෙන යන ලදී."
+msgstr[1] "පණිවිඩ {0}ක් \"{1}\" ෆෝල්ඩරයට ගෙන යන ලදී."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "පණිවිඩ {0}ක් ගෙන යාමට නොහැකි විය, නැවත උත්සාහ කරන්න."
+msgstr[1] "පණිවිඩ {0}ක් ගෙන යාමට නොහැකි විය, නැවත උත්සාහ කරන්න."
+
 msgid "AI Assistant"
 msgstr "AI සහායක"
 

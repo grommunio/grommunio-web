@@ -6110,6 +6110,72 @@ msgstr "Không có nhiệm vụ nào."
 msgid "Tasks / To-Do"
 msgstr "Nhiệm vụ / Việc cần làm"
 
+msgid "Activity Stream"
+msgstr "Luồng hoạt động"
+
+msgid "Enable Activity Stream"
+msgstr "Bật Luồng hoạt động"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Thư gửi hàng loạt và thư tiếp thị (bản tin, thông báo dịch vụ)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Thư từ danh sách gửi thư và danh sách phân phối"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Thư không có tôi (hoặc bí danh của tôi) trong trường \"Gửi đến\" hoặc \"CC\""
+
+msgid "Never move messages from (address or domain):"
+msgstr "Không bao giờ di chuyển thư từ (địa chỉ hoặc miền):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Di chuyển các thư phù hợp khỏi Hộp thư đến…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Không thể tải cài đặt Luồng hoạt động."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Quy tắc \"{0}\" đã được thay đổi thủ công (có điều kiện, ngoại lệ hoặc hành động riêng), nên sẽ không được thay đổi ở đây. Hãy chỉnh sửa trong Cài đặt → Quy tắc."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Hãy chọn ít nhất một loại thư hoặc tắt Luồng hoạt động."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Mục không hợp lệ trong các trường hợp ngoại lệ: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Không thể lưu cài đặt Luồng hoạt động."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Trước tiên, hãy bật Luồng hoạt động và áp dụng cài đặt."
+
+msgid "Apply your changes first."
+msgstr "Trước tiên, hãy áp dụng các thay đổi của bạn."
+
+msgid "Could not move the messages."
+msgstr "Không thể di chuyển thư."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Không có thư phù hợp nào trong Hộp thư đến."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Di chuyển {0} thư từ Hộp thư đến vào thư mục \"{1}\"?"
+msgstr[1] "Di chuyển {0} thư từ Hộp thư đến vào thư mục \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Đang di chuyển… {0} trên {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "Đã di chuyển {0} thư vào thư mục \"{1}\"."
+msgstr[1] "Đã di chuyển {0} thư vào thư mục \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Không thể di chuyển {0} thư, hãy thử lại."
+msgstr[1] "Không thể di chuyển {0} thư, hãy thử lại."
+
 msgid "AI Assistant"
 msgstr "Trợ lý AI"
 

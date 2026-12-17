@@ -6107,6 +6107,72 @@ msgstr "Keine Aufgaben."
 msgid "Tasks / To-Do"
 msgstr "Aufgaben / To-Dos"
 
+msgid "Activity Stream"
+msgstr "Aktivitätsstream"
+
+msgid "Enable Activity Stream"
+msgstr "Aktivitätsstream aktivieren"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Massen- und Marketingnachrichten (Newsletter, Servicebenachrichtigungen)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Nachrichten von Mailing- und Verteilerlisten"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Nachrichten, die mich (oder meine Aliasse) nicht im An- oder CC-Feld enthalten"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Nachrichten von folgenden Absendern nie verschieben (Adresse oder Domain):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Passende Nachrichten aus dem Posteingang verschieben…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Die Aktivitätsstream-Einstellungen konnten nicht geladen werden."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Die Regel „{0}“ wurde von Hand geändert (eigene Bedingungen, Ausnahmen oder Aktionen) und wird daher hier nicht geändert. Bearbeiten Sie sie unter Einstellungen → Regeln."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Wählen Sie mindestens eine Art von Nachrichten aus oder schalten Sie den Aktivitätsstream aus."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Ungültiger Eintrag in den Ausnahmen: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Die Aktivitätsstream-Einstellungen konnten nicht gespeichert werden."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Schalten Sie zuerst den Aktivitätsstream ein und übernehmen Sie die Einstellungen."
+
+msgid "Apply your changes first."
+msgstr "Übernehmen Sie zuerst Ihre Änderungen."
+
+msgid "Could not move the messages."
+msgstr "Die Nachrichten konnten nicht verschoben werden."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Im Posteingang gibt es keine passenden Nachrichten."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} Nachricht aus dem Posteingang in den Ordner „{1}“ verschieben?"
+msgstr[1] "{0} Nachrichten aus dem Posteingang in den Ordner „{1}“ verschieben?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Verschieben… {0} von {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} Nachricht in den Ordner „{1}“ verschoben."
+msgstr[1] "{0} Nachrichten in den Ordner „{1}“ verschoben."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} Nachricht konnte nicht verschoben werden, versuchen Sie es erneut."
+msgstr[1] "{0} Nachrichten konnten nicht verschoben werden, versuchen Sie es erneut."
+
 msgid "AI Assistant"
 msgstr "KI-Assistent"
 

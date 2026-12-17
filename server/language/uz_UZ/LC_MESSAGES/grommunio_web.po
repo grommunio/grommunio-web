@@ -6110,6 +6110,72 @@ msgstr "Vazifalar yo'q."
 msgid "Tasks / To-Do"
 msgstr "Vazifalar / Bajariladigan ishlar"
 
+msgid "Activity Stream"
+msgstr "Faollik oqimi"
+
+msgid "Enable Activity Stream"
+msgstr "Faollik oqimini yoqish"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Ommaviy va marketing xabarlari (axborot byulletenlari, xizmat bildirishnomalari)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Pochta va tarqatish ro'yxatlaridan kelgan xabarlar"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "To yoki Cc maydonida mening ismim (yoki taxalluslarim) bo'lmagan xabarlar"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Ushbu jo'natuvchilardan kelgan xabarlarni hech qachon ko'chirmaslik (manzil yoki domen):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Mos xabarlarni Kiruvchi xatlardan ko'chirish…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Faollik oqimi sozlamalarini yuklab bo'lmadi."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "\"{0}\" qoidasi qo'lda o'zgartirilgan (o'z shartlari, istisnolari yoki amallari), shuning uchun bu yerda o'zgartirilmaydi. Uni Sozlamalar → Qoidalar bo'limida tahrirlang."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Kamida bitta xabar turini tanlang yoki Faollik oqimini o'chiring."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Istisnolarda noto'g'ri yozuv: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Faollik oqimi sozlamalarini saqlab bo'lmadi."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Avval Faollik oqimini yoqing va sozlamalarni qo'llang."
+
+msgid "Apply your changes first."
+msgstr "Avval o'zgarishlaringizni qo'llang."
+
+msgid "Could not move the messages."
+msgstr "Xabarlarni ko'chirib bo'lmadi."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Kiruvchi xatlarda mos xabarlar yo'q."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} ta xabar Kiruvchi xatlardan \"{1}\" jildiga ko'chirilsinmi?"
+msgstr[1] "{0} ta xabar Kiruvchi xatlardan \"{1}\" jildiga ko'chirilsinmi?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Ko'chirilmoqda… {1} tadan {0} tasi"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} ta xabar \"{1}\" jildiga ko'chirildi."
+msgstr[1] "{0} ta xabar \"{1}\" jildiga ko'chirildi."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} ta xabarni ko'chirib bo'lmadi, qayta urinib ko'ring."
+msgstr[1] "{0} ta xabarni ko'chirib bo'lmadi, qayta urinib ko'ring."
+
 msgid "AI Assistant"
 msgstr "AI yordamchisi"
 

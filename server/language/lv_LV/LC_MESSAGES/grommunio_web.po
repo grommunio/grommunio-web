@@ -6110,6 +6110,72 @@ msgstr "Nav uzdevumu."
 msgid "Tasks / To-Do"
 msgstr "Uzdevumi / Darāmie darbi"
 
+msgid "Activity Stream"
+msgstr "Aktivitāšu plūsma"
+
+msgid "Enable Activity Stream"
+msgstr "Iespējot aktivitāšu plūsmu"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Lielapjoma un mārketinga ziņojumi (jaunumu vēstules, pakalpojumu paziņojumi)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Ziņojumi no e-pasta sarakstiem un izplatīšanas sarakstiem"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Ziņojumi, kuros manis (vai manu aizstājvārdu) nav laukā „Kam” vai „Kopija”"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Nekad nepārvietot ziņojumus no (adrese vai domēns):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Pārvietot atbilstošos ziņojumus no iesūtnes…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Neizdevās ielādēt aktivitāšu plūsmas iestatījumus."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Kārtula „{0}” tika mainīta manuāli (savi nosacījumi, izņēmumi vai darbības), tāpēc šeit tā netiek mainīta. Rediģējiet to sadaļā „Iestatījumi” → „Kārtulas”."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Atlasiet vismaz vienu ziņojumu veidu vai izslēdziet aktivitāšu plūsmu."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Nederīgs ieraksts izņēmumos: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Neizdevās saglabāt aktivitāšu plūsmas iestatījumus."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Vispirms ieslēdziet aktivitāšu plūsmu un lietojiet iestatījumus."
+
+msgid "Apply your changes first."
+msgstr "Vispirms lietojiet veiktās izmaiņas."
+
+msgid "Could not move the messages."
+msgstr "Neizdevās pārvietot ziņojumus."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Iesūtnē nav atbilstošu ziņojumu."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Vai pārvietot {0} ziņojumu no iesūtnes uz mapi „{1}”?"
+msgstr[1] "Vai pārvietot {0} ziņojumus no iesūtnes uz mapi „{1}”?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Pārvieto… {0} no {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} ziņojums pārvietots uz mapi „{1}”."
+msgstr[1] "{0} ziņojumi pārvietoti uz mapi „{1}”."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} ziņojumu neizdevās pārvietot, mēģiniet vēlreiz."
+msgstr[1] "{0} ziņojumus neizdevās pārvietot, mēģiniet vēlreiz."
+
 msgid "AI Assistant"
 msgstr "MI asistents"
 

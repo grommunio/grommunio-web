@@ -6085,6 +6085,69 @@ msgstr "タスクがありません。"
 msgid "Tasks / To-Do"
 msgstr "タスク／ToDo"
 
+msgid "Activity Stream"
+msgstr "アクティビティストリーム"
+
+msgid "Enable Activity Stream"
+msgstr "アクティビティストリームを有効にする"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "一括配信およびマーケティングのメッセージ（ニュースレター、サービス通知）"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "メーリングリストおよび配布リストからのメッセージ"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "ToまたはCcフィールドに私（または私の別名）が含まれていないメッセージ"
+
+msgid "Never move messages from (address or domain):"
+msgstr "次の差出人からのメッセージは移動しない（アドレスまたはドメイン）："
+
+msgid "Move matching messages from the Inbox…"
+msgstr "受信箱の該当するメッセージを移動…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "アクティビティストリームの設定を読み込めませんでした。"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "ルール「{0}」は手動で変更されている（独自の条件、例外、またはアクションがある）ため、ここでは変更されません。「設定 → ルール」で編集してください。"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "少なくとも 1 種類のメッセージを選択するか、アクティビティストリームをオフにしてください。"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "例外に無効な項目があります：{0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "アクティビティストリームの設定を保存できませんでした。"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "先にアクティビティストリームをオンにして、設定を適用してください。"
+
+msgid "Apply your changes first."
+msgstr "先に変更を適用してください。"
+
+msgid "Could not move the messages."
+msgstr "メッセージを移動できませんでした。"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "受信箱に該当するメッセージはありません。"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} 件のメッセージを受信箱からフォルダ「{1}」に移動しますか？"
+
+msgid "Moving… {0} of {1}"
+msgstr "移動中… {0}/{1} 件"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} 件のメッセージをフォルダ「{1}」に移動しました。"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} 件のメッセージを移動できませんでした。もう一度お試しください。"
+
 msgid "AI Assistant"
 msgstr "AI アシスタント"
 

@@ -6110,6 +6110,72 @@ msgstr "ਕੋਈ ਕੰਮ ਨਹੀਂ।"
 msgid "Tasks / To-Do"
 msgstr "ਕੰਮ / ਕਰਨ ਵਾਲੇ ਕੰਮ"
 
+msgid "Activity Stream"
+msgstr "ਗਤੀਵਿਧੀ ਸਟ੍ਰੀਮ"
+
+msgid "Enable Activity Stream"
+msgstr "ਗਤੀਵਿਧੀ ਸਟ੍ਰੀਮ ਚਾਲੂ ਕਰੋ"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "ਬਲਕ ਅਤੇ ਮਾਰਕੀਟਿੰਗ ਸੁਨੇਹੇ (ਨਿਊਜ਼ਲੈਟਰ, ਸੇਵਾ ਸੂਚਨਾਵਾਂ)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "ਮੇਲਿੰਗ ਲਿਸਟਾਂ ਅਤੇ ਵੰਡ ਸੂਚੀਆਂ ਤੋਂ ਆਏ ਸੁਨੇਹੇ"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "ਉਹ ਸੁਨੇਹੇ ਜਿਨ੍ਹਾਂ ਦੇ To ਜਾਂ Cc ਫੀਲਡ ਵਿੱਚ ਮੇਰਾ ਨਾਮ (ਜਾਂ ਮੇਰਾ ਕੋਈ ਉਪਨਾਮ) ਨਹੀਂ ਹੈ"
+
+msgid "Never move messages from (address or domain):"
+msgstr "ਇਹਨਾਂ ਤੋਂ ਆਏ ਸੁਨੇਹੇ ਕਦੇ ਨਾ ਲਿਜਾਓ (ਪਤਾ ਜਾਂ ਡੋਮੇਨ):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "ਮੇਲ ਖਾਂਦੇ ਸੁਨੇਹੇ ਇਨਬਾਕਸ ਤੋਂ ਲਿਜਾਓ…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "ਗਤੀਵਿਧੀ ਸਟ੍ਰੀਮ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਲੋਡ ਨਹੀਂ ਕੀਤੀਆਂ ਜਾ ਸਕੀਆਂ।"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "ਨਿਯਮ \"{0}\" ਹੱਥੀਂ ਬਦਲਿਆ ਗਿਆ ਹੈ (ਆਪਣੀਆਂ ਸ਼ਰਤਾਂ, ਅਪਵਾਦ ਜਾਂ ਕਾਰਵਾਈਆਂ), ਇਸ ਲਈ ਇਸਨੂੰ ਇੱਥੇ ਨਹੀਂ ਬਦਲਿਆ ਜਾਂਦਾ। ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ → ਨਿਯਮ ਵਿੱਚ ਸੋਧੋ।"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕਿਸਮ ਦੇ ਸੁਨੇਹੇ ਚੁਣੋ ਜਾਂ ਗਤੀਵਿਧੀ ਸਟ੍ਰੀਮ ਬੰਦ ਕਰੋ।"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ਅਪਵਾਦਾਂ ਵਿੱਚ ਅਵੈਧ ਐਂਟਰੀ: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "ਗਤੀਵਿਧੀ ਸਟ੍ਰੀਮ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਸੇਵ ਨਹੀਂ ਕੀਤੀਆਂ ਜਾ ਸਕੀਆਂ।"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "ਪਹਿਲਾਂ ਗਤੀਵਿਧੀ ਸਟ੍ਰੀਮ ਚਾਲੂ ਕਰੋ ਅਤੇ ਸੈਟਿੰਗਾਂ ਲਾਗੂ ਕਰੋ।"
+
+msgid "Apply your changes first."
+msgstr "ਪਹਿਲਾਂ ਆਪਣੀਆਂ ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਕਰੋ।"
+
+msgid "Could not move the messages."
+msgstr "ਸੁਨੇਹੇ ਲਿਜਾਏ ਨਹੀਂ ਜਾ ਸਕੇ।"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "ਇਨਬਾਕਸ ਵਿੱਚ ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਸੁਨੇਹਾ ਨਹੀਂ ਹੈ।"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "ਕੀ {0} ਸੁਨੇਹਾ ਇਨਬਾਕਸ ਤੋਂ ਫੋਲਡਰ \"{1}\" ਵਿੱਚ ਲਿਜਾਣਾ ਹੈ?"
+msgstr[1] "ਕੀ {0} ਸੁਨੇਹੇ ਇਨਬਾਕਸ ਤੋਂ ਫੋਲਡਰ \"{1}\" ਵਿੱਚ ਲਿਜਾਣੇ ਹਨ?"
+
+msgid "Moving… {0} of {1}"
+msgstr "ਲਿਜਾਇਆ ਜਾ ਰਿਹਾ ਹੈ… {1} ਵਿੱਚੋਂ {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} ਸੁਨੇਹਾ ਫੋਲਡਰ \"{1}\" ਵਿੱਚ ਲਿਜਾਇਆ ਗਿਆ।"
+msgstr[1] "{0} ਸੁਨੇਹੇ ਫੋਲਡਰ \"{1}\" ਵਿੱਚ ਲਿਜਾਏ ਗਏ।"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} ਸੁਨੇਹਾ ਲਿਜਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ, ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+msgstr[1] "{0} ਸੁਨੇਹੇ ਲਿਜਾਏ ਨਹੀਂ ਜਾ ਸਕੇ, ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
 msgid "AI Assistant"
 msgstr "AI ਸਹਾਇਕ"
 

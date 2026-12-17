@@ -6110,6 +6110,72 @@ msgstr "ടാസ്ക്കുകളില്ല."
 msgid "Tasks / To-Do"
 msgstr "ടാസ്ക്കുകൾ / ചെയ്യാനുള്ളവ"
 
+msgid "Activity Stream"
+msgstr "ആക്റ്റിവിറ്റി സ്ട്രീം"
+
+msgid "Enable Activity Stream"
+msgstr "ആക്റ്റിവിറ്റി സ്ട്രീം പ്രവർത്തനക്ഷമമാക്കുക"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "ബൾക്ക്, മാർക്കറ്റിംഗ് സന്ദേശങ്ങൾ (വാർത്താക്കുറിപ്പുകൾ, സേവന അറിയിപ്പുകൾ)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "മെയിലിംഗ് ലിസ്റ്റുകളിൽ നിന്നും വിതരണ ലിസ്റ്റുകളിൽ നിന്നുമുള്ള സന്ദേശങ്ങൾ"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "To അല്ലെങ്കിൽ Cc ഫീൽഡിൽ എൻ്റെ പേര് (അല്ലെങ്കിൽ എൻ്റെ അപരനാമങ്ങൾ) ഇല്ലാത്ത സന്ദേശങ്ങൾ"
+
+msgid "Never move messages from (address or domain):"
+msgstr "ഇവയിൽ നിന്നുള്ള സന്ദേശങ്ങൾ ഒരിക്കലും നീക്കരുത് (വിലാസം അല്ലെങ്കിൽ ഡൊമെയ്ൻ):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "പൊരുത്തപ്പെടുന്ന സന്ദേശങ്ങൾ ഇൻബോക്സിൽ നിന്ന് നീക്കുക…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "ആക്റ്റിവിറ്റി സ്ട്രീം ക്രമീകരണങ്ങൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "\"{0}\" എന്ന നിയമം സ്വമേധയാ മാറ്റിയിട്ടുണ്ട് (സ്വന്തം നിബന്ധനകൾ, ഒഴിവാക്കലുകൾ അല്ലെങ്കിൽ പ്രവർത്തനങ്ങൾ), അതിനാൽ ഇത് ഇവിടെ മാറ്റുന്നില്ല. ക്രമീകരണങ്ങൾ → നിയമങ്ങൾ എന്നതിൽ ഇത് എഡിറ്റ് ചെയ്യുക."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "കുറഞ്ഞത് ഒരു തരം സന്ദേശമെങ്കിലും തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ആക്റ്റിവിറ്റി സ്ട്രീം ഓഫ് ചെയ്യുക."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ഒഴിവാക്കലുകളിൽ അസാധുവായ എൻട്രി: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "ആക്റ്റിവിറ്റി സ്ട്രീം ക്രമീകരണങ്ങൾ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "ആദ്യം ആക്റ്റിവിറ്റി സ്ട്രീം ഓൺ ചെയ്ത് ക്രമീകരണങ്ങൾ പ്രയോഗിക്കുക."
+
+msgid "Apply your changes first."
+msgstr "ആദ്യം നിങ്ങളുടെ മാറ്റങ്ങൾ പ്രയോഗിക്കുക."
+
+msgid "Could not move the messages."
+msgstr "സന്ദേശങ്ങൾ നീക്കാൻ കഴിഞ്ഞില്ല."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "ഇൻബോക്സിൽ പൊരുത്തപ്പെടുന്ന സന്ദേശങ്ങളൊന്നുമില്ല."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} സന്ദേശം ഇൻബോക്സിൽ നിന്ന് \"{1}\" ഫോൾഡറിലേക്ക് നീക്കണോ?"
+msgstr[1] "{0} സന്ദേശങ്ങൾ ഇൻബോക്സിൽ നിന്ന് \"{1}\" ഫോൾഡറിലേക്ക് നീക്കണോ?"
+
+msgid "Moving… {0} of {1}"
+msgstr "നീക്കുന്നു… {1}-ൽ {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} സന്ദേശം \"{1}\" ഫോൾഡറിലേക്ക് നീക്കി."
+msgstr[1] "{0} സന്ദേശങ്ങൾ \"{1}\" ഫോൾഡറിലേക്ക് നീക്കി."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} സന്ദേശം നീക്കാൻ കഴിഞ്ഞില്ല, വീണ്ടും ശ്രമിക്കുക."
+msgstr[1] "{0} സന്ദേശങ്ങൾ നീക്കാൻ കഴിഞ്ഞില്ല, വീണ്ടും ശ്രമിക്കുക."
+
 msgid "AI Assistant"
 msgstr "AI അസിസ്റ്റന്റ്"
 

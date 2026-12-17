@@ -6104,6 +6104,72 @@ msgstr "Wezipe ýok."
 msgid "Tasks / To-Do"
 msgstr "Wezipeler / Etmeli işler"
 
+msgid "Activity Stream"
+msgstr "Işjeňlik akymy"
+
+msgid "Enable Activity Stream"
+msgstr "Işjeňlik akymyny işjeňleşdir"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Köpçülikleýin we marketing hatlary (habarnamalar, hyzmat bildirişleri)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Poçta we paýlama sanawlaryndan gelen hatlar"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "To ýa-da Cc meýdanynda meniň adym (ýa-da lakamlarym) ýok hatlar"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Bu iberijilerden gelen hatlary hiç haçan geçirmeli däl (salgy ýa-da domen):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Gabat gelýän hatlary Gelen hatlardan geçir…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Işjeňlik akymynyň sazlamalaryny ýükläp bolmady."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "\"{0}\" düzgüni el bilen üýtgedilipdir (öz şertleri, kadadan çykmalary ýa-da hereketleri), şonuň üçin bu ýerde üýtgedilmeýär. Ony Sazlamalar → Düzgünler bölüminde üýtgediň."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Iň bolmanda bir hat görnüşini saýlaň ýa-da Işjeňlik akymyny öçüriň."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Kadadan çykmalarda nädogry ýazgy: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Işjeňlik akymynyň sazlamalaryny saklap bolmady."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Ilki bilen Işjeňlik akymyny işjeňleşdiriň we sazlamalary ulanyň."
+
+msgid "Apply your changes first."
+msgstr "Ilki bilen üýtgeşmeleriňizi ulanyň."
+
+msgid "Could not move the messages."
+msgstr "Hatlary geçirip bolmady."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Gelen hatlarda gabat gelýän hat ýok."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} haty Gelen hatlardan \"{1}\" bukjasyna geçirmelimi?"
+msgstr[1] "{0} haty Gelen hatlardan \"{1}\" bukjasyna geçirmelimi?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Geçirilýär… {0} / {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} hat \"{1}\" bukjasyna geçirildi."
+msgstr[1] "{0} hat \"{1}\" bukjasyna geçirildi."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} haty geçirip bolmady, täzeden synanyşyň."
+msgstr[1] "{0} haty geçirip bolmady, täzeden synanyşyň."
+
 msgid "AI Assistant"
 msgstr "AI kömekçisi"
 

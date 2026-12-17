@@ -6104,6 +6104,72 @@ msgstr "Walang mga gawain."
 msgid "Tasks / To-Do"
 msgstr "Mga Gawain / Dapat Gawin"
 
+msgid "Activity Stream"
+msgstr "Daloy ng Aktibidad"
+
+msgid "Enable Activity Stream"
+msgstr "I-enable ang Daloy ng Aktibidad"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Mga maramihang mensahe at mensaheng pang-marketing (mga newsletter, mga abiso ng serbisyo)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Mga mensahe mula sa mga mailing list at listahan ng pamamahagi"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Mga mensaheng wala ang pangalan ko (o ang aking mga alias) sa patlang na To o Cc"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Huwag kailanman ilipat ang mga mensahe mula sa (address o domain):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Ilipat ang mga tumutugmang mensahe mula sa Inbox…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Hindi ma-load ang mga setting ng Daloy ng Aktibidad."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Ang panuntunang \"{0}\" ay manu-manong binago (sariling mga kondisyon, eksepsiyon o aksyon), kaya hindi ito binabago rito. I-edit ito sa Mga Setting → Mga Panuntunan."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Pumili ng kahit isang uri ng mensahe o i-off ang Daloy ng Aktibidad."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Di-wastong entry sa mga eksepsiyon: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Hindi mai-save ang mga setting ng Daloy ng Aktibidad."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "I-on muna ang Daloy ng Aktibidad at ilapat ang mga setting."
+
+msgid "Apply your changes first."
+msgstr "Ilapat muna ang iyong mga pagbabago."
+
+msgid "Could not move the messages."
+msgstr "Hindi mailipat ang mga mensahe."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Walang tumutugmang mensahe sa Inbox."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Ilipat ang {0} mensahe mula sa Inbox papunta sa folder na \"{1}\"?"
+msgstr[1] "Ilipat ang {0} mensahe mula sa Inbox papunta sa folder na \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Inililipat… {0} ng {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "Nailipat ang {0} mensahe sa folder na \"{1}\"."
+msgstr[1] "Nailipat ang {0} mensahe sa folder na \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Hindi mailipat ang {0} mensahe, subukang muli."
+msgstr[1] "Hindi mailipat ang {0} mensahe, subukang muli."
+
 msgid "AI Assistant"
 msgstr "Katulong na AI"
 

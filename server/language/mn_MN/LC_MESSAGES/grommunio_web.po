@@ -6110,6 +6110,72 @@ msgstr "Даалгавар байхгүй."
 msgid "Tasks / To-Do"
 msgstr "Даалгаврууд / Хийх зүйлс"
 
+msgid "Activity Stream"
+msgstr "Үйл ажиллагааны урсгал"
+
+msgid "Enable Activity Stream"
+msgstr "Үйл ажиллагааны урсгалыг идэвхжүүлэх"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Бөөнөөр илгээсэн болон маркетингийн мессежүүд (мэдээллийн товхимол, үйлчилгээний мэдэгдэл)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Имэйл болон түгээлтийн жагсаалтаас ирсэн мессежүүд"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Илгээх (To) эсвэл Хамт илгээх (Cc) талбарт миний нэр (эсвэл өөр нэрс) байхгүй мессежүүд"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Эдгээр илгээгчээс ирсэн мессежийг хэзээ ч шилжүүлэхгүй (хаяг эсвэл домэйн):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Тохирох мессежүүдийг Ирсэн имэйлээс шилжүүлэх…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Үйл ажиллагааны урсгалын тохиргоог ачаалах боломжгүй боллоо."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "\"{0}\" дүрмийг гараар өөрчилсөн (өөрийн нөхцөл, үл хамаарах нөхцөл эсвэл үйлдэл) тул энд өөрчлөхгүй. Үүнийг Тохиргоо → Дүрмүүд хэсэгт засна уу."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Дор хаяж нэг төрлийн мессеж сонгоно уу, эсвэл Үйл ажиллагааны урсгалыг унтраана уу."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Үл хамаарах нөхцөлүүдэд буруу оруулга байна: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Үйл ажиллагааны урсгалын тохиргоог хадгалах боломжгүй боллоо."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Эхлээд Үйл ажиллагааны урсгалыг асааж, тохиргоог хэрэгжүүлнэ үү."
+
+msgid "Apply your changes first."
+msgstr "Эхлээд өөрчлөлтөө хэрэгжүүлнэ үү."
+
+msgid "Could not move the messages."
+msgstr "Мессежүүдийг шилжүүлэх боломжгүй боллоо."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Ирсэн имэйлд тохирох мессеж байхгүй байна."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} мессежийг Ирсэн имэйлээс \"{1}\" хавтас руу шилжүүлэх үү?"
+msgstr[1] "{0} мессежийг Ирсэн имэйлээс \"{1}\" хавтас руу шилжүүлэх үү?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Шилжүүлж байна… {0} / {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} мессежийг \"{1}\" хавтас руу шилжүүллээ."
+msgstr[1] "{0} мессежийг \"{1}\" хавтас руу шилжүүллээ."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} мессежийг шилжүүлж чадсангүй, дахин оролдоно уу."
+msgstr[1] "{0} мессежийг шилжүүлж чадсангүй, дахин оролдоно уу."
+
 msgid "AI Assistant"
 msgstr "AI туслах"
 

@@ -6157,6 +6157,75 @@ msgstr "Žádné úkoly."
 msgid "Tasks / To-Do"
 msgstr "Úkoly / To-Do"
 
+msgid "Activity Stream"
+msgstr "Proud aktivit"
+
+msgid "Enable Activity Stream"
+msgstr "Povolit proud aktivit"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Hromadné a marketingové zprávy (zpravodaje, servisní oznámení)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Zprávy z poštovních a distribučních seznamů"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Zprávy, ve kterých nejsem já (ani mé aliasy) v poli To nebo Cc"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Nikdy nepřesouvat zprávy od (adresa nebo doména):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Přesunout odpovídající zprávy ze složky Doručená pošta…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Nastavení proudu aktivit se nepodařilo načíst."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Pravidlo \"{0}\" bylo změněno ručně (vlastní podmínky, výjimky nebo akce), proto se zde nemění. Upravte ho v Nastavení → Pravidla."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Vyberte alespoň jeden druh zpráv nebo vypněte proud aktivit."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Neplatná položka ve výjimkách: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Nastavení proudu aktivit se nepodařilo uložit."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Nejprve zapněte proud aktivit a použijte nastavení."
+
+msgid "Apply your changes first."
+msgstr "Nejprve použijte provedené změny."
+
+msgid "Could not move the messages."
+msgstr "Zprávy se nepodařilo přesunout."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Ve složce Doručená pošta nejsou žádné odpovídající zprávy."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Přesunout {0} zprávu ze složky Doručená pošta do složky \"{1}\"?"
+msgstr[1] "Přesunout {0} zprávy ze složky Doručená pošta do složky \"{1}\"?"
+msgstr[2] "Přesunout {0} zpráv ze složky Doručená pošta do složky \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Přesouvání… {0} z {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} zpráva byla přesunuta do složky \"{1}\"."
+msgstr[1] "{0} zprávy byly přesunuty do složky \"{1}\"."
+msgstr[2] "{0} zpráv bylo přesunuto do složky \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} zprávu se nepodařilo přesunout, zkuste to znovu."
+msgstr[1] "{0} zprávy se nepodařilo přesunout, zkuste to znovu."
+msgstr[2] "{0} zpráv se nepodařilo přesunout, zkuste to znovu."
+
 msgid "AI Assistant"
 msgstr "Asistent AI"
 

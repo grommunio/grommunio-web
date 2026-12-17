@@ -6134,6 +6134,72 @@ msgstr "Nincsenek feladatok."
 msgid "Tasks / To-Do"
 msgstr "Feladatok / teendők"
 
+msgid "Activity Stream"
+msgstr "Tevékenységfolyam"
+
+msgid "Enable Activity Stream"
+msgstr "Tevékenységfolyam engedélyezése"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Tömeges és marketingüzenetek (hírlevelek, szolgáltatási értesítések)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Levelezőlistákról és terjesztési listákról érkező üzenetek"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Üzenetek, amelyek To vagy Cc mezőjében sem én, sem az álneveim nem szerepelnek"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Soha ne helyezze át a következő feladók üzeneteit (cím vagy domain):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Megfelelő üzenetek áthelyezése a Beérkezett üzenetek mappából…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Nem sikerült betölteni a tevékenységfolyam beállításait."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Az alábbi szabályt kézzel módosították (saját feltételek, kivételek vagy műveletek), ezért itt nem módosul: \"{0}\". A Beállítások → Szabályok menüpontban szerkesztheti."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Válasszon ki legalább egy üzenettípust, vagy kapcsolja ki a tevékenységfolyamot."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Érvénytelen bejegyzés a kivételek között: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Nem sikerült menteni a tevékenységfolyam beállításait."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Előbb kapcsolja be a tevékenységfolyamot, és alkalmazza a beállításokat."
+
+msgid "Apply your changes first."
+msgstr "Előbb alkalmazza a módosításokat."
+
+msgid "Could not move the messages."
+msgstr "Nem sikerült áthelyezni az üzeneteket."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "A Beérkezett üzenetek mappában nincsenek megfelelő üzenetek."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Áthelyez {0} üzenetet a Beérkezett üzenetek mappából a következő mappába: \"{1}\"?"
+msgstr[1] "Áthelyez {0} üzenetet a Beérkezett üzenetek mappából a következő mappába: \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Áthelyezés… {0} / {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} üzenet áthelyezve a következő mappába: \"{1}\"."
+msgstr[1] "{0} üzenet áthelyezve a következő mappába: \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} üzenetet nem sikerült áthelyezni, próbálja újra."
+msgstr[1] "{0} üzenetet nem sikerült áthelyezni, próbálja újra."
+
 msgid "AI Assistant"
 msgstr "MI-asszisztens"
 

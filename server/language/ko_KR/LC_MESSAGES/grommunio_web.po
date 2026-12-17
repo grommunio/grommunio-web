@@ -6075,6 +6075,69 @@ msgstr "작업이 없습니다."
 msgid "Tasks / To-Do"
 msgstr "작업 / 할 일"
 
+msgid "Activity Stream"
+msgstr "활동 스트림"
+
+msgid "Enable Activity Stream"
+msgstr "활동 스트림 사용 설정"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "대량 발송 및 마케팅 메시지(뉴스레터, 서비스 알림)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "메일링 리스트 및 배포 목록의 메시지"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "받는 사람 또는 참조 필드에 내가(또는 내 별칭이) 없는 메시지"
+
+msgid "Never move messages from (address or domain):"
+msgstr "다음에서 온 메시지는 이동하지 않음(주소 또는 도메인):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "받은 편지함에서 일치하는 메시지 이동…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "활동 스트림 설정을 로드할 수 없습니다."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "규칙 \"{0}\"이(가) 수동으로 변경되었으므로(자체 조건, 예외 또는 작업) 여기에서는 변경하지 않습니다. 설정 → 규칙에서 편집하세요."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "메시지 종류를 하나 이상 선택하거나 활동 스트림을 해제하세요."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "예외에 잘못된 항목이 있습니다: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "활동 스트림 설정을 저장할 수 없습니다."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "먼저 활동 스트림을 켜고 설정을 적용하세요."
+
+msgid "Apply your changes first."
+msgstr "먼저 변경 사항을 적용하세요."
+
+msgid "Could not move the messages."
+msgstr "메시지를 이동할 수 없습니다."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "받은 편지함에 일치하는 메시지가 없습니다."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "메시지 {0}개를 받은 편지함에서 \"{1}\" 폴더로 이동하시겠습니까?"
+
+msgid "Moving… {0} of {1}"
+msgstr "이동 중… {1}개 중 {0}개"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "메시지 {0}개를 \"{1}\" 폴더로 이동했습니다."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "메시지 {0}개를 이동할 수 없습니다. 다시 시도하세요."
+
 msgid "AI Assistant"
 msgstr "AI 어시스턴트"
 

@@ -6078,6 +6078,69 @@ msgstr "无任务。"
 msgid "Tasks / To-Do"
 msgstr "任务/待办事项"
 
+msgid "Activity Stream"
+msgstr "活动流"
+
+msgid "Enable Activity Stream"
+msgstr "启用活动流"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "群发邮件和营销邮件（新闻通讯、服务通知）"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "来自邮件列表和群发列表的邮件"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "“收件人”或“抄送”字段中没有我（或我的别名）的邮件"
+
+msgid "Never move messages from (address or domain):"
+msgstr "从不移动来自以下发件人的邮件（地址或域）："
+
+msgid "Move matching messages from the Inbox…"
+msgstr "移动收件箱中的匹配邮件…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "无法加载活动流设置。"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "规则“{0}”已被手动更改（自定义条件、异常或操作），因此不会在此处更改。请在“设置 → 规则”中编辑。"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "请至少选择一种邮件类型，或关闭活动流。"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "异常中有无效条目：{0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "无法保存活动流设置。"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "请先开启活动流并应用设置。"
+
+msgid "Apply your changes first."
+msgstr "请先应用您的更改。"
+
+msgid "Could not move the messages."
+msgstr "无法移动邮件。"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "收件箱中没有匹配的邮件。"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "要将 {0} 封邮件从收件箱移动到文件夹“{1}”吗？"
+
+msgid "Moving… {0} of {1}"
+msgstr "正在移动… {0}/{1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "已将 {0} 封邮件移动到文件夹“{1}”。"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "有 {0} 封邮件无法移动，请重试。"
+
 msgid "AI Assistant"
 msgstr "AI 助手"
 

@@ -6110,6 +6110,72 @@ msgstr "Առաջադրանքներ չկան։"
 msgid "Tasks / To-Do"
 msgstr "Առաջադրանքներ / Անելիքներ"
 
+msgid "Activity Stream"
+msgstr "Գործունեության հոսք"
+
+msgid "Enable Activity Stream"
+msgstr "Միացնել Գործունեության հոսքը"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Զանգվածային և մարքեթինգային նամակներ (տեղեկագրեր, ծառայողական ծանուցումներ)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Փոստային և բաշխման ցուցակներից ստացված նամակներ"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Նամակներ, որոնց To կամ Cc դաշտում իմ անունը (կամ այլանուններս) չկա"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Երբեք չտեղափոխել այս ուղարկողների նամակները (հասցե կամ դոմեն):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Տեղափոխել համապատասխան նամակները Մուտքի արկղից…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Չհաջողվեց բեռնել Գործունեության հոսքի կարգավորումները։"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "«{0}» կանոնը փոփոխվել է ձեռքով (սեփական պայմաններ, բացառություններ կամ գործողություններ), ուստի այստեղ այն չի փոփոխվում։ Խմբագրեք այն «Կարգավորումներ → Կանոններ» բաժնում։"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Ընտրեք նամակների առնվազն մեկ տեսակ կամ անջատեք Գործունեության հոսքը։"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Անվավեր գրառում բացառություններում՝ {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Չհաջողվեց պահպանել Գործունեության հոսքի կարգավորումները։"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Նախ միացրեք Գործունեության հոսքը և կիրառեք կարգավորումները։"
+
+msgid "Apply your changes first."
+msgstr "Նախ կիրառեք ձեր փոփոխությունները։"
+
+msgid "Could not move the messages."
+msgstr "Չհաջողվեց տեղափոխել նամակները։"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Մուտքի արկղում համապատասխան նամակներ չկան։"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Տեղափոխե՞լ {0} նամակ Մուտքի արկղից «{1}» թղթապանակ։"
+msgstr[1] "Տեղափոխե՞լ {0} նամակ Մուտքի արկղից «{1}» թղթապանակ։"
+
+msgid "Moving… {0} of {1}"
+msgstr "Տեղափոխվում է… {0}-ը {1}-ից"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} նամակ տեղափոխվեց «{1}» թղթապանակ։"
+msgstr[1] "{0} նամակ տեղափոխվեց «{1}» թղթապանակ։"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Չհաջողվեց տեղափոխել {0} նամակ, փորձեք կրկին։"
+msgstr[1] "Չհաջողվեց տեղափոխել {0} նամակ, փորձեք կրկին։"
+
 msgid "AI Assistant"
 msgstr "ԱԲ օգնական"
 

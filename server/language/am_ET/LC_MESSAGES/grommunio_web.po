@@ -6110,6 +6110,72 @@ msgstr "ምንም ተግባር የለም።"
 msgid "Tasks / To-Do"
 msgstr "ተግባራት / የሚሰሩ ስራዎች"
 
+msgid "Activity Stream"
+msgstr "የእንቅስቃሴ ፍሰት"
+
+msgid "Enable Activity Stream"
+msgstr "የእንቅስቃሴ ፍሰትን አንቃ"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "የጅምላ እና የግብይት መልእክቶች (ዜና መጽሔቶች፣ የአገልግሎት ማሳወቂያዎች)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "ከኢሜይል ዝርዝሮች እና ከማሰራጫ ዝርዝሮች የመጡ መልእክቶች"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "እኔ (ወይም ተለዋጭ ስሞቼ) በ«ለ» ወይም በ«ቅጂ» መስክ ውስጥ የሌለሁባቸው መልእክቶች"
+
+msgid "Never move messages from (address or domain):"
+msgstr "ከሚከተሉት የሚመጡ መልእክቶች በጭራሽ አይንቀሳቀሱም (አድራሻ ወይም ጎራ)፦"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "ተዛማጅ መልእክቶችን ከገቢ መልእክት ሳጥን አንቀሳቅስ…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "የእንቅስቃሴ ፍሰት ቅንብሮችን መጫን አልተቻለም።"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "«{0}» የሚለው ደንብ በእጅ ስለተቀየረ (የራሱ ቅድመ ሁኔታዎች፣ ልዩ ሁኔታዎች ወይም እርምጃዎች አሉት) እዚህ አይቀየርም። በቅንብሮች → ደንቦች ውስጥ ያርትዑት።"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "ቢያንስ አንድ የመልእክት ዓይነት ይምረጡ ወይም የእንቅስቃሴ ፍሰትን ያጥፉ።"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "በልዩ ሁኔታዎቹ ውስጥ ልክ ያልሆነ ግቤት አለ፦ {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "የእንቅስቃሴ ፍሰት ቅንብሮችን ማስቀመጥ አልተቻለም።"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "መጀመሪያ የእንቅስቃሴ ፍሰትን ያብሩ እና ቅንብሮቹን ይተግብሩ።"
+
+msgid "Apply your changes first."
+msgstr "መጀመሪያ ለውጦችዎን ይተግብሩ።"
+
+msgid "Could not move the messages."
+msgstr "መልእክቶቹን ማንቀሳቀስ አልተቻለም።"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "በገቢ መልእክት ሳጥን ውስጥ ተዛማጅ መልእክቶች የሉም።"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} መልእክት ከገቢ መልእክት ሳጥን ወደ «{1}» አቃፊ ይንቀሳቀስ?"
+msgstr[1] "{0} መልእክቶች ከገቢ መልእክት ሳጥን ወደ «{1}» አቃፊ ይንቀሳቀሱ?"
+
+msgid "Moving… {0} of {1}"
+msgstr "በማንቀሳቀስ ላይ… ከ{1} ውስጥ {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} መልእክት ወደ «{1}» አቃፊ ተንቀሳቅሷል።"
+msgstr[1] "{0} መልእክቶች ወደ «{1}» አቃፊ ተንቀሳቅሰዋል።"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} መልእክትን ማንቀሳቀስ አልተቻለም፤ እንደገና ይሞክሩ።"
+msgstr[1] "{0} መልእክቶችን ማንቀሳቀስ አልተቻለም፤ እንደገና ይሞክሩ።"
+
 msgid "AI Assistant"
 msgstr "AI ረዳት"
 

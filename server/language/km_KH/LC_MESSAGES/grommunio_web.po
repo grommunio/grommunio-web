@@ -6110,6 +6110,72 @@ msgstr "គ្មានកិច្ចការទេ។"
 msgid "Tasks / To-Do"
 msgstr "កិច្ចការ / ការងារត្រូវធ្វើ"
 
+msgid "Activity Stream"
+msgstr "លំហូរសកម្មភាព"
+
+msgid "Enable Activity Stream"
+msgstr "បើកលំហូរសកម្មភាព"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "សារផ្ញើជាបណ្ដុំ និងសារទីផ្សារ (ព្រឹត្តិបត្រព័ត៌មាន ការជូនដំណឹងពីសេវាកម្ម)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "សារពីបញ្ជីសំបុត្រ និងបញ្ជីចែកចាយ"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "សារដែលមិនមានខ្ញុំ (ឬឈ្មោះជំនួសរបស់ខ្ញុំ) ក្នុងវាល «ទៅ» ឬ Cc"
+
+msgid "Never move messages from (address or domain):"
+msgstr "កុំផ្លាស់ទីសារពី (អាសយដ្ឋាន ឬដែន)៖"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "ផ្លាស់ទីសារដែលត្រូវគ្នាពីប្រអប់ទទួល…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "មិនអាចផ្ទុកការកំណត់លំហូរសកម្មភាពបានទេ។"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "ច្បាប់ «{0}» ត្រូវបានផ្លាស់ប្ដូរដោយដៃ (មានលក្ខខណ្ឌ ករណីលើកលែង ឬសកម្មភាពផ្ទាល់ខ្លួន) ដូច្នេះវាមិនត្រូវបានផ្លាស់ប្ដូរនៅទីនេះទេ។ សូមកែសម្រួលវានៅក្នុង ការកំណត់ → ច្បាប់។"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "ជ្រើសរើសប្រភេទសារយ៉ាងហោចណាស់មួយ ឬបិទលំហូរសកម្មភាព។"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ធាតុមិនត្រឹមត្រូវក្នុងករណីលើកលែង៖ {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "មិនអាចរក្សាទុកការកំណត់លំហូរសកម្មភាពបានទេ។"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "បើកលំហូរសកម្មភាព ហើយអនុវត្តការកំណត់ជាមុនសិន។"
+
+msgid "Apply your changes first."
+msgstr "អនុវត្តការផ្លាស់ប្ដូររបស់អ្នកជាមុនសិន។"
+
+msgid "Could not move the messages."
+msgstr "មិនអាចផ្លាស់ទីសារបានទេ។"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "គ្មានសារដែលត្រូវគ្នាក្នុងប្រអប់ទទួលទេ។"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "តើផ្លាស់ទីសារចំនួន {0} ពីប្រអប់ទទួលទៅថត «{1}» ឬទេ?"
+msgstr[1] "តើផ្លាស់ទីសារចំនួន {0} ពីប្រអប់ទទួលទៅថត «{1}» ឬទេ?"
+
+msgid "Moving… {0} of {1}"
+msgstr "កំពុងផ្លាស់ទី… {0} នៃ {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "បានផ្លាស់ទីសារចំនួន {0} ទៅថត «{1}»។"
+msgstr[1] "បានផ្លាស់ទីសារចំនួន {0} ទៅថត «{1}»។"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "មិនអាចផ្លាស់ទីសារចំនួន {0} បានទេ សូមព្យាយាមម្ដងទៀត។"
+msgstr[1] "មិនអាចផ្លាស់ទីសារចំនួន {0} បានទេ សូមព្យាយាមម្ដងទៀត។"
+
 msgid "AI Assistant"
 msgstr "ជំនួយការ AI"
 

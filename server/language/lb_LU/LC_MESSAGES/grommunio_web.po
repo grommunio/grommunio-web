@@ -6104,6 +6104,72 @@ msgstr "Keng Aufgaben."
 msgid "Tasks / To-Do"
 msgstr "Aufgaben / To-Do"
 
+msgid "Activity Stream"
+msgstr "Aktivitéitsstream"
+
+msgid "Enable Activity Stream"
+msgstr "Aktivitéitsstream aktivéieren"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Mass- a Marketingnoriichten (Newsletter, Service-Notifikatiounen)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Noriichte vu Mailing- a Verdeelerlëschten"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Noriichten, a deenen ech (oder meng Aliasen) net am To- oder Cc-Feld stinn"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Noriichten ni verréckele vun (Adress oder Domain):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Passend Noriichten aus dem Postagank verréckelen…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "D'Astellunge vum Aktivitéitsstream konnten net geluede ginn."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "D'Regel \"{0}\" gouf vun Hand geännert (eege Bedingungen, Ausnamen oder Aktiounen), dofir gëtt se hei net geännert. Beaarbecht se ënner Astellungen → Regelen."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Wielt op d'mannst eng Zort vun Noriichten aus oder schalt den Aktivitéitsstream aus."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Ongëlteg Agab an den Ausnamen: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "D'Astellunge vum Aktivitéitsstream konnten net gespäichert ginn."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Schalt als éischt den Aktivitéitsstream an a wendt d'Astellungen un."
+
+msgid "Apply your changes first."
+msgstr "Wendt als éischt Är Ännerungen un."
+
+msgid "Could not move the messages."
+msgstr "D'Noriichte konnten net verréckelt ginn."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Et gëtt keng passend Noriichten am Postagank."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} Noriicht aus dem Postagank an den Dossier \"{1}\" verréckelen?"
+msgstr[1] "{0} Noriichten aus dem Postagank an den Dossier \"{1}\" verréckelen?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Gëtt verréckelt… {0} vun {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} Noriicht an den Dossier \"{1}\" verréckelt."
+msgstr[1] "{0} Noriichten an den Dossier \"{1}\" verréckelt."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} Noriicht konnt net verréckelt ginn, probéiert et nach eng Kéier."
+msgstr[1] "{0} Noriichte konnten net verréckelt ginn, probéiert et nach eng Kéier."
+
 msgid "AI Assistant"
 msgstr "KI-Assistent"
 

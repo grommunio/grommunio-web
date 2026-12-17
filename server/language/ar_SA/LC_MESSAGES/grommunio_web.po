@@ -6260,6 +6260,84 @@ msgstr "لا توجد مهام."
 msgid "Tasks / To-Do"
 msgstr "المهام / المهام"
 
+msgid "Activity Stream"
+msgstr "موجز النشاط"
+
+msgid "Enable Activity Stream"
+msgstr "تمكين موجز النشاط"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "الرسائل الجماعية والتسويقية (النشرات الإخبارية، إشعارات الخدمات)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "الرسائل الواردة من القوائم البريدية وقوائم التوزيع"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "الرسائل التي لا يرد فيها عنواني (أو أسمائي المستعارة) في الحقل \"إلى\" أو \"نسخة\""
+
+msgid "Never move messages from (address or domain):"
+msgstr "لا تنقل أبدًا الرسائل الواردة من المرسلين التاليين (عنوان أو نطاق):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "نقل الرسائل المطابقة من البريد الوارد…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "تعذّر تحميل إعدادات موجز النشاط."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "تم تعديل القاعدة \"{0}\" يدويًا (شروط أو استثناءات أو إجراءات مخصصة)، لذا لن تُغيَّر هنا. عدّلها من إعدادات → قواعد."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "اختر نوعًا واحدًا على الأقل من الرسائل أو أوقف تشغيل موجز النشاط."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "إدخال غير صالح في الاستثناءات: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "تعذّر حفظ إعدادات موجز النشاط."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "شغّل موجز النشاط وطبّق الإعدادات أولًا."
+
+msgid "Apply your changes first."
+msgstr "طبّق تغييراتك أولًا."
+
+msgid "Could not move the messages."
+msgstr "تعذّر نقل الرسائل."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "لا توجد رسائل مطابقة في البريد الوارد."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "هل تريد نقل {0} رسالة من البريد الوارد إلى المجلد \"{1}\"؟"
+msgstr[1] "هل تريد نقل {0} رسالة من البريد الوارد إلى المجلد \"{1}\"؟"
+msgstr[2] "هل تريد نقل {0} رسالتين من البريد الوارد إلى المجلد \"{1}\"؟"
+msgstr[3] "هل تريد نقل {0} رسائل من البريد الوارد إلى المجلد \"{1}\"؟"
+msgstr[4] "هل تريد نقل {0} رسالة من البريد الوارد إلى المجلد \"{1}\"؟"
+msgstr[5] "هل تريد نقل {0} رسالة من البريد الوارد إلى المجلد \"{1}\"؟"
+
+msgid "Moving… {0} of {1}"
+msgstr "جارٍ النقل… {0} من {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "تم نقل {0} رسالة إلى المجلد \"{1}\"."
+msgstr[1] "تم نقل {0} رسالة إلى المجلد \"{1}\"."
+msgstr[2] "تم نقل {0} رسالتين إلى المجلد \"{1}\"."
+msgstr[3] "تم نقل {0} رسائل إلى المجلد \"{1}\"."
+msgstr[4] "تم نقل {0} رسالة إلى المجلد \"{1}\"."
+msgstr[5] "تم نقل {0} رسالة إلى المجلد \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "تعذّر نقل {0} رسالة، يرجى المحاولة مرة أخرى."
+msgstr[1] "تعذّر نقل {0} رسالة، يرجى المحاولة مرة أخرى."
+msgstr[2] "تعذّر نقل {0} رسالتين، يرجى المحاولة مرة أخرى."
+msgstr[3] "تعذّر نقل {0} رسائل، يرجى المحاولة مرة أخرى."
+msgstr[4] "تعذّر نقل {0} رسالة، يرجى المحاولة مرة أخرى."
+msgstr[5] "تعذّر نقل {0} رسالة، يرجى المحاولة مرة أخرى."
+
 msgid "AI Assistant"
 msgstr "مساعد الذكاء الاصطناعي"
 

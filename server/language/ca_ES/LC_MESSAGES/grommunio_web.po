@@ -6113,6 +6113,72 @@ msgstr "Sense tasques."
 msgid "Tasks / To-Do"
 msgstr "Tasques / Tasques pendents"
 
+msgid "Activity Stream"
+msgstr "Flux d'activitat"
+
+msgid "Enable Activity Stream"
+msgstr "Activa el Flux d'activitat"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Missatges massius i de màrqueting (butlletins informatius, notificacions de serveis)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Missatges de llistes de correu i de distribució"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Missatges que no tenen el meu nom (ni els meus àlies) al camp A o Cc"
+
+msgid "Never move messages from (address or domain):"
+msgstr "No moure mai els missatges de (adreça o domini):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Mou els missatges coincidents de la safata d'entrada…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "No s'ha pogut carregar la configuració del Flux d'activitat."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "La regla \"{0}\" s'ha modificat a mà (condicions, excepcions o accions pròpies), per això aquí no es modifica. Editeu-la a Configuración → Normes."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Seleccioneu almenys un tipus de missatge o desactiveu el Flux d'activitat."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Entrada no vàlida a les excepcions: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "No s'ha pogut desar la configuració del Flux d'activitat."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Primer activeu el Flux d'activitat i apliqueu la configuració."
+
+msgid "Apply your changes first."
+msgstr "Primer apliqueu els canvis."
+
+msgid "Could not move the messages."
+msgstr "No s'han pogut moure els missatges."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "No hi ha cap missatge coincident a la safata d'entrada."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Voleu moure {0} missatge de la safata d'entrada a la carpeta \"{1}\"?"
+msgstr[1] "Voleu moure {0} missatges de la safata d'entrada a la carpeta \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Movent… {0} de {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "S'ha mogut {0} missatge a la carpeta \"{1}\"."
+msgstr[1] "S'han mogut {0} missatges a la carpeta \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "No s'ha pogut moure {0} missatge, torneu-ho a provar."
+msgstr[1] "No s'han pogut moure {0} missatges, torneu-ho a provar."
+
 msgid "AI Assistant"
 msgstr "Assistent d'IA"
 

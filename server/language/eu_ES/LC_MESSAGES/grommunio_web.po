@@ -6110,6 +6110,72 @@ msgstr "Ez dago zereginerik."
 msgid "Tasks / To-Do"
 msgstr "Zereginak / Egin beharrekoak"
 
+msgid "Activity Stream"
+msgstr "Jarduera-jarioa"
+
+msgid "Enable Activity Stream"
+msgstr "Gaitu Jarduera-jarioa"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Mezu masiboak eta marketin-mezuak (buletinak, zerbitzu-jakinarazpenak)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Posta- eta banaketa-zerrendetako mezuak"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Nire izena (edo nire aliasak) Nori edo Cc eremuan ez duten mezuak"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Ez mugitu inoiz igorle hauen mezuak (helbidea edo domeinua):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Mugitu bat datozen mezuak Sarrera-ontzitik…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Ezin izan dira Jarduera-jarioaren ezarpenak kargatu."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "\"{0}\" araua eskuz aldatu da (baldintza, salbuespen edo ekintza propioak), eta horregatik ez da hemen aldatzen. Editatu Ezarpenak → Arauak atalean."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Hautatu gutxienez mezu mota bat, edo desgaitu Jarduera-jarioa."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Sarrera baliogabea salbuespenetan: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Ezin izan dira Jarduera-jarioaren ezarpenak gorde."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Lehenik, gaitu Jarduera-jarioa eta aplikatu ezarpenak."
+
+msgid "Apply your changes first."
+msgstr "Lehenik, aplikatu aldaketak."
+
+msgid "Could not move the messages."
+msgstr "Ezin izan dira mezuak mugitu."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Ez dago bat datorren mezurik Sarrera-ontzian."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} mezu Sarrera-ontzitik \"{1}\" karpetara mugitu nahi duzu?"
+msgstr[1] "{0} mezu Sarrera-ontzitik \"{1}\" karpetara mugitu nahi dituzu?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Mugitzen… {0} / {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} mezu \"{1}\" karpetara mugitu da."
+msgstr[1] "{0} mezu \"{1}\" karpetara mugitu dira."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Ezin izan da {0} mezu mugitu, saiatu berriro."
+msgstr[1] "Ezin izan dira {0} mezu mugitu, saiatu berriro."
+
 msgid "AI Assistant"
 msgstr "AA laguntzailea"
 

@@ -6110,6 +6110,72 @@ msgstr "کوئی ٹاسک نہیں۔"
 msgid "Tasks / To-Do"
 msgstr "ٹاسکس / کرنے کے کام"
 
+msgid "Activity Stream"
+msgstr "سرگرمی کا سلسلہ"
+
+msgid "Enable Activity Stream"
+msgstr "سرگرمی کا سلسلہ فعال کریں"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "بلک اور مارکیٹنگ پیغامات (نیوز لیٹرز، سروس کی اطلاعات)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "میلنگ لسٹس اور تقسیمی فہرستوں سے آنے والے پیغامات"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "وہ پیغامات جن کے To یا Cc فیلڈ میں میرا نام (یا میرے عرف) نہیں ہے"
+
+msgid "Never move messages from (address or domain):"
+msgstr "ان بھیجنے والوں کے پیغامات کبھی منتقل نہ کریں (پتہ یا ڈومین):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "مماثل پیغامات ان باکس سے منتقل کریں…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "سرگرمی کے سلسلے کی ترتیبات لوڈ نہیں کی جا سکیں۔"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "قاعدہ \"{0}\" دستی طور پر تبدیل کیا گیا ہے (اپنی شرائط، مستثنیات یا کارروائیاں)، اس لیے اسے یہاں تبدیل نہیں کیا جاتا۔ ترتیبات → قواعد کے تحت اس میں ترمیم کریں۔"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "کم از کم ایک قسم کے پیغامات منتخب کریں یا سرگرمی کا سلسلہ بند کریں۔"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "مستثنیات میں غلط اندراج: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "سرگرمی کے سلسلے کی ترتیبات محفوظ نہیں کی جا سکیں۔"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "پہلے سرگرمی کا سلسلہ فعال کریں اور ترتیبات لاگو کریں۔"
+
+msgid "Apply your changes first."
+msgstr "پہلے اپنی تبدیلیاں لاگو کریں۔"
+
+msgid "Could not move the messages."
+msgstr "پیغامات منتقل نہیں کیے جا سکے۔"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "ان باکس میں کوئی مماثل پیغام نہیں ہے۔"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "کیا {0} پیغام ان باکس سے فولڈر \"{1}\" میں منتقل کیا جائے؟"
+msgstr[1] "کیا {0} پیغامات ان باکس سے فولڈر \"{1}\" میں منتقل کیے جائیں؟"
+
+msgid "Moving… {0} of {1}"
+msgstr "منتقل کیا جا رہا ہے… {1} میں سے {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} پیغام فولڈر \"{1}\" میں منتقل کر دیا گیا۔"
+msgstr[1] "{0} پیغامات فولڈر \"{1}\" میں منتقل کر دیے گئے۔"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} پیغام منتقل نہیں کیا جا سکا، دوبارہ کوشش کریں۔"
+msgstr[1] "{0} پیغامات منتقل نہیں کیے جا سکے، دوبارہ کوشش کریں۔"
+
 msgid "AI Assistant"
 msgstr "AI اسسٹنٹ"
 

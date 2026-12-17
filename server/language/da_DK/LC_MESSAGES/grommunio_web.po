@@ -6113,6 +6113,72 @@ msgstr "Ingen opgaver."
 msgid "Tasks / To-Do"
 msgstr "Opgaver / To-Do"
 
+msgid "Activity Stream"
+msgstr "Aktivitetsstrøm"
+
+msgid "Enable Activity Stream"
+msgstr "Aktivér Aktivitetsstrøm"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Masse- og markedsføringsmeddelelser (nyhedsbreve, servicemeddelelser)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Meddelelser fra mailinglister og distributionslister"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Meddelelser, hvor jeg (eller mine aliasser) ikke står i Til- eller Cc-feltet"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Flyt aldrig meddelelser fra (adresse eller domæne):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Flyt matchende meddelelser fra indbakken…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Indstillingerne for Aktivitetsstrøm kunne ikke indlæses."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Reglen \"{0}\" er ændret manuelt (egne betingelser, undtagelser eller handlinger), så den ændres ikke her. Rediger den under Indstillinger → Regler."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Vælg mindst én type meddelelser, eller slå Aktivitetsstrøm fra."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Ugyldig post i undtagelserne: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Indstillingerne for Aktivitetsstrøm kunne ikke gemmes."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Slå først Aktivitetsstrøm til, og anvend indstillingerne."
+
+msgid "Apply your changes first."
+msgstr "Anvend dine ændringer først."
+
+msgid "Could not move the messages."
+msgstr "Meddelelserne kunne ikke flyttes."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Der er ingen matchende meddelelser i indbakken."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Flyt {0} meddelelse fra indbakken til mappen \"{1}\"?"
+msgstr[1] "Flyt {0} meddelelser fra indbakken til mappen \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Flytter… {0} af {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} meddelelse blev flyttet til mappen \"{1}\"."
+msgstr[1] "{0} meddelelser blev flyttet til mappen \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} meddelelse kunne ikke flyttes, prøv igen."
+msgstr[1] "{0} meddelelser kunne ikke flyttes, prøv igen."
+
 msgid "AI Assistant"
 msgstr "AI-assistent"
 

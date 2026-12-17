@@ -6110,6 +6110,72 @@ msgstr "कोई कार्य नहीं।"
 msgid "Tasks / To-Do"
 msgstr "कार्य / टू-डू"
 
+msgid "Activity Stream"
+msgstr "गतिविधि स्ट्रीम"
+
+msgid "Enable Activity Stream"
+msgstr "गतिविधि स्ट्रीम सक्षम करें"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "बल्क और मार्केटिंग संदेश (न्यूज़लेटर, सेवा सूचनाएँ)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "मेलिंग सूचियों और वितरण सूचियों से आए संदेश"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "वे संदेश जिनके To या Cc फ़ील्ड में मेरा नाम (या मेरा कोई उपनाम) नहीं है"
+
+msgid "Never move messages from (address or domain):"
+msgstr "इनसे आने वाले संदेश कभी न ले जाएँ (पता या डोमेन):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "मेल खाने वाले संदेशों को इनबॉक्स से ले जाएँ…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "गतिविधि स्ट्रीम की सेटिंग्स लोड नहीं हो सकीं।"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "नियम \"{0}\" को मैन्युअल रूप से बदला गया है (अपनी शर्तें, अपवाद या क्रियाएँ), इसलिए इसे यहाँ नहीं बदला जाता। इसे सेटिंग्स → नियम में संपादित करें।"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "कम से कम एक प्रकार के संदेश चुनें या गतिविधि स्ट्रीम बंद करें।"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "अपवादों में अमान्य प्रविष्टि: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "गतिविधि स्ट्रीम की सेटिंग्स सहेजी नहीं जा सकीं।"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "पहले गतिविधि स्ट्रीम चालू करें और सेटिंग्स लागू करें।"
+
+msgid "Apply your changes first."
+msgstr "पहले अपने परिवर्तन लागू करें।"
+
+msgid "Could not move the messages."
+msgstr "संदेशों को ले जाया नहीं जा सका।"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "इनबॉक्स में कोई मेल खाने वाला संदेश नहीं है।"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} संदेश को इनबॉक्स से फ़ोल्डर \"{1}\" में ले जाएँ?"
+msgstr[1] "{0} संदेशों को इनबॉक्स से फ़ोल्डर \"{1}\" में ले जाएँ?"
+
+msgid "Moving… {0} of {1}"
+msgstr "ले जाया जा रहा है… {1} में से {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} संदेश फ़ोल्डर \"{1}\" में ले जाया गया।"
+msgstr[1] "{0} संदेश फ़ोल्डर \"{1}\" में ले जाए गए।"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} संदेश ले जाया नहीं जा सका, फिर से प्रयास करें।"
+msgstr[1] "{0} संदेश ले जाए नहीं जा सके, फिर से प्रयास करें।"
+
 msgid "AI Assistant"
 msgstr "AI सहायक"
 

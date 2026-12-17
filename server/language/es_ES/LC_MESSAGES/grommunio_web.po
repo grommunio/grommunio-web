@@ -6120,6 +6120,72 @@ msgstr "Sin tareas."
 msgid "Tasks / To-Do"
 msgstr "Tareas pendientes"
 
+msgid "Activity Stream"
+msgstr "Flujo de actividad"
+
+msgid "Enable Activity Stream"
+msgstr "Activar el Flujo de actividad"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Mensajes masivos y de marketing (boletines, notificaciones de servicios)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Mensajes de listas de correo y de distribución"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Mensajes que no tienen mi nombre (ni mis alias) en el campo Para o CC"
+
+msgid "Never move messages from (address or domain):"
+msgstr "No mover nunca los mensajes de (dirección o dominio):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Mover los mensajes coincidentes de la Bandeja de entrada…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "No se pudo cargar la configuración del Flujo de actividad."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "La regla \"{0}\" se modificó manualmente (condiciones, excepciones o acciones propias), por lo que no se cambia aquí. Edítela en Configuración → Reglas."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Seleccione al menos un tipo de mensaje o desactive el Flujo de actividad."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Entrada no válida en las excepciones: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "No se pudo guardar la configuración del Flujo de actividad."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Active primero el Flujo de actividad y aplique la configuración."
+
+msgid "Apply your changes first."
+msgstr "Aplique primero los cambios."
+
+msgid "Could not move the messages."
+msgstr "No se pudieron mover los mensajes."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "No hay mensajes coincidentes en la Bandeja de entrada."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "¿Desea mover {0} mensaje de la Bandeja de entrada a la carpeta \"{1}\"?"
+msgstr[1] "¿Desea mover {0} mensajes de la Bandeja de entrada a la carpeta \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Moviendo… {0} de {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "Se movió {0} mensaje a la carpeta \"{1}\"."
+msgstr[1] "Se movieron {0} mensajes a la carpeta \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "No se pudo mover {0} mensaje, vuelva a intentarlo."
+msgstr[1] "No se pudieron mover {0} mensajes, vuelva a intentarlo."
+
 msgid "AI Assistant"
 msgstr "Asistente de IA"
 

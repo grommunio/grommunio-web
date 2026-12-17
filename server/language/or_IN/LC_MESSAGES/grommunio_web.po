@@ -6110,6 +6110,72 @@ msgstr "କୌଣସି ଟାସ୍କ ନାହିଁ।"
 msgid "Tasks / To-Do"
 msgstr "ଟାସ୍କଗୁଡ଼ିକ / କରଣୀୟ"
 
+msgid "Activity Stream"
+msgstr "କାର୍ଯ୍ୟକଳାପ ଷ୍ଟ୍ରିମ୍"
+
+msgid "Enable Activity Stream"
+msgstr "କାର୍ଯ୍ୟକଳାପ ଷ୍ଟ୍ରିମ୍ ସକ୍ଷମ କରନ୍ତୁ"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "ବଲ୍କ ଏବଂ ମାର୍କେଟିଂ ବାର୍ତ୍ତା (ନ୍ୟୁଜଲେଟର, ସେବା ବିଜ୍ଞପ୍ତି)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "ମେଲିଂ ତାଲିକା ଏବଂ ବଣ୍ଟନ ତାଲିକାରୁ ଆସିଥିବା ବାର୍ତ୍ତା"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "ଯେଉଁ ବାର୍ତ୍ତାଗୁଡ଼ିକର ପ୍ରତି କିମ୍ବା Cc କ୍ଷେତ୍ରରେ ମୋର ନାମ (କିମ୍ବା ମୋର କୌଣସି ଉପନାମ) ନାହିଁ"
+
+msgid "Never move messages from (address or domain):"
+msgstr "ଏଗୁଡ଼ିକରୁ ଆସୁଥିବା ବାର୍ତ୍ତା କେବେ ବି ଘୁଞ୍ଚାନ୍ତୁ ନାହିଁ (ଠିକଣା କିମ୍ବା ଡୋମେନ୍):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "ମେଳ ଖାଉଥିବା ବାର୍ତ୍ତାଗୁଡ଼ିକୁ ଇନବକ୍ସରୁ ଘୁଞ୍ଚାନ୍ତୁ…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "କାର୍ଯ୍ୟକଳାପ ଷ୍ଟ୍ରିମ୍ ସେଟିଂସ୍ ଲୋଡ୍ କରିହେଲା ନାହିଁ।"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "ନିୟମ \"{0}\" ହାତରେ ପରିବର୍ତ୍ତନ କରାଯାଇଛି (ନିଜସ୍ୱ ସର୍ତ୍ତ, ବ୍ୟତିକ୍ରମ କିମ୍ବା କାର୍ଯ୍ୟ), ତେଣୁ ଏହାକୁ ଏଠାରେ ପରିବର୍ତ୍ତନ କରାଯାଏ ନାହିଁ। ଏହାକୁ ସେଟିଂସ୍ → ନିୟମଗୁଡ଼ିକ ଅଧୀନରେ ସମ୍ପାଦନ କରନ୍ତୁ।"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "ଅତି କମରେ ଗୋଟିଏ ପ୍ରକାରର ବାର୍ତ୍ତା ଚୟନ କରନ୍ତୁ କିମ୍ବା କାର୍ଯ୍ୟକଳାପ ଷ୍ଟ୍ରିମ୍ ବନ୍ଦ କରନ୍ତୁ।"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ବ୍ୟତିକ୍ରମଗୁଡ଼ିକରେ ଅବୈଧ ଏଣ୍ଟ୍ରି: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "କାର୍ଯ୍ୟକଳାପ ଷ୍ଟ୍ରିମ୍ ସେଟିଂସ୍ ସେଭ୍ କରିହେଲା ନାହିଁ।"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "ପ୍ରଥମେ କାର୍ଯ୍ୟକଳାପ ଷ୍ଟ୍ରିମ୍ ଚାଲୁ କରନ୍ତୁ ଏବଂ ସେଟିଂସ୍ ଲାଗୁ କରନ୍ତୁ।"
+
+msgid "Apply your changes first."
+msgstr "ପ୍ରଥମେ ଆପଣଙ୍କ ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ଲାଗୁ କରନ୍ତୁ।"
+
+msgid "Could not move the messages."
+msgstr "ବାର୍ତ୍ତାଗୁଡ଼ିକୁ ଘୁଞ୍ଚାଇହେଲା ନାହିଁ।"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "ଇନବକ୍ସରେ କୌଣସି ମେଳ ଖାଉଥିବା ବାର୍ତ୍ତା ନାହିଁ।"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "ଇନବକ୍ସରୁ {0}ଟି ବାର୍ତ୍ତାକୁ \"{1}\" ଫୋଲ୍ଡରକୁ ଘୁଞ୍ଚାଇବେ କି?"
+msgstr[1] "ଇନବକ୍ସରୁ {0}ଟି ବାର୍ତ୍ତାକୁ \"{1}\" ଫୋଲ୍ଡରକୁ ଘୁଞ୍ଚାଇବେ କି?"
+
+msgid "Moving… {0} of {1}"
+msgstr "ଘୁଞ୍ଚାଯାଉଛି… {1}ରୁ {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0}ଟି ବାର୍ତ୍ତା \"{1}\" ଫୋଲ୍ଡରକୁ ଘୁଞ୍ଚାଗଲା।"
+msgstr[1] "{0}ଟି ବାର୍ତ୍ତା \"{1}\" ଫୋଲ୍ଡରକୁ ଘୁଞ୍ଚାଗଲା।"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0}ଟି ବାର୍ତ୍ତା ଘୁଞ୍ଚାଇହେଲା ନାହିଁ, ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+msgstr[1] "{0}ଟି ବାର୍ତ୍ତା ଘୁଞ୍ଚାଇହେଲା ନାହିଁ, ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+
 msgid "AI Assistant"
 msgstr "AI ସହାୟକ"
 

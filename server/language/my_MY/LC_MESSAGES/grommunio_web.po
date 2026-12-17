@@ -6110,6 +6110,72 @@ msgstr "လုပ်ဆောင်စရာ မရှိပါ။"
 msgid "Tasks / To-Do"
 msgstr "လုပ်ဆောင်စရာများ / လုပ်စရာစာရင်း"
 
+msgid "Activity Stream"
+msgstr "လှုပ်ရှားမှု စီးကြောင်း"
+
+msgid "Enable Activity Stream"
+msgstr "လှုပ်ရှားမှု စီးကြောင်းကို ဖွင့်ရန်"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "အစုလိုက် ပို့သော မက်ဆေ့ဂျ်များနှင့် စျေးကွက်ရှာဖွေရေး မက်ဆေ့ဂျ်များ (သတင်းလွှာများ၊ ဝန်ဆောင်မှု အသိပေးချက်များ)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "မေးလ်စာရင်းများနှင့် ဖြန့်ဝေစာရင်းများမှ မက်ဆေ့ဂျ်များ"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "To သို့မဟုတ် Cc ကွက်တွင် ကျွန်ုပ် (သို့မဟုတ် ကျွန်ုပ်၏ အခြားအမည်များ) မပါရှိသော မက်ဆေ့ဂျ်များ"
+
+msgid "Never move messages from (address or domain):"
+msgstr "အောက်ပါထံမှ မက်ဆေ့ဂျ်များကို ဘယ်တော့မှ မရွှေ့ရန် (လိပ်စာ သို့မဟုတ် ဒိုမိန်း):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "ဝင်စာပုံးမှ ကိုက်ညီသော မက်ဆေ့ဂျ်များကို ရွှေ့ရန်…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "လှုပ်ရှားမှု စီးကြောင်း ဆက်တင်များကို တင်၍ မရနိုင်ပါ။"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "စည်းမျဉ်း \"{0}\" ကို လက်ဖြင့် ပြောင်းလဲထားသောကြောင့် (ကိုယ်ပိုင် သတ်မှတ်ချက်များ၊ ခြွင်းချက်များ သို့မဟုတ် လုပ်ဆောင်ချက်များ) ဤနေရာတွင် မပြောင်းလဲပါ။ ဆက်တင်များ → စည်းမျဉ်းများ တွင် ပြင်ဆင်ပါ။"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "မက်ဆေ့ဂျ် အမျိုးအစား အနည်းဆုံး တစ်ခုကို ရွေးပါ သို့မဟုတ် လှုပ်ရှားမှု စီးကြောင်းကို ပိတ်ပါ။"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "ခြွင်းချက်များတွင် မမှန်ကန်သော ထည့်သွင်းမှု: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "လှုပ်ရှားမှု စီးကြောင်း ဆက်တင်များကို သိမ်းဆည်း၍ မရနိုင်ပါ။"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "အရင်ဆုံး လှုပ်ရှားမှု စီးကြောင်းကို ဖွင့်ပြီး ဆက်တင်များကို အသုံးချပါ။"
+
+msgid "Apply your changes first."
+msgstr "အရင်ဆုံး သင့်ပြောင်းလဲမှုများကို အသုံးချပါ။"
+
+msgid "Could not move the messages."
+msgstr "မက်ဆေ့ဂျ်များကို ရွှေ့၍ မရနိုင်ပါ။"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "ဝင်စာပုံးတွင် ကိုက်ညီသော မက်ဆေ့ဂျ်များ မရှိပါ။"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "မက်ဆေ့ဂျ် {0} စောင်ကို ဝင်စာပုံးမှ \"{1}\" ဖိုင်တွဲသို့ ရွှေ့လိုပါသလား?"
+msgstr[1] "မက်ဆေ့ဂျ် {0} စောင်ကို ဝင်စာပုံးမှ \"{1}\" ဖိုင်တွဲသို့ ရွှေ့လိုပါသလား?"
+
+msgid "Moving… {0} of {1}"
+msgstr "ရွှေ့နေသည်… {1} စောင်အနက် {0} စောင်"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "မက်ဆေ့ဂျ် {0} စောင်ကို \"{1}\" ဖိုင်တွဲသို့ ရွှေ့ပြီးပါပြီ။"
+msgstr[1] "မက်ဆေ့ဂျ် {0} စောင်ကို \"{1}\" ဖိုင်တွဲသို့ ရွှေ့ပြီးပါပြီ။"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "မက်ဆေ့ဂျ် {0} စောင်ကို ရွှေ့၍ မရနိုင်ပါ၊ ထပ်စမ်းကြည့်ပါ။"
+msgstr[1] "မက်ဆေ့ဂျ် {0} စောင်ကို ရွှေ့၍ မရနိုင်ပါ၊ ထပ်စမ်းကြည့်ပါ။"
+
 msgid "AI Assistant"
 msgstr "AI လက်ထောက်"
 

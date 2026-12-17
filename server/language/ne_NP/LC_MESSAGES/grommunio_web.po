@@ -6110,6 +6110,72 @@ msgstr "कुनै कार्य छैन।"
 msgid "Tasks / To-Do"
 msgstr "कार्यहरू / गर्नुपर्ने कामहरू"
 
+msgid "Activity Stream"
+msgstr "गतिविधि प्रवाह"
+
+msgid "Enable Activity Stream"
+msgstr "गतिविधि प्रवाह सक्षम गर्नुहोस्"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "बल्क र मार्केटिङ सन्देशहरू (न्युजलेटर, सेवा सूचनाहरू)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "मेलिङ सूची र वितरण सूचीहरूबाट आएका सन्देशहरू"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "To वा Cc फिल्डमा मेरो नाम (वा मेरो कुनै एलियास) नभएका सन्देशहरू"
+
+msgid "Never move messages from (address or domain):"
+msgstr "यिनीहरूबाट आएका सन्देशहरू कहिल्यै नसार्नुहोस् (ठेगाना वा डोमेन):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "मेल खाने सन्देशहरू इनबक्सबाट सार्नुहोस्…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "गतिविधि प्रवाहका सेटिङहरू लोड गर्न सकिएन।"
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "नियम \"{0}\" हातैले परिवर्तन गरिएको छ (आफ्नै सर्तहरू, अपवादहरू वा कार्यहरू), त्यसैले यसलाई यहाँ परिवर्तन गरिँदैन। यसलाई सेटिङहरू → नियमहरू मा सम्पादन गर्नुहोस्।"
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "कम्तीमा एक प्रकारका सन्देशहरू चयन गर्नुहोस् वा गतिविधि प्रवाह बन्द गर्नुहोस्।"
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "अपवादहरूमा अमान्य प्रविष्टि: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "गतिविधि प्रवाहका सेटिङहरू सुरक्षित गर्न सकिएन।"
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "पहिले गतिविधि प्रवाह सक्रिय गर्नुहोस् र सेटिङहरू लागू गर्नुहोस्।"
+
+msgid "Apply your changes first."
+msgstr "पहिले आफ्ना परिवर्तनहरू लागू गर्नुहोस्।"
+
+msgid "Could not move the messages."
+msgstr "सन्देशहरू सार्न सकिएन।"
+
+msgid "There are no matching messages in the Inbox."
+msgstr "इनबक्समा मेल खाने कुनै सन्देश छैन।"
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "इनबक्सबाट {0} सन्देश \"{1}\" फोल्डरमा सार्ने?"
+msgstr[1] "इनबक्सबाट {0} सन्देशहरू \"{1}\" फोल्डरमा सार्ने?"
+
+msgid "Moving… {0} of {1}"
+msgstr "सार्दै… {1} मध्ये {0}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} सन्देश \"{1}\" फोल्डरमा सारियो।"
+msgstr[1] "{0} सन्देशहरू \"{1}\" फोल्डरमा सारिए।"
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} सन्देश सार्न सकिएन, फेरि प्रयास गर्नुहोस्।"
+msgstr[1] "{0} सन्देशहरू सार्न सकिएन, फेरि प्रयास गर्नुहोस्।"
+
 msgid "AI Assistant"
 msgstr "AI सहायक"
 

@@ -6178,6 +6178,78 @@ msgstr "L-ebda kompitu."
 msgid "Tasks / To-Do"
 msgstr "Kompiti / X'għandek tagħmel"
 
+msgid "Activity Stream"
+msgstr "Fluss tal-Attività"
+
+msgid "Enable Activity Stream"
+msgstr "Attiva l-Fluss tal-Attività"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Messaġġi bl-ingrossa u ta' kummerċjalizzazzjoni (bullettini, notifiki tas-servizz)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Messaġġi minn listi tal-posta u listi ta' distribuzzjoni"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Messaġġi li ma jinkludunix (jew l-aliases tiegħi) fil-qasam To jew Cc"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Qatt ma tmexxi messaġġi minn (indirizz jew dominju):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Mexxi l-messaġġi li jaqblu mill-Kaxxa tad-Dħul…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Ma setax jitgħabba l-issettjar tal-Fluss tal-Attività."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Ir-regola \"{0}\" inbidlet manwalment (kundizzjonijiet, eċċezzjonijiet jew azzjonijiet proprji), għalhekk mhix se tinbidel hawn. Editjaha taħt Issettjar → Regoli."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Agħżel mill-inqas tip wieħed ta' messaġġ jew itfi l-Fluss tal-Attività."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Entrata invalida fl-eċċezzjonijiet: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Ma setax jiġi ssejvjat l-issettjar tal-Fluss tal-Attività."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "L-ewwel ixgħel il-Fluss tal-Attività u applika l-issettjar."
+
+msgid "Apply your changes first."
+msgstr "L-ewwel applika l-bidliet tiegħek."
+
+msgid "Could not move the messages."
+msgstr "Ma setgħux jitmexxew il-messaġġi."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "M'hemm l-ebda messaġġ li jaqbel fil-Kaxxa tad-Dħul."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Tmexxi {0} messaġġ mill-Kaxxa tad-Dħul għall-folder \"{1}\"?"
+msgstr[1] "Tmexxi {0} messaġġi mill-Kaxxa tad-Dħul għall-folder \"{1}\"?"
+msgstr[2] "Tmexxi {0}-il messaġġ mill-Kaxxa tad-Dħul għall-folder \"{1}\"?"
+msgstr[3] "Tmexxi {0} messaġġ mill-Kaxxa tad-Dħul għall-folder \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Qed jitmexxew… {0} ta' {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} messaġġ tmexxa għall-folder \"{1}\"."
+msgstr[1] "{0} messaġġi tmexxew għall-folder \"{1}\"."
+msgstr[2] "{0}-il messaġġ tmexxew għall-folder \"{1}\"."
+msgstr[3] "{0} messaġġ tmexxew għall-folder \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} messaġġ ma setax jitmexxa, ipprova mill-ġdid."
+msgstr[1] "{0} messaġġi ma setgħux jitmexxew, ipprova mill-ġdid."
+msgstr[2] "{0}-il messaġġ ma setgħux jitmexxew, ipprova mill-ġdid."
+msgstr[3] "{0} messaġġ ma setgħux jitmexxew, ipprova mill-ġdid."
+
 msgid "AI Assistant"
 msgstr "Assistent tal-AI"
 

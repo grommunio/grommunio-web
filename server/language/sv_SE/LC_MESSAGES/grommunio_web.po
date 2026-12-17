@@ -6176,6 +6176,72 @@ msgstr "Inga uppgifter."
 msgid "Tasks / To-Do"
 msgstr "Uppgifter / Att göra"
 
+msgid "Activity Stream"
+msgstr "Aktivitetsflöde"
+
+msgid "Enable Activity Stream"
+msgstr "Aktivera Aktivitetsflöde"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Mass- och marknadsföringsmeddelanden (nyhetsbrev, tjänsteaviseringar)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Meddelanden från e-postlistor och distributionslistor"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Meddelanden där jag (eller mina alias) inte finns i fältet Till eller Kopia"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Flytta aldrig meddelanden från (adress eller domän):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Flytta matchande meddelanden från inkorgen…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Det gick inte att läsa in inställningarna för Aktivitetsflöde."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Regeln ”{0}” har ändrats manuellt (egna villkor, undantag eller åtgärder), så den ändras inte här. Redigera den under Inställningar → Regler."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Välj minst en typ av meddelanden eller stäng av Aktivitetsflöde."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Ogiltig post i undantagen: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Det gick inte att spara inställningarna för Aktivitetsflöde."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Slå på Aktivitetsflöde och verkställ inställningarna först."
+
+msgid "Apply your changes first."
+msgstr "Verkställ dina ändringar först."
+
+msgid "Could not move the messages."
+msgstr "Det gick inte att flytta meddelandena."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Det finns inga matchande meddelanden i inkorgen."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Flytta {0} meddelande från inkorgen till mappen ”{1}”?"
+msgstr[1] "Flytta {0} meddelanden från inkorgen till mappen ”{1}”?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Flyttar… {0} av {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} meddelande har flyttats till mappen ”{1}”."
+msgstr[1] "{0} meddelanden har flyttats till mappen ”{1}”."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} meddelande kunde inte flyttas, försök igen."
+msgstr[1] "{0} meddelanden kunde inte flyttas, försök igen."
+
 msgid "AI Assistant"
 msgstr "AI-assistent"
 

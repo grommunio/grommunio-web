@@ -6590,6 +6590,72 @@ msgstr "Keini Ufgabe."
 msgid "Tasks / To-Do"
 msgstr "Ufgabe / To-Dos"
 
+msgid "Activity Stream"
+msgstr "Aktivitätsstream"
+
+msgid "Enable Activity Stream"
+msgstr "Aktivitätsstream aktiviere"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Masse- und Marketingnachrichte (Newsletter, Service-Benachrichtigunge)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Nachrichte vo Mailing- und Verteilerlischte"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Nachrichte, wo mi (oder mini Aliasse) nöd im Aa- oder CC-Feld enthalted"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Nachrichte vo dene Absänder nie verschiebe (Adrässe oder Domain):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Passendi Nachrichte us em Postiigang verschiebe…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "D Iistellige vom Aktivitätsstream händ nöd chönne glade werde."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "D Regle «{0}» isch vo Hand gänderet worde (eigeni Bedingige, Uusnahme oder Aktione), drum wird si da nöd gänderet. Bearbeit si under Iistellige → Regle."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Wähl mindeschtens ei Art vo Nachrichte uus oder schalt de Aktivitätsstream us."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Ungültige Iitrag i de Uusnahme: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "D Iistellige vom Aktivitätsstream händ nöd chönne gspicheret werde."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Schalt zersch de Aktivitätsstream ii und übernimm d Iistellige."
+
+msgid "Apply your changes first."
+msgstr "Übernimm zersch dini Änderige."
+
+msgid "Could not move the messages."
+msgstr "D Nachrichte händ nöd chönne verschobe werde."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Im Postiigang git's kei passendi Nachrichte."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "{0} Nachricht us em Postiigang in de Ordner «{1}» verschiebe?"
+msgstr[1] "{0} Nachrichte us em Postiigang in de Ordner «{1}» verschiebe?"
+
+msgid "Moving… {0} of {1}"
+msgstr "Am verschiebe… {0} vo {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} Nachricht in de Ordner «{1}» verschobe."
+msgstr[1] "{0} Nachrichte in de Ordner «{1}» verschobe."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} Nachricht het nöd chönne verschobe werde, versuech's nomal."
+msgstr[1] "{0} Nachrichte händ nöd chönne verschobe werde, versuech's nomal."
+
 msgid "AI Assistant"
 msgstr "KI-Assistent"
 

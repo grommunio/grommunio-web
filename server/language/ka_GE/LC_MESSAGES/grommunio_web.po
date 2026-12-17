@@ -6110,6 +6110,72 @@ msgstr "ამოცანები არ არის."
 msgid "Tasks / To-Do"
 msgstr "ამოცანები / გასაკეთებელი"
 
+msgid "Activity Stream"
+msgstr "აქტივობის ნაკადი"
+
+msgid "Enable Activity Stream"
+msgstr "აქტივობის ნაკადის ჩართვა"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "მასობრივი და მარკეტინგული შეტყობინებები (საინფორმაციო ბიულეტენები, სერვისული შეტყობინებები)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "საფოსტო და დაგზავნის სიებიდან მიღებული შეტყობინებები"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "შეტყობინებები, რომელთა მისამართის ველში (To ან Cc) ჩემი სახელი (ან ჩემი ალიასები) არ არის"
+
+msgid "Never move messages from (address or domain):"
+msgstr "არასდროს გადაიტანოს შეტყობინებები შემდეგი გამგზავნებისგან (მისამართი ან დომენი):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "შესაბამისი შეტყობინებების გადატანა შემოსულებიდან…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "აქტივობის ნაკადის პარამეტრების ჩატვირთვა ვერ მოხერხდა."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "წესი \"{0}\" ხელით შეიცვალა (საკუთარი პირობები, გამონაკლისები ან მოქმედებები), ამიტომ აქ არ იცვლება. დაარედაქტირეთ იგი აქ: პარამეტრები → წესები."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "აირჩიეთ შეტყობინების სულ მცირე ერთი ტიპი ან გამორთეთ აქტივობის ნაკადი."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "არასწორი ჩანაწერი გამონაკლისებში: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "აქტივობის ნაკადის პარამეტრების შენახვა ვერ მოხერხდა."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "ჯერ ჩართეთ აქტივობის ნაკადი და გამოიყენეთ პარამეტრები."
+
+msgid "Apply your changes first."
+msgstr "ჯერ გამოიყენეთ თქვენი ცვლილებები."
+
+msgid "Could not move the messages."
+msgstr "შეტყობინებების გადატანა ვერ მოხერხდა."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "შემოსულებში შესაბამისი შეტყობინებები არ არის."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "გადავიტანოთ {0} შეტყობინება შემოსულებიდან საქაღალდეში \"{1}\"?"
+msgstr[1] "გადავიტანოთ {0} შეტყობინება შემოსულებიდან საქაღალდეში \"{1}\"?"
+
+msgid "Moving… {0} of {1}"
+msgstr "მიმდინარეობს გადატანა… {0} / {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "{0} შეტყობინება გადატანილია საქაღალდეში \"{1}\"."
+msgstr[1] "{0} შეტყობინება გადატანილია საქაღალდეში \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "{0} შეტყობინების გადატანა ვერ მოხერხდა, სცადეთ ხელახლა."
+msgstr[1] "{0} შეტყობინების გადატანა ვერ მოხერხდა, სცადეთ ხელახლა."
+
 msgid "AI Assistant"
 msgstr "ხელოვნური ინტელექტის ასისტენტი"
 

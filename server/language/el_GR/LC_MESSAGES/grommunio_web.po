@@ -6113,6 +6113,72 @@ msgstr "Δεν υπάρχουν καθήκοντα."
 msgid "Tasks / To-Do"
 msgstr "Εργασίες / To-Do"
 
+msgid "Activity Stream"
+msgstr "Ροή δραστηριότητας"
+
+msgid "Enable Activity Stream"
+msgstr "Ενεργοποίηση της Ροής δραστηριότητας"
+
+msgid "Bulk and marketing messages (newsletters, service notifications)"
+msgstr "Μαζικά μηνύματα και μηνύματα μάρκετινγκ (ενημερωτικά δελτία, ειδοποιήσεις υπηρεσιών)"
+
+msgid "Messages from mailing and distribution lists"
+msgstr "Μηνύματα από λίστες αλληλογραφίας και διανομής"
+
+msgid "Messages that do not have me (or my aliases) in the To or Cc field"
+msgstr "Μηνύματα που δεν έχουν το όνομά μου (ούτε τα ψευδώνυμά μου) στο πεδίο Προς ή Cc"
+
+msgid "Never move messages from (address or domain):"
+msgstr "Να μη μετακινούνται ποτέ μηνύματα από (διεύθυνση ή τομέας):"
+
+msgid "Move matching messages from the Inbox…"
+msgstr "Μετακίνηση αντίστοιχων μηνυμάτων από τα Εισερχόμενα…"
+
+msgid "Could not load the Activity Stream settings."
+msgstr "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων της Ροής δραστηριότητας."
+
+msgid "The rule \"{0}\" was changed by hand (own conditions, exceptions or actions), so it is not changed here. Edit it under Settings → Rules."
+msgstr "Ο κανόνας \"{0}\" τροποποιήθηκε χειροκίνητα (δικές του συνθήκες, εξαιρέσεις ή ενέργειες), επομένως δεν αλλάζει εδώ. Επεξεργαστείτε τον στις Ρυθμίσεις → Κανόνες."
+
+msgid "Select at least one kind of message or turn Activity Stream off."
+msgstr "Επιλέξτε τουλάχιστον ένα είδος μηνύματος ή απενεργοποιήστε τη Ροή δραστηριότητας."
+
+msgid "Invalid entry in the exceptions: {0}"
+msgstr "Μη έγκυρη καταχώριση στις εξαιρέσεις: {0}"
+
+msgid "Could not save the Activity Stream settings."
+msgstr "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων της Ροής δραστηριότητας."
+
+msgid "Turn Activity Stream on and apply the settings first."
+msgstr "Ενεργοποιήστε πρώτα τη Ροή δραστηριότητας και εφαρμόστε τις ρυθμίσεις."
+
+msgid "Apply your changes first."
+msgstr "Εφαρμόστε πρώτα τις αλλαγές σας."
+
+msgid "Could not move the messages."
+msgstr "Δεν ήταν δυνατή η μετακίνηση των μηνυμάτων."
+
+msgid "There are no matching messages in the Inbox."
+msgstr "Δεν υπάρχουν αντίστοιχα μηνύματα στα Εισερχόμενα."
+
+msgid "Move {0} message from the Inbox to the folder \"{1}\"?"
+msgid_plural "Move {0} messages from the Inbox to the folder \"{1}\"?"
+msgstr[0] "Θέλετε να μετακινήσετε {0} μήνυμα από τα Εισερχόμενα στον φάκελο \"{1}\";"
+msgstr[1] "Θέλετε να μετακινήσετε {0} μηνύματα από τα Εισερχόμενα στον φάκελο \"{1}\";"
+
+msgid "Moving… {0} of {1}"
+msgstr "Μετακίνηση… {0} από {1}"
+
+msgid "Moved {0} message to the folder \"{1}\"."
+msgid_plural "Moved {0} messages to the folder \"{1}\"."
+msgstr[0] "Μετακινήθηκε {0} μήνυμα στον φάκελο \"{1}\"."
+msgstr[1] "Μετακινήθηκαν {0} μηνύματα στον φάκελο \"{1}\"."
+
+msgid "{0} message could not be moved, try again."
+msgid_plural "{0} messages could not be moved, try again."
+msgstr[0] "Δεν ήταν δυνατή η μετακίνηση {0} μηνύματος, δοκιμάστε ξανά."
+msgstr[1] "Δεν ήταν δυνατή η μετακίνηση {0} μηνυμάτων, δοκιμάστε ξανά."
+
 msgid "AI Assistant"
 msgstr "Βοηθός AI"
 
