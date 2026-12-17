@@ -209,7 +209,7 @@ Grommunio.mail.MailStore = Ext.extend(Grommunio.core.data.ListModuleStore, {
 		}
 
 		var mapiStore = container.getHierarchyStore().getById(storeEntryId);
-		if (!mapiStore) {
+		if (!mapiStore || !container.isEnabledConversation(mapiStore)) {
 			return false;
 		}
 

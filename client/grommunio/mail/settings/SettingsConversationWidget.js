@@ -14,6 +14,11 @@ Ext.namespace('Grommunio.mail.settings');
  * the general mail options in the {@link Grommunio.mail.settings.SettingsMailCategory mail category}.
  */
 Grommunio.mail.settings.SettingsConversationWidget = Ext.extend(Grommunio.settings.ui.SettingsWidget, {
+	/**
+	 * @cfg {String} disabledStoresSetting The setting which holds the mailboxes
+	 * whose inbox is not shown as conversations
+	 */
+	disabledStoresSetting: 'grommunio/v1/contexts/mail/conversation_view_disabled_stores',
 
 	/**
 	 * @constructor
@@ -39,6 +44,13 @@ Grommunio.mail.settings.SettingsConversationWidget = Ext.extend(Grommunio.settin
 					check: this.onCheck,
 					scope: this
 				}
+			},{
+				xtype: 'container',
+				ref: 'mailboxes',
+				layout: 'form',
+				hidden: true,
+				style: 'padding-left: 20px;',
+				items: []
 			},{
 				xtype: 'checkbox',
 				name: 'grommunio/v1/contexts/mail/expand_single_conversation',
@@ -84,6 +96,88 @@ Grommunio.mail.settings.SettingsConversationWidget = Ext.extend(Grommunio.settin
 		this.singleExpand.setDisabled(!enableConversations);
 		this.conversationPreview.setValue(settingsModel.get(this.conversationPreview.name, true) !== false);
 		this.conversationPreview.setDisabled(!enableConversations);
+		this.updateMailboxes(settingsModel, enableConversations);
+	},
+
+	/**
+	 * Offer a checkbox for every opened mailbox with an inbox, when there is more than one.
+	 * @param {Grommunio.settings.SettingsModel} settingsModel The settings to load
+	 * @param {Boolean} enableConversations True if the conversation view is enabled
+	 * @private
+	 */
+	updateMailboxes: function(settingsModel, enableConversations)
+	{
+		var disabled = (settingsModel.get(this.disabledStoresSetting) || '').split(';');
+		var mailboxes = [];
+
+		container.getHierarchyStore().each(function(mapiStore) {
+			if (mapiStore.isPublicStore() || !mapiStore.getDefaultFolder('inbox')) {
+				return;
+			}
+
+			var storeKey = String(mapiStore.get('user_name')).toLowerCase();
+			mailboxes.push({
+				xtype: 'checkbox',
+				hideLabel: true,
+				boxLabel: String.format(_('Show conversations in {0}'), Ext.util.Format.htmlEncode(mapiStore.get('display_name'))),
+				storeKey: storeKey,
+				checked: disabled.indexOf(storeKey) === -1,
+				disabled: !enableConversations,
+				listeners: {
+					check: this.onMailboxCheck,
+					scope: this
+				}
+			});
+		}, this);
+
+		this.mailboxes.removeAll();
+		if (mailboxes.length > 1) {
+			this.mailboxes.add(mailboxes);
+		}
+		this.mailboxes.setVisible(mailboxes.length > 1);
+		this.doLayout();
+	},
+
+	/**
+	 * Returns the mailboxes whose inbox is not shown as conversations. Mailboxes
+	 * which are not opened at the moment keep their state.
+	 * @return {String} The user names of the mailboxes, separated by ';'
+	 * @private
+	 */
+	getDisabledStores: function()
+	{
+		var listed = [];
+		var disabled = [];
+
+		this.mailboxes.items.each(function(checkbox) {
+			listed.push(checkbox.storeKey);
+			if (!checkbox.getValue()) {
+				disabled.push(checkbox.storeKey);
+			}
+		});
+
+		Ext.each((this.model.get(this.disabledStoresSetting) || '').split(';'), function(storeKey) {
+			if (!Ext.isEmpty(storeKey) && listed.indexOf(storeKey) === -1) {
+				disabled.push(storeKey);
+			}
+		});
+
+		return disabled.join(';');
+	},
+
+	/**
+	 * Event handler for the checkbox of a mailbox.
+	 * @private
+	 */
+	onMailboxCheck: function()
+	{
+		if (this.model) {
+			var value = this.getDisabledStores();
+			if (this.model.get(this.disabledStoresSetting) !== value) {
+				this.model.set(this.disabledStoresSetting, value);
+				this.model.requiresReload = true;
+			}
+		}
 	},
 
 	/**
@@ -97,6 +191,7 @@ Grommunio.mail.settings.SettingsConversationWidget = Ext.extend(Grommunio.settin
 		settingsModel.set(this.enableConversations.name, this.enableConversations.getValue());
 		settingsModel.set(this.singleExpand.name, this.singleExpand.getValue());
 		settingsModel.set(this.conversationPreview.name, this.conversationPreview.getValue());
+		settingsModel.set(this.disabledStoresSetting, this.getDisabledStores());
 	},
 
 	/**
@@ -135,6 +230,9 @@ Grommunio.mail.settings.SettingsConversationWidget = Ext.extend(Grommunio.settin
 	onClickEnableConversationsHandler: function(checkbox, checked)
 	{
 		this.singleExpand.setDisabled(!checked);
+		this.mailboxes.items.each(function(mailbox) {
+			mailbox.setDisabled(!checked);
+		});
 	}
 });
 

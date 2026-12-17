@@ -873,12 +873,23 @@ Grommunio.core.Container = Ext.extend(Ext.util.Observable, {
 
 	/**
 	 * Helper function which used to check the conversation view is enabled or not.
+	 * @param {Grommunio.hierarchy.data.MAPIStoreRecord} mapiStore (optional) The mailbox
+	 * for which the conversation view must be enabled as well
 	 * @return {Boolean} True if conversation view is enabled else false.
 	 */
-	isEnabledConversation: function ()
+	isEnabledConversation: function (mapiStore)
 	{
-		return this.getServerConfig().isConversationViewEnabled() &&
-			this.getSettingsModel().get("grommunio/v1/contexts/mail/enable_conversation_view", false);
+		var settingsModel = this.getSettingsModel();
+		if (!this.getServerConfig().isConversationViewEnabled() ||
+		    !settingsModel.get("grommunio/v1/contexts/mail/enable_conversation_view", false)) {
+			return false;
+		}
+		if (!mapiStore) {
+			return true;
+		}
+
+		var disabled = (settingsModel.get('grommunio/v1/contexts/mail/conversation_view_disabled_stores') || '').split(';');
+		return disabled.indexOf(String(mapiStore.get('user_name')).toLowerCase()) === -1;
 	},
 
 	/**

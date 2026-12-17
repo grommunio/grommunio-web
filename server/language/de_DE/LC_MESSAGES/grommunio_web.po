@@ -5139,6 +5139,9 @@ msgstr "Unterhaltungseinstellungen"
 msgid "Enable conversation view"
 msgstr "Nachrichten nach Unterhaltungen angeordnet anzeigen"
 
+msgid "Show conversations in {0}"
+msgstr "Unterhaltungen in {0} anzeigen"
+
 msgid "Collapse conversation when selecting a different email"
 msgstr "Unterhaltung reduzieren, wenn Sie eine andere E-Mail auswählen"
 
