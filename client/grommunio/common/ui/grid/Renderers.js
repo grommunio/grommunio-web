@@ -181,9 +181,11 @@ Grommunio.common.ui.grid.Renderers = {
 	{
 		// Render the categories, resolving colours against the record's own
 		// mailbox category list (per-mailbox, Outlook-compatible).
+		var util = Grommunio.common.categories.Util;
 		var storeEntryId = record && Ext.isFunction(record.get) ? record.get('store_entryid') : undefined;
-		var categories = Grommunio.common.categories.Util.getCategories(record);
-		return Grommunio.common.categories.Util.getCategoriesHtml(categories, storeEntryId);
+		var isHeader = record && Ext.isFunction(record.isConversationHeaderRecord) && record.isConversationHeaderRecord();
+		var categories = isHeader ? util.getConversationCategories(record) : util.getCategories(record);
+		return util.getCategoriesHtml(categories, storeEntryId);
 	},
 
 	/**
