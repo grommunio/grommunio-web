@@ -1923,6 +1923,12 @@ msgstr "هذا طلب اجتماع متكرر. هل تريد حذف هذا ال�
 msgid "This is a recurring task request. Do you want to delete only this occurrence or the series?"
 msgstr "هذا طلب مهمة متكررة. هل تريد حذف هذه المهمة فقط أم السلسلة بأكملها؟"
 
+msgid "Recurring Task"
+msgstr ""
+
+msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
+msgstr ""
+
 msgid "Delete this occurrence"
 msgstr "حذف هذا التكرار"
 
@@ -2159,6 +2165,9 @@ msgstr "إدارة الفئات"
 
 msgid "New"
 msgstr "جديد"
+
+msgid "(not in category list)"
+msgstr ""
 
 msgid "Rename category"
 msgstr "إعادة تسمية الفئة"
@@ -2531,6 +2540,9 @@ msgstr "الانتقال إلى مربع البحث، والضغط مرة أخر
 
 msgid "Open the command palette"
 msgstr "فتح لوحة الأوامر"
+
+msgid "Ctrl+Enter sends this item now. Do you want to send it?"
+msgstr ""
 
 msgid "Add/Edit Cc recipient"
 msgstr "إضافة/تحرير مستلم نسخة"
@@ -5244,6 +5256,9 @@ msgstr "حفظ رسائل البريد الإلكتروني المرسلة من 
 msgid "Always request a read receipt"
 msgstr "اطلب دائمًا إيصال القراءة"
 
+msgid "Suggest recipients I have sent mail to before"
+msgstr ""
+
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "اقتراح المستلمين أيضًا من دفتر العناوين وجهات الاتصال"
 
@@ -5272,6 +5287,9 @@ msgstr "قم بطي المحادثة عند تحديد بريد إلكتروني
 
 msgid "Show the entire conversation in the reading pane"
 msgstr "إظهار المحادثة كاملةً في جزء القراءة"
+
+msgid "Show conversations in {0}"
+msgstr ""
 
 msgid "Incoming mail"
 msgstr "البريد الوارد"
@@ -5341,6 +5359,9 @@ msgstr "إظهار الإجراءات السريعة عند تمرير المؤ�
 msgid "Move items deleted in delegate's store"
 msgstr "نقل العناصر التي تحذفها من علبة بريد أخرى بصفتك مفوّضًا"
 
+msgid "Open email links with grommunio Web"
+msgstr ""
+
 msgid "General mail settings"
 msgstr "إعدادات البريد العامة"
 
@@ -5397,6 +5418,15 @@ msgstr "أي شخص خارج مؤسستي"
 
 msgid "The time you entered is before the out of office date. Please reschedule."
 msgstr "الوقت الذي أدخلته يسبق تاريخ الغياب عن المكتب. يرجى إعادة تحديد الموعد."
+
+msgid "Move to Folder"
+msgstr ""
+
+msgid "These folders are offered when you right-click a message and choose Move to Folder."
+msgstr ""
+
+msgid "No folders chosen"
+msgstr ""
 
 msgid "Safe Recipients"
 msgstr "المستلمون الآمنون"
@@ -5799,6 +5829,9 @@ msgstr "تشغيل اختصارات لوحة المفاتيح الأساسية"
 msgid "Extended shortcuts on"
 msgstr "تشغيل الاختصارات الموسعة"
 
+msgid "Ask before sending an item with Ctrl+Enter"
+msgstr ""
+
 msgid "This change requires a reload of grommunio Web"
 msgstr "يتطلب هذا التغيير إعادة تحميل grommunio Web"
 
@@ -6054,6 +6087,10 @@ msgstr "مستلمون متعددون"
 msgid "A task request can only have one recipient."
 msgstr "يمكن أن يحتوي طلب المهمة على مستلم واحد فقط."
 
+msgctxt "task.dialog"
+msgid "This task occurs in the past."
+msgstr ""
+
 msgid "Due date"
 msgstr "تاريخ الاستحقاق"
 
@@ -6229,6 +6266,9 @@ msgstr "مساعد الذكاء الاصطناعي"
 msgid "The editor could not be found."
 msgstr "تعذّر العثور على المحرّر."
 
+msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
+msgstr ""
+
 msgid "Write some text in the message first."
 msgstr "اكتب بعض النص في الرسالة أولاً."
 
@@ -6250,6 +6290,9 @@ msgstr "مسودة معاد كتابتها"
 msgid "Translated draft"
 msgstr "مسودة مترجمة"
 
+msgid "Own instruction"
+msgstr ""
+
 msgid "The message you were composing is no longer open."
 msgstr "الرسالة التي كنت تكتبها لم تعد مفتوحة."
 
@@ -6261,6 +6304,9 @@ msgstr "تلخيص المحادثة"
 
 msgid "Translate"
 msgstr "ترجمة"
+
+msgid "Ask about this email…"
+msgstr ""
 
 msgid "Suggest actions"
 msgstr "اقتراح إجراءات"
@@ -6304,6 +6350,9 @@ msgstr "اليابانية"
 msgid "Please open or select a message first."
 msgstr "يرجى فتح رسالة أو تحديدها أولاً."
 
+msgid "What would you like to know about this email?"
+msgstr ""
+
 msgid "Suggested actions"
 msgstr "الإجراءات المقترحة"
 
@@ -6324,6 +6373,9 @@ msgstr "ملخص"
 
 msgid "Translation"
 msgstr "ترجمة"
+
+msgid "Answer"
+msgstr ""
 
 msgid "No suggested actions were found for this message."
 msgstr "لم يُعثر على إجراءات مقترحة لهذه الرسالة."
@@ -6520,6 +6572,9 @@ msgstr "تغيير النبرة"
 msgid "Fix grammar & spelling"
 msgstr "تصحيح القواعد والإملاء"
 
+msgid "Own instruction…"
+msgstr ""
+
 msgid "Archive"
 msgstr "أرشيف"
 
@@ -6555,6 +6610,15 @@ msgstr "يتغير"
 
 msgid "Share with"
 msgstr "شارك مع"
+
+msgid "User"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Other server"
+msgstr ""
 
 msgid "Share Details"
 msgstr "مشاركة التفاصيل"
@@ -7348,6 +7412,9 @@ msgstr "يُستخدم عند الكتابة بلغة HTML، ويجب أن يح�
 msgid "Invitation template"
 msgstr "نموذج الدعوة"
 
+msgid "Parent Notification"
+msgstr ""
+
 msgid "An unknown error occurred while changing password."
 msgstr "حدث خطأ غير معروف أثناء تغيير كلمة المرور."
 
@@ -7380,6 +7447,9 @@ msgstr "كلمة المرور الجديدة فارغة."
 
 msgid "One or more fields does contain errors."
 msgstr "يحتوي حقل واحد أو أكثر على أخطاء."
+
+msgid "Password is not changed. The new password does not meet the password requirements."
+msgstr ""
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "كلمة المرور ضعيفة. يجب أن تحتوي كلمة المرور على أحرف كبيرة وأحرف صغيرة وأرقام. يجب أن تتكون كلمة المرور من 8 إلى 20 حرفًا."
@@ -8432,6 +8502,13 @@ msgstr "تم تعطيل ميزة الذكاء الاصطناعي هذه من ق�
 msgid "No message was selected for the AI request."
 msgstr "لم يتم تحديد رسالة لطلب الذكاء الاصطناعي."
 
+#, php-format
+msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
+msgstr ""
+
+msgid "The AI assistant is not enabled for your account."
+msgstr ""
+
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "لم يُفعَّل مساعد الذكاء الاصطناعي بعد. عيّن PLUGIN_AI_ENABLE إلى true في ملف config.php الخاص بالإضافة."
 
@@ -8444,6 +8521,12 @@ msgstr "لم يتم تعيين مفتاح API لمزوّد \"%s\". أضف مفت
 
 msgid "The selected message could not be opened."
 msgstr "تعذّر فتح الرسالة المحددة."
+
+msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
+msgstr ""
+
+msgid "The AI service declined to process this message."
+msgstr ""
 
 msgid "connection error"
 msgstr "خطأ في الاتصال"
@@ -8468,14 +8551,23 @@ msgstr "أبلغت خدمة الذكاء الاصطناعي عن خطأ داخل
 msgid "The AI service returned an error (HTTP %d)."
 msgstr "أرجعت خدمة الذكاء الاصطناعي خطأً (HTTP %d)."
 
+msgid "Please enter an instruction."
+msgstr ""
+
 msgid "There is no text to work with."
 msgstr "لا يوجد نص للعمل عليه."
+
+msgid "Please enter a question."
+msgstr ""
 
 msgid "Unknown AI feature."
 msgstr "ميزة ذكاء اصطناعي غير معروفة."
 
 msgid "The message appears to be empty."
 msgstr "يبدو أن الرسالة فارغة."
+
+msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
+msgstr ""
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "توفر هذه الواجهة الخلفية تكامل WebDAV الافتراضي للملفات."
@@ -8681,6 +8773,12 @@ msgstr "البحث عن المستلمين غير مدعوم في هذه الو�
 msgid "Unable to look up recipients"
 msgstr "تعذّر البحث عن المستلمين"
 
+msgid "The file server address is not allowed. Please contact your system administrator."
+msgstr ""
+
+msgid "Connection refused"
+msgstr ""
+
 msgid "Kendox certificate path is not configured."
 msgstr "لم يتم تكوين مسار شهادة Kendox."
 
@@ -8714,6 +8812,10 @@ msgstr "كلمة مرورك غير صحيحة أو لا تملك الأذونا�
 
 msgid "Password is not changed."
 msgstr "لم يتم تغيير كلمة المرور."
+
+#, php-format
+msgid "Password is not changed: %s"
+msgstr ""
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "حدث خطأ أثناء تغيير كلمة المرور. يرجى التحقق من كلمة المرور أو الاتصال بمسؤول النظام."
@@ -8773,6 +8875,9 @@ msgstr "لم يتم تثبيت شهادتك العامة. بدون هذه الش
 
 msgid "Certificate is already stored on the server"
 msgstr "الشهادة مخزنة بالفعل على الخادم"
+
+msgid "The message could not be signed or encrypted with S/MIME and was not sent."
+msgstr ""
 
 msgid "Unable to decrypt certificate"
 msgstr "غير قادر على فك تشفير الشهادة"
@@ -9434,11 +9539,18 @@ msgstr "قاعدة بلا عنوان"
 msgid "Could not save rules."
 msgstr "لا يمكن حفظ القواعد."
 
+#, php-format
+msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
+msgstr ""
+
 msgid "Could not load rules."
 msgstr "تعذر تحميل القواعد."
 
 msgid "Task Request:"
 msgstr "طلب المهمة:"
+
+msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
+msgstr ""
 
 msgid "Sign in"
 msgstr "تسجيل الدخول"

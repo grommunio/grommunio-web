@@ -1847,6 +1847,12 @@ msgstr "これは繰り返し予定の会議出席依頼です。この予定だ
 msgid "This is a recurring task request. Do you want to delete only this occurrence or the series?"
 msgstr "これは繰り返しのタスクです。このタスクだけを削除しますか、それとも繰り返しタスクとして削除しますか？"
 
+msgid "Recurring Task"
+msgstr ""
+
+msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
+msgstr ""
+
 msgid "Delete this occurrence"
 msgstr "この出来事を削除する"
 
@@ -2068,6 +2074,9 @@ msgstr "カテゴリを管理する"
 
 msgid "New"
 msgstr "新規作成"
+
+msgid "(not in category list)"
+msgstr ""
 
 msgid "Rename category"
 msgstr "カテゴリの名前を変更"
@@ -2435,6 +2444,9 @@ msgstr "検索ボックスに移動し、もう一度押すとブラウザの検
 
 msgid "Open the command palette"
 msgstr "コマンドパレットを開く"
+
+msgid "Ctrl+Enter sends this item now. Do you want to send it?"
+msgstr ""
 
 msgid "Add/Edit Cc recipient"
 msgstr "Cc受信者の追加/編集"
@@ -5089,6 +5101,9 @@ msgstr "代理人が送信したメールを保存する"
 msgid "Always request a read receipt"
 msgstr "常に開封確認の通知を要求をします"
 
+msgid "Suggest recipients I have sent mail to before"
+msgstr ""
+
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "アドレス帳と連絡先からも宛先を候補表示する"
 
@@ -5117,6 +5132,9 @@ msgstr "別のメールを選択すると会話が折りたたまれる"
 
 msgid "Show the entire conversation in the reading pane"
 msgstr "閲覧ウィンドウに会話全体を表示する"
+
+msgid "Show conversations in {0}"
+msgstr ""
 
 msgid "Incoming mail"
 msgstr "受信箱"
@@ -5186,6 +5204,9 @@ msgstr "リスト項目にマウスポインターを合わせたときにクイ
 msgid "Move items deleted in delegate's store"
 msgstr "代理人として削除したアイテムの移動先"
 
+msgid "Open email links with grommunio Web"
+msgstr ""
+
 msgid "General mail settings"
 msgstr "一般メール設定"
 
@@ -5242,6 +5263,15 @@ msgstr "所属組織以外の者"
 
 msgid "The time you entered is before the out of office date. Please reschedule."
 msgstr "入力された日時は、不在の開始日時より前です。設定し直してください。"
+
+msgid "Move to Folder"
+msgstr ""
+
+msgid "These folders are offered when you right-click a message and choose Move to Folder."
+msgstr ""
+
+msgid "No folders chosen"
+msgstr ""
 
 msgid "Safe Recipients"
 msgstr "安全な受信者"
@@ -5644,6 +5674,9 @@ msgstr "の基本的なキーボードショートカット"
 msgid "Extended shortcuts on"
 msgstr "の拡張ショートカット"
 
+msgid "Ask before sending an item with Ctrl+Enter"
+msgstr ""
+
 msgid "This change requires a reload of grommunio Web"
 msgstr "この変更に伴い、grommunio Webの再読み込みが必要になります。"
 
@@ -5879,6 +5912,10 @@ msgstr "複数の受信者"
 msgid "A task request can only have one recipient."
 msgstr "タスクリクエストの受信者は1人です。"
 
+msgctxt "task.dialog"
+msgid "This task occurs in the past."
+msgstr ""
+
 msgid "Due date"
 msgstr "期限"
 
@@ -6054,6 +6091,9 @@ msgstr "AI アシスタント"
 msgid "The editor could not be found."
 msgstr "エディターが見つかりませんでした。"
 
+msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
+msgstr ""
+
 msgid "Write some text in the message first."
 msgstr "先にメールに本文を入力してください。"
 
@@ -6075,6 +6115,9 @@ msgstr "下書きを書き直しました"
 msgid "Translated draft"
 msgstr "下書きを翻訳しました"
 
+msgid "Own instruction"
+msgstr ""
+
 msgid "The message you were composing is no longer open."
 msgstr "作成中だったメールはもう開かれていません。"
 
@@ -6086,6 +6129,9 @@ msgstr "スレッドを要約"
 
 msgid "Translate"
 msgstr "翻訳"
+
+msgid "Ask about this email…"
+msgstr ""
 
 msgid "Suggest actions"
 msgstr "アクションを提案"
@@ -6129,6 +6175,9 @@ msgstr "日本語"
 msgid "Please open or select a message first."
 msgstr "先にメールを開くか選択してください。"
 
+msgid "What would you like to know about this email?"
+msgstr ""
+
 msgid "Suggested actions"
 msgstr "提案されたアクション"
 
@@ -6149,6 +6198,9 @@ msgstr "要約"
 
 msgid "Translation"
 msgstr "翻訳"
+
+msgid "Answer"
+msgstr ""
 
 msgid "No suggested actions were found for this message."
 msgstr "このメールに対して提案できるアクションが見つかりませんでした。"
@@ -6345,6 +6397,9 @@ msgstr "トーンを変更"
 msgid "Fix grammar & spelling"
 msgstr "文法とスペルを修正"
 
+msgid "Own instruction…"
+msgstr ""
+
 msgid "Archive"
 msgstr "アーカイブ"
 
@@ -6380,6 +6435,15 @@ msgstr "変更"
 
 msgid "Share with"
 msgstr "共有する"
+
+msgid "User"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Other server"
+msgstr ""
 
 msgid "Share Details"
 msgstr "詳細を共有する"
@@ -7173,6 +7237,9 @@ msgstr "HTMLで作成する際に使用します。%url%を含める必要があ
 msgid "Invitation template"
 msgstr "招待状テンプレート"
 
+msgid "Parent Notification"
+msgstr ""
+
 msgid "An unknown error occurred while changing password."
 msgstr "パスワードの変更中に不明なエラーが発生しました。"
 
@@ -7205,6 +7272,9 @@ msgstr "新しいパスワードは空です。"
 
 msgid "One or more fields does contain errors."
 msgstr "1つ以上のフィールドにエラーがある。"
+
+msgid "Password is not changed. The new password does not meet the password requirements."
+msgstr ""
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "パスワードが脆弱です。パスワードには大文字、小文字、数字を含める必要があります。パスワードは8文字から20文字にしてください。"
@@ -8257,6 +8327,13 @@ msgstr "この AI 機能は管理者によって無効化されています。"
 msgid "No message was selected for the AI request."
 msgstr "AI リクエストに対してメールが選択されていません。"
 
+#, php-format
+msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
+msgstr ""
+
+msgid "The AI assistant is not enabled for your account."
+msgstr ""
+
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "AI アシスタントはまだ有効になっていません。プラグインの config.php で PLUGIN_AI_ENABLE を true に設定してください。"
 
@@ -8269,6 +8346,12 @@ msgstr "「%s」プロバイダーの API キーが設定されていません�
 
 msgid "The selected message could not be opened."
 msgstr "選択したメールを開けませんでした。"
+
+msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
+msgstr ""
+
+msgid "The AI service declined to process this message."
+msgstr ""
 
 msgid "connection error"
 msgstr "接続エラー"
@@ -8293,14 +8376,23 @@ msgstr "AI サービスで内部エラーが発生しました。しばらくし
 msgid "The AI service returned an error (HTTP %d)."
 msgstr "AI サービスがエラーを返しました（HTTP %d）。"
 
+msgid "Please enter an instruction."
+msgstr ""
+
 msgid "There is no text to work with."
 msgstr "処理できるテキストがありません。"
+
+msgid "Please enter a question."
+msgstr ""
 
 msgid "Unknown AI feature."
 msgstr "不明な AI 機能です。"
 
 msgid "The message appears to be empty."
 msgstr "メールは空のようです。"
+
+msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
+msgstr ""
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "このバックエンドはFilesのデフォルトのWebDAV統合を提供します。"
@@ -8506,6 +8598,12 @@ msgstr "このバックエンドでは共有相手の検索がサポートされ
 msgid "Unable to look up recipients"
 msgstr "共有相手を検索できません"
 
+msgid "The file server address is not allowed. Please contact your system administrator."
+msgstr ""
+
+msgid "Connection refused"
+msgstr ""
+
 msgid "Kendox certificate path is not configured."
 msgstr "Kendox証明書のパスが設定されていません。"
 
@@ -8539,6 +8637,10 @@ msgstr "パスワードが間違っているか、パスワードの変更権限
 
 msgid "Password is not changed."
 msgstr "パスワードが変更されていない。"
+
+#, php-format
+msgid "Password is not changed: %s"
+msgstr ""
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "パスワードの変更に失敗しました。パスワードを確認するか、システム管理者に連絡してください。"
@@ -8598,6 +8700,9 @@ msgstr "公開証明書がインストールされていません。この証明
 
 msgid "Certificate is already stored on the server"
 msgstr "証明書は既にサーバへ保存されています"
+
+msgid "The message could not be signed or encrypted with S/MIME and was not sent."
+msgstr ""
 
 msgid "Unable to decrypt certificate"
 msgstr "証明書を復号することができませんでした"
@@ -9249,11 +9354,18 @@ msgstr "無題のルール"
 msgid "Could not save rules."
 msgstr "ルールを保存できませんでした。"
 
+#, php-format
+msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
+msgstr ""
+
 msgid "Could not load rules."
 msgstr "ルールをロードできませんでした。"
 
 msgid "Task Request:"
 msgstr "タスクの依頼:"
+
+msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
+msgstr ""
 
 msgid "Sign in"
 msgstr "サインイン"

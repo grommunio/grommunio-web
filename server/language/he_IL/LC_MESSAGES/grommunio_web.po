@@ -1854,6 +1854,12 @@ msgstr "זוהי בקשה לפגישה חוזרת. האם ברצונך למחו�
 msgid "This is a recurring task request. Do you want to delete only this occurrence or the series?"
 msgstr "זוהי בקשה למשימה חוזרת. האם ברצונך למחוק רק את המופע הזה או את הסדרה כולה?"
 
+msgid "Recurring Task"
+msgstr ""
+
+msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
+msgstr ""
+
 msgid "Delete this occurrence"
 msgstr "מחק אירוע זה"
 
@@ -2078,6 +2084,9 @@ msgstr "נהל קטגוריות"
 
 msgid "New"
 msgstr "חדש"
+
+msgid "(not in category list)"
+msgstr ""
 
 msgid "Rename category"
 msgstr "שינוי שם קטגוריה"
@@ -2446,6 +2455,9 @@ msgstr "עבור לתיבת החיפוש, לחיצה נוספת מעבירה ל�
 
 msgid "Open the command palette"
 msgstr "פתח את לוח הפקודות"
+
+msgid "Ctrl+Enter sends this item now. Do you want to send it?"
+msgstr ""
 
 msgid "Add/Edit Cc recipient"
 msgstr "הוסף/ערוך נמען עותק"
@@ -5111,6 +5123,9 @@ msgstr "שמור אימיילים שנשלחו על ידי נציג"
 msgid "Always request a read receipt"
 msgstr "בקש תמיד אישור קריאה"
 
+msgid "Suggest recipients I have sent mail to before"
+msgstr ""
+
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "הצע נמענים גם מפנקס הכתובות ומאנשי הקשר"
 
@@ -5139,6 +5154,9 @@ msgstr "כווץ שיחה בעת בחירת דוא\"ל אחר"
 
 msgid "Show the entire conversation in the reading pane"
 msgstr "הצג את השיחה כולה בחלונית הקריאה"
+
+msgid "Show conversations in {0}"
+msgstr ""
 
 msgid "Incoming mail"
 msgstr "דואר נכנס"
@@ -5208,6 +5226,9 @@ msgstr "הצג פעולות מהירות בעת ריחוף מעל פריט בר�
 msgid "Move items deleted in delegate's store"
 msgstr "העבר פריטים שמחקת מתיבת דואר אחרת בעת עבודה כנציג"
 
+msgid "Open email links with grommunio Web"
+msgstr ""
+
 msgid "General mail settings"
 msgstr "הגדרות דואר כלליות"
 
@@ -5264,6 +5285,15 @@ msgstr "כל אחד מחוץ לארגון שלי"
 
 msgid "The time you entered is before the out of office date. Please reschedule."
 msgstr "הזמן שהזנתם מוקדם יותר מתאריך היעדרותכם. אנא קבעו מועד חדש."
+
+msgid "Move to Folder"
+msgstr ""
+
+msgid "These folders are offered when you right-click a message and choose Move to Folder."
+msgstr ""
+
+msgid "No folders chosen"
+msgstr ""
 
 msgid "Safe Recipients"
 msgstr "נמענים בטוחים"
@@ -5666,6 +5696,9 @@ msgstr "קיצורי מקשים בסיסיים מופעלים"
 msgid "Extended shortcuts on"
 msgstr "קיצורי דרך מורחבים פועלים"
 
+msgid "Ask before sending an item with Ctrl+Enter"
+msgstr ""
+
 msgid "This change requires a reload of grommunio Web"
 msgstr "שינוי זה דורש טעינה מחדש של grommunio Web"
 
@@ -5905,6 +5938,10 @@ msgstr "מספר נמענים"
 msgid "A task request can only have one recipient."
 msgstr "לבקשת משימה יכולה להיות רק נמען אחד."
 
+msgctxt "task.dialog"
+msgid "This task occurs in the past."
+msgstr ""
+
 msgid "Due date"
 msgstr "תאריך יעד"
 
@@ -6080,6 +6117,9 @@ msgstr "עוזר בינה מלאכותית"
 msgid "The editor could not be found."
 msgstr "לא ניתן היה למצוא את העורך."
 
+msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
+msgstr ""
+
 msgid "Write some text in the message first."
 msgstr "כתוב תחילה טקסט כלשהו בהודעה."
 
@@ -6101,6 +6141,9 @@ msgstr "טיוטה משוכתבת"
 msgid "Translated draft"
 msgstr "טיוטה מתורגמת"
 
+msgid "Own instruction"
+msgstr ""
+
 msgid "The message you were composing is no longer open."
 msgstr "ההודעה שכתבת כבר אינה פתוחה."
 
@@ -6112,6 +6155,9 @@ msgstr "סיכום השרשור"
 
 msgid "Translate"
 msgstr "תרגום"
+
+msgid "Ask about this email…"
+msgstr ""
 
 msgid "Suggest actions"
 msgstr "הצעת פעולות"
@@ -6155,6 +6201,9 @@ msgstr "יפנית"
 msgid "Please open or select a message first."
 msgstr "אנא פתח או בחר הודעה תחילה."
 
+msgid "What would you like to know about this email?"
+msgstr ""
+
 msgid "Suggested actions"
 msgstr "פעולות מוצעות"
 
@@ -6175,6 +6224,9 @@ msgstr "סיכום"
 
 msgid "Translation"
 msgstr "תרגום"
+
+msgid "Answer"
+msgstr ""
 
 msgid "No suggested actions were found for this message."
 msgstr "לא נמצאו פעולות מוצעות עבור הודעה זו."
@@ -6371,6 +6423,9 @@ msgstr "שינוי הנימה"
 msgid "Fix grammar & spelling"
 msgstr "תיקון דקדוק ואיות"
 
+msgid "Own instruction…"
+msgstr ""
+
 msgid "Archive"
 msgstr "ארכיון"
 
@@ -6406,6 +6461,15 @@ msgstr "לְשַׁנוֹת"
 
 msgid "Share with"
 msgstr "שתף עם"
+
+msgid "User"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Other server"
+msgstr ""
 
 msgid "Share Details"
 msgstr "שתף פרטים"
@@ -7199,6 +7263,9 @@ msgstr "משמשת בעת כתיבת הודעה ב-HTML, חייבת להכיל %
 msgid "Invitation template"
 msgstr "תבנית הזמנה"
 
+msgid "Parent Notification"
+msgstr ""
+
 msgid "An unknown error occurred while changing password."
 msgstr "אירעה שגיאה לא ידועה בעת שינוי הסיסמה."
 
@@ -7231,6 +7298,9 @@ msgstr "הסיסמה החדשה ריקה."
 
 msgid "One or more fields does contain errors."
 msgstr "שדה אחד או יותר מכילים שגיאות."
+
+msgid "Password is not changed. The new password does not meet the password requirements."
+msgstr ""
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "הסיסמה חלשה. הסיסמה צריכה להכיל אותיות גדולות, אותיות קטנות ומספרים. אורך הסיסמה צריך להיות בין 8 ל-20 תווים."
@@ -8283,6 +8353,13 @@ msgstr "תכונת AI זו הושבתה על ידי המנהל שלך."
 msgid "No message was selected for the AI request."
 msgstr "לא נבחרה הודעה עבור בקשת ה-AI."
 
+#, php-format
+msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
+msgstr ""
+
+msgid "The AI assistant is not enabled for your account."
+msgstr ""
+
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "עוזר ה-AI עדיין אינו מופעל. הגדר את PLUGIN_AI_ENABLE לערך true בקובץ config.php של התוסף."
 
@@ -8295,6 +8372,12 @@ msgstr "לא הוגדר מפתח API עבור הספק \"%s\". הוסף את ה�
 
 msgid "The selected message could not be opened."
 msgstr "לא ניתן היה לפתוח את ההודעה שנבחרה."
+
+msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
+msgstr ""
+
+msgid "The AI service declined to process this message."
+msgstr ""
 
 msgid "connection error"
 msgstr "שגיאת חיבור"
@@ -8319,14 +8402,23 @@ msgstr "שירות ה-AI דיווח על שגיאה פנימית. נסה שוב 
 msgid "The AI service returned an error (HTTP %d)."
 msgstr "שירות ה-AI החזיר שגיאה (HTTP %d)."
 
+msgid "Please enter an instruction."
+msgstr ""
+
 msgid "There is no text to work with."
 msgstr "אין טקסט לעבוד איתו."
+
+msgid "Please enter a question."
+msgstr ""
 
 msgid "Unknown AI feature."
 msgstr "תכונת AI לא ידועה."
 
 msgid "The message appears to be empty."
 msgstr "נראה שההודעה ריקה."
+
+msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
+msgstr ""
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "קצה עורפי זה מספק את שילוב ברירת המחדל של WebDAV עבור קבצים."
@@ -8532,6 +8624,12 @@ msgstr "חיפוש נמענים אינו נתמך על ידי הקצה האחו�
 msgid "Unable to look up recipients"
 msgstr "לא ניתן לאתר נמענים"
 
+msgid "The file server address is not allowed. Please contact your system administrator."
+msgstr ""
+
+msgid "Connection refused"
+msgstr ""
+
 msgid "Kendox certificate path is not configured."
 msgstr "נתיב אישור Kendox לא מוגדר."
 
@@ -8565,6 +8663,10 @@ msgstr "הסיסמה שלך שגויה או שאין לך הרשאה מספקת 
 
 msgid "Password is not changed."
 msgstr "הסיסמה לא משתנה."
+
+#, php-format
+msgid "Password is not changed: %s"
+msgstr ""
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "שגיאה בשינוי הסיסמה. אנא אמת את הסיסמה שלך או פנה למנהל המערכת."
@@ -8624,6 +8726,9 @@ msgstr "התעודה הציבורית שלך אינה מותקנת. ללא תע�
 
 msgid "Certificate is already stored on the server"
 msgstr "האישור כבר מאוחסן בשרת"
+
+msgid "The message could not be signed or encrypted with S/MIME and was not sent."
+msgstr ""
 
 msgid "Unable to decrypt certificate"
 msgstr "לא ניתן לפענח את האישור"
@@ -9277,11 +9382,18 @@ msgstr "כלל ללא כותרת"
 msgid "Could not save rules."
 msgstr "לא ניתן לשמור כללים."
 
+#, php-format
+msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
+msgstr ""
+
 msgid "Could not load rules."
 msgstr "לא ניתן לטעון כללים."
 
 msgid "Task Request:"
 msgstr "בקשת משימה:"
+
+msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
+msgstr ""
 
 msgid "Sign in"
 msgstr "היכנס"

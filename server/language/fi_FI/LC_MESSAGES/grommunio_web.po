@@ -1856,6 +1856,12 @@ msgstr "Tämä on toistuva kokouskutsu. Haluatko poistaa vain tämän tapahtuman
 msgid "This is a recurring task request. Do you want to delete only this occurrence or the series?"
 msgstr "Tämä on toistuva tehtäväpyyntö. Haluatko poistaa vain tämän tapahtuman vai tapahtumasarjan?"
 
+msgid "Recurring Task"
+msgstr ""
+
+msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
+msgstr ""
+
 msgid "Delete this occurrence"
 msgstr "Poista tämä tapahtuma"
 
@@ -2080,6 +2086,9 @@ msgstr "Hallitse kategorioita"
 
 msgid "New"
 msgstr "Uusi"
+
+msgid "(not in category list)"
+msgstr ""
 
 msgid "Rename category"
 msgstr "Nimeä kategoria uudelleen"
@@ -2448,6 +2457,9 @@ msgstr "Siirry hakukenttään, toinen painallus avaa selaimen haun"
 
 msgid "Open the command palette"
 msgstr "Avaa komentopaletti"
+
+msgid "Ctrl+Enter sends this item now. Do you want to send it?"
+msgstr ""
 
 msgid "Add/Edit Cc recipient"
 msgstr "Lisää/muokkaa Cc-vastaanottajaa"
@@ -5113,6 +5125,9 @@ msgstr "Tallenna valtuutetun lähettämät sähköpostit"
 msgid "Always request a read receipt"
 msgstr "Pyydä aina lukukuittaus"
 
+msgid "Suggest recipients I have sent mail to before"
+msgstr ""
+
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Ehdota vastaanottajia myös osoitekirjasta ja yhteystiedoista"
 
@@ -5141,6 +5156,9 @@ msgstr "Sulje keskustelu, kun valitset eri sähköpostin"
 
 msgid "Show the entire conversation in the reading pane"
 msgstr "Näytä koko keskustelu lukuruudussa"
+
+msgid "Show conversations in {0}"
+msgstr ""
 
 msgid "Incoming mail"
 msgstr "Saapuva posti"
@@ -5210,6 +5228,9 @@ msgstr "Näytä pikatoiminnot, kun osoitin viedään luettelokohteen päälle"
 msgid "Move items deleted in delegate's store"
 msgstr "Siirrä edustajana poistamasi kohteet"
 
+msgid "Open email links with grommunio Web"
+msgstr ""
+
 msgid "General mail settings"
 msgstr "Yleiset postiasetukset"
 
@@ -5266,6 +5287,15 @@ msgstr "Kuka tahansa organisaationi ulkopuolella"
 
 msgid "The time you entered is before the out of office date. Please reschedule."
 msgstr "Syöttämäsi aika on ennen poissaolon alkamisajankohtaa. Valitse uusi ajankohta."
+
+msgid "Move to Folder"
+msgstr ""
+
+msgid "These folders are offered when you right-click a message and choose Move to Folder."
+msgstr ""
+
+msgid "No folders chosen"
+msgstr ""
 
 msgid "Safe Recipients"
 msgstr "Turvalliset vastaanottajat"
@@ -5668,6 +5698,9 @@ msgstr "Perusnäppäimistön pikanäppäimet"
 msgid "Extended shortcuts on"
 msgstr "Laajennetut pikanäppäimet"
 
+msgid "Ask before sending an item with Ctrl+Enter"
+msgstr ""
+
 msgid "This change requires a reload of grommunio Web"
 msgstr "Tämä muutos vaatii grommunio Webin uudelleenlatauksen"
 
@@ -5907,6 +5940,10 @@ msgstr "Useita vastaanottajia"
 msgid "A task request can only have one recipient."
 msgstr "Tehtäväpyynnöllä voi olla vain yksi vastaanottaja."
 
+msgctxt "task.dialog"
+msgid "This task occurs in the past."
+msgstr ""
+
 msgid "Due date"
 msgstr "Eräpäivä"
 
@@ -6082,6 +6119,9 @@ msgstr "Tekoälyavustaja"
 msgid "The editor could not be found."
 msgstr "Editoria ei löytynyt."
 
+msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
+msgstr ""
+
 msgid "Write some text in the message first."
 msgstr "Kirjoita ensin tekstiä viestiin."
 
@@ -6103,6 +6143,9 @@ msgstr "Uudelleenkirjoitettu luonnos"
 msgid "Translated draft"
 msgstr "Käännetty luonnos"
 
+msgid "Own instruction"
+msgstr ""
+
 msgid "The message you were composing is no longer open."
 msgstr "Kirjoittamasi viesti ei ole enää avoinna."
 
@@ -6114,6 +6157,9 @@ msgstr "Tee yhteenveto keskustelusta"
 
 msgid "Translate"
 msgstr "Käännä"
+
+msgid "Ask about this email…"
+msgstr ""
 
 msgid "Suggest actions"
 msgstr "Ehdota toimintoja"
@@ -6157,6 +6203,9 @@ msgstr "Japani"
 msgid "Please open or select a message first."
 msgstr "Avaa tai valitse ensin viesti."
 
+msgid "What would you like to know about this email?"
+msgstr ""
+
 msgid "Suggested actions"
 msgstr "Ehdotetut toiminnot"
 
@@ -6177,6 +6226,9 @@ msgstr "Yhteenveto"
 
 msgid "Translation"
 msgstr "Käännös"
+
+msgid "Answer"
+msgstr ""
 
 msgid "No suggested actions were found for this message."
 msgstr "Tälle viestille ei löytynyt ehdotettuja toimintoja."
@@ -6373,6 +6425,9 @@ msgstr "Vaihda sävyä"
 msgid "Fix grammar & spelling"
 msgstr "Korjaa kielioppi ja oikeinkirjoitus"
 
+msgid "Own instruction…"
+msgstr ""
+
 msgid "Archive"
 msgstr "Arkisto"
 
@@ -6408,6 +6463,15 @@ msgstr "Vaihda"
 
 msgid "Share with"
 msgstr "Jaa"
+
+msgid "User"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Other server"
+msgstr ""
 
 msgid "Share Details"
 msgstr "Jaa tiedot"
@@ -7201,6 +7265,9 @@ msgstr "käytetään HTML-muotoilussa, on sisällettävä %url%, tyhjä palautta
 msgid "Invitation template"
 msgstr "Kutsumallipohja"
 
+msgid "Parent Notification"
+msgstr ""
+
 msgid "An unknown error occurred while changing password."
 msgstr "Salasanaa vaihdettaessa tapahtui tuntematon virhe."
 
@@ -7233,6 +7300,9 @@ msgstr "Uusi salasana on tyhjä."
 
 msgid "One or more fields does contain errors."
 msgstr "Yksi tai useampi kenttä sisältää virheitä."
+
+msgid "Password is not changed. The new password does not meet the password requirements."
+msgstr ""
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Salasana on heikko. Salasanan tulisi sisältää isoja ja pieniä kirjaimia sekä numeroita. Salasanan pituuden tulisi olla 8–20 merkkiä."
@@ -8285,6 +8355,13 @@ msgstr "Järjestelmänvalvojasi on poistanut tämän tekoälyominaisuuden käyt�
 msgid "No message was selected for the AI request."
 msgstr "Tekoälypyyntöä varten ei valittu viestiä."
 
+#, php-format
+msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
+msgstr ""
+
+msgid "The AI assistant is not enabled for your account."
+msgstr ""
+
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Tekoälyavustajaa ei ole vielä otettu käyttöön. Aseta PLUGIN_AI_ENABLE arvoon true plugin config.php -tiedostossa."
 
@@ -8297,6 +8374,12 @@ msgstr "Palveluntarjoajalle \"%s\" ei ole asetettu API-avainta. Lisää avaimesi
 
 msgid "The selected message could not be opened."
 msgstr "Valittua viestiä ei voitu avata."
+
+msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
+msgstr ""
+
+msgid "The AI service declined to process this message."
+msgstr ""
 
 msgid "connection error"
 msgstr "yhteysvirhe"
@@ -8321,14 +8404,23 @@ msgstr "Tekoälypalvelu ilmoitti sisäisestä virheestä. Yritä myöhemmin uude
 msgid "The AI service returned an error (HTTP %d)."
 msgstr "Tekoälypalvelu palautti virheen (HTTP %d)."
 
+msgid "Please enter an instruction."
+msgstr ""
+
 msgid "There is no text to work with."
 msgstr "Käsiteltävää tekstiä ei ole."
+
+msgid "Please enter a question."
+msgstr ""
 
 msgid "Unknown AI feature."
 msgstr "Tuntematon tekoälyominaisuus."
 
 msgid "The message appears to be empty."
 msgstr "Viesti vaikuttaa olevan tyhjä."
+
+msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
+msgstr ""
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Tämä backend tarjoaa oletusarvoisen WebDAV-integraation tiedostoille."
@@ -8534,6 +8626,12 @@ msgstr "Tämä backend ei tue vastaanottajien hakua"
 msgid "Unable to look up recipients"
 msgstr "Vastaanottajien haku ei onnistu"
 
+msgid "The file server address is not allowed. Please contact your system administrator."
+msgstr ""
+
+msgid "Connection refused"
+msgstr ""
+
 msgid "Kendox certificate path is not configured."
 msgstr "Kendox-varmenteen polkua ei ole määritetty."
 
@@ -8567,6 +8665,10 @@ msgstr "Salasanasi on väärä tai sinulla ei ole riittäviä oikeuksia vaihtaa 
 
 msgid "Password is not changed."
 msgstr "Salasanaa ei ole muutettu."
+
+#, php-format
+msgid "Password is not changed: %s"
+msgstr ""
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Virhe salasanan vaihtamisessa. Tarkista salasanasi tai ota yhteyttä järjestelmänvalvojaan."
@@ -8626,6 +8728,9 @@ msgstr "Julkista varmentettasi ei ole asennettu. Ilman tätä varmennetta et voi
 
 msgid "Certificate is already stored on the server"
 msgstr "Varmenne on jo tallennettu palvelimelle"
+
+msgid "The message could not be signed or encrypted with S/MIME and was not sent."
+msgstr ""
 
 msgid "Unable to decrypt certificate"
 msgstr "Varmenteen purkaminen ei onnistu"
@@ -9279,11 +9384,18 @@ msgstr "Nimetön sääntö"
 msgid "Could not save rules."
 msgstr "Sääntöjä ei voitu tallentaa."
 
+#, php-format
+msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
+msgstr ""
+
 msgid "Could not load rules."
 msgstr "Sääntöjä ei voitu ladata."
 
 msgid "Task Request:"
 msgstr "Tehtäväpyyntö:"
+
+msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
+msgstr ""
 
 msgid "Sign in"
 msgstr "Kirjaudu sisään"
