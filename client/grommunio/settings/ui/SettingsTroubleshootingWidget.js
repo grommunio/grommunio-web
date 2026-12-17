@@ -46,9 +46,29 @@ Grommunio.settings.ui.SettingsTroubleshootingWidget = Ext.extend(Grommunio.setti
 
 	onDebuggingCheck: function(field, checked)
 	{
-		if (this.model) {
-			this.model.set(field.name, checked);
+		var model = this.model;
+		if (!model || Boolean(model.get(field.name)) === checked) {
+			return;
 		}
+		if (!checked) {
+			model.set(field.name, false);
+			return;
+		}
+
+		// Keep the checkbox off while the confirmation is open, including during Apply.
+		field.setValue(false);
+		Ext.MessageBox.show({
+			title: _('Troubleshooting'),
+			msg: _('Debug logs may contain sensitive data. Do you want to enable grommunio-web debugging?'),
+			cls: Ext.MessageBox.WARNING_CLS,
+			buttons: Ext.MessageBox.YESNO,
+			fn: function(button) {
+				if (button === 'yes' && !field.isDestroyed) {
+					model.set(field.name, true);
+					field.setValue(true);
+				}
+			}
+		});
 	}
 });
 
