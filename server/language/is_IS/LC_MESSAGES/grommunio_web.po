@@ -883,7 +883,7 @@ msgstr "Nýr fundartími lagður til"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y{0}"
+msgstr "l j. F Y {0}"
 
 msgid "Fwd"
 msgstr "FS"
@@ -1193,7 +1193,7 @@ msgstr "Sýna minna"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y{0}"
+msgstr "j. F Y {0}"
 
 msgid "None"
 msgstr "Ekkert"
@@ -1387,22 +1387,22 @@ msgid "Location: {0}"
 msgstr "Staðsetning: {0}"
 
 msgid "j M {0}"
-msgstr "j M{0}"
+msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y{0}"
+msgstr "l j. M Y {0}"
 
 msgid "All day: {0}"
 msgstr "Allan daginn: {0}"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "l jS F Y"
+msgstr "l j. F Y"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F"
-msgstr "l jS F"
+msgstr "l j. F"
 
 msgid "Organiser"
 msgstr "Skipuleggjandi"
@@ -1490,7 +1490,7 @@ msgstr "Sjálfgefinn tími áminninga heilsdagsbókana"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS"
-msgstr "jS"
+msgstr "j."
 
 msgid "{0} selected item"
 msgid_plural "{0} selected items"
@@ -1709,7 +1709,7 @@ msgstr "Nýtt viðfangsefni fundar"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y"
-msgstr "jS F Y"
+msgstr "j. F Y"
 
 msgid "Online meeting"
 msgstr "Fjarfundur"
@@ -1759,7 +1759,7 @@ msgid "{0} - {1}"
 msgstr "{0} - {1}"
 
 msgid "d/m/y {0}"
-msgstr "d/m/ár{0}"
+msgstr "d/m/y {0}"
 
 msgid "{0} - {1} (all day)"
 msgstr "{0} - {1} (heill dagur)"
@@ -3221,7 +3221,7 @@ msgid "Message body"
 msgstr "Skilaboðatexti"
 
 msgid "D, d-m-Y, {0}"
-msgstr "D, d-m-Y,{0}"
+msgstr "D, d-m-Y, {0}"
 
 msgid "{0} selected row"
 msgid_plural "{0} selected rows"
@@ -3238,10 +3238,10 @@ msgid "l d/m/Y"
 msgstr "l d/m/Y"
 
 msgid "l d/m/Y {0}"
-msgstr "l d/m/Y{0}"
+msgstr "l d/m/Y {0}"
 
 msgid "d-m-Y {0}"
-msgstr "d-m-Y{0}"
+msgstr "d-m-Y {0}"
 
 msgid "Unknown"
 msgstr "Óþekkt"
@@ -4054,7 +4054,7 @@ msgstr "aðra möppu"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F"
-msgstr "jS F"
+msgstr "j. F"
 
 msgid "Y"
 msgstr "Y"
@@ -4393,7 +4393,7 @@ msgid "d-m-Y G:i"
 msgstr "d-m-Y G:i"
 
 msgid "D {0}"
-msgstr "D{0}"
+msgstr "D {0}"
 
 msgid "D d-m"
 msgstr "D d-m"

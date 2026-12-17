@@ -877,7 +877,7 @@ msgstr "新たに会議の時間が設定されました"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y{0}"
+msgstr "Y年Fj日 l {0}"
 
 msgid "Fwd"
 msgstr "転送"
@@ -1186,7 +1186,7 @@ msgstr "表示を減らす"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y{0}"
+msgstr "Y年Fj日 {0}"
 
 msgid "None"
 msgstr "メモ"
@@ -1380,10 +1380,10 @@ msgid "Location: {0}"
 msgstr "場所: {0}"
 
 msgid "j M {0}"
-msgstr "j M{0}"
+msgstr "Mj日 {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y{0}"
+msgstr "Y年Mj日 l {0}"
 
 msgid "All day: {0}"
 msgstr "終日: {0}"
@@ -1752,7 +1752,7 @@ msgid "{0} - {1}"
 msgstr "{0} - {1}"
 
 msgid "d/m/y {0}"
-msgstr "d/m/y{0}"
+msgstr "Y年m月d日 {0}"
 
 msgid "{0} - {1} (all day)"
 msgstr "{0}〜{1} (終日)"
@@ -3224,10 +3224,10 @@ msgid "l d/m/Y"
 msgstr "Y/m/d l"
 
 msgid "l d/m/Y {0}"
-msgstr "l d/m/Y{0}"
+msgstr "Y/m/d l {0}"
 
 msgid "d-m-Y {0}"
-msgstr "d-m-Y{0}"
+msgstr "Y/m/d {0}"
 
 msgid "Unknown"
 msgstr "未定"
@@ -4380,7 +4380,7 @@ msgid "D {0}"
 msgstr "D{0}"
 
 msgid "D d-m"
-msgstr "D d-m"
+msgstr "D m/d"
 
 msgid "D d-m G:i"
 msgstr "D m/d G:i"
@@ -6563,7 +6563,7 @@ msgid "Overwrite"
 msgstr "上書き"
 
 msgid "l d/m/Y G:i"
-msgstr "Y/m/l d G:i"
+msgstr "Y/m/d l G:i"
 
 msgid "Add from Files"
 msgstr "ファイル共有から追加"

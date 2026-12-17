@@ -1460,7 +1460,7 @@ msgid "j M {0}"
 msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "l j. M Y {0}"
 
 msgid "All day: {0}"
 msgstr "Ganztägig: {0}"
@@ -1468,7 +1468,7 @@ msgstr "Ganztägig: {0}"
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the
 #. meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "I j. F Y"
+msgstr "l j. F Y"
 
 # small L, not capital i
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for
@@ -1476,7 +1476,7 @@ msgstr "I j. F Y"
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the
 #. meaning of these formatting instructions
 msgid "l jS F"
-msgstr "l, j. F Y"
+msgstr "l, j. F"
 
 msgid "Organiser"
 msgstr "Organisator"

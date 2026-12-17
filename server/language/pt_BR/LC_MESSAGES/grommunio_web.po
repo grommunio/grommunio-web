@@ -885,7 +885,7 @@ msgstr "Novo horário para a reunião proposto"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y {0}"
+msgstr "l, j F Y {0}"
 
 msgid "Fwd"
 msgstr "ENC"
@@ -1195,7 +1195,7 @@ msgstr "Mostrar menos"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y {0}"
+msgstr "j F Y {0}"
 
 msgid "None"
 msgstr "Nenhum"
@@ -1392,19 +1392,19 @@ msgid "j M {0}"
 msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "l, j M Y {0}"
 
 msgid "All day: {0}"
 msgstr "O dia todo: {0}"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "l, j \\d\\e F \\d\\e Y"
+msgstr "l, j F Y"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F"
-msgstr "l, j \\de F"
+msgstr "l, j F"
 
 msgid "Organiser"
 msgstr "Organizador"

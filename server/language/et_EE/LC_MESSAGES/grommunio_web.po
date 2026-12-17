@@ -886,7 +886,7 @@ msgstr "Kavandatud uus kohtumise aeg"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y {0}"
+msgstr "l j. F Y {0}"
 
 msgid "Fwd"
 msgstr "Edasta"
@@ -1196,7 +1196,7 @@ msgstr "Näita vähem"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y {0}"
+msgstr "j. F Y {0}"
 
 msgid "None"
 msgstr "Puudub"
@@ -1394,22 +1394,22 @@ msgid "Location: {0}"
 msgstr "Asukoht: {0}"
 
 msgid "j M {0}"
-msgstr "j M {0}"
+msgstr "j. F {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "l j. F Y {0}"
 
 msgid "All day: {0}"
 msgstr "Kogu päeva: {0}"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "l jS F Y"
+msgstr "l j. F Y"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F"
-msgstr "l jS F"
+msgstr "l j. F"
 
 msgid "Organiser"
 msgstr "Korraldaja"
@@ -1433,7 +1433,7 @@ msgid "Importance"
 msgstr "Tähtsus"
 
 msgid "M j"
-msgstr "M j"
+msgstr "j. F"
 
 msgid "j"
 msgstr "j"
@@ -1497,7 +1497,7 @@ msgstr "Vaikimisi kogu päeva kestev meeldetuletuse aeg"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS"
-msgstr "jS"
+msgstr "j."
 
 msgid "{0} selected item"
 msgid_plural "{0} selected items"
@@ -1716,7 +1716,7 @@ msgstr "Uue kohtumise teema"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y"
-msgstr "jS F Y"
+msgstr "j. F Y"
 
 msgid "Online meeting"
 msgstr "Veebikoosolek"
@@ -4064,7 +4064,7 @@ msgstr "teine kaust"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F"
-msgstr "jS F"
+msgstr "j. F"
 
 msgid "Y"
 msgstr "Y"

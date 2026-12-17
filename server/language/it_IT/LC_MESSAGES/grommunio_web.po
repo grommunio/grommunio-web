@@ -1393,7 +1393,7 @@ msgid "j M {0}"
 msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y {0}"
+msgstr "l j M Y {0}"
 
 msgid "All day: {0}"
 msgstr "Tutto il giorno: {0}"

@@ -883,7 +883,7 @@ msgstr "זמן חדש לפגישה הוצע"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y {0}"
-msgstr "l jS F Y{0}"
+msgstr "l j F Y {0}"
 
 msgid "Fwd"
 msgstr "הועבר"
@@ -1193,7 +1193,7 @@ msgstr "הצג פחות"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y {0}"
-msgstr "jS F Y{0}"
+msgstr "j F Y {0}"
 
 msgid "None"
 msgstr "אף אחד"
@@ -1387,22 +1387,22 @@ msgid "Location: {0}"
 msgstr "מיקום: {0}"
 
 msgid "j M {0}"
-msgstr "j M{0}"
+msgstr "j M {0}"
 
 msgid "l jS M Y {0}"
-msgstr "l jS M Y{0}"
+msgstr "l j M Y {0}"
 
 msgid "All day: {0}"
 msgstr "כל היום: {0}"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F Y"
-msgstr "l jS F Y"
+msgstr "l j F Y"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for formatting instructions
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "l jS F"
-msgstr "l jS F"
+msgstr "l j F"
 
 msgid "Organiser"
 msgstr "מְאַרגֵן"
@@ -1426,10 +1426,10 @@ msgid "Importance"
 msgstr "חשיבות"
 
 msgid "M j"
-msgstr "מ י"
+msgstr "j M"
 
 msgid "j"
-msgstr "י"
+msgstr "j"
 
 msgid "General calendar settings"
 msgstr "הגדרות לוח שנה כלליות"
@@ -1490,7 +1490,7 @@ msgstr "מועד ברירת מחדל לתזכורת פגישות במשך כל �
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS"
-msgstr "jS"
+msgstr "j"
 
 msgid "{0} selected item"
 msgid_plural "{0} selected items"
@@ -1709,7 +1709,7 @@ msgstr "נושא פגישה חדשה"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F Y"
-msgstr "jS F Y"
+msgstr "j F Y"
 
 msgid "Online meeting"
 msgstr "פגישה מקוונת"
@@ -1759,7 +1759,7 @@ msgid "{0} - {1}"
 msgstr "{0}-{1}"
 
 msgid "d/m/y {0}"
-msgstr "d/m/y{0}"
+msgstr "d/m/y {0}"
 
 msgid "{0} - {1} (all day)"
 msgstr "{0}-{1}(כל היום)"
@@ -3221,7 +3221,7 @@ msgid "Message body"
 msgstr "גוף ההודעה"
 
 msgid "D, d-m-Y, {0}"
-msgstr "ד, ד-מ-י,{0}"
+msgstr "D, d-m-Y, {0}"
 
 msgid "{0} selected row"
 msgid_plural "{0} selected rows"
@@ -3232,16 +3232,16 @@ msgid "Reminder is set on: {0}, {1}"
 msgstr "התזכורת מוגדרת על:{0},{1}"
 
 msgid "d-m-Y"
-msgstr "ש-ח-י"
+msgstr "d-m-Y"
 
 msgid "l d/m/Y"
 msgstr "l d/m/Y"
 
 msgid "l d/m/Y {0}"
-msgstr "l d/m/Y{0}"
+msgstr "l d/m/Y {0}"
 
 msgid "d-m-Y {0}"
-msgstr "d-m-Y{0}"
+msgstr "d-m-Y {0}"
 
 msgid "Unknown"
 msgstr "לא ידוע"
@@ -4054,7 +4054,7 @@ msgstr "תיקיה אחרת"
 
 #. TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
 msgid "jS F"
-msgstr "jS F"
+msgstr "j F"
 
 msgid "Y"
 msgstr "Y"
@@ -4393,10 +4393,10 @@ msgid "d-m-Y G:i"
 msgstr "⁦d-m-Y G:i⁩"
 
 msgid "D {0}"
-msgstr "D{0}"
+msgstr "D {0}"
 
 msgid "D d-m"
-msgstr "ד ד-מ"
+msgstr "D d-m"
 
 msgid "D d-m G:i"
 msgstr "⁦D d-m G:i⁩"
@@ -6097,7 +6097,7 @@ msgid "Update list"
 msgstr "עדכן רשימה"
 
 msgid "D d-m-Y"
-msgstr "ד ד-מ-י"
+msgstr "D d-m-Y"
 
 msgid "none"
 msgstr "אַף לֹא אֶחָד"
@@ -7059,13 +7059,13 @@ msgid "Connected since"
 msgstr "מחובר מאז"
 
 msgid "d F Y"
-msgstr "ד F Y"
+msgstr "d F Y"
 
 msgid "Last updated"
 msgstr "עודכן לאחרונה"
 
 msgid "d F Y, H:i"
-msgstr "ד F Y, H:i"
+msgstr "d F Y, H:i"
 
 msgid "Last connect"
 msgstr "התחברות אחרונה"
