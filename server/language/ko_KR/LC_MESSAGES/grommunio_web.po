@@ -1838,6 +1838,12 @@ msgstr "반복되는 미팅 요청입니다. 이 미팅만 삭제하시겠습니
 msgid "This is a recurring task request. Do you want to delete only this occurrence or the series?"
 msgstr "반복 작업 요청입니다. 이 항목만 삭제하시겠습니까, 아니면 시리즈 전체를 삭제하시겠습니까?"
 
+msgid "Recurring Task"
+msgstr ""
+
+msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
+msgstr ""
+
 msgid "Delete this occurrence"
 msgstr "이 발생 삭제"
 
@@ -2059,6 +2065,9 @@ msgstr "카테고리 관리"
 
 msgid "New"
 msgstr "신규"
+
+msgid "(not in category list)"
+msgstr ""
 
 msgid "Rename category"
 msgstr "카테고리 이름 변경"
@@ -2426,6 +2435,9 @@ msgstr "검색 상자로 이동, 다시 누르면 브라우저 검색"
 
 msgid "Open the command palette"
 msgstr "명령 팔레트 열기"
+
+msgid "Ctrl+Enter sends this item now. Do you want to send it?"
+msgstr ""
 
 msgid "Add/Edit Cc recipient"
 msgstr "참조 받는 사람 추가/수정"
@@ -5079,6 +5091,9 @@ msgstr "대리인이 보낸 이메일 저장"
 msgid "Always request a read receipt"
 msgstr "항상 읽기 영수증 요청하기"
 
+msgid "Suggest recipients I have sent mail to before"
+msgstr ""
+
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "주소록과 연락처에서도 받는 사람 추천"
 
@@ -5107,6 +5122,9 @@ msgstr "다른 이메일 선택 시 대화 접기"
 
 msgid "Show the entire conversation in the reading pane"
 msgstr "읽기 창에 전체 대화 표시"
+
+msgid "Show conversations in {0}"
+msgstr ""
 
 msgid "Incoming mail"
 msgstr "수신 메일"
@@ -5176,6 +5194,9 @@ msgstr "목록 항목 위에 마우스를 올리면 빠른 작업 표시"
 msgid "Move items deleted in delegate's store"
 msgstr "대리인으로서 삭제한 항목의 이동 위치"
 
+msgid "Open email links with grommunio Web"
+msgstr ""
+
 msgid "General mail settings"
 msgstr "일반 메일 설정"
 
@@ -5232,6 +5253,15 @@ msgstr "내 조직 외부의 모든 사람"
 
 msgid "The time you entered is before the out of office date. Please reschedule."
 msgstr "입력하신 시간이 휴무일 이전입니다. 일정을 다시 잡으세요."
+
+msgid "Move to Folder"
+msgstr ""
+
+msgid "These folders are offered when you right-click a message and choose Move to Folder."
+msgstr ""
+
+msgid "No folders chosen"
+msgstr ""
 
 msgid "Safe Recipients"
 msgstr "안전한 수신자"
@@ -5634,6 +5664,9 @@ msgstr "기본 키보드 단축키 켜기"
 msgid "Extended shortcuts on"
 msgstr "확장된 바로 가기"
 
+msgid "Ask before sending an item with Ctrl+Enter"
+msgstr ""
+
 msgid "This change requires a reload of grommunio Web"
 msgstr "이 변경 사항을 적용하려면 grommunio Web을 다시 로드해야 합니다."
 
@@ -5869,6 +5902,10 @@ msgstr "여러 수신자"
 msgid "A task request can only have one recipient."
 msgstr "작업 요청에는 수신자가 한 명만 있을 수 있습니다."
 
+msgctxt "task.dialog"
+msgid "This task occurs in the past."
+msgstr ""
+
 msgid "Due date"
 msgstr "마감일"
 
@@ -6044,6 +6081,9 @@ msgstr "AI 어시스턴트"
 msgid "The editor could not be found."
 msgstr "편집기를 찾을 수 없습니다."
 
+msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
+msgstr ""
+
 msgid "Write some text in the message first."
 msgstr "먼저 메일에 내용을 입력하세요."
 
@@ -6065,6 +6105,9 @@ msgstr "초안을 다시 작성했습니다"
 msgid "Translated draft"
 msgstr "초안을 번역했습니다"
 
+msgid "Own instruction"
+msgstr ""
+
 msgid "The message you were composing is no longer open."
 msgstr "작성 중이던 메일이 더 이상 열려 있지 않습니다."
 
@@ -6076,6 +6119,9 @@ msgstr "스레드 요약"
 
 msgid "Translate"
 msgstr "번역"
+
+msgid "Ask about this email…"
+msgstr ""
 
 msgid "Suggest actions"
 msgstr "작업 제안"
@@ -6119,6 +6165,9 @@ msgstr "일본어"
 msgid "Please open or select a message first."
 msgstr "먼저 메일을 열거나 선택하세요."
 
+msgid "What would you like to know about this email?"
+msgstr ""
+
 msgid "Suggested actions"
 msgstr "제안된 작업"
 
@@ -6139,6 +6188,9 @@ msgstr "요약"
 
 msgid "Translation"
 msgstr "번역"
+
+msgid "Answer"
+msgstr ""
 
 msgid "No suggested actions were found for this message."
 msgstr "이 메일에 대해 제안된 작업을 찾을 수 없습니다."
@@ -6335,6 +6387,9 @@ msgstr "어조 변경"
 msgid "Fix grammar & spelling"
 msgstr "문법 및 맞춤법 수정"
 
+msgid "Own instruction…"
+msgstr ""
+
 msgid "Archive"
 msgstr "아카이브"
 
@@ -6370,6 +6425,15 @@ msgstr "변경"
 
 msgid "Share with"
 msgstr "공유 대상"
+
+msgid "User"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Other server"
+msgstr ""
 
 msgid "Share Details"
 msgstr "세부 정보 공유"
@@ -7163,6 +7227,9 @@ msgstr "HTML로 작성할 때 사용되며, %url%을 포함해야 하며, 비워
 msgid "Invitation template"
 msgstr "초대장 템플릿"
 
+msgid "Parent Notification"
+msgstr ""
+
 msgid "An unknown error occurred while changing password."
 msgstr "비밀번호를 변경하는 동안 알 수 없는 오류가 발생했습니다."
 
@@ -7195,6 +7262,9 @@ msgstr "새 비밀번호가 비어 있습니다."
 
 msgid "One or more fields does contain errors."
 msgstr "하나 이상의 필드에 오류가 있습니다."
+
+msgid "Password is not changed. The new password does not meet the password requirements."
+msgstr ""
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "비밀번호가 약합니다. 비밀번호는 대문자, 대문자가 아닌 문자 및 숫자를 포함해야 합니다. 비밀번호는 8~20자로 구성되어야 합니다."
@@ -8247,6 +8317,13 @@ msgstr "이 AI 기능은 관리자에 의해 비활성화되었습니다."
 msgid "No message was selected for the AI request."
 msgstr "AI 요청에 대해 선택된 메일이 없습니다."
 
+#, php-format
+msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
+msgstr ""
+
+msgid "The AI assistant is not enabled for your account."
+msgstr ""
+
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "AI 어시스턴트가 아직 활성화되지 않았습니다. 플러그인 config.php에서 PLUGIN_AI_ENABLE을 true로 설정하세요."
 
@@ -8259,6 +8336,12 @@ msgstr "\"%s\" 공급자에 대한 API 키가 설정되어 있지 않습니다. 
 
 msgid "The selected message could not be opened."
 msgstr "선택한 메일을 열 수 없습니다."
+
+msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
+msgstr ""
+
+msgid "The AI service declined to process this message."
+msgstr ""
 
 msgid "connection error"
 msgstr "연결 오류"
@@ -8283,14 +8366,23 @@ msgstr "AI 서비스에서 내부 오류가 발생했습니다. 나중에 다시
 msgid "The AI service returned an error (HTTP %d)."
 msgstr "AI 서비스에서 오류가 반환되었습니다(HTTP %d)."
 
+msgid "Please enter an instruction."
+msgstr ""
+
 msgid "There is no text to work with."
 msgstr "처리할 텍스트가 없습니다."
+
+msgid "Please enter a question."
+msgstr ""
 
 msgid "Unknown AI feature."
 msgstr "알 수 없는 AI 기능입니다."
 
 msgid "The message appears to be empty."
 msgstr "메일이 비어 있는 것 같습니다."
+
+msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
+msgstr ""
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "이 백엔드는 파일에 대한 기본 WebDAV 통합 기능을 제공합니다."
@@ -8496,6 +8588,12 @@ msgstr "이 백엔드에서는 수신자 검색이 지원되지 않습니다"
 msgid "Unable to look up recipients"
 msgstr "수신자를 조회할 수 없습니다"
 
+msgid "The file server address is not allowed. Please contact your system administrator."
+msgstr ""
+
+msgid "Connection refused"
+msgstr ""
+
 msgid "Kendox certificate path is not configured."
 msgstr "Kendox 인증서 경로가 구성되지 않았습니다."
 
@@ -8529,6 +8627,10 @@ msgstr "비밀번호가 잘못되었거나 비밀번호를 변경할 수 있는 
 
 msgid "Password is not changed."
 msgstr "비밀번호는 변경되지 않습니다."
+
+#, php-format
+msgid "Password is not changed: %s"
+msgstr ""
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "비밀번호 변경 중 오류가 발생했습니다. 비밀번호를 다시 확인하거나 시스템 관리자에게 문의해 주십시오."
@@ -8588,6 +8690,9 @@ msgstr "공인 인증서가 설치되어 있지 않습니다. 이 인증서가 �
 
 msgid "Certificate is already stored on the server"
 msgstr "인증서가 이미 서버에 저장되어 있습니다."
+
+msgid "The message could not be signed or encrypted with S/MIME and was not sent."
+msgstr ""
 
 msgid "Unable to decrypt certificate"
 msgstr "인증서를 해독할 수 없습니다."
@@ -9239,11 +9344,18 @@ msgstr "제목 없는 규칙"
 msgid "Could not save rules."
 msgstr "규칙을 저장할 수 없습니다."
 
+#, php-format
+msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
+msgstr ""
+
 msgid "Could not load rules."
 msgstr "규칙을 로드할 수 없습니다."
 
 msgid "Task Request:"
 msgstr "작업 요청:"
+
+msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
+msgstr ""
 
 msgid "Sign in"
 msgstr "로그인"

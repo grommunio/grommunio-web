@@ -1854,6 +1854,12 @@ msgstr "Þetta er endurtekið fundarboð. Viltu eyða aðeins þessu tilviki eð
 msgid "This is a recurring task request. Do you want to delete only this occurrence or the series?"
 msgstr "Þetta er endurtekið verk. Viltu eyða aðeins þessu tilviki eða allri tímaröðinni?"
 
+msgid "Recurring Task"
+msgstr ""
+
+msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
+msgstr ""
+
 msgid "Delete this occurrence"
 msgstr "Eyða þessu tilviki"
 
@@ -2078,6 +2084,9 @@ msgstr "Umsjón flokka"
 
 msgid "New"
 msgstr "Búa til"
+
+msgid "(not in category list)"
+msgstr ""
 
 msgid "Rename category"
 msgstr "Endurnefna flokk"
@@ -2446,6 +2455,9 @@ msgstr "Fara í leitarreitinn, ýta aftur til að leita í vafranum"
 
 msgid "Open the command palette"
 msgstr "Opna skipanaspjaldið"
+
+msgid "Ctrl+Enter sends this item now. Do you want to send it?"
+msgstr ""
 
 msgid "Add/Edit Cc recipient"
 msgstr "Bæta við/breyta viðtakanda afrits"
@@ -5111,6 +5123,9 @@ msgstr "Vistaðu tölvupósta sem sendir eru af fulltrúa"
 msgid "Always request a read receipt"
 msgstr "Alltaf biðja um lestrarkvittun"
 
+msgid "Suggest recipients I have sent mail to before"
+msgstr ""
+
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Stinga einnig upp á viðtakendum úr nafnaskránni og tengiliðum"
 
@@ -5139,6 +5154,9 @@ msgstr "Draga saman samtal þegar þú velur annan tölvupóst"
 
 msgid "Show the entire conversation in the reading pane"
 msgstr "Sýna allt samtalið í lesrúðunni"
+
+msgid "Show conversations in {0}"
+msgstr ""
 
 msgid "Incoming mail"
 msgstr "Móttekin póstur"
@@ -5208,6 +5226,9 @@ msgstr "Sýna flýtiaðgerðir þegar bendillinn er yfir atriði í lista"
 msgid "Move items deleted in delegate's store"
 msgstr "Færa atriði sem eytt er þegar unnið er sem rétthafi"
 
+msgid "Open email links with grommunio Web"
+msgstr ""
+
 msgid "General mail settings"
 msgstr "Almennar póststillingar"
 
@@ -5264,6 +5285,15 @@ msgstr "Allir utan stofnunarinnar minnar"
 
 msgid "The time you entered is before the out of office date. Please reschedule."
 msgstr "Tíminn sem þú skráðir er á undan tímasetningu fjarveru. Vinsamlegast endurstilltu tímann."
+
+msgid "Move to Folder"
+msgstr ""
+
+msgid "These folders are offered when you right-click a message and choose Move to Folder."
+msgstr ""
+
+msgid "No folders chosen"
+msgstr ""
 
 msgid "Safe Recipients"
 msgstr "Öruggir viðtakendur"
@@ -5666,6 +5696,9 @@ msgstr "Grunnflýtilyklar virkjaðir"
 msgid "Extended shortcuts on"
 msgstr "Framlengdir flýtileiðir á"
 
+msgid "Ask before sending an item with Ctrl+Enter"
+msgstr ""
+
 msgid "This change requires a reload of grommunio Web"
 msgstr "Þessi breyting krefst endurhleðslu á grommunio Web"
 
@@ -5905,6 +5938,10 @@ msgstr "Margir viðtakendur"
 msgid "A task request can only have one recipient."
 msgstr "Verkbeiðni getur aðeins haft einn viðtakanda."
 
+msgctxt "task.dialog"
+msgid "This task occurs in the past."
+msgstr ""
+
 msgid "Due date"
 msgstr "Skiladagur"
 
@@ -6080,6 +6117,9 @@ msgstr "Gervigreindaraðstoð"
 msgid "The editor could not be found."
 msgstr "Ekki tókst að finna ritilinn."
 
+msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
+msgstr ""
+
 msgid "Write some text in the message first."
 msgstr "Skrifaðu fyrst einhvern texta í skilaboðin."
 
@@ -6101,6 +6141,9 @@ msgstr "Endurskrifað uppkast"
 msgid "Translated draft"
 msgstr "Þýtt uppkast"
 
+msgid "Own instruction"
+msgstr ""
+
 msgid "The message you were composing is no longer open."
 msgstr "Skilaboðin sem þú varst að semja eru ekki lengur opin."
 
@@ -6112,6 +6155,9 @@ msgstr "Draga saman þráð"
 
 msgid "Translate"
 msgstr "Þýða"
+
+msgid "Ask about this email…"
+msgstr ""
 
 msgid "Suggest actions"
 msgstr "Stinga upp á aðgerðum"
@@ -6155,6 +6201,9 @@ msgstr "Japanska"
 msgid "Please open or select a message first."
 msgstr "Opnaðu eða veldu skilaboð fyrst."
 
+msgid "What would you like to know about this email?"
+msgstr ""
+
 msgid "Suggested actions"
 msgstr "Tillögur að aðgerðum"
 
@@ -6175,6 +6224,9 @@ msgstr "Samantekt"
 
 msgid "Translation"
 msgstr "Þýðing"
+
+msgid "Answer"
+msgstr ""
 
 msgid "No suggested actions were found for this message."
 msgstr "Engar tillögur að aðgerðum fundust fyrir þessi skilaboð."
@@ -6371,6 +6423,9 @@ msgstr "Breyta tóni"
 msgid "Fix grammar & spelling"
 msgstr "Laga málfræði og stafsetningu"
 
+msgid "Own instruction…"
+msgstr ""
+
 msgid "Archive"
 msgstr "Skjalasafn"
 
@@ -6406,6 +6461,15 @@ msgstr "Breyta"
 
 msgid "Share with"
 msgstr "Deila með"
+
+msgid "User"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Other server"
+msgstr ""
 
 msgid "Share Details"
 msgstr "Deila nánari upplýsingum"
@@ -7199,6 +7263,9 @@ msgstr "notað við samsetningu í HTML, verður að innihalda %url%, tómt til 
 msgid "Invitation template"
 msgstr "Sniðmát boðsbréfs"
 
+msgid "Parent Notification"
+msgstr ""
+
 msgid "An unknown error occurred while changing password."
 msgstr "Óþekkt villa kom upp við að breyta lykilorði."
 
@@ -7231,6 +7298,9 @@ msgstr "Nýtt lykilorð er tómt."
 
 msgid "One or more fields does contain errors."
 msgstr "Einn eða fleiri reitir innihalda villur."
+
+msgid "Password is not changed. The new password does not meet the password requirements."
+msgstr ""
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Auðkennið er veikt. Auðkennið ætti að innihalda stórstafi, smástafi og tölur. Auðkennið ætti að vera 8 til 20 stafir."
@@ -8283,6 +8353,13 @@ msgstr "Þessi gervigreindareiginleiki hefur verið gerður óvirkur af kerfisst
 msgid "No message was selected for the AI request."
 msgstr "Engin skilaboð voru valin fyrir gervigreindarbeiðnina."
 
+#, php-format
+msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
+msgstr ""
+
+msgid "The AI assistant is not enabled for your account."
+msgstr ""
+
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Gervigreindaraðstoðin er ekki enn virkjuð. Stilltu PLUGIN_AI_ENABLE á true í config.php viðbótarinnar."
 
@@ -8295,6 +8372,12 @@ msgstr "Enginn API-lykill er stilltur fyrir þjónustuveituna \"%s\". Bættu lyk
 
 msgid "The selected message could not be opened."
 msgstr "Ekki tókst að opna valin skilaboð."
+
+msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
+msgstr ""
+
+msgid "The AI service declined to process this message."
+msgstr ""
 
 msgid "connection error"
 msgstr "tengingarvilla"
@@ -8319,14 +8402,23 @@ msgstr "Gervigreindarþjónustan tilkynnti innri villu. Reyndu aftur síðar."
 msgid "The AI service returned an error (HTTP %d)."
 msgstr "Gervigreindarþjónustan skilaði villu (HTTP %d)."
 
+msgid "Please enter an instruction."
+msgstr ""
+
 msgid "There is no text to work with."
 msgstr "Það er enginn texti til að vinna með."
+
+msgid "Please enter a question."
+msgstr ""
 
 msgid "Unknown AI feature."
 msgstr "Óþekktur gervigreindareiginleiki."
 
 msgid "The message appears to be empty."
 msgstr "Skilaboðin virðast vera tóm."
+
+msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
+msgstr ""
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Þessi bakendi veitir sjálfgefna WebDAV samþættingu fyrir skrár."
@@ -8532,6 +8624,12 @@ msgstr "Leit að viðtakendum er ekki studd af þessum bakenda"
 msgid "Unable to look up recipients"
 msgstr "Ekki tókst að fletta upp viðtakendum"
 
+msgid "The file server address is not allowed. Please contact your system administrator."
+msgstr ""
+
+msgid "Connection refused"
+msgstr ""
+
 msgid "Kendox certificate path is not configured."
 msgstr "Slóð Kendox-vottorðs er ekki stillt."
 
@@ -8565,6 +8663,10 @@ msgstr "Notandanafn þitt er rangt eða þú hefur ekki nægilega heimild til a�
 
 msgid "Password is not changed."
 msgstr "Lykilorð er ekki breytt."
+
+#, php-format
+msgid "Password is not changed: %s"
+msgstr ""
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Villa við breytingu á lykilorði. Vinsamlegast staðfestu lykilorðið þitt eða hafðu samband við kerfisstjóra."
@@ -8624,6 +8726,9 @@ msgstr "Opinbera vottorðið þitt er ekki uppsett. Án þessa vottorðs munt þ
 
 msgid "Certificate is already stored on the server"
 msgstr "Vottorð er þegar geymt á þjóninum"
+
+msgid "The message could not be signed or encrypted with S/MIME and was not sent."
+msgstr ""
 
 msgid "Unable to decrypt certificate"
 msgstr "Ekki tókst að afkóða vottorð"
@@ -9277,11 +9382,18 @@ msgstr "Ónefnd regla"
 msgid "Could not save rules."
 msgstr "Ekki tókst að vista reglur."
 
+#, php-format
+msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
+msgstr ""
+
 msgid "Could not load rules."
 msgstr "Gat ekki hlaðið reglur."
 
 msgid "Task Request:"
 msgstr "Verkefnabeiðni:"
+
+msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
+msgstr ""
 
 msgid "Sign in"
 msgstr "Skráðu þig inn"

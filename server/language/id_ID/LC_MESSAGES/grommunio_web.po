@@ -1856,6 +1856,12 @@ msgstr "Ini adalah permintaan rapat berulang. Apakah Anda ingin menghapus hanya 
 msgid "This is a recurring task request. Do you want to delete only this occurrence or the series?"
 msgstr "Ini adalah permintaan tugas berulang. Apakah Anda ingin menghapus hanya kejadian ini atau serinya?"
 
+msgid "Recurring Task"
+msgstr ""
+
+msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
+msgstr ""
+
 msgid "Delete this occurrence"
 msgstr "Hapus kejadian ini"
 
@@ -2080,6 +2086,9 @@ msgstr "Kelola Kategori"
 
 msgid "New"
 msgstr "Baru"
+
+msgid "(not in category list)"
+msgstr ""
 
 msgid "Rename category"
 msgstr "Ubah nama kategori"
@@ -2448,6 +2457,9 @@ msgstr "Pindah ke kotak pencarian, tekan lagi untuk pencarian peramban"
 
 msgid "Open the command palette"
 msgstr "Buka palet perintah"
+
+msgid "Ctrl+Enter sends this item now. Do you want to send it?"
+msgstr ""
 
 msgid "Add/Edit Cc recipient"
 msgstr "Tambahkan/Edit penerima Cc"
@@ -5113,6 +5125,9 @@ msgstr "Simpan email yang dikirim oleh delegasi"
 msgid "Always request a read receipt"
 msgstr "Selalu minta tanda terima telah dibaca"
 
+msgid "Suggest recipients I have sent mail to before"
+msgstr ""
+
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Sarankan juga penerima dari buku alamat dan kontak"
 
@@ -5141,6 +5156,9 @@ msgstr "Ciutkan percakapan saat memilih email lain"
 
 msgid "Show the entire conversation in the reading pane"
 msgstr "Tampilkan seluruh percakapan di panel baca"
+
+msgid "Show conversations in {0}"
+msgstr ""
 
 msgid "Incoming mail"
 msgstr "Email masuk"
@@ -5210,6 +5228,9 @@ msgstr "Tampilkan tindakan cepat saat mengarahkan kursor ke item daftar"
 msgid "Move items deleted in delegate's store"
 msgstr "Pindahkan item yang dihapus di penyimpanan delegasi"
 
+msgid "Open email links with grommunio Web"
+msgstr ""
+
 msgid "General mail settings"
 msgstr "Pengaturan umum email"
 
@@ -5266,6 +5287,15 @@ msgstr "Siapa saja di luar organisasi saya"
 
 msgid "The time you entered is before the out of office date. Please reschedule."
 msgstr "Waktu yang Anda masukkan lebih awal daripada tanggal di luar kantor. Harap jadwalkan ulang."
+
+msgid "Move to Folder"
+msgstr ""
+
+msgid "These folders are offered when you right-click a message and choose Move to Folder."
+msgstr ""
+
+msgid "No folders chosen"
+msgstr ""
 
 msgid "Safe Recipients"
 msgstr "Penerima Aman"
@@ -5668,6 +5698,9 @@ msgstr "Pintasan keyboard dasar diaktifkan"
 msgid "Extended shortcuts on"
 msgstr "Pintasan diperluas diaktifkan"
 
+msgid "Ask before sending an item with Ctrl+Enter"
+msgstr ""
+
 msgid "This change requires a reload of grommunio Web"
 msgstr "Perubahan ini memerlukan pemuatan ulang grommunio Web"
 
@@ -5907,6 +5940,10 @@ msgstr "Beberapa penerima"
 msgid "A task request can only have one recipient."
 msgstr "Permintaan tugas hanya dapat memiliki satu penerima."
 
+msgctxt "task.dialog"
+msgid "This task occurs in the past."
+msgstr ""
+
 msgid "Due date"
 msgstr "Tanggal jatuh tempo"
 
@@ -6082,6 +6119,9 @@ msgstr "Asisten AI"
 msgid "The editor could not be found."
 msgstr "Editor tidak dapat ditemukan."
 
+msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
+msgstr ""
+
 msgid "Write some text in the message first."
 msgstr "Tulis terlebih dahulu teks dalam pesan."
 
@@ -6103,6 +6143,9 @@ msgstr "Draf yang ditulis ulang"
 msgid "Translated draft"
 msgstr "Draf yang diterjemahkan"
 
+msgid "Own instruction"
+msgstr ""
+
 msgid "The message you were composing is no longer open."
 msgstr "Pesan yang sedang Anda tulis tidak lagi terbuka."
 
@@ -6114,6 +6157,9 @@ msgstr "Ringkas utas"
 
 msgid "Translate"
 msgstr "Terjemahkan"
+
+msgid "Ask about this email…"
+msgstr ""
 
 msgid "Suggest actions"
 msgstr "Sarankan tindakan"
@@ -6157,6 +6203,9 @@ msgstr "Jepang"
 msgid "Please open or select a message first."
 msgstr "Harap buka atau pilih pesan terlebih dahulu."
 
+msgid "What would you like to know about this email?"
+msgstr ""
+
 msgid "Suggested actions"
 msgstr "Tindakan yang disarankan"
 
@@ -6177,6 +6226,9 @@ msgstr "Ringkasan"
 
 msgid "Translation"
 msgstr "Terjemahan"
+
+msgid "Answer"
+msgstr ""
 
 msgid "No suggested actions were found for this message."
 msgstr "Tidak ada tindakan yang disarankan ditemukan untuk pesan ini."
@@ -6373,6 +6425,9 @@ msgstr "Ubah nada"
 msgid "Fix grammar & spelling"
 msgstr "Perbaiki tata bahasa dan ejaan"
 
+msgid "Own instruction…"
+msgstr ""
+
 msgid "Archive"
 msgstr "Arsipkan"
 
@@ -6408,6 +6463,15 @@ msgstr "Ubah"
 
 msgid "Share with"
 msgstr "Bagikan dengan"
+
+msgid "User"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Other server"
+msgstr ""
 
 msgid "Share Details"
 msgstr "Detail Berbagi"
@@ -7201,6 +7265,9 @@ msgstr "digunakan saat menyusun dalam HTML, harus memuat %url%, kosongkan untuk 
 msgid "Invitation template"
 msgstr "Templat undangan"
 
+msgid "Parent Notification"
+msgstr ""
+
 msgid "An unknown error occurred while changing password."
 msgstr "Terjadi kesalahan yang tidak diketahui saat mengubah kata sandi."
 
@@ -7233,6 +7300,9 @@ msgstr "Kata sandi baru kosong."
 
 msgid "One or more fields does contain errors."
 msgstr "Satu atau beberapa kolom berisi kesalahan."
+
+msgid "Password is not changed. The new password does not meet the password requirements."
+msgstr ""
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Kata sandi lemah. Kata sandi harus berisi huruf kapital, huruf kecil, dan angka. Kata sandi harus terdiri atas 8 hingga 20 karakter."
@@ -8285,6 +8355,13 @@ msgstr "Fitur AI ini telah dinonaktifkan oleh administrator Anda."
 msgid "No message was selected for the AI request."
 msgstr "Tidak ada pesan yang dipilih untuk permintaan AI."
 
+#, php-format
+msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
+msgstr ""
+
+msgid "The AI assistant is not enabled for your account."
+msgstr ""
+
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Asisten AI belum diaktifkan. Atur PLUGIN_AI_ENABLE menjadi true dalam config.php plugin."
 
@@ -8297,6 +8374,12 @@ msgstr "Tidak ada API key yang ditetapkan untuk penyedia \"%s\". Tambahkan key A
 
 msgid "The selected message could not be opened."
 msgstr "Pesan yang dipilih tidak dapat dibuka."
+
+msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
+msgstr ""
+
+msgid "The AI service declined to process this message."
+msgstr ""
 
 msgid "connection error"
 msgstr "kesalahan koneksi"
@@ -8321,14 +8404,23 @@ msgstr "Layanan AI melaporkan kesalahan internal. Coba lagi nanti."
 msgid "The AI service returned an error (HTTP %d)."
 msgstr "Layanan AI mengembalikan kesalahan (HTTP %d)."
 
+msgid "Please enter an instruction."
+msgstr ""
+
 msgid "There is no text to work with."
 msgstr "Tidak ada teks untuk diproses."
+
+msgid "Please enter a question."
+msgstr ""
 
 msgid "Unknown AI feature."
 msgstr "Fitur AI tidak dikenal."
 
 msgid "The message appears to be empty."
 msgstr "Pesan tampaknya kosong."
+
+msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
+msgstr ""
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Backend ini menyediakan integrasi WebDAV default untuk Files."
@@ -8534,6 +8626,12 @@ msgstr "Pencarian penerima tidak didukung oleh backend ini"
 msgid "Unable to look up recipients"
 msgstr "Tidak dapat mencari penerima"
 
+msgid "The file server address is not allowed. Please contact your system administrator."
+msgstr ""
+
+msgid "Connection refused"
+msgstr ""
+
 msgid "Kendox certificate path is not configured."
 msgstr "Path sertifikat Kendox belum dikonfigurasi."
 
@@ -8567,6 +8665,10 @@ msgstr "Kata sandi Anda salah atau Anda tidak memiliki izin yang memadai untuk m
 
 msgid "Password is not changed."
 msgstr "Kata sandi tidak diubah."
+
+#, php-format
+msgid "Password is not changed: %s"
+msgstr ""
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Kesalahan saat mengubah kata sandi. Harap verifikasi kata sandi Anda atau hubungi administrator sistem."
@@ -8626,6 +8728,9 @@ msgstr "Sertifikat publik Anda belum terpasang. Tanpa sertifikat ini, Anda tidak
 
 msgid "Certificate is already stored on the server"
 msgstr "Sertifikat sudah tersimpan di server"
+
+msgid "The message could not be signed or encrypted with S/MIME and was not sent."
+msgstr ""
 
 msgid "Unable to decrypt certificate"
 msgstr "Tidak dapat mendekripsi sertifikat"
@@ -9279,11 +9384,18 @@ msgstr "Aturan tanpa judul"
 msgid "Could not save rules."
 msgstr "Tidak dapat menyimpan aturan."
 
+#, php-format
+msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
+msgstr ""
+
 msgid "Could not load rules."
 msgstr "Tidak dapat memuat aturan."
 
 msgid "Task Request:"
 msgstr "Permintaan Tugas:"
+
+msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
+msgstr ""
 
 msgid "Sign in"
 msgstr "Masuk"

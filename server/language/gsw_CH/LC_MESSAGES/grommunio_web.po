@@ -1985,6 +1985,12 @@ msgid ""
 " or the series?"
 msgstr "Das isch e Serieufgab. Wetsch nur die Ufgab lösche, oder d Serie?"
 
+msgid "Recurring Task"
+msgstr ""
+
+msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
+msgstr ""
+
 msgid "Delete this occurrence"
 msgstr "Das Serienelement lösche"
 
@@ -2247,6 +2253,9 @@ msgstr "Kategorie verwalte"
 
 msgid "New"
 msgstr "Neu"
+
+msgid "(not in category list)"
+msgstr ""
 
 msgid "Rename category"
 msgstr "Kategorii umbenenne"
@@ -2661,6 +2670,9 @@ msgstr "Zum Suechfeld springe, nomal drucke für d Browsersuechi"
 
 msgid "Open the command palette"
 msgstr "Befehlspalette öffne"
+
+msgid "Ctrl+Enter sends this item now. Do you want to send it?"
+msgstr ""
 
 msgid "Add/Edit Cc recipient"
 msgstr "CC-Empfänger dezuefüege/bearbeite"
@@ -5511,6 +5523,9 @@ msgstr "Vom Delegierte gschickti E-Mails spichere"
 msgid "Always request a read receipt"
 msgstr "Immer e Empfangsbestätigig aafordere"
 
+msgid "Suggest recipients I have sent mail to before"
+msgstr ""
+
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Empfänger au us em Adressbuech und de Kontakt vorschlaa"
 
@@ -5542,6 +5557,9 @@ msgstr "Unterhaltig reduziere, wenn du en anderi E-Mail uswählsch"
 
 msgid "Show the entire conversation in the reading pane"
 msgstr "Gesamti Unterhaltig im Vorschaufänschter aazeige"
+
+msgid "Show conversations in {0}"
+msgstr ""
 
 msgid "Incoming mail"
 msgstr "Iichömmendi E-Mail"
@@ -5613,6 +5631,9 @@ msgstr "Schnellaktione bim Überfahre voneme Listeniitrag aazeige"
 msgid "Move items deleted in delegate's store"
 msgstr "Als Stellvertreter glöschti Elemente verschiebe"
 
+msgid "Open email links with grommunio Web"
+msgstr ""
+
 msgid "General mail settings"
 msgstr "Allgemeini E-Mail-Iistellige"
 
@@ -5671,6 +5692,15 @@ msgid ""
 "The time you entered is before the out of office date. Please reschedule."
 msgstr ""
 "D iigebeni Ziit liit vor em Abwesenheitsdatum. Bitte gib e späteri Ziit ii."
+
+msgid "Move to Folder"
+msgstr ""
+
+msgid "These folders are offered when you right-click a message and choose Move to Folder."
+msgstr ""
+
+msgid "No folders chosen"
+msgstr ""
 
 msgid "Safe Recipients"
 msgstr "Sicheri Empfänger"
@@ -6101,6 +6131,9 @@ msgstr "Basis-Tastekombinatione nutze"
 msgid "Extended shortcuts on"
 msgstr "Erwytereti Shortcuts aa"
 
+msgid "Ask before sending an item with Ctrl+Enter"
+msgstr ""
+
 msgid "This change requires a reload of grommunio Web"
 msgstr "Die Aapassig bruucht, dass grommunio Web neu glade wird"
 
@@ -6382,6 +6415,10 @@ msgstr "Mehreri Empfänger"
 msgid "A task request can only have one recipient."
 msgstr "Du chasch e Ufgab nur an eine Empfänger zuewiise."
 
+msgctxt "task.dialog"
+msgid "This task occurs in the past."
+msgstr ""
+
 msgid "Due date"
 msgstr "Fälligkeitsdatum"
 
@@ -6559,6 +6596,9 @@ msgstr "KI-Assistent"
 msgid "The editor could not be found."
 msgstr "De Editor het nöd chönne gfunde werde."
 
+msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
+msgstr ""
+
 msgid "Write some text in the message first."
 msgstr "Schriib zersch öppis Tegscht i d Nachricht."
 
@@ -6580,6 +6620,9 @@ msgstr "Umgschribene Entwurf"
 msgid "Translated draft"
 msgstr "Übersetzete Entwurf"
 
+msgid "Own instruction"
+msgstr ""
+
 msgid "The message you were composing is no longer open."
 msgstr "D Nachricht, wo du verfasst hesch, isch nümme offe."
 
@@ -6591,6 +6634,9 @@ msgstr "Thread zämefasse"
 
 msgid "Translate"
 msgstr "Übersetze"
+
+msgid "Ask about this email…"
+msgstr ""
 
 msgid "Suggest actions"
 msgstr "Aktione vorschlaa"
@@ -6634,6 +6680,9 @@ msgstr "Japanisch"
 msgid "Please open or select a message first."
 msgstr "Bitte öffne oder wähl zersch e Nachricht us."
 
+msgid "What would you like to know about this email?"
+msgstr ""
+
 msgid "Suggested actions"
 msgstr "Vorgschlagene Aktione"
 
@@ -6654,6 +6703,9 @@ msgstr "Zämefassig"
 
 msgid "Translation"
 msgstr "Übersetzig"
+
+msgid "Answer"
+msgstr ""
 
 msgid "No suggested actions were found for this message."
 msgstr "Für die Nachricht sind keini vorgschlagene Aktione gfunde worde."
@@ -6863,6 +6915,9 @@ msgstr "Tonfall ändere"
 msgid "Fix grammar & spelling"
 msgstr "Grammatik & Rächtschriibig korrigiere"
 
+msgid "Own instruction…"
+msgstr ""
+
 msgid "Archive"
 msgstr "Archiv"
 
@@ -6898,6 +6953,15 @@ msgstr "Ändere"
 
 msgid "Share with"
 msgstr "Teile mit"
+
+msgid "User"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Other server"
+msgstr ""
 
 msgid "Share Details"
 msgstr "Freigaabedetails"
@@ -7739,6 +7803,9 @@ msgstr ""
 msgid "Invitation template"
 msgstr "Iiladigsvorlag"
 
+msgid "Parent Notification"
+msgstr ""
+
 msgid "An unknown error occurred while changing password."
 msgstr "En unbekannte Fähler isch bi de Passwortänderig ufträtte."
 
@@ -7771,6 +7838,9 @@ msgstr "Nöis Passwort isch leer."
 
 msgid "One or more fields does contain errors."
 msgstr "Eis oder mehreri Fälder enthalted Fähler."
+
+msgid "Password is not changed. The new password does not meet the password requirements."
+msgstr ""
 
 msgid ""
 "Password is weak. Password should contain capital, non-capital letters and "
@@ -9164,6 +9234,13 @@ msgstr "Die KI-Funktion isch vo dim Administrator deaktiviert worde."
 msgid "No message was selected for the AI request."
 msgstr "Für d KI-Aafraag isch kei Nachricht uusgwählt worde."
 
+#, php-format
+msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
+msgstr ""
+
+msgid "The AI assistant is not enabled for your account."
+msgstr ""
+
 msgid ""
 "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the "
 "plugin config.php."
@@ -9185,6 +9262,12 @@ msgstr ""
 
 msgid "The selected message could not be opened."
 msgstr "Di uusgwählti Nachricht het nöd chönne öffnet werde."
+
+msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
+msgstr ""
+
+msgid "The AI service declined to process this message."
+msgstr ""
 
 msgid "connection error"
 msgstr "Verbindigsfähler"
@@ -9219,14 +9302,23 @@ msgstr "De KI-Dienscht het en interne Fähler gmäldet. Versuch's spöter nomal.
 msgid "The AI service returned an error (HTTP %d)."
 msgstr "De KI-Dienscht het en Fähler zrugggää (HTTP %d)."
 
+msgid "Please enter an instruction."
+msgstr ""
+
 msgid "There is no text to work with."
 msgstr "Es isch kei Text vorhande, mit däm garbeitet werde cha."
+
+msgid "Please enter a question."
+msgstr ""
 
 msgid "Unknown AI feature."
 msgstr "Unbekannti KI-Funktion."
 
 msgid "The message appears to be empty."
 msgstr "D Nachricht schiint leer z sii."
+
+msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
+msgstr ""
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Das Backend bietet d standardmässigi WebDAV-Integration für Dateie."
@@ -9441,6 +9533,12 @@ msgstr "d Empfängersuechi wird vo däm Backend nöd unterstützt"
 msgid "Unable to look up recipients"
 msgstr "Empfänger chönne nöd ermittlet werde"
 
+msgid "The file server address is not allowed. Please contact your system administrator."
+msgstr ""
+
+msgid "Connection refused"
+msgstr ""
+
 msgid "Kendox certificate path is not configured."
 msgstr "De Pfad vom Kendox-Zertifikat isch nöd konfiguriert."
 
@@ -9482,6 +9580,10 @@ msgstr ""
 
 msgid "Password is not changed."
 msgstr "Passwort isch unveränderet."
+
+#, php-format
+msgid "Password is not changed: %s"
+msgstr ""
 
 msgid ""
 "Error changing password. Please verify your password or contact the system "
@@ -9555,6 +9657,9 @@ msgstr ""
 
 msgid "Certificate is already stored on the server"
 msgstr "s Zertifikat isch scho uf em Server gspicheret"
+
+msgid "The message could not be signed or encrypted with S/MIME and was not sent."
+msgstr ""
 
 msgid "Unable to decrypt certificate"
 msgstr "Entschlüssele vom Zertifikat nöd möglich"
@@ -10334,11 +10439,18 @@ msgstr "Regel ohni Titel"
 msgid "Could not save rules."
 msgstr "Het d Regle nöd chönne spichere."
 
+#, php-format
+msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
+msgstr ""
+
 msgid "Could not load rules."
 msgstr "Het d Regle nöd chönne lade."
 
 msgid "Task Request:"
 msgstr "Ufgabeaafraag:"
+
+msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
+msgstr ""
 
 msgid "Sign in"
 msgstr "Aamälde"

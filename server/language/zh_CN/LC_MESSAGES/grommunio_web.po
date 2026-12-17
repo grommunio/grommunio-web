@@ -1841,6 +1841,12 @@ msgstr "这是一个重复的会议请求。您是否只想删除此事件或系
 msgid "This is a recurring task request. Do you want to delete only this occurrence or the series?"
 msgstr "这是一个重复的任务请求。您是否只想删除此事件或系列？"
 
+msgid "Recurring Task"
+msgstr ""
+
+msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
+msgstr ""
+
 msgid "Delete this occurrence"
 msgstr "删除此事件"
 
@@ -2062,6 +2068,9 @@ msgstr "管理类别"
 
 msgid "New"
 msgstr "新建"
+
+msgid "(not in category list)"
+msgstr ""
 
 msgid "Rename category"
 msgstr "重命名类别"
@@ -2429,6 +2438,9 @@ msgstr "跳转到搜索框，再次按下则使用浏览器查找"
 
 msgid "Open the command palette"
 msgstr "打开命令面板"
+
+msgid "Ctrl+Enter sends this item now. Do you want to send it?"
+msgstr ""
 
 msgid "Add/Edit Cc recipient"
 msgstr "添加/编辑抄送对象联系人"
@@ -5082,6 +5094,9 @@ msgstr "保存代表发送的电子邮件"
 msgid "Always request a read receipt"
 msgstr "始终请求已读回执"
 
+msgid "Suggest recipients I have sent mail to before"
+msgstr ""
+
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "同时从通讯簿和联系人中推荐收件人"
 
@@ -5110,6 +5125,9 @@ msgstr "选择另一个电子邮件时收起对话"
 
 msgid "Show the entire conversation in the reading pane"
 msgstr "在阅读窗格中显示整个对话"
+
+msgid "Show conversations in {0}"
+msgstr ""
 
 msgid "Incoming mail"
 msgstr "收到的邮件"
@@ -5179,6 +5197,9 @@ msgstr "将鼠标悬停在列表项上时显示快捷操作"
 msgid "Move items deleted in delegate's store"
 msgstr "移动您以代表身份删除的项目"
 
+msgid "Open email links with grommunio Web"
+msgstr ""
+
 msgid "General mail settings"
 msgstr "常规邮件设置"
 
@@ -5235,6 +5256,15 @@ msgstr "本组织以外的任何人"
 
 msgid "The time you entered is before the out of office date. Please reschedule."
 msgstr "您输入的时间早于外出日期。请重新安排日程。"
+
+msgid "Move to Folder"
+msgstr ""
+
+msgid "These folders are offered when you right-click a message and choose Move to Folder."
+msgstr ""
+
+msgid "No folders chosen"
+msgstr ""
 
 msgid "Safe Recipients"
 msgstr "安全收件人"
@@ -5637,6 +5667,9 @@ msgstr "开启基本的键盘快捷键"
 msgid "Extended shortcuts on"
 msgstr "上的扩展快捷键"
 
+msgid "Ask before sending an item with Ctrl+Enter"
+msgstr ""
+
 msgid "This change requires a reload of grommunio Web"
 msgstr "此更改需要重新加载 grommunio Web"
 
@@ -5872,6 +5905,10 @@ msgstr "多个收件人"
 msgid "A task request can only have one recipient."
 msgstr "一个任务请求只能有一个收件人。"
 
+msgctxt "task.dialog"
+msgid "This task occurs in the past."
+msgstr ""
+
 msgid "Due date"
 msgstr "结束日期"
 
@@ -6047,6 +6084,9 @@ msgstr "AI 助手"
 msgid "The editor could not be found."
 msgstr "找不到编辑器。"
 
+msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
+msgstr ""
+
 msgid "Write some text in the message first."
 msgstr "请先在邮件中输入一些文字。"
 
@@ -6068,6 +6108,9 @@ msgstr "草稿已重写"
 msgid "Translated draft"
 msgstr "草稿已翻译"
 
+msgid "Own instruction"
+msgstr ""
+
 msgid "The message you were composing is no longer open."
 msgstr "您正在撰写的邮件已关闭。"
 
@@ -6079,6 +6122,9 @@ msgstr "总结会话"
 
 msgid "Translate"
 msgstr "翻译"
+
+msgid "Ask about this email…"
+msgstr ""
 
 msgid "Suggest actions"
 msgstr "建议操作"
@@ -6122,6 +6168,9 @@ msgstr "日语"
 msgid "Please open or select a message first."
 msgstr "请先打开或选择一封邮件。"
 
+msgid "What would you like to know about this email?"
+msgstr ""
+
 msgid "Suggested actions"
 msgstr "建议的操作"
 
@@ -6142,6 +6191,9 @@ msgstr "摘要"
 
 msgid "Translation"
 msgstr "翻译"
+
+msgid "Answer"
+msgstr ""
 
 msgid "No suggested actions were found for this message."
 msgstr "未找到此邮件的建议操作。"
@@ -6338,6 +6390,9 @@ msgstr "更改语气"
 msgid "Fix grammar & spelling"
 msgstr "修正语法和拼写"
 
+msgid "Own instruction…"
+msgstr ""
+
 msgid "Archive"
 msgstr "存档"
 
@@ -6373,6 +6428,15 @@ msgstr "更改"
 
 msgid "Share with"
 msgstr "分享到"
+
+msgid "User"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Other server"
+msgstr ""
 
 msgid "Share Details"
 msgstr "分享详细信息"
@@ -7166,6 +7230,9 @@ msgstr "在 HTML 模式下撰写邮件时使用，必须包含 %url%，留空则
 msgid "Invitation template"
 msgstr "邀请函模板"
 
+msgid "Parent Notification"
+msgstr ""
+
 msgid "An unknown error occurred while changing password."
 msgstr "更改密码时出现未知错误。"
 
@@ -7198,6 +7265,9 @@ msgstr "新密码为空。"
 
 msgid "One or more fields does contain errors."
 msgstr "一个或多个字段确实包含错误。"
+
+msgid "Password is not changed. The new password does not meet the password requirements."
+msgstr ""
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "密码强度弱。密码应包含大写字母、小写字母和数字。密码长度应为8到20个字符。"
@@ -8250,6 +8320,13 @@ msgstr "此 AI 功能已被您的管理员禁用。"
 msgid "No message was selected for the AI request."
 msgstr "未为 AI 请求选择任何邮件。"
 
+#, php-format
+msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
+msgstr ""
+
+msgid "The AI assistant is not enabled for your account."
+msgstr ""
+
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "AI 助手尚未启用。请在插件的 config.php 中将 PLUGIN_AI_ENABLE 设置为 true。"
 
@@ -8262,6 +8339,12 @@ msgstr "未为“%s”提供商设置 API 密钥。请将您的密钥添加到�
 
 msgid "The selected message could not be opened."
 msgstr "无法打开所选邮件。"
+
+msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
+msgstr ""
+
+msgid "The AI service declined to process this message."
+msgstr ""
 
 msgid "connection error"
 msgstr "连接错误"
@@ -8286,14 +8369,23 @@ msgstr "AI 服务报告了内部错误。请稍后重试。"
 msgid "The AI service returned an error (HTTP %d)."
 msgstr "AI 服务返回了错误（HTTP %d）。"
 
+msgid "Please enter an instruction."
+msgstr ""
+
 msgid "There is no text to work with."
 msgstr "没有可处理的文本。"
+
+msgid "Please enter a question."
+msgstr ""
 
 msgid "Unknown AI feature."
 msgstr "未知的 AI 功能。"
 
 msgid "The message appears to be empty."
 msgstr "邮件似乎为空。"
+
+msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
+msgstr ""
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "该后台为文件提供默认的 WebDAV 集成。"
@@ -8499,6 +8591,12 @@ msgstr "此后端不支持搜索共享接收者"
 msgid "Unable to look up recipients"
 msgstr "无法查找共享接收者"
 
+msgid "The file server address is not allowed. Please contact your system administrator."
+msgstr ""
+
+msgid "Connection refused"
+msgstr ""
+
 msgid "Kendox certificate path is not configured."
 msgstr "未配置 Kendox 证书路径。"
 
@@ -8532,6 +8630,10 @@ msgstr "您的密码错误，或者您没有足够的权限更改密码"
 
 msgid "Password is not changed."
 msgstr "密码未更改。"
+
+#, php-format
+msgid "Password is not changed: %s"
+msgstr ""
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "更改密码时发生错误。请核对密码或联系系统管理员。"
@@ -8591,6 +8693,9 @@ msgstr "您的公共证书尚未安装。没有该证书，您将无法阅读您
 
 msgid "Certificate is already stored on the server"
 msgstr "证书已存储在服务器上"
+
+msgid "The message could not be signed or encrypted with S/MIME and was not sent."
+msgstr ""
 
 msgid "Unable to decrypt certificate"
 msgstr "无法解密证书"
@@ -9242,11 +9347,18 @@ msgstr "无标题规则"
 msgid "Could not save rules."
 msgstr "无法保存规则。"
 
+#, php-format
+msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
+msgstr ""
+
 msgid "Could not load rules."
 msgstr "无法加载规则。"
 
 msgid "Task Request:"
 msgstr "任务请求："
+
+msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
+msgstr ""
 
 msgid "Sign in"
 msgstr "登录"

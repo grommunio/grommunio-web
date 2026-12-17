@@ -1857,6 +1857,12 @@ msgstr "Dies ist eine Serieneinladung. Möchten Sie nur diese Einladung löschen
 msgid "This is a recurring task request. Do you want to delete only this occurrence or the series?"
 msgstr "Dies ist eine Serienaufgabe. Möchten Sie nur diese Aufgabe löschen, oder die Serie?"
 
+msgid "Recurring Task"
+msgstr "Serienaufgabe"
+
+msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
+msgstr "Dies ist eine Serienaufgabe. Möchten Sie nur dieses Serienelement oder alle Serienelemente löschen?"
+
 msgid "Delete this occurrence"
 msgstr "Dieses Serienelement löschen"
 
@@ -2081,6 +2087,9 @@ msgstr "Kategorien verwalten"
 
 msgid "New"
 msgstr "Neu"
+
+msgid "(not in category list)"
+msgstr "(nicht in der Kategorienliste)"
 
 msgid "Rename category"
 msgstr "Kategorie umbenennen"
@@ -2449,6 +2458,9 @@ msgstr "Zum Suchfeld springen, erneut drücken für die Browsersuche"
 
 msgid "Open the command palette"
 msgstr "Befehlspalette öffnen"
+
+msgid "Ctrl+Enter sends this item now. Do you want to send it?"
+msgstr "Strg+Eingabe sendet dieses Element jetzt. Möchten Sie es senden?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "CC-Empfänger hinzufügen/bearbeiten"
@@ -5116,6 +5128,9 @@ msgstr "Vom Delegierten gesendete E-Mails speichern"
 msgid "Always request a read receipt"
 msgstr "Immer eine Empfangsbestätigung anfordern"
 
+msgid "Suggest recipients I have sent mail to before"
+msgstr "Empfänger vorschlagen, denen ich bereits E-Mails gesendet habe"
+
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Empfänger auch aus dem Adressbuch und den Kontakten vorschlagen"
 
@@ -5215,6 +5230,9 @@ msgstr "Schnellaktionen beim Überfahren eines Listeneintrags anzeigen"
 
 msgid "Move items deleted in delegate's store"
 msgstr "Als Stellvertreter gelöschte Elemente verschieben"
+
+msgid "Open email links with grommunio Web"
+msgstr "E-Mail-Links mit grommunio Web öffnen"
 
 msgid "General mail settings"
 msgstr "Allgemeine E-Mail-Einstellungen"
@@ -5674,6 +5692,9 @@ msgstr "Basis-Tastenkombinationen nutzen"
 msgid "Extended shortcuts on"
 msgstr "Erweiterte Shortcuts auf"
 
+msgid "Ask before sending an item with Ctrl+Enter"
+msgstr "Vor dem Senden mit Strg+Eingabe nachfragen"
+
 msgid "This change requires a reload of grommunio Web"
 msgstr "Diese Anpassung erfordert es, grommunio Web neu zu laden"
 
@@ -5913,6 +5934,10 @@ msgstr "Mehrere Empfänger"
 msgid "A task request can only have one recipient."
 msgstr "Sie können eine Aufgabe nur an einen Empfänger zuweisen."
 
+msgctxt "task.dialog"
+msgid "This task occurs in the past."
+msgstr "Diese Aufgabe liegt in der Vergangenheit."
+
 msgid "Due date"
 msgstr "Fälligkeitsdatum"
 
@@ -6088,6 +6113,9 @@ msgstr "KI-Assistent"
 msgid "The editor could not be found."
 msgstr "Der Editor konnte nicht gefunden werden."
 
+msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
+msgstr "Was soll der Assistent mit dieser E-Mail tun? Ist die E-Mail noch leer, beschreiben Sie die E-Mail, die geschrieben werden soll."
+
 msgid "Write some text in the message first."
 msgstr "Schreiben Sie zuerst etwas Text in die Nachricht."
 
@@ -6109,6 +6137,9 @@ msgstr "Umgeschriebener Entwurf"
 msgid "Translated draft"
 msgstr "Übersetzter Entwurf"
 
+msgid "Own instruction"
+msgstr "Eigene Anweisung"
+
 msgid "The message you were composing is no longer open."
 msgstr "Die Nachricht, die Sie verfasst haben, ist nicht mehr geöffnet."
 
@@ -6120,6 +6151,9 @@ msgstr "Thread zusammenfassen"
 
 msgid "Translate"
 msgstr "Übersetzen"
+
+msgid "Ask about this email…"
+msgstr "Frage zu dieser E-Mail…"
 
 msgid "Suggest actions"
 msgstr "Aktionen vorschlagen"
@@ -6163,6 +6197,9 @@ msgstr "Japanisch"
 msgid "Please open or select a message first."
 msgstr "Bitte öffnen oder wählen Sie zuerst eine Nachricht aus."
 
+msgid "What would you like to know about this email?"
+msgstr "Was möchten Sie über diese E-Mail wissen?"
+
 msgid "Suggested actions"
 msgstr "Vorgeschlagene Aktionen"
 
@@ -6183,6 +6220,9 @@ msgstr "Zusammenfassung"
 
 msgid "Translation"
 msgstr "Übersetzung"
+
+msgid "Answer"
+msgstr "Antwort"
 
 msgid "No suggested actions were found for this message."
 msgstr "Für diese Nachricht wurden keine vorgeschlagenen Aktionen gefunden."
@@ -6379,6 +6419,9 @@ msgstr "Tonfall ändern"
 msgid "Fix grammar & spelling"
 msgstr "Grammatik & Rechtschreibung korrigieren"
 
+msgid "Own instruction…"
+msgstr "Eigene Anweisung…"
+
 msgid "Archive"
 msgstr "Archiv"
 
@@ -6414,6 +6457,15 @@ msgstr "Ändern"
 
 msgid "Share with"
 msgstr "Teilen mit"
+
+msgid "User"
+msgstr "Benutzer"
+
+msgid "Group"
+msgstr "Gruppe"
+
+msgid "Other server"
+msgstr "Anderer Server"
 
 msgid "Share Details"
 msgstr "Freigabedetails"
@@ -7207,6 +7259,9 @@ msgstr "wird beim Verfassen von HTML-Nachrichten verwendet, muss %url% enthalten
 msgid "Invitation template"
 msgstr "Einladungsvorlage"
 
+msgid "Parent Notification"
+msgstr "Benachrichtigungen an übergeordnetes Fenster"
+
 msgid "An unknown error occurred while changing password."
 msgstr "Ein unbekannter Fehler ist bei der Passwortänderung aufgetreten."
 
@@ -7239,6 +7294,9 @@ msgstr "Neues Passwort ist leer."
 
 msgid "One or more fields does contain errors."
 msgstr "Ein oder mehrere Felder enthalten Fehler."
+
+msgid "Password is not changed. The new password does not meet the password requirements."
+msgstr "Passwort ist unverändert. Das neue Passwort erfüllt die Passwortanforderungen nicht."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Passwort ist schwach. Das Passwort sollte Klein- und Großbuchstaben sowie Zahlen enthalten. Passwort sollte zwischen 8 und 20 Zeichen enthalten."
@@ -8291,6 +8349,13 @@ msgstr "Diese KI-Funktion wurde von Ihrem Administrator deaktiviert."
 msgid "No message was selected for the AI request."
 msgstr "Für die KI-Anfrage wurde keine Nachricht ausgewählt."
 
+#, php-format
+msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
+msgstr "Das KI-Profil „%s“ ist nicht definiert. Prüfen Sie PLUGIN_AI_PROFILE_MAP und PLUGIN_AI_PROFILES in der config.php des Plugins."
+
+msgid "The AI assistant is not enabled for your account."
+msgstr "Der KI-Assistent ist für Ihr Konto nicht aktiviert."
+
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Der KI-Assistent ist noch nicht aktiviert. Setzen Sie PLUGIN_AI_ENABLE in der config.php des Plugins auf true."
 
@@ -8303,6 +8368,12 @@ msgstr "Für den Anbieter \"%s\" ist kein API-Schlüssel festgelegt. Fügen Sie 
 
 msgid "The selected message could not be opened."
 msgstr "Die ausgewählte Nachricht konnte nicht geöffnet werden."
+
+msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
+msgstr "Das Modell hat sein gesamtes Ausgabebudget für das Schlussfolgern verbraucht. Erhöhen Sie PLUGIN_AI_MAX_OUTPUT_TOKENS oder senken Sie PLUGIN_AI_REASONING_EFFORT in der config.php des Plugins."
+
+msgid "The AI service declined to process this message."
+msgstr "Der KI-Dienst hat die Verarbeitung dieser Nachricht abgelehnt."
 
 msgid "connection error"
 msgstr "Verbindungsfehler"
@@ -8327,14 +8398,23 @@ msgstr "Der KI-Dienst hat einen internen Fehler gemeldet. Versuchen Sie es spät
 msgid "The AI service returned an error (HTTP %d)."
 msgstr "Der KI-Dienst hat einen Fehler zurückgegeben (HTTP %d)."
 
+msgid "Please enter an instruction."
+msgstr "Bitte geben Sie eine Anweisung ein."
+
 msgid "There is no text to work with."
 msgstr "Es ist kein Text vorhanden, mit dem gearbeitet werden kann."
+
+msgid "Please enter a question."
+msgstr "Bitte geben Sie eine Frage ein."
 
 msgid "Unknown AI feature."
 msgstr "Unbekannte KI-Funktion."
 
 msgid "The message appears to be empty."
 msgstr "Die Nachricht scheint leer zu sein."
+
+msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
+msgstr "Setzen Sie PLUGIN_AI_API_MODE in der config.php des Plugins auf 'responses'."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Dieses Backend bietet die standardmäßige WebDAV-Integration für Dateien."
@@ -8540,6 +8620,12 @@ msgstr "Die Empfängersuche wird von diesem Backend nicht unterstützt"
 msgid "Unable to look up recipients"
 msgstr "Empfänger können nicht ermittelt werden"
 
+msgid "The file server address is not allowed. Please contact your system administrator."
+msgstr "Die Adresse des Dateiservers ist nicht erlaubt. Bitte wenden Sie sich an Ihren Systemadministrator."
+
+msgid "Connection refused"
+msgstr "Verbindung abgelehnt"
+
 msgid "Kendox certificate path is not configured."
 msgstr "Der Pfad des Kendox-Zertifikats ist nicht konfiguriert."
 
@@ -8573,6 +8659,10 @@ msgstr "Das Passwort ist falsch oder Sie haben keine Berechtigung, Passwörter z
 
 msgid "Password is not changed."
 msgstr "Passwort ist unverändert."
+
+#, php-format
+msgid "Password is not changed: %s"
+msgstr "Passwort ist unverändert: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Fehler beim Ändern des Passwortes. Bitte prüfen Sie Ihr Passwort oder kontaktieren Sie Ihren Systemadministrator."
@@ -8632,6 +8722,9 @@ msgstr "Ihr öffentliches Zertifikat ist nicht installiert. Ohne dieses Zertifik
 
 msgid "Certificate is already stored on the server"
 msgstr "Das Zertifikat ist bereits auf dem Server gespeichert"
+
+msgid "The message could not be signed or encrypted with S/MIME and was not sent."
+msgstr "Die Nachricht konnte nicht mit S/MIME signiert oder verschlüsselt werden und wurde nicht gesendet."
 
 msgid "Unable to decrypt certificate"
 msgstr "Entschlüsseln des Zertifikats nicht möglich"
@@ -9285,11 +9378,18 @@ msgstr "Regel ohne Titel"
 msgid "Could not save rules."
 msgstr "Konnte Regeln nicht speichern."
 
+#, php-format
+msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
+msgstr "Die Regel kann keine Nachrichten in den Ordner „%s“ verschieben oder kopieren: Das Postfach der Regel darf dort keine Elemente erstellen, und Sie können diese Berechtigung nicht erteilen."
+
 msgid "Could not load rules."
 msgstr "Konnte Regeln nicht laden."
 
 msgid "Task Request:"
 msgstr "Aufgabenanfrage:"
+
+msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
+msgstr "Die Anmeldung ist nicht verfügbar: Die Keycloak-Konfiguration kann nicht geladen werden. Bitte wenden Sie sich an Ihren Administrator."
 
 msgid "Sign in"
 msgstr "Anmelden"
@@ -9361,19 +9461,19 @@ msgid "This file is too large to download. The PHP memory_limit value ({0}) is t
 msgstr "Diese Datei ist zu groß zum Herunterladen. Der PHP-Wert für memory_limit ({0}) ist zu niedrig."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Nach Junk-E-Mail verschieben und Absenderadresse blockieren"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Nach Junk-E-Mail verschieben und Absenderdomäne blockieren"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Blockierregel erstellt"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Die Blockierregel konnte nicht erstellt werden."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Für diesen Absender konnte keine Blockierregel erstellt werden."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"
