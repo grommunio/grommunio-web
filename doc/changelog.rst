@@ -1,3 +1,29 @@
+grommunio-web 5.3.x (development)
+=================================
+
+Fixes:
+
+* Rules: saving a rule in its dialog dropped an exception the dialog could
+  not show, and a condition that combines different kinds with OR was shown
+  as words with "0" and "1"; such conditions and exceptions are now kept as
+  they are unless another one is picked, and a mixed OR shows as an unknown
+  condition
+
+Enhancements:
+
+* Activity Stream plugin (optional, contributed by WISE Group): moves
+  newsletters, notifications and mailing-list mail out of the Inbox into an
+  Activity Stream folder with one server rule, which the user turns on under
+  Settings > Mail; it matches bulk mail, mailing lists and mail sent to
+  neither the user nor one of their aliases, takes exceptions by address or
+  domain, and on request moves matching mail already in the Inbox; its texts
+  are translated in every catalogue, and it is off for users unless
+  PLUGIN_ACTIVITYSTREAM_USER_DEFAULT_ENABLE is set
+* Mail list: Show in groups on the Categories column groups mails by
+  category; a mail with several categories is listed in each of its groups
+  and mails without one under "(None)", the groups collapse like date and
+  sender groups, and conversations are listed as single mails there
+
 grommunio-web 5.3 (2026-12-17)
 ==============================
 
