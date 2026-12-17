@@ -166,6 +166,9 @@ Grommunio.common.rules.dialogs.BaseContainer = Ext.extend(Ext.Container, {
       xtype: 'grommunio.attachmentlink',
       id: baseId + '-attachment'
     }, {
+      xtype: 'grommunio.meetingrequestlink',
+      id: baseId + '-meeting-request'
+    }, {
       xtype: 'grommunio.atleatsizelink',
       id: baseId + '-atleastsize'
     }, {
@@ -421,6 +424,7 @@ Grommunio.common.rules.dialogs.BaseContainer = Ext.extend(Ext.Container, {
             case Grommunio.common.rules.data.ConditionFlags.SENT_TO_ME_ONLY:
             case Grommunio.common.rules.data.ConditionFlags.NAME_BCC:
             case Grommunio.common.rules.data.ConditionFlags.SENT_CC_ME:
+            case Grommunio.common.rules.data.ConditionFlags.MEETING_REQUEST:
             case Grommunio.common.rules.data.ConditionFlags.NONE:
                 layout.activeItem.setCondition(conditionFlag, condition);
                 break;
@@ -559,6 +563,9 @@ Grommunio.common.rules.dialogs.BaseContainer = Ext.extend(Ext.Container, {
                 }
                 return Grommunio.common.rules.data.ConditionFlags.UNKNOWN;
             case Restrictions.RES_OR:
+                if (this.isMeetingRequestCondition(condition)) {
+                    return Grommunio.common.rules.data.ConditionFlags.MEETING_REQUEST;
+                }
                 // the dialog only joins conditions of one kind with OR
                 var type = Grommunio.common.rules.data.ConditionFlags.UNKNOWN;
                 for (var i = 0, len = condition[1].length; i < len; i++) {
@@ -574,6 +581,31 @@ Grommunio.common.rules.dialogs.BaseContainer = Ext.extend(Ext.Container, {
             default:
                 return Grommunio.common.rules.data.ConditionFlags.UNKNOWN;
         }
+    },
+
+    /**
+     * @param {Object} condition A RES_OR restriction
+     * @return {Boolean} True if it matches meeting requests and cancellations by their message class
+     * @private
+     */
+    isMeetingRequestCondition: function(condition)
+    {
+        var Restrictions = Grommunio.core.mapi.Restrictions;
+        var classes = [];
+
+        for (var i = 0, len = condition[1].length; i < len; i++) {
+            var sub = condition[1][i];
+            var isContent = sub[0] === Restrictions.RES_CONTENT;
+            var isEqual = sub[0] === Restrictions.RES_PROPERTY && sub[1][Restrictions.RELOP] === Restrictions.RELOP_EQ;
+
+            if ((!isContent && !isEqual) || sub[1][Restrictions.ULPROPTAG] !== 'PR_MESSAGE_CLASS') {
+                return false;
+            }
+            var value = sub[1][Restrictions.VALUE] || {};
+            classes.push(String(value['PR_MESSAGE_CLASS']).toLowerCase());
+        }
+
+        return classes.length === 2 && classes.sort().join() === 'ipm.schedule.meeting.canceled,ipm.schedule.meeting.request';
     },
 
     /**
@@ -642,6 +674,10 @@ Grommunio.common.rules.dialogs.BaseContainer = Ext.extend(Ext.Container, {
                 break;
             case Grommunio.common.rules.data.ConditionFlags.ATTACHMENT:
                 layout.setActiveItem(panel.id + '-attachment');
+                layout.activeItem.setCondition(value);
+                break;
+            case Grommunio.common.rules.data.ConditionFlags.MEETING_REQUEST:
+                layout.setActiveItem(panel.id + '-meeting-request');
                 layout.activeItem.setCondition(value);
                 break;
             case Grommunio.common.rules.data.ConditionFlags.SENSITIVITY:

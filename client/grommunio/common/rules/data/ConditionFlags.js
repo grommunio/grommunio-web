@@ -157,5 +157,12 @@ Grommunio.common.rules.data.ConditionFlags = Grommunio.core.Enum.create({
 	 * @property
 	 * @type Number
 	 */
-	ATMOST_SIZE: 20
+	ATMOST_SIZE: 20,
+
+	/**
+	 * Indicates that the condition checks if the message is a meeting invitation, update or cancellation
+	 * @property
+	 * @type Number
+	 */
+	MEETING_REQUEST: 21
 });

@@ -39,6 +39,9 @@ Grommunio.common.rules.data.ConditionProfiles = [{
 	name: _('has an attachment'),
 	value: Grommunio.common.rules.data.ConditionFlags.ATTACHMENT
 },{
+	name: _('is a meeting invitation or update'),
+	value: Grommunio.common.rules.data.ConditionFlags.MEETING_REQUEST
+},{
 	name: _('is sent to…'),
 	value: Grommunio.common.rules.data.ConditionFlags.SENT_TO
 },{
