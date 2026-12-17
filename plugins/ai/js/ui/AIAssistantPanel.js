@@ -169,7 +169,7 @@ Grommunio.plugins.ai.ui.AIAssistantPanel = Ext.extend(Ext.Panel, {
 		var contentEl = this.rendered && this.body ? this.body.child('.k-ai-content', true) : null;
 		if (contentEl) {
 			contentEl.innerHTML += '<div class="k-ai-note">' +
-				Ext.util.Format.htmlEncode(_('The response was interrupted and may be incomplete.')) + '</div>';
+				_('The response was interrupted and may be incomplete.') + '</div>';
 		}
 	},
 
@@ -182,7 +182,7 @@ Grommunio.plugins.ai.ui.AIAssistantPanel = Ext.extend(Ext.Panel, {
 		var contentEl = this.rendered && this.body ? this.body.child('.k-ai-content', true) : null;
 		if (contentEl) {
 			contentEl.innerHTML += '<div class="k-ai-note">' +
-				Ext.util.Format.htmlEncode(_('The answer reached the output limit configured for this model and stops here.')) + '</div>';
+				_('The answer reached the output limit configured for this model and stops here.') + '</div>';
 		}
 	},
 

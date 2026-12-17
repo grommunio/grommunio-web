@@ -207,7 +207,7 @@ Grommunio.common.categories.dialogs.CategoriesPanel = Ext.extend(Ext.Panel, {
 		// be unchecked, but they are not in the category list: say so.
 		if ( record.get('stored') === false ) {
 			name += ' <span class="k-category-unlisted">' +
-				Ext.util.Format.htmlEncode(_('(not in category list)')) + '</span>';
+				_('(not in category list)') + '</span>';
 		}
 
 		if(this.hideActionButtons) {

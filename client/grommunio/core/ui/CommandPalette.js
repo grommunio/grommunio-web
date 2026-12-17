@@ -96,7 +96,7 @@ Grommunio.core.ui.CommandPalette = Ext.extend(Ext.Window, {
 			autoEl: {
 				tag: 'div',
 				cls: 'k-command-palette-hint-bar',
-				html: Ext.util.Format.htmlEncode(_('Arrow keys or Tab select, Enter opens, Esc closes'))
+				html: _('Arrow keys or Tab select, Enter opens, Esc closes')
 			}
 		});
 

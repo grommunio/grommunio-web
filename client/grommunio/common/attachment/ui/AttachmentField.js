@@ -88,7 +88,7 @@ Grommunio.common.attachment.ui.AttachmentField = Ext.extend(Grommunio.common.ui.
 			tag: 'div',
 			cls: 'k-drop-overlay',
 			'aria-hidden': 'true',
-			cn: [{ tag: 'span', cls: 'k-drop-overlay-icon icon_paperclip' }, { tag: 'span', html: Ext.util.Format.htmlEncode(_('Drop files here to attach them')) }]
+			cn: [{ tag: 'span', cls: 'k-drop-overlay-icon icon_paperclip' }, { tag: 'span', html: _('Drop files here to attach them') }]
 		});
 
 		this.mon(panel.el, {
