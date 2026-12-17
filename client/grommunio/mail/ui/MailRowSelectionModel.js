@@ -44,8 +44,9 @@ Grommunio.mail.ui.MailRowSelectionModel = Ext.extend(Ext.grid.RowSelectionModel,
 	 */
 	handleMouseDown: function (g, rowIndex, event) {
 		var cm = g.getColumnModel();
+		var view = g.getView();
 		// get cell index from event object
-		var cellIndex = g.getView().findCellIndex(event.getTarget());
+		var cellIndex = view.findCellIndex(event.getTarget());
 		// boolean to determine what we are going to do
 		var preventRowSelection = false;
 		if (Ext.get(event.target).hasClass('icon_flag')) {
@@ -57,6 +58,19 @@ Grommunio.mail.ui.MailRowSelectionModel = Ext.extend(Ext.grid.RowSelectionModel,
 		} else if (cellIndex === false && Ext.get(event.target).hasClass('k-category-add')) {
 			// Prevent selection when the mousedown event is on the 'add category icon'
 			preventRowSelection = true;
+		}
+		if (view.isGroupingByCategory() && event.button === 0 && !this.isLocked()) {
+			var row = view.findRow(event.getTarget());
+			if (row) {
+				if (!preventRowSelection && event.shiftKey && !this.singleSelect) {
+					this.selectCategoryRow(row, true, event.ctrlKey);
+					return;
+				}
+				view.activeCategoryRow = row;
+				if (!preventRowSelection) {
+					this.categorySelectionAnchor = row;
+				}
+			}
 		}
 		if (preventRowSelection === true) {
 			// We must still set the focus on the clicked element, or else the grid will jump to
@@ -83,6 +97,41 @@ Grommunio.mail.ui.MailRowSelectionModel = Ext.extend(Ext.grid.RowSelectionModel,
 
 			Grommunio.mail.ui.MailRowSelectionModel.superclass.handleMouseDown.call(this, g, rowIndex, event);
 		}
+	},
+
+	/**
+	 * Select by visual order in category groups, using each message only once
+	 * when a range crosses more than one occurrence.
+	 * @private
+	 */
+	selectCategoryRow: function(row, extend, keepExisting)
+	{
+		var view = this.grid.getView();
+		var anchor = this.categorySelectionAnchor;
+
+		if (extend && this.last !== false) {
+			var rows = view.getVisibleCategoryRows();
+			if (!rows.includes(anchor)) {
+				anchor = view.getRow(this.last);
+			}
+			var start = rows.indexOf(anchor);
+			var end = rows.indexOf(row);
+			if (start !== -1 && end !== -1) {
+				var range = rows.slice(Math.min(start, end), Math.max(start, end) + 1);
+				view.activeCategoryRow = row;
+				this.selectRows(Array.from(new Set(Ext.pluck(range, 'rowIndex'))), keepExisting);
+				this.last = anchor.rowIndex;
+				this.lastActive = row.rowIndex;
+				this.categorySelectionAnchor = anchor;
+				view.focusRow(row.rowIndex);
+				return;
+			}
+		}
+
+		view.activeCategoryRow = row;
+		this.selectRow(row.rowIndex, keepExisting);
+		this.categorySelectionAnchor = row;
+		view.focusRow(row.rowIndex);
 	},
 
 	/**
@@ -278,18 +327,32 @@ Grommunio.mail.ui.MailRowSelectionModel = Ext.extend(Ext.grid.RowSelectionModel,
 	},
 
 	/**
-	 * Overridden to batch select rows without firing events per row.
-	 * The base implementation calls selectRow in a loop, which fires
-	 * selectionchange and rowselect events for every row — causing
-	 * O(n²) DOM updates when selecting hundreds of rows.
-	 *
 	 * @param {Number} startRow The index of the first row in the range
 	 * @param {Number} endRow The index of the last row in the range
 	 * @param {Boolean} keepExisting (optional) True to retain existing selections
 	 */
 	selectRange: function(startRow, endRow, keepExisting)
 	{
+		var rows = [];
+		var step = startRow <= endRow ? 1 : -1;
+		var count = Math.abs(endRow - startRow) + 1;
+		for (var i = 0; i < count; i++) {
+			rows.push(startRow + i * step);
+		}
+		this.selectRows(rows, keepExisting);
+	},
+
+	/**
+	 * Batch large selections from contiguous ranges or category groups to
+	 * avoid refreshing the selection UI for every message.
+	 */
+	selectRows: function(rows, keepExisting)
+	{
 		if (this.isLocked()) {
+			return;
+		}
+		if (rows.length <= 20 || this.singleSelect) {
+			Grommunio.mail.ui.MailRowSelectionModel.superclass.selectRows.call(this, rows, keepExisting);
 			return;
 		}
 		if (!keepExisting) {
@@ -298,41 +361,15 @@ Grommunio.mail.ui.MailRowSelectionModel = Ext.extend(Ext.grid.RowSelectionModel,
 
 		var view = this.grid.getView();
 		var store = this.grid.store;
-		var count = Math.abs(endRow - startRow) + 1;
-
-		// For small selections, use the default per-row approach
-		if (count <= 20) {
-			var i;
-			if (startRow <= endRow) {
-				for (i = startRow; i <= endRow; i++) {
-					this.selectRow(i, true);
-				}
-			} else {
-				for (i = startRow; i >= endRow; i--) {
-					this.selectRow(i, true);
-				}
-			}
-			return;
-		}
-
-		// For large selections, suppress per-row events and view updates
 		this.silent = true;
-		var step = (startRow <= endRow) ? 1 : -1;
-		var end = endRow + step;
-		for (var i = startRow; i !== end; i += step) {
-			if (i < 0 || i >= store.getCount()) {
-				continue;
+		rows.forEach(function(index) {
+			var record = store.getAt(index);
+			if (record && !this.isSelected(index) && this.fireEvent('beforerowselect', this, index, true, record) !== false) {
+				this.selections.add(record);
+				this.last = this.lastActive = index;
+				view.onRowSelect(index);
 			}
-			if (keepExisting && this.isSelected(i)) {
-				continue;
-			}
-			var r = store.getAt(i);
-			if (r && this.fireEvent('beforerowselect', this, i, true, r) !== false) {
-				this.selections.add(r);
-				this.last = this.lastActive = i;
-				view.onRowSelect(i);
-			}
-		}
+		}, this);
 		this.silent = false;
 
 		// Fire events once for the entire batch
@@ -351,6 +388,23 @@ Grommunio.mail.ui.MailRowSelectionModel = Ext.extend(Ext.grid.RowSelectionModel,
 	 */
 	onKeyPress: function(e, name)
 	{
+		var view = this.grid.getView();
+		if (view.isGroupingByCategory()) {
+			if (this.isLocked()) {
+				return;
+			}
+			var rows = view.getVisibleCategoryRows();
+			var current = rows.indexOf(view.activeCategoryRow);
+			if (current === -1) {
+				current = rows.indexOf(view.getRow(this.lastActive));
+			}
+			var next = rows[current + (name === 'up' ? -1 : 1)];
+			if (next) {
+				this.selectCategoryRow(next, e.shiftKey && !this.singleSelect);
+			}
+			return;
+		}
+
 		var up = name == 'up',
 			method = up ? 'selectPrevious' : 'selectNext',
 			add = up ? -1 : 1,
