@@ -4868,9 +4868,9 @@ class Operations {
 				}
 
 				$props["hidden"] = ($attachmentRow[PR_ATTACHMENT_HIDDEN] ?? false) ||
-					(isset($attachmentRow[PR_ATTACH_FLAGS]) && $attachmentRow[PR_ATTACH_FLAGS] & attRenderedInBody);
+					(isset($attachmentRow[PR_ATTACH_FLAGS], $attachmentRow[PR_ATTACH_CONTENT_ID]) && $attachmentRow[PR_ATTACH_FLAGS] & attRenderedInBody);
 
-					if ($excludeHidden && $props["hidden"]) {
+				if ($excludeHidden && $props["hidden"]) {
 					continue;
 				}
 
