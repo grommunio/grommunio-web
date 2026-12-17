@@ -1887,10 +1887,10 @@ msgstr ""
 "tillfället eller hela serien?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Återkommande uppgift"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Detta är en återkommande uppgift. Vill du ta bort bara det här tillfället eller alla tillfällen?"
 
 msgid "Delete this occurrence"
 msgstr "Ta bort den här förekomsten"
@@ -2118,7 +2118,7 @@ msgid "New"
 msgstr "Ny"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(finns inte i kategorilistan)"
 
 msgid "Rename category"
 msgstr "Byt namn på kategori"
@@ -2499,7 +2499,7 @@ msgid "Open the command palette"
 msgstr "Öppna kommandopaletten"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Ctrl+Enter skickar det här objektet nu. Vill du skicka det?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Lägg till/redigera kopiemottagare"
@@ -4756,7 +4756,7 @@ msgid "Folder visible"
 msgstr "Mappen synlig"
 
 msgid "Apply (copy) permissions recursively"
-msgstr ""
+msgstr "Verkställ (kopiera) behörigheter rekursivt"
 
 msgid "Apply (copy) changed permissions recursively"
 msgstr "Verkställ (kopiera) ändrade behörigheter rekursivt"
@@ -5045,7 +5045,7 @@ msgid "Show From field"
 msgstr "Visa fältet Från"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Visa alltid fältet Från"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Det går inte att spara medan bilagan laddas upp"
@@ -5178,13 +5178,13 @@ msgid "Always request a read receipt"
 msgstr "Begär alltid ett läskvitto"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Föreslå mottagare som jag har skickat e-post till tidigare"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Föreslå även mottagare från adressboken och kontakterna"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Slå upp plats som resurs"
 
 msgid "Activate attachment reminder"
 msgstr "Aktivera påminnelse om bilaga"
@@ -5210,7 +5210,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Visa hela konversationen i läsfönstret"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Visa konversationer i {0}"
 
 msgid "Incoming mail"
 msgstr "Inkommande e-post"
@@ -5272,7 +5272,7 @@ msgid "Close original message on reply or forward"
 msgstr "Stäng originalmeddelandet vid svar eller vidarebefordran"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Visa alltid detaljer om sökresultaten"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Visa snabbåtgärder när pekaren hålls över ett listobjekt"
@@ -5281,7 +5281,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Flytta objekt som tas bort när du arbetar som ombud"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Öppna e-postlänkar med grommunio Web"
 
 msgid "General mail settings"
 msgstr "Allmänna e-postinställningar"
@@ -5341,13 +5341,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "Tiden du angav ligger före frånvarodatumet. Välj en ny tid."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Flytta till mapp"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Dessa mappar visas när du högerklickar på ett meddelande och väljer Flytta till mapp."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Inga mappar valda"
 
 msgid "Safe Recipients"
 msgstr "Säkra mottagare"
@@ -5753,7 +5753,7 @@ msgid "Extended shortcuts on"
 msgstr "Utökade genvägar på"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Fråga innan du skickar ett objekt med Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Denna ändring kräver en omladdning av grommunio Web"
@@ -6004,7 +6004,7 @@ msgstr "En uppgiftsbegäran kan bara ha en mottagare."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Den här uppgiften ligger i det förflutna."
 
 msgid "Due date"
 msgstr "Förfallodatum"
@@ -6183,7 +6183,7 @@ msgid "The editor could not be found."
 msgstr "Redigeraren kunde inte hittas."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Vad ska assistenten göra med det här e-postmeddelandet? Om e-postmeddelandet fortfarande är tomt beskriver du vilket e-postmeddelande som ska skrivas."
 
 msgid "Write some text in the message first."
 msgstr "Skriv lite text i meddelandet först."
@@ -6207,7 +6207,7 @@ msgid "Translated draft"
 msgstr "Översatt utkast"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Egen instruktion"
 
 msgid "The message you were composing is no longer open."
 msgstr "Meddelandet du skrev är inte längre öppet."
@@ -6222,7 +6222,7 @@ msgid "Translate"
 msgstr "Översätt"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Fråga om det här e-postmeddelandet…"
 
 msgid "Suggest actions"
 msgstr "Föreslå åtgärder"
@@ -6267,7 +6267,7 @@ msgid "Please open or select a message first."
 msgstr "Öppna eller välj ett meddelande först."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Vad vill du veta om det här e-postmeddelandet?"
 
 msgid "Suggested actions"
 msgstr "Föreslagna åtgärder"
@@ -6291,7 +6291,7 @@ msgid "Translation"
 msgstr "Översättning"
 
 msgid "Answer"
-msgstr ""
+msgstr "Svar"
 
 msgid "No suggested actions were found for this message."
 msgstr "Inga föreslagna åtgärder hittades för det här meddelandet."
@@ -6489,7 +6489,7 @@ msgid "Fix grammar & spelling"
 msgstr "Rätta grammatik & stavning"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Egen instruktion…"
 
 msgid "Archive"
 msgstr "Arkiv"
@@ -6528,13 +6528,13 @@ msgid "Share with"
 msgstr "Dela med"
 
 msgid "User"
-msgstr ""
+msgstr "Användare"
 
 msgid "Group"
-msgstr ""
+msgstr "Grupp"
 
 msgid "Other server"
-msgstr ""
+msgstr "Annan server"
 
 msgid "Share Details"
 msgstr "Dela detaljer"
@@ -7324,7 +7324,7 @@ msgid "Invitation template"
 msgstr "Inbjudningsmall"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Aviseringar till överordnat fönster"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Ett okänt fel uppstod när lösenordet skulle ändras."
@@ -7360,7 +7360,7 @@ msgid "One or more fields does contain errors."
 msgstr "Ett eller flera fält innehåller fel."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Lösenordet har inte ändrats. Det nya lösenordet uppfyller inte lösenordskraven."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Lösenordet är svagt. Lösenordet ska innehålla versaler, gemener och siffror. Lösenordet bör ha 8 till 20 tecken."
@@ -8415,10 +8415,10 @@ msgstr "Inget meddelande valdes för AI-begäran."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "AI-profilen ”%s” är inte definierad. Kontrollera PLUGIN_AI_PROFILE_MAP och PLUGIN_AI_PROFILES i pluginets config.php."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "AI-assistenten är inte aktiverad för ditt konto."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "AI-assistenten är inte aktiverad ännu. Sätt PLUGIN_AI_ENABLE till true i pluginets config.php."
@@ -8434,10 +8434,10 @@ msgid "The selected message could not be opened."
 msgstr "Det valda meddelandet kunde inte öppnas."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Modellen använde hela sin utdatabudget på resonemang. Höj PLUGIN_AI_MAX_OUTPUT_TOKENS eller sänk PLUGIN_AI_REASONING_EFFORT i pluginets config.php."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "AI-tjänsten vägrade att bearbeta detta meddelande."
 
 msgid "connection error"
 msgstr "anslutningsfel"
@@ -8463,13 +8463,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "AI-tjänsten returnerade ett fel (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Ange en instruktion."
 
 msgid "There is no text to work with."
 msgstr "Det finns ingen text att arbeta med."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Ange en fråga."
 
 msgid "Unknown AI feature."
 msgstr "Okänd AI-funktion."
@@ -8478,7 +8478,7 @@ msgid "The message appears to be empty."
 msgstr "Meddelandet verkar vara tomt."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Sätt PLUGIN_AI_API_MODE till 'responses' i pluginets config.php."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr ""
@@ -8686,10 +8686,10 @@ msgid "Unable to look up recipients"
 msgstr "Det gick inte att slå upp mottagare"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Filserverns adress är inte tillåten. Kontakta din systemadministratör."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Anslutningen nekades"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Sökvägen till Kendox-certifikatet är inte konfigurerad."
@@ -8727,7 +8727,7 @@ msgstr "Lösenordet ändras inte."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Lösenordet har inte ändrats: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Fel vid byte av lösenord. Vänligen verifiera ditt lösenord eller kontakta systemadministratören."
@@ -8789,7 +8789,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Certifikatet är redan lagrat på servern"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Meddelandet kunde inte signeras eller krypteras med S/MIME och skickades inte."
 
 msgid "Unable to decrypt certificate"
 msgstr "Det gick inte att dekryptera certifikatet"
@@ -9447,7 +9447,7 @@ msgstr "Det gick inte att spara regler."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "Regeln kan inte flytta eller kopiera meddelanden till mappen ”%s”: regelns postlåda har inte behörighet att skapa objekt där, och du kan inte bevilja detta."
 
 msgid "Could not load rules."
 msgstr "Det gick inte att läsa in regler."
@@ -9456,7 +9456,7 @@ msgid "Task Request:"
 msgstr "Uppgiftsbegäran:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Inloggning är inte tillgänglig: Keycloak-konfigurationen kan inte läsas in. Kontakta din administratör."
 
 msgid "Sign in"
 msgstr "Logga in"

@@ -1874,10 +1874,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Це повторюване запрошення на завдання. Ви хочете видалити тільки цю подію чи цілу низку?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Повторюване завдання"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Це повторюване завдання. Ви хочете видалити лише цю подію чи всі події?"
 
 msgid "Delete this occurrence"
 msgstr "Видалити цю подію"
@@ -2108,7 +2108,7 @@ msgid "New"
 msgstr "Створити"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(не входить до списку категорій)"
 
 msgid "Rename category"
 msgstr "Перейменувати категорію"
@@ -2480,7 +2480,7 @@ msgid "Open the command palette"
 msgstr "Відкрити палітру команд"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Ctrl+Enter одразу надсилає цей елемент. Ви хочете його надіслати?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Додавання/редагування одержувача копії"
@@ -5026,7 +5026,7 @@ msgid "Show From field"
 msgstr "Показати з поля"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Завжди показувати поле «Від»"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Неможливо зберегти під час завантаження вкладення"
@@ -5159,13 +5159,13 @@ msgid "Always request a read receipt"
 msgstr "Завжди вимагайте прочитання квитанції"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Пропонувати одержувачів із раніше надісланих листів"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Також пропонувати одержувачів з адресної книги та контактів"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Визначати місцину як ресурс"
 
 msgid "Activate attachment reminder"
 msgstr "Активувати нагадування про вкладення"
@@ -5191,7 +5191,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Показувати всю розмову в області читання"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Показувати розмови в {0}"
 
 msgid "Incoming mail"
 msgstr "Вхідна пошта"
@@ -5253,7 +5253,7 @@ msgid "Close original message on reply or forward"
 msgstr "Закрийте оригінальне повідомлення при відповіді або пересиланні"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Завжди показувати деталі результатів пошуку"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Показувати швидкі дії під час наведення на елемент списку"
@@ -5262,7 +5262,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Куди переміщувати елементи, видалені з делегованої поштової скриньки"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Відкривати поштові посилання в grommunio Web"
 
 msgid "General mail settings"
 msgstr "Загальні налаштування пошти"
@@ -5322,13 +5322,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "Час, який ви ввели, передує даті закінчення роботи. Будь ласка, змініть час."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Перемістити до папки"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Ці папки пропонуються, коли ви клацаєте правою кнопкою миші на повідомленні та вибираєте «Перемістити до папки»."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Папки не вибрано"
 
 msgid "Safe Recipients"
 msgstr "Безпечні одержувачі"
@@ -5732,7 +5732,7 @@ msgid "Extended shortcuts on"
 msgstr "Розширені ярлики на"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Запитувати перед надсиланням елемента за допомогою Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Ця зміна вимагає перезавантаження grommunio Web"
@@ -5979,7 +5979,7 @@ msgstr "Запит на завдання може мати тільки одно
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Це завдання відбулося в минулому."
 
 msgid "Due date"
 msgstr "Термін виконання"
@@ -6157,7 +6157,7 @@ msgid "The editor could not be found."
 msgstr "Не вдалося знайти редактор."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Що повинен зробити помічник із цим листом? Якщо лист ще порожній, опишіть, який лист потрібно написати."
 
 msgid "Write some text in the message first."
 msgstr "Спочатку введіть текст повідомлення."
@@ -6181,7 +6181,7 @@ msgid "Translated draft"
 msgstr "Перекладена чернетка"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Власна інструкція"
 
 msgid "The message you were composing is no longer open."
 msgstr "Повідомлення, яке ви складали, більше не відкрите."
@@ -6196,7 +6196,7 @@ msgid "Translate"
 msgstr "Перекласти"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Запитати про цей лист…"
 
 msgid "Suggest actions"
 msgstr "Запропонувати дії"
@@ -6241,7 +6241,7 @@ msgid "Please open or select a message first."
 msgstr "Спочатку відкрийте або виберіть повідомлення."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Що ви хотіли б дізнатися про цей лист?"
 
 msgid "Suggested actions"
 msgstr "Запропоновані дії"
@@ -6265,7 +6265,7 @@ msgid "Translation"
 msgstr "Переклад"
 
 msgid "Answer"
-msgstr ""
+msgstr "Відповідь"
 
 msgid "No suggested actions were found for this message."
 msgstr "Для цього повідомлення не знайдено запропонованих дій."
@@ -6463,7 +6463,7 @@ msgid "Fix grammar & spelling"
 msgstr "Виправити граматику та орфографію"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Власна інструкція…"
 
 msgid "Archive"
 msgstr "Архів"
@@ -6502,13 +6502,13 @@ msgid "Share with"
 msgstr "Поділіться з"
 
 msgid "User"
-msgstr ""
+msgstr "Користувач"
 
 msgid "Group"
-msgstr ""
+msgstr "Група"
 
 msgid "Other server"
-msgstr ""
+msgstr "Інший сервер"
 
 msgid "Share Details"
 msgstr "Поділитися деталями"
@@ -7303,7 +7303,7 @@ msgid "Invitation template"
 msgstr "Шаблон запрошення"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Сповіщення батьківського вікна"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Під час зміни пароля сталася невідома помилка."
@@ -7339,7 +7339,7 @@ msgid "One or more fields does contain errors."
 msgstr "Одне або декілька полів містять помилки."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Пароль не змінено. Новий пароль не відповідає вимогам до пароля."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Пароль слабкий. Пароль повинен містити великі та малі літери та цифри. Пароль повинен містити від 8 до 20 символів."
@@ -8394,10 +8394,10 @@ msgstr "Для запиту до ШІ не вибрано повідомленн
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "Профіль ШІ «%s» не визначено. Перевірте PLUGIN_AI_PROFILE_MAP та PLUGIN_AI_PROFILES у файлі config.php плагіна."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "Помічника ШІ не ввімкнено для вашого облікового запису."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Помічник ШІ ще не ввімкнено. Установіть для PLUGIN_AI_ENABLE значення true у файлі config.php плагіна."
@@ -8413,10 +8413,10 @@ msgid "The selected message could not be opened."
 msgstr "Не вдалося відкрити вибране повідомлення."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Модель витратила весь ліміт виведення на міркування. Збільште значення PLUGIN_AI_MAX_OUTPUT_TOKENS або зменште значення PLUGIN_AI_REASONING_EFFORT у файлі config.php плагіна."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "Сервіс ШІ відмовився обробляти це повідомлення."
 
 msgid "connection error"
 msgstr "помилка підключення"
@@ -8442,13 +8442,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "Служба ШІ повернула помилку (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Будь ласка, введіть інструкцію."
 
 msgid "There is no text to work with."
 msgstr "Немає тексту для обробки."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Будь ласка, введіть запитання."
 
 msgid "Unknown AI feature."
 msgstr "Невідома функція ШІ."
@@ -8457,7 +8457,7 @@ msgid "The message appears to be empty."
 msgstr "Здається, повідомлення порожнє."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Установіть для PLUGIN_AI_API_MODE значення 'responses' у файлі config.php плагіна."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Цей бекенд забезпечує інтеграцію WebDAV для Файлів за замовчуванням."
@@ -8664,10 +8664,10 @@ msgid "Unable to look up recipients"
 msgstr "Не вдається виконати пошук одержувачів"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Адреса файлового сервера не дозволена. Будь ласка, зверніться до системного адміністратора."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "З'єднання відхилено"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Шлях до сертифіката Kendox не налаштовано."
@@ -8705,7 +8705,7 @@ msgstr "Пароль не змінюється."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Пароль не змінено: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Помилка під час зміни пароля. Перевірте пароль або зверніться до системного адміністратора."
@@ -8767,7 +8767,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Сертифікат вже зберігається на сервері"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Повідомлення не вдалося підписати або зашифрувати за допомогою S/MIME, тому воно не було надіслано."
 
 msgid "Unable to decrypt certificate"
 msgstr "Не вдається розшифрувати сертифікат"
@@ -9425,7 +9425,7 @@ msgstr "Не вдалося зберегти правила."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "Правило не може переміщувати або копіювати повідомлення до папки «%s»: його поштова скринька не має дозволу на створення елементів у цій папці, і ви не можете надати цей дозвіл."
 
 msgid "Could not load rules."
 msgstr "Не вдалося завантажити правила."
@@ -9434,7 +9434,7 @@ msgid "Task Request:"
 msgstr "Запит на завдання:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Вхід недоступний: не вдається завантажити конфігурацію Keycloak. Зверніться до адміністратора."
 
 msgid "Sign in"
 msgstr "Увійдіть в систему"
@@ -9503,22 +9503,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Неправильні символи UTF-8, можливо, неправильно закодовані"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Цей файл занадто великий для завантаження. Значення параметра PHP memory_limit ({0}) занадто низьке."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Перемістити до папки «Небажана пошта» та додати адресу електронної пошти до чорного списку"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Перемістити до папки «Небажана пошта» та додати домен до чорного списку"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Правило чорного списку успішно створено"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Не вдалося створити правило чорного списку."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Не вдалося створити правило чорного списку для цього відправника."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

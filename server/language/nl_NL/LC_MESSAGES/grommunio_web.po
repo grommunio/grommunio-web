@@ -1861,10 +1861,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Dit is een herhalend taakverzoek. Wilt u alleen deze herhaling of de serie verwijderen?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Herhalende Taak"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Dit is een herhalende taak. Wilt u alleen deze herhaling of alle herhalingen verwijderen?"
 
 msgid "Delete this occurrence"
 msgstr "Verwijder deze herhaling"
@@ -2093,7 +2093,7 @@ msgid "New"
 msgstr "Nieuw"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(niet in de categorielijst)"
 
 msgid "Rename category"
 msgstr "Categorie hernoemen"
@@ -2464,7 +2464,7 @@ msgid "Open the command palette"
 msgstr "Het opdrachtenpalet openen"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Met Ctrl+Enter wordt dit item nu verzonden. Wilt u het verzenden?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Toevoegen/Wijzigen Cc ontvanger"
@@ -4998,7 +4998,7 @@ msgid "Show From field"
 msgstr "Toon afzender"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Afzenderveld altijd weergeven"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Kan niet opslaan als bijlage aan het uploaden is"
@@ -5131,13 +5131,13 @@ msgid "Always request a read receipt"
 msgstr "Vraag altijd om een leesbevestiging"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Ontvangers voorstellen aan wie ik eerder e-mail heb verzonden"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Ook ontvangers uit het adresboek en de contactpersonen voorstellen"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Locatie als resource herkennen"
 
 msgid "Activate attachment reminder"
 msgstr "Activeer bijlageherinnering"
@@ -5163,7 +5163,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Het volledige gesprek in het leesvenster weergeven"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Gesprekken weergeven in {0}"
 
 msgid "Incoming mail"
 msgstr "Binnenkomende email"
@@ -5225,7 +5225,7 @@ msgid "Close original message on reply or forward"
 msgstr "Originele bericht sluiten bij reageren of doorsturen"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Details van zoekresultaten altijd weergeven"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Snelle acties weergeven wanneer u de aanwijzer op een lijstitem plaatst"
@@ -5234,7 +5234,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Als gemachtigde verwijderde items verplaatsen"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "E-maillinks openen met grommunio Web"
 
 msgid "General mail settings"
 msgstr "Algemene e-mailinstellingen"
@@ -5294,13 +5294,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "De ingevulde tijd ligt voor de afwezigheidstijd. Kies een andere tijd."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Verplaatsen naar map"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Deze mappen worden aangeboden wanneer u met de rechtermuisknop op een bericht klikt en 'Verplaatsen naar map' kiest."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Geen mappen geselecteerd"
 
 msgid "Safe Recipients"
 msgstr "Veilige geadresseerden"
@@ -5704,7 +5704,7 @@ msgid "Extended shortcuts on"
 msgstr "Uitgebreide snelkoppelingen op"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Om bevestiging vragen voordat een item met Ctrl+Enter wordt verzonden"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Deze verandering vereist een herlading van grommunio Web"
@@ -5947,7 +5947,7 @@ msgstr "Een taakverzoek mag maar één geadresseerde hebben."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Deze taak ligt in het verleden."
 
 msgid "Due date"
 msgstr "Verloopdatum"
@@ -6125,7 +6125,7 @@ msgid "The editor could not be found."
 msgstr "De editor kon niet worden gevonden."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Wat moet de assistent met deze e-mail doen? Als de e-mail nog leeg is, beschrijf dan de e-mail die moet worden geschreven."
 
 msgid "Write some text in the message first."
 msgstr "Schrijf eerst wat tekst in het bericht."
@@ -6149,7 +6149,7 @@ msgid "Translated draft"
 msgstr "Vertaald concept"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Eigen instructie"
 
 msgid "The message you were composing is no longer open."
 msgstr "Het bericht dat u aan het opstellen was, is niet meer geopend."
@@ -6164,7 +6164,7 @@ msgid "Translate"
 msgstr "Vertalen"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Vraag stellen over deze e-mail…"
 
 msgid "Suggest actions"
 msgstr "Acties voorstellen"
@@ -6209,7 +6209,7 @@ msgid "Please open or select a message first."
 msgstr "Open of selecteer eerst een bericht."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Wat wilt u weten over deze e-mail?"
 
 msgid "Suggested actions"
 msgstr "Voorgestelde acties"
@@ -6233,7 +6233,7 @@ msgid "Translation"
 msgstr "Vertaling"
 
 msgid "Answer"
-msgstr ""
+msgstr "Antwoord"
 
 msgid "No suggested actions were found for this message."
 msgstr "Er zijn geen voorgestelde acties gevonden voor dit bericht."
@@ -6431,7 +6431,7 @@ msgid "Fix grammar & spelling"
 msgstr "Grammatica & spelling corrigeren"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Eigen instructie…"
 
 msgid "Archive"
 msgstr "Archief"
@@ -6470,13 +6470,13 @@ msgid "Share with"
 msgstr "Delen met"
 
 msgid "User"
-msgstr ""
+msgstr "Gebruiker"
 
 msgid "Group"
-msgstr ""
+msgstr "Groep"
 
 msgid "Other server"
-msgstr ""
+msgstr "Andere server"
 
 msgid "Share Details"
 msgstr "Details van gedeeld object"
@@ -7271,7 +7271,7 @@ msgid "Invitation template"
 msgstr "Uitnodigingssjabloon"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Meldingen naar bovenliggend venster"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Er is een onbekende fout opgetreden tijdens het wijzigen van het wachtwoord."
@@ -7307,7 +7307,7 @@ msgid "One or more fields does contain errors."
 msgstr "Een of meer velden bevatten fouten."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Wachtwoord is niet gewijzigd. Het nieuwe wachtwoord voldoet niet aan de wachtwoordvereisten."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Wachtwoord is zwak. Wachtwoord moet hoofdletters, kleine letters en cijfers bevatten. Wachtwoord moet 8 tot 20 tekens bevatten."
@@ -8362,10 +8362,10 @@ msgstr "Er is geen bericht geselecteerd voor het AI-verzoek."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "Het AI-profiel \"%s\" is niet gedefinieerd. Controleer PLUGIN_AI_PROFILE_MAP en PLUGIN_AI_PROFILES in de config.php van de plug-in."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "De AI-assistent is niet ingeschakeld voor uw account."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "De AI-assistent is nog niet ingeschakeld. Stel PLUGIN_AI_ENABLE in op true in de config.php van de plug-in."
@@ -8381,10 +8381,10 @@ msgid "The selected message could not be opened."
 msgstr "Het geselecteerde bericht kon niet worden geopend."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Het model heeft zijn volledige uitvoerbudget aan redeneren besteed. Verhoog PLUGIN_AI_MAX_OUTPUT_TOKENS of verlaag PLUGIN_AI_REASONING_EFFORT in de config.php van de plug-in."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "De AI-dienst heeft geweigerd dit bericht te verwerken."
 
 msgid "connection error"
 msgstr "verbindingsfout"
@@ -8410,13 +8410,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "De AI-service heeft een fout geretourneerd (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Voer een instructie in."
 
 msgid "There is no text to work with."
 msgstr "Er is geen tekst om mee te werken."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Voer een vraag in."
 
 msgid "Unknown AI feature."
 msgstr "Onbekende AI-functie."
@@ -8425,7 +8425,7 @@ msgid "The message appears to be empty."
 msgstr "Het bericht lijkt leeg te zijn."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Stel PLUGIN_AI_API_MODE in op 'responses' in de config.php van de plug-in."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Dit backend biedt de standaard WebDAV-integratie voor Bestanden."
@@ -8632,10 +8632,10 @@ msgid "Unable to look up recipients"
 msgstr "Kan ontvangers niet opzoeken"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Het adres van de bestandsserver is niet toegestaan. Neem contact op met uw systeembeheerder."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Verbinding geweigerd"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Pad van Kendox-certificaat is niet geconfigureerd."
@@ -8673,7 +8673,7 @@ msgstr "Wachtwoord is niet gewijzigd."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Wachtwoord is niet gewijzigd: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Fout bij het wijzigen van het wachtwoord. Controleer uw wachtwoord of neem contact op met de systeembeheerder."
@@ -8735,7 +8735,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Certificaat is al opgeslagen op de server"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Het bericht kon niet worden ondertekend of versleuteld met S/MIME en is niet verzonden."
 
 msgid "Unable to decrypt certificate"
 msgstr "Kan certificaat niet ontsleutelen"
@@ -9391,7 +9391,7 @@ msgstr "Kon de regels niet opslaan."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "De regel kan geen berichten verplaatsen of kopiëren naar de map \"%s\": het postvak van de regel mag daar geen items aanmaken, en u kunt hiervoor geen toestemming verlenen."
 
 msgid "Could not load rules."
 msgstr "Kon de regels niet laden."
@@ -9400,7 +9400,7 @@ msgid "Task Request:"
 msgstr "Taak Verzoek:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Inloggen is niet mogelijk: de Keycloak-configuratie kan niet worden geladen. Neem contact op met uw beheerder."
 
 msgid "Sign in"
 msgstr "Inloggen"
@@ -9469,22 +9469,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Misvormde UTF-8 tekens, mogelijk onjuist gecodeerd"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Dit bestand is te groot om te downloaden. De waarde van PHP memory_limit ({0}) is te laag."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Naar Ongewenste e-mail verplaatsen en het e-mailadres blokkeren"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Naar Ongewenste e-mail verplaatsen en het domein blokkeren"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Blokkeerregel succesvol aangemaakt"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Kan de blokkeerregel niet aanmaken."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Kan geen blokkeerregel voor deze afzender aanmaken."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

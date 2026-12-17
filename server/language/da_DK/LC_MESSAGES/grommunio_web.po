@@ -2088,7 +2088,7 @@ msgid "New"
 msgstr "Ny"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(ikke i kategorilisten)"
 
 msgid "Rename category"
 msgstr "Omdøb kategori"
@@ -2459,7 +2459,7 @@ msgid "Open the command palette"
 msgstr "Åbn kommandopaletten"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Ctrl+Enter sender dette element nu. Vil du sende det?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Tilføj/rediger Cc-modtager"
@@ -5126,13 +5126,13 @@ msgid "Always request a read receipt"
 msgstr "Bed altid om kvittering for læsning"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Foreslå modtagere, som jeg tidligere har sendt e-mails til"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Foreslå også modtagere fra adressebogen og kontakterne"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Slå placeringen op som ressource"
 
 msgid "Activate attachment reminder"
 msgstr "Aktiver påmindelse om vedhæftede filer"
@@ -5158,7 +5158,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Vis hele samtalen i læseruden"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Vis samtaler i {0}"
 
 msgid "Incoming mail"
 msgstr "Indkommende email"
@@ -5229,7 +5229,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Flyt elementer, der slettes, når du arbejder som delegeret"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Åbn e-maillinks med grommunio Web"
 
 msgid "General mail settings"
 msgstr "Generelle email indstillinger"
@@ -5289,13 +5289,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "Tidspunktet som du har opgivet er før starten af dit fravær. Angiv venligst et nyt tidspunkt."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Flyt til mappe"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Disse mapper vises, når du højreklikker på en besked og vælger \"Flyt til mappe\"."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Ingen mapper valgt"
 
 msgid "Safe Recipients"
 msgstr "Sikre modtagere"
@@ -5699,7 +5699,7 @@ msgid "Extended shortcuts on"
 msgstr "Udvidede genveje på"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Spørg, før du sender et element med Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Denne ændring kræver en genindlæsning af grommunio Web"
@@ -5942,7 +5942,7 @@ msgstr "En opgaveanmodning kan kun have én modtager."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Denne opgave ligger i fortiden."
 
 msgid "Due date"
 msgstr "Forfaldsdato"
@@ -6120,7 +6120,7 @@ msgid "The editor could not be found."
 msgstr "Editoren kunne ikke findes."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Hvad skal assistenten gøre med denne e-mail? Hvis e-mailen stadig er tom, skal du beskrive den e-mail, der skal skrives."
 
 msgid "Write some text in the message first."
 msgstr "Skriv noget tekst i meddelelsen først."
@@ -6144,7 +6144,7 @@ msgid "Translated draft"
 msgstr "Oversat kladde"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Egen instruktion"
 
 msgid "The message you were composing is no longer open."
 msgstr "Den meddelelse, du var ved at skrive, er ikke længere åben."
@@ -6159,7 +6159,7 @@ msgid "Translate"
 msgstr "Oversæt"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Spørg om denne e-mail…"
 
 msgid "Suggest actions"
 msgstr "Foreslå handlinger"
@@ -6204,7 +6204,7 @@ msgid "Please open or select a message first."
 msgstr "Åbn eller vælg en meddelelse først."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Hvad vil du gerne vide om denne e-mail?"
 
 msgid "Suggested actions"
 msgstr "Foreslåede handlinger"
@@ -6228,7 +6228,7 @@ msgid "Translation"
 msgstr "Oversættelse"
 
 msgid "Answer"
-msgstr ""
+msgstr "Svar"
 
 msgid "No suggested actions were found for this message."
 msgstr "Der blev ikke fundet nogen foreslåede handlinger for denne meddelelse."
@@ -6426,7 +6426,7 @@ msgid "Fix grammar & spelling"
 msgstr "Ret grammatik & stavning"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Egen instruktion…"
 
 msgid "Archive"
 msgstr "Arkiv"
@@ -6465,13 +6465,13 @@ msgid "Share with"
 msgstr "Del med"
 
 msgid "User"
-msgstr ""
+msgstr "Bruger"
 
 msgid "Group"
-msgstr ""
+msgstr "Gruppe"
 
 msgid "Other server"
-msgstr ""
+msgstr "Anden server"
 
 msgid "Share Details"
 msgstr "Del detaljer"
@@ -7266,7 +7266,7 @@ msgid "Invitation template"
 msgstr "Invitation-skabelon"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Notifikationer til overordnet vindue"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Der opstod en ukendt fejl under ændring af adgangskode."
@@ -7302,7 +7302,7 @@ msgid "One or more fields does contain errors."
 msgstr "Et eller flere felter indeholder fejl."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Adgangskoden er ikke ændret. Den nye adgangskode opfylder ikke kravene til adgangskoder."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Adgangskoden er svag. Adgangskoden skal indeholde store og små bogstaver samt tal. Adgangskoden skal have 8 til 20 tegn."
@@ -8357,10 +8357,10 @@ msgstr "Der blev ikke valgt nogen meddelelse til AI-anmodningen."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "AI-profilen \"%s\" er ikke defineret. Tjek PLUGIN_AI_PROFILE_MAP og PLUGIN_AI_PROFILES i pluginets config.php."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "AI-assistenten er ikke aktiveret for din konto."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "AI-assistenten er ikke aktiveret endnu. Sæt PLUGIN_AI_ENABLE til true i pluginets config.php."
@@ -8376,10 +8376,10 @@ msgid "The selected message could not be opened."
 msgstr "Den valgte meddelelse kunne ikke åbnes."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Modellen brugte hele sit outputbudget på ræsonnement. Forøg PLUGIN_AI_MAX_OUTPUT_TOKENS eller sænk PLUGIN_AI_REASONING_EFFORT i pluginets config.php."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "AI-tjenesten afviste at behandle denne besked."
 
 msgid "connection error"
 msgstr "forbindelsesfejl"
@@ -8405,13 +8405,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "AI-tjenesten returnerede en fejl (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Indtast venligst en instruktion."
 
 msgid "There is no text to work with."
 msgstr "Der er ingen tekst at arbejde med."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Indtast venligst et spørgsmål."
 
 msgid "Unknown AI feature."
 msgstr "Ukendt AI-funktion."
@@ -8420,7 +8420,7 @@ msgid "The message appears to be empty."
 msgstr "Meddelelsen ser ud til at være tom."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Sæt PLUGIN_AI_API_MODE til 'responses' i pluginets config.php."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Denne backend giver standard WebDAV-integration for Files."
@@ -8627,10 +8627,10 @@ msgid "Unable to look up recipients"
 msgstr "Kan ikke slå modtagere op"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Filserveradressen er ikke tilladt. Kontakt venligst din systemadministrator."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Forbindelse afvist"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Stien til Kendox-certifikatet er ikke konfigureret."
@@ -8668,7 +8668,7 @@ msgstr "Adgangskoden er ikke ændret."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Adgangskoden er ikke ændret: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Fejl ved ændring af adgangskode. Kontroller din adgangskode, eller kontakt systemadministratoren."
@@ -8730,7 +8730,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Certifikatet er allerede gemt på serveren"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Meddelelsen kunne ikke signeres eller krypteres med S/MIME og blev ikke sendt."
 
 msgid "Unable to decrypt certificate"
 msgstr "Kan ikke dekryptere certifikat"
@@ -9386,7 +9386,7 @@ msgstr "Kunne ikke gemme regler."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "Reglen kan ikke flytte eller kopiere meddelelser til mappen \"%s\": Reglens postkasse har ikke tilladelse til at oprette elementer der, og du kan ikke give denne tilladelse."
 
 msgid "Could not load rules."
 msgstr "Kunne ikke indlæse regler."
@@ -9395,7 +9395,7 @@ msgid "Task Request:"
 msgstr "Opgaveforespørgsel:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Login er ikke muligt: Keycloak-konfigurationen kan ikke indlæses. Kontakt venligst din administrator."
 
 msgid "Sign in"
 msgstr "Log ind"

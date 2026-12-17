@@ -1857,10 +1857,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Αυτό είναι ένα επαναλαμβανόμενο αίτημα εργασίας. Θέλετε να διαγράψετε μόνο αυτό το περιστατικό ή τη σειρά;"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Επαναλαμβανόμενη εργασία"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "Αυτή είναι μια επαναλαμβανόμενη εργασία. Θέλετε να διαγράψετε μόνο αυτή την περίσταση ή όλες τις περιστάσεις;"
 
 msgid "Delete this occurrence"
 msgstr "Διαγραφή της περίστασης"
@@ -2088,7 +2088,7 @@ msgid "New"
 msgstr "Νέο"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(δεν περιλαμβάνεται στη λίστα κατηγοριών)"
 
 msgid "Rename category"
 msgstr "Μετονομασία κατηγορίας"
@@ -2459,7 +2459,7 @@ msgid "Open the command palette"
 msgstr "Άνοιγμα της παλέτας εντολών"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Το Ctrl+Enter αποστέλλει αυτό το στοιχείο τώρα. Θέλετε να το στείλετε;"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Προσθήκη/Επεξεργασία παραλήπτη Cc"
@@ -4993,7 +4993,7 @@ msgid "Show From field"
 msgstr "Εμφάνιση πεδίου From"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Να εμφανίζεται πάντα το πεδίο «Από»"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Δεν είναι δυνατή η αποθήκευση κατά τη μεταφόρτωση του συνημμένου"
@@ -5126,13 +5126,13 @@ msgid "Always request a read receipt"
 msgstr "Να ζητάτε πάντα απόδειξη ανάγνωσης"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Πρόταση παραληπτών στους οποίους έχω στείλει μηνύματα στο παρελθόν"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Πρόταση παραληπτών και από το βιβλίο διευθύνσεων και τις επαφές"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Επίλυση της τοποθεσίας ως πόρου"
 
 msgid "Activate attachment reminder"
 msgstr "Ενεργοποίηση υπενθύμισης συνημμένου"
@@ -5158,7 +5158,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Εμφάνιση ολόκληρης της συνομιλίας στο παράθυρο ανάγνωσης"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Εμφάνιση συνομιλιών σε {0}"
 
 msgid "Incoming mail"
 msgstr "Εισερχόμενη αλληλογραφία"
@@ -5220,7 +5220,7 @@ msgid "Close original message on reply or forward"
 msgstr "Κλείσιμο αρχικού μηνύματος κατά την απάντηση ή προώθηση"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Να εμφανίζονται πάντα οι λεπτομέρειες των αποτελεσμάτων αναζήτησης"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Εμφάνιση γρήγορων ενεργειών όταν ο δείκτης περνά πάνω από ένα στοιχείο λίστας"
@@ -5229,7 +5229,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Μετακίνηση στοιχείων που διαγράφονται σε γραμματοκιβώτιο όπου ενεργείτε ως αντιπρόσωπος"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Άνοιγμα συνδέσμων email με το grommunio Web"
 
 msgid "General mail settings"
 msgstr "Γενικές ρυθμίσεις αλληλογραφίας"
@@ -5289,13 +5289,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "Η ώρα που πληκτρολογήσατε είναι πριν από την ημερομηνία έναρξης της απουσίας από το γραφείο. Παρακαλούμε επαναπρογραμματίστε."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Μετακίνηση σε φάκελο"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Αυτοί οι φάκελοι εμφανίζονται όταν κάνετε δεξί κλικ σε ένα μήνυμα και επιλέγετε «Μετακίνηση σε φάκελο»."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Δεν έχουν επιλεγεί φάκελοι"
 
 msgid "Safe Recipients"
 msgstr "Ασφαλείς παραλήπτες"
@@ -5699,7 +5699,7 @@ msgid "Extended shortcuts on"
 msgstr "Εκτεταμένες συντομεύσεις στο"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Ερώτηση πριν από την αποστολή στοιχείου με Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "Αυτή η αλλαγή απαιτεί επαναφόρτωση του grommunio Web"
@@ -5942,7 +5942,7 @@ msgstr "Ένα αίτημα εργασίας μπορεί να έχει μόνο
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "Αυτή η εργασία βρίσκεται στο παρελθόν."
 
 msgid "Due date"
 msgstr "Ημ/νία εξόφλησης"
@@ -6120,7 +6120,7 @@ msgid "The editor could not be found."
 msgstr "Δεν ήταν δυνατή η εύρεση του επεξεργαστή."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Τι πρέπει να κάνει ο βοηθός με αυτό το email; Εάν το email είναι ακόμα κενό, περιγράψτε το email που πρέπει να γραφτεί."
 
 msgid "Write some text in the message first."
 msgstr "Γράψτε πρώτα κάποιο κείμενο στο μήνυμα."
@@ -6144,7 +6144,7 @@ msgid "Translated draft"
 msgstr "Μεταφρασμένο πρόχειρο"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Δική σας οδηγία"
 
 msgid "The message you were composing is no longer open."
 msgstr "Το μήνυμα που συντάσσατε δεν είναι πλέον ανοιχτό."
@@ -6159,7 +6159,7 @@ msgid "Translate"
 msgstr "Μετάφραση"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Ερώτηση για αυτό το email…"
 
 msgid "Suggest actions"
 msgstr "Πρόταση ενεργειών"
@@ -6204,7 +6204,7 @@ msgid "Please open or select a message first."
 msgstr "Ανοίξτε ή επιλέξτε πρώτα ένα μήνυμα."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Τι θα θέλατε να μάθετε για αυτό το email;"
 
 msgid "Suggested actions"
 msgstr "Προτεινόμενες ενέργειες"
@@ -6228,7 +6228,7 @@ msgid "Translation"
 msgstr "Μετάφραση"
 
 msgid "Answer"
-msgstr ""
+msgstr "Απάντηση"
 
 msgid "No suggested actions were found for this message."
 msgstr "Δεν βρέθηκαν προτεινόμενες ενέργειες για αυτό το μήνυμα."
@@ -6426,7 +6426,7 @@ msgid "Fix grammar & spelling"
 msgstr "Διόρθωση γραμματικής & ορθογραφίας"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Δική σας οδηγία…"
 
 msgid "Archive"
 msgstr "Αρχείο"
@@ -6465,13 +6465,13 @@ msgid "Share with"
 msgstr "Μοιραστείτε με"
 
 msgid "User"
-msgstr ""
+msgstr "Χρήστης"
 
 msgid "Group"
-msgstr ""
+msgstr "Ομάδα"
 
 msgid "Other server"
-msgstr ""
+msgstr "Άλλος διακομιστής"
 
 msgid "Share Details"
 msgstr "Μοιραστείτε λεπτομέρειες"
@@ -7266,7 +7266,7 @@ msgid "Invitation template"
 msgstr "Πρότυπο πρόσκλησης"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Ειδοποίηση γονικού παραθύρου"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Εμφανίστηκε άγνωστο σφάλμα κατά την αλλαγή του κωδικού πρόσβασης."
@@ -7302,7 +7302,7 @@ msgid "One or more fields does contain errors."
 msgstr "Ένα ή περισσότερα πεδία περιέχουν σφάλματα."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Ο κωδικός πρόσβασης δεν έχει αλλάξει. Ο νέος κωδικός πρόσβασης δεν πληροί τις απαιτήσεις για κωδικούς πρόσβασης."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Ο κωδικός πρόσβασης είναι αδύναμος. Ο κωδικός πρόσβασης πρέπει να περιέχει κεφαλαία, μη κεφαλαία γράμματα και αριθμούς. Ο κωδικός πρόσβασης πρέπει να έχει 8 έως 20 χαρακτήρες."
@@ -8357,10 +8357,10 @@ msgstr "Δεν επιλέχθηκε μήνυμα για το αίτημα AI."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "Το προφίλ AI \"%s\" δεν έχει οριστεί. Ελέγξτε τα PLUGIN_AI_PROFILE_MAP και PLUGIN_AI_PROFILES στο config.php του πρόσθετου."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "Ο βοηθός AI δεν είναι ενεργοποιημένος για τον λογαριασμό σας."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "Ο βοηθός AI δεν έχει ενεργοποιηθεί ακόμη. Ορίστε το PLUGIN_AI_ENABLE σε true στο config.php του πρόσθετου."
@@ -8376,10 +8376,10 @@ msgid "The selected message could not be opened."
 msgstr "Δεν ήταν δυνατό το άνοιγμα του επιλεγμένου μηνύματος."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Το μοντέλο εξάντλησε ολόκληρο το όριο εξόδου του σε συλλογισμό. Αυξήστε το PLUGIN_AI_MAX_OUTPUT_TOKENS ή μειώστε το PLUGIN_AI_REASONING_EFFORT στο config.php του πρόσθετου."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "Η υπηρεσία AI αρνήθηκε να επεξεργαστεί αυτό το μήνυμα."
 
 msgid "connection error"
 msgstr "σφάλμα σύνδεσης"
@@ -8405,13 +8405,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "Η υπηρεσία AI επέστρεψε σφάλμα (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Παρακαλώ εισάγετε μια οδηγία."
 
 msgid "There is no text to work with."
 msgstr "Δεν υπάρχει κείμενο για επεξεργασία."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Παρακαλώ εισάγετε μια ερώτηση."
 
 msgid "Unknown AI feature."
 msgstr "Άγνωστη δυνατότητα AI."
@@ -8420,7 +8420,7 @@ msgid "The message appears to be empty."
 msgstr "Το μήνυμα φαίνεται να είναι κενό."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Ορίστε το PLUGIN_AI_API_MODE σε 'responses' στο config.php του πρόσθετου."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "Αυτό το backend παρέχει την προεπιλεγμένη ενσωμάτωση WebDAV για Αρχεία."
@@ -8627,10 +8627,10 @@ msgid "Unable to look up recipients"
 msgstr "Αδυναμία αναζήτησης παραληπτών"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Η διεύθυνση του διακομιστή αρχείων δεν επιτρέπεται. Παρακαλώ επικοινωνήστε με τον διαχειριστή του συστήματός σας."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Η σύνδεση απορρίφθηκε"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Η διαδρομή του πιστοποιητικού Kendox δεν έχει ρυθμιστεί."
@@ -8668,7 +8668,7 @@ msgstr "Ο κωδικός πρόσβασης δεν έχει αλλάξει."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Ο κωδικός πρόσβασης δεν έχει αλλάξει: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Σφάλμα κατά την αλλαγή κωδικού πρόσβασης. Ελέγξτε τον κωδικό πρόσβασής σας ή επικοινωνήστε με τον διαχειριστή του συστήματος."
@@ -8730,7 +8730,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Το πιστοποιητικό είναι ήδη αποθηκευμένο στο διακομιστή"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Το μήνυμα δεν μπόρεσε να υπογραφεί ή να κρυπτογραφηθεί με S/MIME και δεν αποστάλη."
 
 msgid "Unable to decrypt certificate"
 msgstr "Αδυναμία αποκρυπτογράφησης πιστοποιητικού"
@@ -9386,7 +9386,7 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση κανόνων."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "Ο κανόνας δεν μπορεί να μετακινήσει ή να αντιγράψει μηνύματα στον φάκελο \"%s\": το γραμματοκιβώτιό του δεν έχει δικαίωμα να δημιουργεί στοιχεία εκεί και δεν μπορείτε να του παραχωρήσετε αυτό το δικαίωμα."
 
 msgid "Could not load rules."
 msgstr "Δεν μπόρεσε να φορτώσει κανόνες."
@@ -9395,7 +9395,7 @@ msgid "Task Request:"
 msgstr "Αίτημα εργασίας:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Η σύνδεση δεν είναι διαθέσιμη: δεν είναι δυνατή η φόρτωση της διαμόρφωσης του Keycloak. Παρακαλούμε επικοινωνήστε με τον διαχειριστή σας."
 
 msgid "Sign in"
 msgstr "Σύνδεση"
@@ -9464,22 +9464,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "Κακοσχηματισμένοι χαρακτήρες UTF-8, πιθανώς εσφαλμένα κωδικοποιημένοι"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "Αυτό το αρχείο είναι πολύ μεγάλο για λήψη. Η τιμή του PHP memory_limit ({0}) είναι πολύ χαμηλή."
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "Μετακίνηση στον φάκελο «Ανεπιθύμητη αλληλογραφία» και προσθήκη της διεύθυνσης email στη μαύρη λίστα"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "Μετακίνηση στον φάκελο «Ανεπιθύμητη αλληλογραφία» και προσθήκη του τομέα στη μαύρη λίστα"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "Ο κανόνας μαύρης λίστας δημιουργήθηκε με επιτυχία"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "Δεν είναι δυνατή η δημιουργία του κανόνα μαύρης λίστας."
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "Δεν είναι δυνατή η δημιουργία κανόνα μαύρης λίστας για αυτόν τον αποστολέα."
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

@@ -1839,10 +1839,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "任務通知，您要刪除此通知或序列嗎?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "重複性任務"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "這是重複性任務。您要只刪除此項目，還是刪除所有項目？"
 
 msgid "Delete this occurrence"
 msgstr "刪除此通知"
@@ -2067,7 +2067,7 @@ msgid "New"
 msgstr "新增"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "（不在類別清單中）"
 
 msgid "Rename category"
 msgstr "重新命名類別"
@@ -2437,7 +2437,7 @@ msgid "Open the command palette"
 msgstr "開啟命令選擇區"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "按下 Ctrl+Enter 會立即傳送此項目。您要傳送嗎？"
 
 msgid "Add/Edit Cc recipient"
 msgstr "新增/編輯抄送收件人"
@@ -4959,7 +4959,7 @@ msgid "Show From field"
 msgstr "顯示「從」欄位"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "總是顯示寄件者地址"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "上傳附件時無法儲存"
@@ -5092,13 +5092,13 @@ msgid "Always request a read receipt"
 msgstr "總是要求讀取回條"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "建議我以前寄過郵件的收件者"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "同時從通訊錄和聯絡人中建議收件者"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "將位置解析為資源"
 
 msgid "Activate attachment reminder"
 msgstr "啟動附件提醒"
@@ -5124,7 +5124,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "在閱讀窗格中顯示完整對話"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "在 {0} 中顯示對話"
 
 msgid "Incoming mail"
 msgstr "收到的郵件"
@@ -5186,7 +5186,7 @@ msgid "Close original message on reply or forward"
 msgstr "回覆或轉寄時關閉原始訊息"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "總是顯示搜尋結果的詳細資訊"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "當滑鼠游標停留在清單項目上時顯示快速動作"
@@ -5195,7 +5195,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "移動您以代理人身分刪除的項目"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "使用 grommunio Web 開啟電子郵件連結"
 
 msgid "General mail settings"
 msgstr "一般郵件設定"
@@ -5255,13 +5255,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "您輸入的時間早於「不在辦公室」的日期。請重新安排時間。"
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "移動到資料夾"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "當您在郵件上按右鍵並選擇「移動到資料夾」時，會提供這些資料夾。"
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "未選取任何資料夾"
 
 msgid "Safe Recipients"
 msgstr "安全收件者"
@@ -5665,7 +5665,7 @@ msgid "Extended shortcuts on"
 msgstr "上的延伸捷徑"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "使用 Ctrl+Enter 傳送項目前先詢問"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "此變更需要重新載入 grommunio Web"
@@ -5904,7 +5904,7 @@ msgstr "任務請求只能有一個收件人。"
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "此任務發生在過去。"
 
 msgid "Due date"
 msgstr "到期日"
@@ -6082,7 +6082,7 @@ msgid "The editor could not be found."
 msgstr "找不到編輯器。"
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "助理應如何處理這封郵件？若郵件仍為空白，請描述要撰寫的郵件。"
 
 msgid "Write some text in the message first."
 msgstr "請先在郵件中輸入一些文字。"
@@ -6106,7 +6106,7 @@ msgid "Translated draft"
 msgstr "草稿已翻譯"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "自訂指示"
 
 msgid "The message you were composing is no longer open."
 msgstr "您正在撰寫的郵件已關閉。"
@@ -6121,7 +6121,7 @@ msgid "Translate"
 msgstr "翻譯"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "就此郵件提問…"
 
 msgid "Suggest actions"
 msgstr "建議動作"
@@ -6166,7 +6166,7 @@ msgid "Please open or select a message first."
 msgstr "請先開啟或選取一封郵件。"
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "您想了解這封郵件的哪些內容？"
 
 msgid "Suggested actions"
 msgstr "建議的動作"
@@ -6190,7 +6190,7 @@ msgid "Translation"
 msgstr "翻譯"
 
 msgid "Answer"
-msgstr ""
+msgstr "回答"
 
 msgid "No suggested actions were found for this message."
 msgstr "找不到此郵件的建議動作。"
@@ -6388,7 +6388,7 @@ msgid "Fix grammar & spelling"
 msgstr "修正文法與拼字"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "自訂指示…"
 
 msgid "Archive"
 msgstr "存檔"
@@ -6427,13 +6427,13 @@ msgid "Share with"
 msgstr "分享給"
 
 msgid "User"
-msgstr ""
+msgstr "使用者"
 
 msgid "Group"
-msgstr ""
+msgstr "群組"
 
 msgid "Other server"
-msgstr ""
+msgstr "其他伺服器"
 
 msgid "Share Details"
 msgstr "分享詳細資訊"
@@ -7228,7 +7228,7 @@ msgid "Invitation template"
 msgstr "邀請函範本"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "父視窗通知"
 
 msgid "An unknown error occurred while changing password."
 msgstr "變更密碼時發生未知錯誤。"
@@ -7264,7 +7264,7 @@ msgid "One or more fields does contain errors."
 msgstr "一個或多個欄位確實包含錯誤。"
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "密碼未變更。新密碼不符合密碼要求。"
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "密碼過於簡單。密碼應包含大寫字母、小寫字母及數字。密碼長度應為 8 至 20 個字元。"
@@ -8319,10 +8319,10 @@ msgstr "未針對 AI 要求選取任何郵件。"
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "AI 設定檔「%s」未定義。請檢查外掛程式 config.php 中的 PLUGIN_AI_PROFILE_MAP 和 PLUGIN_AI_PROFILES。"
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "您的帳戶未啟用 AI 助理。"
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "AI 助理尚未啟用。請在外掛程式的 config.php 中將 PLUGIN_AI_ENABLE 設為 true。"
@@ -8338,10 +8338,10 @@ msgid "The selected message could not be opened."
 msgstr "無法開啟所選的郵件。"
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "模型已將全部輸出額度用於推理。請在外掛程式的 config.php 中提高 PLUGIN_AI_MAX_OUTPUT_TOKENS 或降低 PLUGIN_AI_REASONING_EFFORT。"
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "AI 服務拒絕處理此郵件。"
 
 msgid "connection error"
 msgstr "連線錯誤"
@@ -8367,13 +8367,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "AI 服務傳回錯誤（HTTP %d）。"
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "請輸入指示。"
 
 msgid "There is no text to work with."
 msgstr "沒有可處理的文字。"
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "請輸入問題。"
 
 msgid "Unknown AI feature."
 msgstr "未知的 AI 功能。"
@@ -8382,7 +8382,7 @@ msgid "The message appears to be empty."
 msgstr "郵件似乎是空的。"
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "請在外掛程式的 config.php 中將 PLUGIN_AI_API_MODE 設為 'responses'。"
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "此後台為檔案提供預設的 WebDAV 整合。"
@@ -8589,10 +8589,10 @@ msgid "Unable to look up recipients"
 msgstr "無法查詢共用對象"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "不允許使用此檔案伺服器位址。請聯絡您的系統管理員。"
 
 msgid "Connection refused"
-msgstr ""
+msgstr "連線遭拒"
 
 msgid "Kendox certificate path is not configured."
 msgstr "尚未設定 Kendox 憑證路徑。"
@@ -8630,7 +8630,7 @@ msgstr "密碼未變更。"
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "密碼未變更：%s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "變更密碼時發生錯誤。請確認您的密碼，或聯絡系統管理員。"
@@ -8692,7 +8692,7 @@ msgid "Certificate is already stored on the server"
 msgstr "證書已儲存在伺服器上"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "此郵件無法使用 S/MIME 簽署或加密，因此未傳送。"
 
 msgid "Unable to decrypt certificate"
 msgstr "無法解密憑證"
@@ -9346,7 +9346,7 @@ msgstr "無法儲存規則。"
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "此規則無法將訊息移動或複製到資料夾「%s」：規則所屬的信箱無權在此資料夾中建立項目，且您無法授予此權限。"
 
 msgid "Could not load rules."
 msgstr "無法載入規則。"
@@ -9355,7 +9355,7 @@ msgid "Task Request:"
 msgstr "任務要求："
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "無法登入：無法載入 Keycloak 設定。請聯絡您的管理員。"
 
 msgid "Sign in"
 msgstr "登入"
@@ -9424,22 +9424,22 @@ msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
 msgstr "畸形 UTF-8 字元，可能未正確編碼"
 
 msgid "This file is too large to download. The PHP memory_limit value ({0}) is too low."
-msgstr ""
+msgstr "此檔案過大，無法下載。PHP memory_limit 值（{0}）過低。"
 
 msgid "Move to Junk Folder and add the Email to blacklist"
-msgstr ""
+msgstr "移動到垃圾郵件資料夾並將電子郵件地址加入黑名單"
 
 msgid "Move to Junk Folder and add the domain to blacklist"
-msgstr ""
+msgstr "移動到垃圾郵件資料夾並將網域加入黑名單"
 
 msgid "Blacklist rule created successfully"
-msgstr ""
+msgstr "黑名單規則已成功建立"
 
 msgid "Unable to create the blacklist rule."
-msgstr ""
+msgstr "無法建立黑名單規則。"
 
 msgid "Unable to create a blacklist rule for this sender."
-msgstr ""
+msgstr "無法為此寄件者建立黑名單規則。"
 
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"

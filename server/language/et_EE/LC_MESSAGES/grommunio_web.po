@@ -1862,10 +1862,10 @@ msgid "This is a recurring task request. Do you want to delete only this occurre
 msgstr "Tegemist on korduva ülesandepäringuga. Kas soovite kustutada ainult selle sündmuse või kogu seeria?"
 
 msgid "Recurring Task"
-msgstr ""
+msgstr "Korduv ülesanne"
 
 msgid "This is a recurring task. Do you want to delete only this occurrence or all occurrences?"
-msgstr ""
+msgstr "See on korduv ülesanne. Kas soovite kustutada ainult selle sündmuse või kõik sündmused?"
 
 msgid "Delete this occurrence"
 msgstr "Kustuta see sündmus"
@@ -2093,7 +2093,7 @@ msgid "New"
 msgstr "Uus"
 
 msgid "(not in category list)"
-msgstr ""
+msgstr "(pole kategooriate loendis)"
 
 msgid "Rename category"
 msgstr "Kategoriseeri ümber"
@@ -2464,7 +2464,7 @@ msgid "Open the command palette"
 msgstr "Ava käsupalett"
 
 msgid "Ctrl+Enter sends this item now. Do you want to send it?"
-msgstr ""
+msgstr "Ctrl+Enter saadab selle üksuse kohe ära. Kas soovite selle saata?"
 
 msgid "Add/Edit Cc recipient"
 msgstr "Lisa/muuda koopia saaja"
@@ -5003,7 +5003,7 @@ msgid "Show From field"
 msgstr "Näita väljalt"
 
 msgid "Always show from email"
-msgstr ""
+msgstr "Näita alati saatjavälja"
 
 msgid "Cannot save while attachment is being uploaded"
 msgstr "Manuse üleslaadimise ajal ei saa salvestada"
@@ -5136,13 +5136,13 @@ msgid "Always request a read receipt"
 msgstr "Alati nõuda lugemiskviitungi"
 
 msgid "Suggest recipients I have sent mail to before"
-msgstr ""
+msgstr "Paku adressaate, kellele olen varem kirju saatnud"
 
 msgid "Also suggest recipients from the address book and contacts"
 msgstr "Paku adressaate ka aadressiraamatust ja kontaktidest"
 
 msgid "Resolve location as resource"
-msgstr ""
+msgstr "Tuvasta asukoht ressursina"
 
 msgid "Activate attachment reminder"
 msgstr "Aktiveerige manuse meeldetuletus"
@@ -5168,7 +5168,7 @@ msgid "Show the entire conversation in the reading pane"
 msgstr "Kuva lugemispaanil kogu vestlus"
 
 msgid "Show conversations in {0}"
-msgstr ""
+msgstr "Näita vestlusi postkastis {0}"
 
 msgid "Incoming mail"
 msgstr "Saabuv post"
@@ -5230,7 +5230,7 @@ msgid "Close original message on reply or forward"
 msgstr "Sulge algne sõnum vastamisel või edastamisel"
 
 msgid "Always show search results details"
-msgstr ""
+msgstr "Näita alati otsingutulemuste üksikasju"
 
 msgid "Show quick actions when hovering over a list item"
 msgstr "Kuva kiirtoimingud, kui kursor on loendiüksuse kohal"
@@ -5239,7 +5239,7 @@ msgid "Move items deleted in delegate's store"
 msgstr "Teisalda delegaadina kustutatud üksused"
 
 msgid "Open email links with grommunio Web"
-msgstr ""
+msgstr "Ava e-posti lingid grommunio Webiga"
 
 msgid "General mail settings"
 msgstr "Üldised posti seaded"
@@ -5299,13 +5299,13 @@ msgid "The time you entered is before the out of office date. Please reschedule.
 msgstr "Sisestatud kellaaeg on enne tööaja lõppemise kuupäeva. Palun tehke uus ajakava."
 
 msgid "Move to Folder"
-msgstr ""
+msgstr "Liiguta kausta"
 
 msgid "These folders are offered when you right-click a message and choose Move to Folder."
-msgstr ""
+msgstr "Need kaustad pakutakse välja, kui paremklõpsate sõnumil ja valite „Liiguta kausta“."
 
 msgid "No folders chosen"
-msgstr ""
+msgstr "Ühtegi kausta pole valitud"
 
 msgid "Safe Recipients"
 msgstr "Turvalised adressaadid"
@@ -5713,7 +5713,7 @@ msgid "Extended shortcuts on"
 msgstr "Laiendatud otseteed"
 
 msgid "Ask before sending an item with Ctrl+Enter"
-msgstr ""
+msgstr "Küsi enne üksuse saatmist klahvidega Ctrl+Enter"
 
 msgid "This change requires a reload of grommunio Web"
 msgstr "See muudatus nõuab grommunio Webi uuesti laadimist"
@@ -5960,7 +5960,7 @@ msgstr "Ülesandepäringul võib olla ainult üks saaja."
 
 msgctxt "task.dialog"
 msgid "This task occurs in the past."
-msgstr ""
+msgstr "See ülesanne toimub minevikus."
 
 msgid "Due date"
 msgstr "Tähtaeg"
@@ -6138,7 +6138,7 @@ msgid "The editor could not be found."
 msgstr "Redaktorit ei leitud."
 
 msgid "What should the assistant do with this email? If the email is still empty, describe the email to write."
-msgstr ""
+msgstr "Mida peaks assistent selle e-kirjaga tegema? Kui e-kiri on veel tühi, kirjelda, milline e-kiri tuleb kirjutada."
 
 msgid "Write some text in the message first."
 msgstr "Kirjuta esmalt sõnumisse veidi teksti."
@@ -6162,7 +6162,7 @@ msgid "Translated draft"
 msgstr "Tõlgitud mustand"
 
 msgid "Own instruction"
-msgstr ""
+msgstr "Oma juhis"
 
 msgid "The message you were composing is no longer open."
 msgstr "Sõnum, mida koostasid, ei ole enam avatud."
@@ -6177,7 +6177,7 @@ msgid "Translate"
 msgstr "Tõlgi"
 
 msgid "Ask about this email…"
-msgstr ""
+msgstr "Küsi selle e-kirja kohta…"
 
 msgid "Suggest actions"
 msgstr "Paku toiminguid"
@@ -6222,7 +6222,7 @@ msgid "Please open or select a message first."
 msgstr "Palun ava või vali esmalt sõnum."
 
 msgid "What would you like to know about this email?"
-msgstr ""
+msgstr "Mida soovid selle e-kirja kohta teada?"
 
 msgid "Suggested actions"
 msgstr "Soovitatud toimingud"
@@ -6246,7 +6246,7 @@ msgid "Translation"
 msgstr "Tõlge"
 
 msgid "Answer"
-msgstr ""
+msgstr "Vastus"
 
 msgid "No suggested actions were found for this message."
 msgstr "Selle sõnumi jaoks ei leitud soovitatud toiminguid."
@@ -6444,7 +6444,7 @@ msgid "Fix grammar & spelling"
 msgstr "Paranda grammatikat ja õigekirja"
 
 msgid "Own instruction…"
-msgstr ""
+msgstr "Oma juhis…"
 
 msgid "Archive"
 msgstr "Arhiiv"
@@ -6483,13 +6483,13 @@ msgid "Share with"
 msgstr "Jagage koos"
 
 msgid "User"
-msgstr ""
+msgstr "Kasutaja"
 
 msgid "Group"
-msgstr ""
+msgstr "Grupp"
 
 msgid "Other server"
-msgstr ""
+msgstr "Muu server"
 
 msgid "Share Details"
 msgstr "Jaga üksikasjad"
@@ -7284,7 +7284,7 @@ msgid "Invitation template"
 msgstr "Kutse mall"
 
 msgid "Parent Notification"
-msgstr ""
+msgstr "Teated ülemaknale"
 
 msgid "An unknown error occurred while changing password."
 msgstr "Salasõna muutmisel tekkis tundmatu viga."
@@ -7320,7 +7320,7 @@ msgid "One or more fields does contain errors."
 msgstr "Üks või mitu välja sisaldab vigu."
 
 msgid "Password is not changed. The new password does not meet the password requirements."
-msgstr ""
+msgstr "Parooli ei ole muudetud. Uus parool ei vasta paroolinõuetele."
 
 msgid "Password is weak. Password should contain capital, non-capital letters and numbers. Password should have 8 to 20 characters."
 msgstr "Salasõna on nõrk. Mõistlik salasõna peaks sisaldama suurtähti, väiketähti ja numbreid ning olema pikkusega 8-20 tähemärki."
@@ -8391,10 +8391,10 @@ msgstr "AI-päringu jaoks ei valitud ühtegi sõnumit."
 
 #, php-format
 msgid "The AI profile \"%s\" is not defined. Check PLUGIN_AI_PROFILE_MAP and PLUGIN_AI_PROFILES in the plugin config.php."
-msgstr ""
+msgstr "AI-profiili \"%s\" ei ole määratud. Kontrolli plugina config.php failis sätteid PLUGIN_AI_PROFILE_MAP ja PLUGIN_AI_PROFILES."
 
 msgid "The AI assistant is not enabled for your account."
-msgstr ""
+msgstr "AI-assistent pole sinu konto jaoks lubatud."
 
 msgid "The AI assistant is not enabled yet. Set PLUGIN_AI_ENABLE to true in the plugin config.php."
 msgstr "AI-assistent pole veel lubatud. Määra plugina config.php failis PLUGIN_AI_ENABLE väärtuseks true."
@@ -8410,10 +8410,10 @@ msgid "The selected message could not be opened."
 msgstr "Valitud sõnumit ei saanud avada."
 
 msgid "The model spent its whole output budget on reasoning. Raise PLUGIN_AI_MAX_OUTPUT_TOKENS or lower PLUGIN_AI_REASONING_EFFORT in the plugin config.php."
-msgstr ""
+msgstr "Mudel kulutas kogu oma väljundimahu arutlemisele. Suurenda plugina config.php failis sätte PLUGIN_AI_MAX_OUTPUT_TOKENS väärtust või vähenda sätte PLUGIN_AI_REASONING_EFFORT väärtust."
 
 msgid "The AI service declined to process this message."
-msgstr ""
+msgstr "AI-teenus keeldus seda sõnumit töötlemast."
 
 msgid "connection error"
 msgstr "ühenduse viga"
@@ -8439,13 +8439,13 @@ msgid "The AI service returned an error (HTTP %d)."
 msgstr "AI-teenus tagastas vea (HTTP %d)."
 
 msgid "Please enter an instruction."
-msgstr ""
+msgstr "Palun sisesta juhis."
 
 msgid "There is no text to work with."
 msgstr "Pole teksti, millega töötada."
 
 msgid "Please enter a question."
-msgstr ""
+msgstr "Palun sisesta küsimus."
 
 msgid "Unknown AI feature."
 msgstr "Tundmatu AI-funktsioon."
@@ -8454,7 +8454,7 @@ msgid "The message appears to be empty."
 msgstr "Sõnum näib olevat tühi."
 
 msgid "Set PLUGIN_AI_API_MODE to 'responses' in the plugin config.php."
-msgstr ""
+msgstr "Määra plugina config.php failis PLUGIN_AI_API_MODE väärtuseks 'responses'."
 
 msgid "This backend provides the default WebDAV integration for Files."
 msgstr "See backend pakub failide jaoks vaikimisi WebDAV-integratsiooni."
@@ -8661,10 +8661,10 @@ msgid "Unable to look up recipients"
 msgstr "Saajate otsimine ebaõnnestus"
 
 msgid "The file server address is not allowed. Please contact your system administrator."
-msgstr ""
+msgstr "Failiserveri aadress ei ole lubatud. Palun võtke ühendust oma süsteemiadministraatoriga."
 
 msgid "Connection refused"
-msgstr ""
+msgstr "Ühendus keelati"
 
 msgid "Kendox certificate path is not configured."
 msgstr "Kendoxi sertifikaadi tee pole seadistatud."
@@ -8702,7 +8702,7 @@ msgstr "Salasõna ei ole muudetud."
 
 #, php-format
 msgid "Password is not changed: %s"
-msgstr ""
+msgstr "Parooli ei ole muudetud: %s"
 
 msgid "Error changing password. Please verify your password or contact the system administrator."
 msgstr "Parooli muutmisel tekkis viga. Palun kontrollige oma parooli või võtke ühendust süsteemiadministraatoriga."
@@ -8766,7 +8766,7 @@ msgid "Certificate is already stored on the server"
 msgstr "Sertifikaat on juba serveris salvestatud"
 
 msgid "The message could not be signed or encrypted with S/MIME and was not sent."
-msgstr ""
+msgstr "Sõnumit ei õnnestunud S/MIME-ga allkirjastada ega krüpteerida ning seda ei saadetud."
 
 msgid "Unable to decrypt certificate"
 msgstr "Sertifikaadi dekrüpteerimine ei ole võimalik"
@@ -9429,7 +9429,7 @@ msgstr "Ei suutnud reegleid salvestada."
 
 #, php-format
 msgid "The rule cannot move or copy messages to the folder \"%s\": its mailbox is not allowed to create items there, and you cannot grant this."
-msgstr ""
+msgstr "Reegel ei saa sõnumeid teisaldada ega kopeerida kausta \"%s\": reegli postkastil ei ole lubatud sinna objekte luua ja te ei saa seda luba anda."
 
 msgid "Could not load rules."
 msgstr "Ei saanud reegleid laadida."
@@ -9438,7 +9438,7 @@ msgid "Task Request:"
 msgstr "Ülesande taotlus:"
 
 msgid "Sign-in is not available: the Keycloak configuration cannot be loaded. Please contact your administrator."
-msgstr ""
+msgstr "Sisselogimine ei ole võimalik: Keycloaki konfiguratsiooni ei saa laadida. Palun võtke ühendust oma administraatoriga."
 
 msgid "Sign in"
 msgstr "Logi sisse"
