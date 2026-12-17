@@ -279,7 +279,7 @@ Grommunio.common.recurrence.dialogs.WeeklyPanel = Ext.extend(Grommunio.common.re
 	 */
 	onWeeklyRegenerateChange: function(field, value)
 	{
-		this.onSubtypePropertyChange(Grommunio.common.recurrence.data.RecurrenceSubtype.WEEKLY_REGENERATE, field, value * (7 * 24 * 60));
+		this.onSubtypePropertyChange(Grommunio.common.recurrence.data.RecurrenceSubtype.WEEKLY_REGENERATE, field, value);
 	},
 
 	/**
