@@ -106,6 +106,20 @@ $emit = static function (string $event, array $data): void {
 	flush();
 };
 
+// A reasoning model sends no text while it thinks, and a request may wait in
+// the service's queue first: without traffic, nginx (fastcgi_read_timeout) or a
+// proxy on the way ends the quiet stream. An SSE comment every 5 s keeps it open.
+$keepAlive = time();
+AIProvider::$onProgress = static function () use (&$keepAlive): bool {
+	if (time() - $keepAlive >= 5) {
+		echo ": keep-alive\n\n";
+		flush();
+		$keepAlive = time();
+	}
+
+	return true;
+};
+
 try {
 	$config = AIConfig::get();
 	if (!$config->isConfigured()) {
