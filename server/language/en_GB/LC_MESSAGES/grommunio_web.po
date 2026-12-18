@@ -2876,6 +2876,9 @@ msgstr "has importance…"
 msgid "has an attachment"
 msgstr "has an attachment"
 
+msgid "is a meeting invitation or update"
+msgstr "is a meeting invitation or update"
+
 msgid "is sent to…"
 msgstr "is sent to…"
 

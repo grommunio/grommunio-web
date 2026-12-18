@@ -2873,6 +2873,9 @@ msgstr "quyidagi muhimlikka ega…"
 msgid "has an attachment"
 msgstr "ilovasi bor"
 
+msgid "is a meeting invitation or update"
+msgstr "yig'ilishga taklif yoki uning yangilanishi"
+
 msgid "is sent to…"
 msgstr "quyidagilarga yuborilgan…"
 

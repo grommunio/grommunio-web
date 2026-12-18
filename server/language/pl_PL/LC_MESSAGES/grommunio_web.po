@@ -2901,6 +2901,9 @@ msgstr "oznaczone jako ważne…"
 msgid "has an attachment"
 msgstr "zawiera załącznik"
 
+msgid "is a meeting invitation or update"
+msgstr "jest zaproszeniem na spotkanie lub aktualizacją"
+
 msgid "is sent to…"
 msgstr "wysłano do…"
 

@@ -3107,6 +3107,9 @@ msgstr "als wichtig markiert…"
 msgid "has an attachment"
 msgstr "enthaltet en Aahang"
 
+msgid "is a meeting invitation or update"
+msgstr "isch e Besprechigsaafraag oder -aktualisierig"
+
 msgid "is sent to…"
 msgstr "isch gschickt worde aa…"
 

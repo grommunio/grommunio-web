@@ -2874,6 +2874,9 @@ msgstr "huet d'Wichtegkeet…"
 msgid "has an attachment"
 msgstr "huet en Unhang"
 
+msgid "is a meeting invitation or update"
+msgstr "ass eng Reuniounsufro oder -aktualiséierung"
+
 msgid "is sent to…"
 msgstr "gëtt geschéckt un…"
 

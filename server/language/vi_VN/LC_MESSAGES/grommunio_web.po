@@ -2873,6 +2873,9 @@ msgstr "có mức độ quan trọng…"
 msgid "has an attachment"
 msgstr "có tệp đính kèm"
 
+msgid "is a meeting invitation or update"
+msgstr "là lời mời họp hoặc bản cập nhật"
+
 msgid "is sent to…"
 msgstr "được gửi đến…"
 

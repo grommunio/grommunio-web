@@ -2873,6 +2873,9 @@ msgstr "महत्त्व आहे…"
 msgid "has an attachment"
 msgstr "संलग्नक आहे"
 
+msgid "is a meeting invitation or update"
+msgstr "बैठकीचे आमंत्रण किंवा अद्यतन आहे"
+
 msgid "is sent to…"
 msgstr "यांना पाठवला…"
 

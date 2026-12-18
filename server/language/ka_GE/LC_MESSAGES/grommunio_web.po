@@ -2873,6 +2873,9 @@ msgstr "აქვს მნიშვნელობა…"
 msgid "has an attachment"
 msgstr "აქვს დანართი"
 
+msgid "is a meeting invitation or update"
+msgstr "არის შეხვედრის მოწვევა ან განახლება"
+
 msgid "is sent to…"
 msgstr "გაგზავნილია მიმღებისთვის…"
 

@@ -2873,6 +2873,9 @@ msgstr "garrantzi hau du…"
 msgid "has an attachment"
 msgstr "eranskina du"
 
+msgid "is a meeting invitation or update"
+msgstr "bilera-gonbidapena edo eguneratzea da"
+
 msgid "is sent to…"
 msgstr "honi bidali zaio…"
 

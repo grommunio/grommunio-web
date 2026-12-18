@@ -2873,6 +2873,9 @@ msgstr "የሚከተለው አስፈላጊነት ካለው…"
 msgid "has an attachment"
 msgstr "አባሪ ካለው"
 
+msgid "is a meeting invitation or update"
+msgstr "የስብሰባ ግብዣ ወይም ማሻሻያ ከሆነ"
+
 msgid "is sent to…"
 msgstr "ለሚከተሉት የተላከ ከሆነ…"
 

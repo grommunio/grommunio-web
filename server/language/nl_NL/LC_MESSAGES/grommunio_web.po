@@ -2881,6 +2881,9 @@ msgstr "heeft belangrijkheid…"
 msgid "has an attachment"
 msgstr "bevat bijlage"
 
+msgid "is a meeting invitation or update"
+msgstr "is een vergaderverzoek of een update daarvan"
+
 msgid "is sent to…"
 msgstr "is verzonden aan…"
 

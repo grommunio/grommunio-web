@@ -2873,6 +2873,9 @@ msgstr "ач холбогдол нь…"
 msgid "has an attachment"
 msgstr "хавсралттай"
 
+msgid "is a meeting invitation or update"
+msgstr "уулзалтын урилга эсвэл шинэчлэл"
+
 msgid "is sent to…"
 msgstr "дараах хүнд илгээсэн…"
 

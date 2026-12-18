@@ -2876,6 +2876,9 @@ msgstr "έχει σημασία…"
 msgid "has an attachment"
 msgstr "έχει ένα συνημμένο"
 
+msgid "is a meeting invitation or update"
+msgstr "είναι πρόσκληση σε συνάντηση ή ενημέρωσή της"
+
 msgid "is sent to…"
 msgstr "αποστέλλεται στο…"
 

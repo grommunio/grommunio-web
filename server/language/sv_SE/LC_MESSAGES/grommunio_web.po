@@ -2916,6 +2916,9 @@ msgstr "har prioriteten…"
 msgid "has an attachment"
 msgstr "har en bilaga"
 
+msgid "is a meeting invitation or update"
+msgstr "är en mötesförfrågan eller uppdatering"
+
 msgid "is sent to…"
 msgstr "skickas till…"
 

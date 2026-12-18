@@ -2900,6 +2900,9 @@ msgstr "имеет важное значение…"
 msgid "has an attachment"
 msgstr "имеет вложение"
 
+msgid "is a meeting invitation or update"
+msgstr "приглашение на собрание или обновление"
+
 msgid "is sent to…"
 msgstr "отправляется…"
 

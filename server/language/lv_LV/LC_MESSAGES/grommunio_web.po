@@ -2873,6 +2873,9 @@ msgstr "ir svarīgums…"
 msgid "has an attachment"
 msgstr "ir pielikums"
 
+msgid "is a meeting invitation or update"
+msgstr "ir sanāksmes uzaicinājums vai tā atjauninājums"
+
 msgid "is sent to…"
 msgstr "ir nosūtīts…"
 

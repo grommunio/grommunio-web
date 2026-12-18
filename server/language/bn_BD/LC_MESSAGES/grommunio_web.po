@@ -2873,6 +2873,9 @@ msgstr "নির্দিষ্ট গুরুত্ব রয়েছে…"
 msgid "has an attachment"
 msgstr "সংযুক্তি রয়েছে"
 
+msgid "is a meeting invitation or update"
+msgstr "মিটিংয়ের আমন্ত্রণ বা আপডেট হয়"
+
 msgid "is sent to…"
 msgstr "নির্দিষ্ট প্রাপককে পাঠানো হয়েছে…"
 

@@ -2874,6 +2874,9 @@ msgstr "tōna hiranga…"
 msgid "has an attachment"
 msgstr "he tāpiritanga tōna"
 
+msgid "is a meeting invitation or update"
+msgstr "he pōwhiri hui, he whakahou rānei"
+
 msgid "is sent to…"
 msgstr "i tukuna ki…"
 

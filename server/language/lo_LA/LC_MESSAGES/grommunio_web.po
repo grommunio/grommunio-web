@@ -2873,6 +2873,9 @@ msgstr "ມີຄວາມສຳຄັນ…"
 msgid "has an attachment"
 msgstr "ມີໄຟລ໌ແນບ"
 
+msgid "is a meeting invitation or update"
+msgstr "ເປັນຄຳເຊີນປະຊຸມ ຫຼື ການອັບເດດ"
+
 msgid "is sent to…"
 msgstr "ຖືກສົ່ງເຖິງ…"
 

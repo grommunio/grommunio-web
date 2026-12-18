@@ -2873,6 +2873,9 @@ msgstr "مخصوص اهميت هجي…"
 msgid "has an attachment"
 msgstr "منسلڪ فائل هجي"
 
+msgid "is a meeting invitation or update"
+msgstr "گڏجاڻي جي دعوت يا تازه ڪاري هجي"
+
 msgid "is sent to…"
 msgstr "مخصوص ماڻهن ڏانهن موڪليو وڃي…"
 

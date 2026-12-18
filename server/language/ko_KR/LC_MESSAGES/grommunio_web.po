@@ -2851,6 +2851,9 @@ msgstr "중요성이 있습니다…"
 msgid "has an attachment"
 msgstr "첨부 파일이 있습니다."
 
+msgid "is a meeting invitation or update"
+msgstr "미팅 초대 또는 업데이트입니다."
+
 msgid "is sent to…"
 msgstr "로 전송됩니다…"
 

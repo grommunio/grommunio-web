@@ -2873,6 +2873,9 @@ msgstr "müəyyən vacibliyə malikdir…"
 msgid "has an attachment"
 msgstr "qoşması var"
 
+msgid "is a meeting invitation or update"
+msgstr "iclas dəvəti və ya yeniləməsidir"
+
 msgid "is sent to…"
 msgstr "bu alıcılara göndərilib…"
 

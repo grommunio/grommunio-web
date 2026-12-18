@@ -2890,6 +2890,9 @@ msgstr "fontos…"
 msgid "has an attachment"
 msgstr "mellékletet tartalmaz"
 
+msgid "is a meeting invitation or update"
+msgstr "értekezlet-összehívás vagy annak frissítése"
+
 msgid "is sent to…"
 msgstr "elküldik…"
 

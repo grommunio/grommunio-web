@@ -2873,6 +2873,9 @@ msgstr "အရေးပါမှု အဆင့်မှာ…"
 msgid "has an attachment"
 msgstr "ပူးတွဲဖိုင် ပါရှိသည်"
 
+msgid "is a meeting invitation or update"
+msgstr "အစည်းအဝေး ဖိတ်ကြားချက် သို့မဟုတ် အပ်ဒိတ် ဖြစ်သည်"
+
 msgid "is sent to…"
 msgstr "အောက်ပါသူထံ ပို့ထားသည်…"
 

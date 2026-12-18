@@ -2873,6 +2873,9 @@ msgstr "unokubaluleka…"
 msgid "has an attachment"
 msgstr "unokunamathiselwe"
 
+msgid "is a meeting invitation or update"
+msgstr "iyisimemo somhlangano noma isibuyekezo"
+
 msgid "is sent to…"
 msgstr "uthunyelwe ku…"
 

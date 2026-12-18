@@ -2873,6 +2873,9 @@ msgstr "ունի կարևորություն…"
 msgid "has an attachment"
 msgstr "ունի կցորդ"
 
+msgid "is a meeting invitation or update"
+msgstr "ժողովի հրավեր կամ թարմացում է"
+
 msgid "is sent to…"
 msgstr "ուղարկվել է հետևյալին…"
 

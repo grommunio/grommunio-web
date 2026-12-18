@@ -2874,6 +2874,9 @@ msgstr "möhümligi…"
 msgid "has an attachment"
 msgstr "goşundysy bar"
 
+msgid "is a meeting invitation or update"
+msgstr "ýygnak çakylygy ýa-da onuň täzelenmesi"
+
 msgid "is sent to…"
 msgstr "alyjysy…"
 

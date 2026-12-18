@@ -2873,6 +2873,9 @@ msgstr "мае важнасць…"
 msgid "has an attachment"
 msgstr "мае далучэнне"
 
+msgid "is a meeting invitation or update"
+msgstr "запрашэнне на нараду або яго абнаўленне"
+
 msgid "is sent to…"
 msgstr "адпраўлена атрымальніку…"
 

@@ -2874,6 +2874,9 @@ msgstr "יש חשיבות…"
 msgid "has an attachment"
 msgstr "יש קובץ מצורף"
 
+msgid "is a meeting invitation or update"
+msgstr "היא הזמנה לפגישה או עדכון"
+
 msgid "is sent to…"
 msgstr "נשלח אל…"
 

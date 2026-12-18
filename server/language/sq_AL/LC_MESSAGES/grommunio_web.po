@@ -2873,6 +2873,9 @@ msgstr "ka rëndësi…"
 msgid "has an attachment"
 msgstr "ka një bashkëngjitje"
 
+msgid "is a meeting invitation or update"
+msgstr "është ftesë për mbledhje ose përditësim i saj"
+
 msgid "is sent to…"
 msgstr "dërgohet te…"
 

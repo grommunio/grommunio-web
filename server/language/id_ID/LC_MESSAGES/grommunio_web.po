@@ -2876,6 +2876,9 @@ msgstr "memiliki tingkat kepentingan…"
 msgid "has an attachment"
 msgstr "memiliki lampiran"
 
+msgid "is a meeting invitation or update"
+msgstr "merupakan undangan rapat atau pembaruannya"
+
 msgid "is sent to…"
 msgstr "dikirim kepada…"
 

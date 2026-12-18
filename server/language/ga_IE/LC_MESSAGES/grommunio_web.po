@@ -2946,6 +2946,9 @@ msgstr "a bhfuil tábhacht…"
 msgid "has an attachment"
 msgstr "a bhfuil ceangaltán léi"
 
+msgid "is a meeting invitation or update"
+msgstr "ar cuireadh chuig cruinniú nó nuashonrú í"
+
 msgid "is sent to…"
 msgstr "a sheoltar chuig…"
 

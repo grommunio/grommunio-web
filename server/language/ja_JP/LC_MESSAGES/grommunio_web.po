@@ -2860,6 +2860,9 @@ msgstr "は重要性を持っている…"
 msgid "has an attachment"
 msgstr "愛着がある"
 
+msgid "is a meeting invitation or update"
+msgstr "会議出席依頼またはその更新である"
+
 msgid "is sent to…"
 msgstr "が送信されます…"
 

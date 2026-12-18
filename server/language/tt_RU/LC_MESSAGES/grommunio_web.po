@@ -2850,6 +2850,9 @@ msgstr "мөһимлеге…"
 msgid "has an attachment"
 msgstr "кушымтасы бар"
 
+msgid "is a meeting invitation or update"
+msgstr "җыелышка чакыру яки аның яңартылуы"
+
 msgid "is sent to…"
 msgstr "кемгә җибәрелгән…"
 
