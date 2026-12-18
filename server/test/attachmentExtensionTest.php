@@ -18,9 +18,10 @@ foreach (['PR_HASATTACH', 'PR_ATTACH_NUM', 'PR_ATTACH_SIZE', 'PR_ATTACH_LONG_FIL
 	'PR_ATTACH_CONTENT_ID', 'PR_ATTACH_MIME_TAG', 'PR_ATTACHMENT_CONTACTPHOTO', 'PR_RECORD_KEY',
 	'PR_EC_WA_ATTACHMENT_ID', 'PR_OBJECT_TYPE', 'PR_ATTACH_EXTENSION', 'PR_ATTACH_DATA_BIN',
 	'PR_ATTACH_CONTENT_LOCATION', 'ATTACH_BY_VALUE', 'ATTACH_EMBEDDED_MSG', 'IID_IStream',
-	'MAPI_CREATE', 'MAPI_MODIFY', 'BLOCK_SIZE'] as $value => $name) {
+	'MAPI_CREATE', 'MAPI_MODIFY', 'BLOCK_SIZE', 'PR_ATTACH_FLAGS', 'PR_HTML'] as $value => $name) {
 	defined($name) || define($name, $name === 'BLOCK_SIZE' ? 4096 : $value + 1);
 }
+defined('attRenderedInBody') || define('attRenderedInBody', 4);
 
 require_once dirname(__DIR__) . '/includes/core/class.operations.php';
 
