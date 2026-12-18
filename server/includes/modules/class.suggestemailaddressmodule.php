@@ -171,8 +171,81 @@ class suggestEmailAddressModule extends Module {
 			}
 			$data['directory_searched'] = true;
 		}
+		// The user's own distribution lists have no e-mail address, so neither the
+		// history nor the directory lookup above can offer them by name.
+		$free = self::MAX_SUGGESTIONS - count($data['results']);
+		if ($free > 0 && mb_strlen($query) >= self::DIRECTORY_MIN_CHARS) {
+			foreach ($this->getPersonalDistLists($query, $free, $data['results']) as $recipient) {
+				$recipient['id'] = count($data['results']) + 1;
+				$data['results'][] = $recipient;
+			}
+		}
 
 		return $data;
+	}
+
+	/**
+	 * Personal distribution lists of the default contacts folder whose name contains
+	 * the query, as recipients the way the address book turns such a list into one
+	 * (MAPIPDL with the wrapped contact provider entryid), so that sending expands
+	 * them into their members.
+	 *
+	 * @param string $query   search text
+	 * @param int    $limit   maximum number of entries
+	 * @param array  $already suggestions found so far
+	 *
+	 * @return array suggestion entries, marked with source 'directory'
+	 */
+	public function getPersonalDistLists($query, $limit, $already) {
+		$known = [];
+		foreach ($already as $recipient) {
+			if (($recipient['address_type'] ?? '') === 'MAPIPDL') {
+				$known[mb_strtolower((string) ($recipient['display_name'] ?? ''))] = true;
+			}
+		}
+		$results = [];
+
+		try {
+			$store = $GLOBALS['mapisession']->getDefaultMessageStore();
+			$root = mapi_msgstore_openentry($store);
+			$contactsId = mapi_getprops($root, [PR_IPM_CONTACT_ENTRYID])[PR_IPM_CONTACT_ENTRYID] ?? null;
+			if ($contactsId === null) {
+				return $results;
+			}
+			// The table lives only as long as its folder, so keep it referenced.
+			$contacts = mapi_msgstore_openentry($store, $contactsId);
+			$table = mapi_folder_getcontentstable($contacts, MAPI_DEFERRED_ERRORS);
+			mapi_table_restrict($table, [RES_AND, [
+				[RES_PROPERTY, [RELOP => RELOP_EQ, ULPROPTAG => PR_MESSAGE_CLASS, VALUE => 'IPM.DistList']],
+				[RES_CONTENT, [FUZZYLEVEL => FL_SUBSTRING | FL_IGNORECASE, ULPROPTAG => PR_DISPLAY_NAME, VALUE => $query]],
+			]], TBL_BATCH);
+			foreach (mapi_table_queryrows($table, [PR_ENTRYID, PR_DISPLAY_NAME], 0, $limit) as $row) {
+				$name = (string) ($row[PR_DISPLAY_NAME] ?? '');
+				$key = mb_strtolower($name);
+				if ($name === '' || isset($known[$key])) {
+					continue;
+				}
+				$known[$key] = true;
+				$results[] = [
+					'entryid' => $GLOBALS['entryid']->wrapABEntryIdObj(bin2hex((string) $row[PR_ENTRYID]), MAPI_DISTLIST),
+					'display_name' => $name,
+					'smtp_address' => '',
+					'email_address' => $name,
+					'address_type' => 'MAPIPDL',
+					'object_type' => MAPI_DISTLIST,
+					'display_type' => DT_DISTLIST,
+					'display_type_ex' => DT_DISTLIST,
+					'count' => 0,
+					'last_used' => 0,
+					'source' => 'directory',
+				];
+			}
+		}
+		catch (MAPIException $e) {
+			$e->setHandled();
+		}
+
+		return $results;
 	}
 
 	/**
