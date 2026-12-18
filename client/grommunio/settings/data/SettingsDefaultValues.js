@@ -645,7 +645,9 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 								/**
 								 * grommunio/v1/contexts/calendar/remove_meetingrequest_on_calendar_response
 								 * Move the request mail out of the inbox when the meeting is
-								 * answered from the calendar. Off by default.
+								 * answered from the calendar. Off by default. The server keeps
+								 * this on the LocalFreebusy message of the mailbox and not with
+								 * the other settings, as grommunio Sync follows it too.
 								 * @property
 								 * @type Boolean
 								 */
