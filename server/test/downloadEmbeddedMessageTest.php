@@ -26,7 +26,7 @@ if (!class_exists('BaseException')) {
 
 foreach (['STRING_REGEX', 'PR_ATTACH_FILENAME', 'PR_ATTACH_LONG_FILENAME', 'PR_ATTACH_MIME_TAG', 'PR_DISPLAY_NAME',
 	'PR_ATTACH_METHOD', 'PR_ATTACH_CONTENT_ID', 'PR_ATTACH_DATA_BIN', 'PR_ATTACH_NUM', 'PR_ATTACHMENT_HIDDEN', 'IID_IStream',
-	'ERROR_MAPI', 'ERROR_GROMMUNIO', 'ERROR_GENERAL'] as $value => $name) {
+	'ERROR_MAPI', 'ERROR_GROMMUNIO', 'ERROR_GENERAL', 'PR_ATTACH_FLAGS'] as $value => $name) {
 	defined($name) || define($name, $value + 100);
 }
 defined('ATTACH_BY_VALUE') || define('ATTACH_BY_VALUE', 1);
@@ -74,7 +74,7 @@ if (!function_exists('mapi_attach_openobj')) {
 	}
 
 	function mapi_table_queryallrows($table, $props) {
-		return array_map(fn ($num) => [PR_ATTACH_NUM => $num] + array_intersect_key($GLOBALS['attachments'][$num], [PR_ATTACH_METHOD => 1, PR_ATTACHMENT_HIDDEN => 1]), array_keys($GLOBALS['attachments']));
+		return array_map(fn ($num) => [PR_ATTACH_NUM => $num] + array_intersect_key($GLOBALS['attachments'][$num], [PR_ATTACH_METHOD => 1, PR_ATTACHMENT_HIDDEN => 1, PR_ATTACH_FLAGS => 1, PR_ATTACH_CONTENT_ID => 1]), array_keys($GLOBALS['attachments']));
 	}
 
 	function mapi_message_openattach($message, $num) {
@@ -114,7 +114,15 @@ $GLOBALS['attachments'] = [
 	1 => [PR_ATTACH_METHOD => ATTACH_BY_VALUE, PR_ATTACH_LONG_FILENAME => 'notes.txt', 'data' => 'plain text'],
 	// a recurrence exception
 	2 => [PR_ATTACH_METHOD => ATTACH_EMBEDDED_MSG, PR_ATTACHMENT_HIDDEN => true, PR_DISPLAY_NAME => 'Exception'],
+	// inline images, one of them shown by the body
+	3 => [PR_ATTACH_METHOD => ATTACH_BY_VALUE, PR_ATTACH_LONG_FILENAME => 'logo.png', PR_ATTACH_FLAGS => 4, PR_ATTACH_CONTENT_ID => 'logo', 'data' => 'logo'],
+	4 => [PR_ATTACH_METHOD => ATTACH_BY_VALUE, PR_ATTACH_LONG_FILENAME => 'photo.png', PR_ATTACH_FLAGS => 4, PR_ATTACH_CONTENT_ID => 'photo', 'data' => 'photo'],
 ];
+$GLOBALS['operations'] = new class {
+	public function isEmbeddedInBody($message, $props, &$contentIds = null) {
+		return $message === 'message' && ($props[PR_ATTACH_CONTENT_ID] ?? '') === 'logo';
+	}
+};
 $_SERVER['REQUEST_METHOD'] = 'GET';
 
 $_GET = [];
@@ -158,10 +166,6 @@ $zip = new class {
 	}
 };
 $state = new class {
-	public function isInlineAttachment($attachment) {
-		return false;
-	}
-
 	public function isContactPhoto($attachment) {
 		return false;
 	}
@@ -172,8 +176,8 @@ $state = new class {
 };
 (new ReflectionProperty(DownloadBase::class, 'message'))->setValue($download, 'message');
 $download->addAttachmentsToZipArchive($state, $zip);
-if ($zip->files !== ['.._Inner_forwarded message.eml' => EML, 'notes.txt' => 'plain text']) {
-	throw new RuntimeException('The archive did not carry the embedded message as a mail: ' . json_encode($zip->files));
+if ($zip->files !== ['.._Inner_forwarded message.eml' => EML, 'notes.txt' => 'plain text', 'photo.png' => 'photo']) {
+	throw new RuntimeException('The archive did not carry the embedded message as a mail and the files the body does not show: ' . json_encode($zip->files));
 }
 
 echo "Embedded message download checks passed\n";

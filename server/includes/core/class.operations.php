@@ -4815,6 +4815,71 @@ class Operations {
 	}
 
 	/**
+	 * Content ids the HTML body of a message references.
+	 *
+	 * The client renders only src="cid:..." references (HTMLParser.cidToUrlRe,
+	 * IPMAttachmentRecord.isEmbeddedInBody); with $renderedOnly false any cid:
+	 * reference counts, e.g. background= in a newsletter, which the recipient
+	 * of a forward may still render. A reference may be percent-encoded and is
+	 * resolved ignoring case, like download_attachment does.
+	 *
+	 * @param resource $message      MAPI message
+	 * @param bool     $renderedOnly only the references the client renders
+	 *
+	 * @return array<string, true> lowercased content ids
+	 */
+	public function getBodyContentIds($message, $renderedOnly = true) {
+		try {
+			$body = readMapiPropStream($message, PR_HTML);
+		}
+		catch (MAPIException) {
+			return [];
+		}
+
+		$pattern = $renderedOnly ? '/src\s*=\s*["\']?cid:([^"\'\s>]+)/i' : '/cid:([^"\'\s<>()]+)/i';
+		$contentIds = [];
+		if (preg_match_all($pattern, (string) $body, $refs)) {
+			foreach ($refs[1] as $cid) {
+				$contentIds[strtolower($cid)] = true;
+				$contentIds[strtolower(rawurldecode($cid))] = true;
+			}
+		}
+
+		return $contentIds;
+	}
+
+	/**
+	 * Whether an attachment belongs to the body of its message rather than to
+	 * its attachment list.
+	 *
+	 * gromox flags every inline image of a MIME message attRenderedInBody, also
+	 * one the HTML body never references (Apple Mail sends photos that way), so
+	 * the flag and a content id are not enough: the attachment must be hidden
+	 * already or referenced by the body, else it would be visible nowhere.
+	 *
+	 * @param resource   $message      MAPI message the attachment belongs to
+	 * @param array      $props        PR_ATTACH_FLAGS, PR_ATTACH_CONTENT_ID and
+	 *                                 PR_ATTACHMENT_HIDDEN of the attachment
+	 * @param null|array $contentIds   getBodyContentIds() of $message, read
+	 *                                 into it on first use
+	 * @param bool       $renderedOnly see getBodyContentIds()
+	 *
+	 * @return bool
+	 */
+	public function isEmbeddedInBody($message, $props, &$contentIds = null, $renderedOnly = true) {
+		if (!(($props[PR_ATTACH_FLAGS] ?? 0) & attRenderedInBody) ||
+			(string) ($props[PR_ATTACH_CONTENT_ID] ?? '') === '') {
+			return false;
+		}
+		if (!empty($props[PR_ATTACHMENT_HIDDEN])) {
+			return true;
+		}
+		$contentIds ??= $this->getBodyContentIds($message, $renderedOnly);
+
+		return isset($contentIds[strtolower((string) $props[PR_ATTACH_CONTENT_ID])]);
+	}
+
+	/**
 	 * get attachments information of a particular message.
 	 *
 	 * @param resource $message       MAPI message
@@ -4831,6 +4896,7 @@ class Operations {
 				PR_ATTACH_FILENAME, PR_ATTACHMENT_HIDDEN, PR_DISPLAY_NAME, PR_ATTACH_METHOD,
 				PR_ATTACH_CONTENT_ID, PR_ATTACH_MIME_TAG, PR_ATTACH_FLAGS,
 				PR_ATTACHMENT_CONTACTPHOTO, PR_RECORD_KEY, PR_EC_WA_ATTACHMENT_ID, PR_OBJECT_TYPE, PR_ATTACH_EXTENSION, ]);
+			$contentIds = null;
 			foreach ($attachments as $attachmentRow) {
 				$props = [];
 
@@ -4867,8 +4933,8 @@ class Operations {
 					$props["cid"] = $attachmentRow[PR_ATTACH_CONTENT_ID];
 				}
 
-				$props["hidden"] = ($attachmentRow[PR_ATTACHMENT_HIDDEN] ?? false) ||
-					(isset($attachmentRow[PR_ATTACH_FLAGS], $attachmentRow[PR_ATTACH_CONTENT_ID]) && $attachmentRow[PR_ATTACH_FLAGS] & attRenderedInBody);
+				$props["hidden"] = !empty($attachmentRow[PR_ATTACHMENT_HIDDEN]) ||
+					$this->isEmbeddedInBody($message, $attachmentRow, $contentIds);
 
 				if ($excludeHidden && $props["hidden"]) {
 					continue;
