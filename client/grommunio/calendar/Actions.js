@@ -569,16 +569,107 @@ Grommunio.calendar.Actions = {
 	},
 
 	/**
+	 * @param {Grommunio.core.data.IPMRecord} record The record to check
+	 * @return {Boolean} True if the record is a mail which can be answered with a meeting request.
+	 */
+	canReplyWithMeeting: function(record)
+	{
+		return record.isMessageClass('IPM.Note') && !record.isUnsent() && !record.isSubMessage();
+	},
+
+	/**
+	 * Opens a new meeting request in the default calendar which invites the sender and
+	 * the recipients of a mail.
+	 *
+	 * @param {Grommunio.core.data.IPMRecord} record The mail to answer
+	 */
+	replyWithMeeting: function(record)
+	{
+		var store = record.getStore();
+		var openOptions = {forceLoad: true};
+		var onOpen, onFail;
+		var stopWaiting = function() {
+			store.un('open', onOpen, this);
+			store.un('exception', onFail, this);
+			store.un('beforeload', stopWaiting, this);
+		};
+		onOpen = function(store, opened) {
+			if (opened === record) {
+				stopWaiting.call(this);
+				this.openHandler(store, record, undefined, true);
+			}
+		};
+		// the store reports every failed request, only the open sent here ends the waiting
+		onFail = function(proxy, type, action, options) {
+			if (options === openOptions) {
+				stopWaiting.call(this);
+			}
+		};
+
+		if (record.isOpened() && !record.isBodyMissing()) {
+			this.openHandler(store, record, undefined, true);
+		} else {
+			store.on('open', onOpen, this);
+			store.on('exception', onFail, this);
+			// a load of the store cancels the open
+			store.on('beforeload', stopWaiting, this);
+			record.open(openOptions);
+		}
+	},
+
+	/**
+	 * Adds the sender and the To recipients of a mail as required attendees and its Cc
+	 * recipients as optional attendees of a meeting.
+	 *
+	 * @param {Grommunio.calendar.AppointmentRecord} meeting The meeting to add the attendees to
+	 * @param {Grommunio.core.data.IPMRecord} mail The mail to take the attendees from
+	 * @private
+	 */
+	addAttendeesFromMail: function(meeting, mail)
+	{
+		var mailModel = container.getContextByName('mail').getModel();
+		var store = meeting.getRecipientStore();
+		var user = container.getUser();
+		var entryids = [ user.getEntryId() ];
+		var addresses = [ (user.getSMTPAddress() || '').toLowerCase() ];
+
+		var add = function(recipient, required) {
+			var entryid = recipient.get('entryid');
+			var address = (recipient.get('smtp_address') || '').toLowerCase();
+			var known = (address && addresses.indexOf(address) >= 0) || (entryid && entryids.some(function(id) {
+				return Grommunio.core.EntryId.compareABEntryIds(id, entryid);
+			}));
+
+			if (!known) {
+				entryids.push(entryid);
+				addresses.push(address);
+				mailModel.addRecipientToStore(store, recipient, required);
+			}
+		};
+
+		mail.getSubStore('reply-to').each(function(recipient) {
+			add(recipient, true);
+		});
+		mail.getRecipientStore().each(function(recipient) {
+			if (recipient.get('recipient_type') !== Grommunio.core.mapi.RecipientType.MAPI_BCC) {
+				add(recipient, false);
+			}
+		});
+	},
+
+	/**
 	 * Handler for {@link Grommunio.core.data.IPMStore store} open event. Converts the opened record
 	 * to an appointment and opens it as editable record.
 	 *
 	 * @param {Grommunio.core.data.IPMStore} store The store of the record.
 	 * @param {Grommunio.core.data.IPMRecord} record The record which will be converted to an appointment
 	 * @param {Grommunio.calendar.CalendarContextModel} model Used to create a new appointment record
+	 * @param {Boolean} meeting (optional) True to create a meeting request, see {@link #replyWithMeeting}
 	 */
-	openHandler: function(store, record, model)
+	openHandler: function(store, record, model, meeting)
 	{
-		var newAppointmentRecord = record.convertToAppointment(model.getDefaultFolder());
+		var folder = meeting === true ? container.getHierarchyStore().getDefaultFolder('calendar') : model.getDefaultFolder();
+		var newAppointmentRecord = record.convertToAppointment(folder);
 		// Ensure organizer/sender fields are initialized for the new appointment.
 		Grommunio.core.data.MessageRecordPhantomHandler(newAppointmentRecord);
 		// Treat the new record as opened so substores exist for scheduling/recipients.
@@ -600,6 +691,10 @@ Grommunio.calendar.Actions = {
 			newAppointmentRecord.set('duration', defaultPeriod);
 			newAppointmentRecord.set('alldayevent', false);
 			newAppointmentRecord.endEdit();
+		}
+		if (meeting === true) {
+			newAppointmentRecord.convertToMeeting();
+			this.addAttendeesFromMail(newAppointmentRecord, record);
 		}
 		Grommunio.core.data.UIFactory.openCreateRecord(newAppointmentRecord);
 	},

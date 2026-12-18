@@ -793,6 +793,11 @@ Grommunio.calendar.AppointmentRecord = Ext.extend(Grommunio.core.data.MessageRec
 
 				recipientStore.loadRecords({records: existingRecords}, undefined, true);
 
+				// The store tracks unsaved recipients by instance, the copies took their place.
+				recipientStore.modified = recipientStore.modified.map(function(rec) {
+					return recipientStore.getById(rec.id) || rec;
+				});
+
 				// Register for an update event of ShadowStore to add organizer every time
 				// when server responded about recipient(s) related changes
 				container.getShadowStore().on('update', this.addOrganizerAfterUpdate, this);

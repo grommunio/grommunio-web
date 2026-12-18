@@ -123,6 +123,13 @@ Grommunio.mail.ui.MailGridContextMenu = Ext.extend(Grommunio.core.ui.menu.Condit
 			scope: this
 		},{
 			xtype: 'grommunio.conditionalitem',
+			text: _('Reply with Meeting'),
+			iconCls: 'icon_new_meeting_request',
+			beforeShow: this.onReplyWithMeetingBeforeShow,
+			handler: this.onContextItemReplyWithMeeting,
+			scope: this
+		},{
+			xtype: 'grommunio.conditionalitem',
 			text: _('Delete'),
 			iconCls: 'icon_delete',
 			handler: this.onContextItemDelete,
@@ -397,6 +404,26 @@ Grommunio.mail.ui.MailGridContextMenu = Ext.extend(Grommunio.core.ui.menu.Condit
 			}
 		}
 		Grommunio.mail.Actions.openCreateMailResponseContent(records, this.model, button.responseMode);
+	},
+
+	/**
+	 * Shows the 'Reply with Meeting' item when the menu acts on a single mail.
+	 * @param {Grommunio.core.ui.menu.ConditionalItem} item The item to show or hide
+	 * @private
+	 */
+	onReplyWithMeetingBeforeShow: function(item)
+	{
+		var records = this.getResponseRecords();
+		item.setVisible(Array.isArray(records) && records.length === 1 && Grommunio.calendar.Actions.canReplyWithMeeting(records[0]));
+	},
+
+	/**
+	 * Called when the 'Reply with Meeting' menuitem is clicked.
+	 * @private
+	 */
+	onContextItemReplyWithMeeting: function()
+	{
+		Grommunio.calendar.Actions.replyWithMeeting(this.getResponseRecords()[0]);
 	},
 
 	/**

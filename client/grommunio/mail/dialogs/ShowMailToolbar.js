@@ -278,6 +278,13 @@ Grommunio.mail.dialogs.ShowMailToolbar = Ext.extend(Grommunio.core.ui.ContentPan
 				scope: scope
 			}, {
 				xtype: 'grommunio.conditionalitem',
+				text: _('Reply with Meeting'),
+				iconCls: 'icon_new_meeting_request',
+				beforeShow: this.onBeforeShowReplyWithMeeting,
+				handler: this.onReplyWithMeeting,
+				scope: scope
+			}, {
+				xtype: 'grommunio.conditionalitem',
 				text: _('Download'),
 				iconCls: 'icon_download',
 				hideOnDisabled: false,
@@ -423,6 +430,25 @@ Grommunio.mail.dialogs.ShowMailToolbar = Ext.extend(Grommunio.core.ui.ContentPan
 		if (container.getSettingsModel().get('grommunio/v1/contexts/mail/close_on_respond') === true) {
 			this.dialog.close();
 		}
+	},
+
+	/**
+	 * Shows the "Reply with Meeting" menu item when the record is a mail.
+	 * @param {Grommunio.core.ui.menu.ConditionalItem} item The item to show or hide
+	 * @private
+	 */
+	onBeforeShowReplyWithMeeting: function(item)
+	{
+		item.setVisible(Grommunio.calendar.Actions.canReplyWithMeeting(this.record));
+	},
+
+	/**
+	 * Event handler when the "Reply with Meeting" menu item has been pressed.
+	 * @private
+	 */
+	onReplyWithMeeting: function()
+	{
+		Grommunio.calendar.Actions.replyWithMeeting(this.record);
 	},
 
 	/**
