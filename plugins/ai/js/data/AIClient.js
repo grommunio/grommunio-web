@@ -316,7 +316,50 @@ Grommunio.plugins.ai.AIClient = {
 	streamRequest: function(feature, data, panel)
 	{
 		var self = this;
-		var state = { gotEvent: false, finalized: false, fellBack: false };
+		// The request carries an id: when the stream breaks (a tablet puts the browser to
+		// sleep, the network drops), the server goes on and keeps the outcome under that id,
+		// and the window fetches it.
+		var job = this.newRequestId();
+		var ctl = typeof window.AbortController === 'function' ? new window.AbortController() : null;
+		var state = { gotEvent: false, finalized: false, fellBack: false, job: job, lastByte: Date.now(), ended: false, stopResume: null };
+		var watch = null;
+		// the server no longer stops when the browser goes away: the window's earlier request is cancelled when it asks
+		// again, and its request when it is closed (else it would hold the model for minutes)
+		if (panel.cancelRequest) {
+			panel.cancelRequest();
+		}
+		panel.cancelRequest = function() {
+			panel.cancelRequest = null;
+			if (state.finalized) {
+				return;
+			}
+			state.finalized = true;
+			state.ended = true;
+			if (watch) {
+				watch.stop();
+			}
+			if (state.stopResume) {
+				state.stopResume();
+			}
+			if (ctl) {
+				ctl.abort();
+			}
+			window.fetch(self.streamUrl(), {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ cancel: true, job: job }),
+				credentials: 'same-origin',
+				keepalive: true
+			}).catch(function() {});
+		};
+		if (!panel.cancelHooked) {
+			panel.cancelHooked = true;
+			panel.on('beforedestroy', function() {
+				if (panel.cancelRequest) {
+					panel.cancelRequest();
+				}
+			});
+		}
 
 		// Fall back to the buffered path only while nothing has streamed yet.
 		var fallback = function() {
@@ -327,9 +370,8 @@ Grommunio.plugins.ai.AIClient = {
 			self.moduleRequest(feature, data, panel);
 		};
 
-		// The stream ended without a 'done'/'error' event — a mid-stream drop.
-		// Keep the text already shown, but mark it as possibly incomplete rather
-		// than presenting a truncated answer as if it were final.
+		// The stream ended without a 'done'/'error' event and the server does not know the request: keep the text
+		// already shown, but mark it as possibly incomplete.
 		var finalize = function() {
 			if (!state.finalized) {
 				state.finalized = true;
@@ -340,14 +382,52 @@ Grommunio.plugins.ai.AIClient = {
 			}
 		};
 
+		// the stream broke or ended without its outcome: ask the server for it (as before when it does not know it)
+		var broken = function() {
+			if (state.ended) {
+				return;
+			}
+			state.ended = true;
+			if (watch) {
+				watch.stop();
+			}
+			if (state.finalized || state.fellBack) {
+				return;
+			}
+			self.resumeRequest(panel, state, function() {
+				// the server does not know the request: nothing there to cancel
+				if (panel.cancelRequest && !panel.isDestroyed) {
+					panel.cancelRequest = null;
+				}
+				if (state.gotEvent) {
+					finalize();
+				} else {
+					panel.startLoading(_('Thinking…'));
+					fallback();
+				}
+			});
+		};
+
+		// a stream that has been quiet for 30 s (the server sends a keep-alive every 5 s) is given up for the stored
+		// outcome: checked when the page comes back to the foreground and every 10 s while it is visible
+		watch = this.watchForeground(function() {
+			if (!state.ended && Date.now() - state.lastByte > 30000) {
+				if (ctl) {
+					ctl.abort();
+				}
+				broken();
+			}
+		});
+
 		window.fetch(this.streamUrl(), {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify(Ext.apply({ feature: feature }, data)),
-			credentials: 'same-origin'
+			body: JSON.stringify(Ext.apply({ feature: feature, job: job }, data)),
+			credentials: 'same-origin',
+			signal: ctl ? ctl.signal : undefined
 		}).then(function(response) {
 			if (!response.ok || !response.body || !response.body.getReader) {
-				fallback();
+				broken();
 				return undefined;
 			}
 
@@ -357,11 +437,16 @@ Grommunio.plugins.ai.AIClient = {
 
 			var pump = function() {
 				return reader.read().then(function(result) {
+					if (state.ended) {
+						return undefined;
+					}
+					state.lastByte = Date.now();
 					if (result.done) {
-						if (state.gotEvent) {
-							finalize();
+						if (state.finalized) {
+							state.ended = true;
+							watch.stop();
 						} else {
-							fallback();
+							broken();
 						}
 						return undefined;
 					}
@@ -372,19 +457,150 @@ Grommunio.plugins.ai.AIClient = {
 						self.handleStreamEvent(buffer.substring(0, index), panel, state);
 						buffer = buffer.substring(index + 2);
 					}
+					if (state.finalized) {
+						state.ended = true;
+						watch.stop();
+					}
 					return pump();
 				});
 			};
 
 			return pump();
 		}).catch(function() {
-			// Transport failed: fall back if nothing streamed, else finalize.
-			if (state.gotEvent) {
-				finalize();
-			} else {
-				fallback();
-			}
+			broken();
 		});
+	},
+
+	/**
+	 * calls check() when the page comes back to the foreground or online, and
+	 * every 10 s while it is visible.
+	 * @return {Object} with stop()
+	 */
+	watchForeground: function(check)
+	{
+		var onShow = function() {
+			if (document.visibilityState !== 'hidden') {
+				check();
+			}
+		};
+		var timer = window.setInterval(onShow, 10000);
+		document.addEventListener('visibilitychange', onShow);
+		window.addEventListener('pageshow', onShow);
+		window.addEventListener('online', onShow);
+		window.addEventListener('focus', onShow);
+		return {
+			stop: function() {
+				window.clearInterval(timer);
+				document.removeEventListener('visibilitychange', onShow);
+				window.removeEventListener('pageshow', onShow);
+				window.removeEventListener('online', onShow);
+				window.removeEventListener('focus', onShow);
+			}
+		};
+	},
+
+	/**
+	 * fetches the outcome of a request whose stream broke: at once, every 3 s
+	 * while the page is visible (5 s while the server cannot be reached), and when the page comes back to the
+	 * foreground or online; until it is there, the window is closed, or the server does not know the request
+	 * (then unknown()).
+	 */
+	resumeRequest: function(panel, state, unknown)
+	{
+		var self = this;
+		var over = false;
+		var busy = false;
+		var timer = null;
+		var watch = null;
+		var finish = function() {
+			over = true;
+			window.clearTimeout(timer);
+			if (watch) {
+				watch.stop();
+			}
+		};
+		var later = function(ms) {
+			window.clearTimeout(timer);
+			timer = window.setTimeout(poll, ms);
+		};
+		state.stopResume = finish;
+		var poll = function() {
+			if (over || busy) {
+				return;
+			}
+			if (panel.isDestroyed) {
+				finish();
+				return;
+			}
+			if (document.visibilityState === 'hidden') {
+				return;
+			}
+			busy = true;
+			window.fetch(self.streamUrl(), {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ poll: true, job: state.job }),
+				credentials: 'same-origin',
+				cache: 'no-store'
+			}).then(function(response) {
+				if (response.status >= 400 && response.status < 500) {
+					busy = false;
+					finish();
+					unknown();
+					return undefined;
+				}
+				if (!response.ok) {
+					throw new Error('status ' + response.status);
+				}
+				return response.json().then(function(outcome) {
+					busy = false;
+					if (over || panel.isDestroyed) {
+						finish();
+						return;
+					}
+					if (outcome.state === 'done') {
+						finish();
+						state.finalized = true;
+						panel.setResult(outcome.text || '');
+						if (outcome.truncated) {
+							panel.markTruncated();
+						}
+					} else if (outcome.state === 'error') {
+						finish();
+						state.finalized = true;
+						panel.setError(outcome.message || _('The AI request failed.'));
+					} else {
+						if (outcome.status && !panel.getText()) {
+							panel.startLoading(outcome.status);
+						}
+						later(3000);
+					}
+				});
+			}).catch(function() {
+				busy = false;
+				later(5000);
+			});
+		};
+		if (!panel.getText()) {
+			panel.startLoading(_('The connection was interrupted. The assistant goes on working; its answer will appear here.'));
+		}
+		watch = this.watchForeground(poll);
+		poll();
+	},
+
+	/**
+	 * a random id for one request (32 hex digits).
+	 * @return {String}
+	 */
+	newRequestId: function()
+	{
+		var bytes = new Uint8Array(16);
+		window.crypto.getRandomValues(bytes);
+		var id = '';
+		for (var i = 0; i < bytes.length; i++) {
+			id += ('0' + bytes[i].toString(16)).slice(-2);
+		}
+		return id;
 	},
 
 	/**
