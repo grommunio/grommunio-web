@@ -640,6 +640,9 @@ msgstr "답글"
 msgid "Reply All"
 msgstr "모두 답장하기"
 
+msgid "Reply with Meeting"
+msgstr "미팅으로 답장"
+
 msgid "Forward"
 msgstr "앞으로"
 

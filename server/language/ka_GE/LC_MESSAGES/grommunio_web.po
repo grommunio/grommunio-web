@@ -647,6 +647,9 @@ msgstr "პასუხი"
 msgid "Reply All"
 msgstr "პასუხი ყველას"
 
+msgid "Reply with Meeting"
+msgstr "პასუხი შეხვედრით"
+
 msgid "Forward"
 msgstr "გადაგზავნა"
 

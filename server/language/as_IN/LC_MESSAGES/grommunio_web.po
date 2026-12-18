@@ -647,6 +647,9 @@ msgstr "উত্তৰ দিয়ক"
 msgid "Reply All"
 msgstr "সকলোলৈ উত্তৰ দিয়ক"
 
+msgid "Reply with Meeting"
+msgstr "সভাৰ সৈতে উত্তৰ দিয়ক"
+
 msgid "Forward"
 msgstr "ফৰৱাৰ্ড কৰক"
 

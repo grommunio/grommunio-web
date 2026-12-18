@@ -647,6 +647,9 @@ msgstr "ឆ្លើយតប"
 msgid "Reply All"
 msgstr "ឆ្លើយតបទាំងអស់"
 
+msgid "Reply with Meeting"
+msgstr "ឆ្លើយតបដោយកិច្ចប្រជុំ"
+
 msgid "Forward"
 msgstr "បញ្ជូនបន្ត"
 

@@ -647,6 +647,9 @@ msgstr "Отговор"
 msgid "Reply All"
 msgstr "Отговор до всички"
 
+msgid "Reply with Meeting"
+msgstr "Отговор със събрание"
+
 msgid "Forward"
 msgstr "Препращане"
 

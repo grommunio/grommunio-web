@@ -650,6 +650,9 @@ msgstr "Απάντηση"
 msgid "Reply All"
 msgstr "Απάντηση Όλοι"
 
+msgid "Reply with Meeting"
+msgstr "Απάντηση με συνάντηση"
+
 msgid "Forward"
 msgstr "Εμπρός"
 

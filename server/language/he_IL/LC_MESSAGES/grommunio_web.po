@@ -648,6 +648,9 @@ msgstr "השב"
 msgid "Reply All"
 msgstr "השב לכולם"
 
+msgid "Reply with Meeting"
+msgstr "השב עם פגישה"
+
 msgid "Forward"
 msgstr "העבר"
 

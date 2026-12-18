@@ -647,6 +647,9 @@ msgstr "Адказаць"
 msgid "Reply All"
 msgstr "Адказаць усім"
 
+msgid "Reply with Meeting"
+msgstr "Адказаць нарадай"
+
 msgid "Forward"
 msgstr "Пераслаць"
 

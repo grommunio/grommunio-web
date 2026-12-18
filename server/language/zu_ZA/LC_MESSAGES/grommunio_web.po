@@ -647,6 +647,9 @@ msgstr "Phendula"
 msgid "Reply All"
 msgstr "Phendula bonke"
 
+msgid "Reply with Meeting"
+msgstr "Phendula ngomhlangano"
+
 msgid "Forward"
 msgstr "Dlulisela"
 

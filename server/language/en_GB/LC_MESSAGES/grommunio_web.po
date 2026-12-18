@@ -650,6 +650,9 @@ msgstr "Reply"
 msgid "Reply All"
 msgstr "Reply All"
 
+msgid "Reply with Meeting"
+msgstr "Reply with Meeting"
+
 msgid "Forward"
 msgstr "Forward"
 

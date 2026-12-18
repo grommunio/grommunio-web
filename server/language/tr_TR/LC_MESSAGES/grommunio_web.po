@@ -650,6 +650,9 @@ msgstr "Yanıtla"
 msgid "Reply All"
 msgstr "Hepsini yanıtla"
 
+msgid "Reply with Meeting"
+msgstr "Toplantıyla yanıtla"
+
 msgid "Forward"
 msgstr "İlet"
 

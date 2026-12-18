@@ -647,6 +647,9 @@ msgstr "စာပြန်ရန်"
 msgid "Reply All"
 msgstr "အားလုံးကို စာပြန်ရန်"
 
+msgid "Reply with Meeting"
+msgstr "အစည်းအဝေးဖြင့် စာပြန်ရန်"
+
 msgid "Forward"
 msgstr "ထပ်ဆင့်ပို့ရန်"
 

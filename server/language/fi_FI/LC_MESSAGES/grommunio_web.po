@@ -650,6 +650,9 @@ msgstr "Vastaa"
 msgid "Reply All"
 msgstr "Vastaa kaikille"
 
+msgid "Reply with Meeting"
+msgstr "Vastaa kokouskutsulla"
+
 msgid "Forward"
 msgstr "Välitä"
 

@@ -647,6 +647,9 @@ msgstr "Ateb"
 msgid "Reply All"
 msgstr "Ateb pawb"
 
+msgid "Reply with Meeting"
+msgstr "Ateb gyda chyfarfod"
+
 msgid "Forward"
 msgstr "Anfon ymlaen"
 

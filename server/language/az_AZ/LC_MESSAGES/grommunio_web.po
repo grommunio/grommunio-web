@@ -647,6 +647,9 @@ msgstr "Cavab ver"
 msgid "Reply All"
 msgstr "Hamıya cavab ver"
 
+msgid "Reply with Meeting"
+msgstr "İclasla cavab ver"
+
 msgid "Forward"
 msgstr "Yönləndir"
 

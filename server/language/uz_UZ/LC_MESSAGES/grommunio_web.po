@@ -647,6 +647,9 @@ msgstr "Javob berish"
 msgid "Reply All"
 msgstr "Hammaga javob berish"
 
+msgid "Reply with Meeting"
+msgstr "Yig'ilish bilan javob berish"
+
 msgid "Forward"
 msgstr "Uzatish"
 

@@ -647,6 +647,9 @@ msgstr "Kutichiy"
 msgid "Reply All"
 msgstr "Llapanman kutichiy"
 
+msgid "Reply with Meeting"
+msgstr "Huñunakuywan kutichiy"
+
 msgid "Forward"
 msgstr "Hukman apachiy"
 

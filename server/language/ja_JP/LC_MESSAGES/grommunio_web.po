@@ -648,6 +648,9 @@ msgstr "返信"
 msgid "Reply All"
 msgstr "全員へ返信"
 
+msgid "Reply with Meeting"
+msgstr "会議で返信"
+
 msgid "Forward"
 msgstr "転送"
 

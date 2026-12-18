@@ -647,6 +647,9 @@ msgstr "පිළිතුරු දෙන්න"
 msgid "Reply All"
 msgstr "සැමට පිළිතුරු දෙන්න"
 
+msgid "Reply with Meeting"
+msgstr "රැස්වීමක් සමඟ පිළිතුරු දෙන්න"
+
 msgid "Forward"
 msgstr "ඉදිරියට යවන්න"
 

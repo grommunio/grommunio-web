@@ -650,6 +650,9 @@ msgstr "Svar"
 msgid "Reply All"
 msgstr "Svar til alle"
 
+msgid "Reply with Meeting"
+msgstr "Svar med møte"
+
 msgid "Forward"
 msgstr "Videresend"
 

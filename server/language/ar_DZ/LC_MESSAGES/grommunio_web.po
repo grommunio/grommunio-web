@@ -684,6 +684,9 @@ msgstr "الرد"
 msgid "Reply All"
 msgstr "رد الكل"
 
+msgid "Reply with Meeting"
+msgstr "الرد باجتماع"
+
 msgid "Forward"
 msgstr "إعادة توجيه"
 

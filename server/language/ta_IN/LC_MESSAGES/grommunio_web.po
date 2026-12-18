@@ -647,6 +647,9 @@ msgstr "பதிலளி"
 msgid "Reply All"
 msgstr "அனைவருக்கும் பதிலளி"
 
+msgid "Reply with Meeting"
+msgstr "கூட்டத்துடன் பதிலளி"
+
 msgid "Forward"
 msgstr "முன்னனுப்பு"
 

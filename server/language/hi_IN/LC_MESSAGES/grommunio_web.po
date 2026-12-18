@@ -647,6 +647,9 @@ msgstr "उत्तर दें"
 msgid "Reply All"
 msgstr "सभी को उत्तर दें"
 
+msgid "Reply with Meeting"
+msgstr "मीटिंग के साथ उत्तर दें"
+
 msgid "Forward"
 msgstr "अग्रेषित करें"
 

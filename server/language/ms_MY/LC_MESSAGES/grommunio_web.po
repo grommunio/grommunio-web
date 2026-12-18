@@ -647,6 +647,9 @@ msgstr "Balas"
 msgid "Reply All"
 msgstr "Balas Semua"
 
+msgid "Reply with Meeting"
+msgstr "Balas dengan Mesyuarat"
+
 msgid "Forward"
 msgstr "Majukan"
 

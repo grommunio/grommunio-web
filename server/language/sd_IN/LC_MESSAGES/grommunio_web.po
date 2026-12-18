@@ -647,6 +647,9 @@ msgstr "جواب ڏيو"
 msgid "Reply All"
 msgstr "سڀني کي جواب ڏيو"
 
+msgid "Reply with Meeting"
+msgstr "گڏجاڻي سان جواب ڏيو"
+
 msgid "Forward"
 msgstr "اڳتي موڪليو"
 

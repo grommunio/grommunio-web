@@ -647,6 +647,9 @@ msgstr "Përgjigju"
 msgid "Reply All"
 msgstr "Përgjigju të gjithëve"
 
+msgid "Reply with Meeting"
+msgstr "Përgjigju me mbledhje"
+
 msgid "Forward"
 msgstr "Përcill"
 

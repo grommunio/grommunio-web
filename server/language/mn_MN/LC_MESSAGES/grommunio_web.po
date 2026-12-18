@@ -647,6 +647,9 @@ msgstr "Хариулах"
 msgid "Reply All"
 msgstr "Бүгдэд хариулах"
 
+msgid "Reply with Meeting"
+msgstr "Уулзалтаар хариулах"
+
 msgid "Forward"
 msgstr "Дамжуулах"
 

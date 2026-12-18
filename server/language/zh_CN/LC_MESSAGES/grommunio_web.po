@@ -643,6 +643,9 @@ msgstr "回复"
 msgid "Reply All"
 msgstr "回复全部"
 
+msgid "Reply with Meeting"
+msgstr "以会议回复"
+
 msgid "Forward"
 msgstr "向前"
 
