@@ -4714,12 +4714,13 @@ class Operations {
 	public function copyAttachments($message, $attachments, $copyFromMessage, $copyInlineAttachmentsOnly, $attachment_state) {
 		$attachmentTable = mapi_message_getattachmenttable($copyFromMessage);
 		if ($attachmentTable && isset($attachments['dialog_attachments'])) {
-			$existingAttachments = mapi_table_queryallrows($attachmentTable, [PR_ATTACH_NUM, PR_ATTACH_SIZE, PR_ATTACH_LONG_FILENAME, PR_ATTACHMENT_HIDDEN, PR_DISPLAY_NAME, PR_ATTACH_METHOD, PR_ATTACH_CONTENT_ID]);
+			$existingAttachments = mapi_table_queryallrows($attachmentTable, [PR_ATTACH_NUM, PR_ATTACH_SIZE, PR_ATTACH_LONG_FILENAME, PR_ATTACHMENT_HIDDEN, PR_DISPLAY_NAME, PR_ATTACH_METHOD, PR_ATTACH_CONTENT_ID, PR_ATTACH_FLAGS]);
 			$deletedAttachments = $attachment_state->getDeletedAttachments($attachments['dialog_attachments']);
 
 			$plainText = $this->isPlainText($message);
 
 			$body = false;
+			$sourceContentIds = null;
 			foreach ($existingAttachments as $props) {
 				// check if this attachment is "deleted"
 
@@ -4731,7 +4732,12 @@ class Operations {
 				}
 
 				$old = mapi_message_openattach($copyFromMessage, $props[PR_ATTACH_NUM]);
-				$isInlineAttachment = $attachment_state->isInlineAttachment($old);
+				/*
+				 * An inline image the original body never references was in its
+				 * attachment list, so it is copied as a file. Any reference keeps
+				 * it inline: the recipient may render more than src= references.
+				 */
+				$isInlineAttachment = $this->isEmbeddedInBody($copyFromMessage, $props, $sourceContentIds, false);
 
 				/*
 				 * If reply/reply all message, then copy only inline attachments.
@@ -4777,6 +4783,10 @@ class Operations {
 						// MIME import leaves inline attachments visible; hide the copy like our own
 						mapi_setprops($new, [PR_ATTACHMENT_HIDDEN => true]);
 					}
+					elseif (($props[PR_ATTACH_FLAGS] ?? 0) & attRenderedInBody) {
+						// gromox would send the flagged copy as a part of the body
+						mapi_setprops($new, [PR_ATTACH_FLAGS => $props[PR_ATTACH_FLAGS] & ~attRenderedInBody]);
+					}
 					mapi_savechanges($new);
 				}
 				catch (MAPIException $e) {
@@ -4796,7 +4806,7 @@ class Operations {
 							PR_ATTACH_DATA_BIN => "",
 							PR_ATTACHMENT_HIDDEN => $isInlineAttachment || ($props[PR_ATTACHMENT_HIDDEN] ?? false),
 							PR_ATTACH_EXTENSION => $props[PR_ATTACH_EXTENSION] ?? '',
-							PR_ATTACH_FLAGS => $props[PR_ATTACH_FLAGS] ?? 0,
+							PR_ATTACH_FLAGS => ($props[PR_ATTACH_FLAGS] ?? 0) & ($isInlineAttachment ? ~0 : ~attRenderedInBody),
 						]);
 						$newstream = mapi_openproperty($new, PR_ATTACH_DATA_BIN, IID_IStream, 0, MAPI_CREATE | MAPI_MODIFY);
 						mapi_stream_setsize($newstream, $stat['cb']);
