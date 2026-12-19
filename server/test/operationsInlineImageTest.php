@@ -17,7 +17,7 @@ $tags = [
 	'PR_ATTACH_CONTENT_ID' => 10, 'PR_ATTACH_FLAGS' => 11, 'PR_ATTACH_MIME_TAG' => 12, 'PR_ATTACH_DATA_BIN' => 13,
 	'ATTACH_BY_VALUE' => 1, 'IID_IStream' => 'IStream', 'MAPI_CREATE' => 1, 'MAPI_MODIFY' => 2,
 	'RES_AND' => 0, 'RES_PROPERTY' => 4, 'RES_EXIST' => 8, 'RELOP' => 'relop', 'RELOP_EQ' => 4, 'ULPROPTAG' => 'ulproptag', 'VALUE' => 'value',
-	'ecMsgCycle' => 0x80040118, 'BLOCK_SIZE' => 1048576,
+	'ecMsgCycle' => 0x80040118, 'BLOCK_SIZE' => 1048576, 'attRenderedInBody' => 4,
 ];
 foreach ($tags as $name => $value) {
 	defined($name) || define($name, $value);
@@ -44,12 +44,6 @@ class InlineTestAttachmentState {
 	}
 
 	public function removeDeletedAttachment($dialogAttachments, $attachNum) {}
-
-	public function isInlineAttachment($attachment) {
-		$props = $attachment->props;
-
-		return isset($props[PR_ATTACH_CONTENT_ID]) && (($props[PR_ATTACH_FLAGS] ?? 0) & 4);
-	}
 }
 
 if (!function_exists('readMapiPropStream')) {
@@ -182,12 +176,17 @@ function inlineAttachment($cid, $hidden) {
 	return new InlineTestObject($props);
 }
 
+// the original shows kept and dropped, uses bg as a background and never references photo,
+// a photo gromox flagged like the others (Apple Mail sends photos that way)
 function sourceMessage() {
-	$source = new InlineTestObject();
+	$source = new InlineTestObject([PR_HTML => '<html><body><p><img src="cid:kept@example.org"><img src="cid:dropped@example.org"></p>'
+		. '<table><tr><td background="cid:bg@example.org"></td></tr></table></body></html>']);
 	$source->attachments = [
 		inlineAttachment('kept@example.org', false),
 		inlineAttachment('dropped@example.org', false),
 		new InlineTestObject([PR_ATTACH_METHOD => ATTACH_BY_VALUE, PR_ATTACH_LONG_FILENAME => 'report.pdf', PR_ATTACH_DATA_BIN => 'pdf']),
+		inlineAttachment('photo@apple.example', false),
+		inlineAttachment('bg@example.org', false),
 	];
 
 	return $source;
@@ -202,23 +201,27 @@ $attachments = ['dialog_attachments' => 'state'];
 $state = new InlineTestAttachmentState();
 $body = '<html><body><p><img src="cid:kept@example.org"></p></body></html>';
 
-// forward: the referenced inline attachment and the file, not the unreferenced inline one
+// forward: the inline attachment the new body still references and the files, among them
+// the photo the original never referenced; not the inline ones removed from the body
 $message = new InlineTestObject([PR_HTML => $body, PR_NATIVE_BODY_INFO => 3]);
 $operations->copyAttachments($message, $attachments, sourceMessage(), false, $state);
-if (attachmentNames($message) !== ['kept@example.org', 'report.pdf']) {
-	throw new RuntimeException('Forward did not copy exactly the referenced inline attachment and the file: ' . json_encode(attachmentNames($message)));
+if (attachmentNames($message) !== ['kept@example.org', 'report.pdf', 'photo@apple.example']) {
+	throw new RuntimeException('Forward did not copy exactly the referenced inline attachment and the files: ' . json_encode(attachmentNames($message)));
 }
-if (empty($message->attachments[0]->props[PR_ATTACHMENT_HIDDEN])) {
-	throw new RuntimeException('The copied inline attachment was not hidden.');
+if (empty($message->attachments[0]->props[PR_ATTACHMENT_HIDDEN]) || $message->attachments[0]->props[PR_ATTACH_FLAGS] !== 4) {
+	throw new RuntimeException('The copied inline attachment was not hidden and inline.');
 }
 if (!empty($message->attachments[1]->props[PR_ATTACHMENT_HIDDEN])) {
 	throw new RuntimeException('The copied file was hidden.');
+}
+if (!empty($message->attachments[2]->props[PR_ATTACHMENT_HIDDEN]) || $message->attachments[2]->props[PR_ATTACH_FLAGS] !== 0) {
+	throw new RuntimeException('The unreferenced photo was not copied as a file: ' . json_encode($message->attachments[2]->props));
 }
 
 // the hidden copy survives the cleanup that follows in saveMessage()
 $message->props[PR_INTERNET_CPID] = 65001;
 $operations->convertInlineImage($message);
-if (attachmentNames($message) !== ['kept@example.org', 'report.pdf']) {
+if (attachmentNames($message) !== ['kept@example.org', 'report.pdf', 'photo@apple.example']) {
 	throw new RuntimeException('The cleanup after the copy removed an attachment: ' . json_encode(attachmentNames($message)));
 }
 
@@ -229,11 +232,20 @@ if (attachmentNames($message) !== ['kept@example.org']) {
 	throw new RuntimeException('Reply did not copy exactly the referenced inline attachment: ' . json_encode(attachmentNames($message)));
 }
 
-// plain text forward: no inline attachments at all
+// plain text forward: no inline attachments at all, but the files
 $message = new InlineTestObject([PR_HTML => $body, PR_NATIVE_BODY_INFO => 1]);
 $operations->copyAttachments($message, $attachments, sourceMessage(), false, $state);
-if (attachmentNames($message) !== ['report.pdf']) {
+if (attachmentNames($message) !== ['report.pdf', 'photo@apple.example']) {
 	throw new RuntimeException('Plain text forward copied inline attachments: ' . json_encode(attachmentNames($message)));
+}
+
+// forward: a background reference keeps an image inline, the recipient may render it
+$message = new InlineTestObject([PR_HTML => $body . '<table><tr><td background="cid:bg@example.org"></td></tr></table>', PR_NATIVE_BODY_INFO => 3]);
+$operations->copyAttachments($message, $attachments, sourceMessage(), false, $state);
+$copy = end($message->attachments);
+if (attachmentNames($message) !== ['kept@example.org', 'report.pdf', 'photo@apple.example', 'bg@example.org'] ||
+	empty($copy->props[PR_ATTACHMENT_HIDDEN]) || $copy->props[PR_ATTACH_FLAGS] !== 4) {
+	throw new RuntimeException('A background image was not forwarded inline: ' . json_encode(attachmentNames($message)));
 }
 
 // a percent-encoded reference (RFC 2392) still names the attachment, on the copy and on the cleanup

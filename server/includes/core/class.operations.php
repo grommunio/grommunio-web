@@ -4714,12 +4714,13 @@ class Operations {
 	public function copyAttachments($message, $attachments, $copyFromMessage, $copyInlineAttachmentsOnly, $attachment_state) {
 		$attachmentTable = mapi_message_getattachmenttable($copyFromMessage);
 		if ($attachmentTable && isset($attachments['dialog_attachments'])) {
-			$existingAttachments = mapi_table_queryallrows($attachmentTable, [PR_ATTACH_NUM, PR_ATTACH_SIZE, PR_ATTACH_LONG_FILENAME, PR_ATTACHMENT_HIDDEN, PR_DISPLAY_NAME, PR_ATTACH_METHOD, PR_ATTACH_CONTENT_ID]);
+			$existingAttachments = mapi_table_queryallrows($attachmentTable, [PR_ATTACH_NUM, PR_ATTACH_SIZE, PR_ATTACH_LONG_FILENAME, PR_ATTACHMENT_HIDDEN, PR_DISPLAY_NAME, PR_ATTACH_METHOD, PR_ATTACH_CONTENT_ID, PR_ATTACH_FLAGS]);
 			$deletedAttachments = $attachment_state->getDeletedAttachments($attachments['dialog_attachments']);
 
 			$plainText = $this->isPlainText($message);
 
 			$body = false;
+			$sourceContentIds = null;
 			foreach ($existingAttachments as $props) {
 				// check if this attachment is "deleted"
 
@@ -4731,7 +4732,12 @@ class Operations {
 				}
 
 				$old = mapi_message_openattach($copyFromMessage, $props[PR_ATTACH_NUM]);
-				$isInlineAttachment = $attachment_state->isInlineAttachment($old);
+				/*
+				 * An inline image the original body never references was in its
+				 * attachment list, so it is copied as a file. Any reference keeps
+				 * it inline: the recipient may render more than src= references.
+				 */
+				$isInlineAttachment = $this->isEmbeddedInBody($copyFromMessage, $props, $sourceContentIds, false);
 
 				/*
 				 * If reply/reply all message, then copy only inline attachments.
@@ -4777,6 +4783,10 @@ class Operations {
 						// MIME import leaves inline attachments visible; hide the copy like our own
 						mapi_setprops($new, [PR_ATTACHMENT_HIDDEN => true]);
 					}
+					elseif (($props[PR_ATTACH_FLAGS] ?? 0) & attRenderedInBody) {
+						// gromox would send the flagged copy as a part of the body
+						mapi_setprops($new, [PR_ATTACH_FLAGS => $props[PR_ATTACH_FLAGS] & ~attRenderedInBody]);
+					}
 					mapi_savechanges($new);
 				}
 				catch (MAPIException $e) {
@@ -4796,7 +4806,7 @@ class Operations {
 							PR_ATTACH_DATA_BIN => "",
 							PR_ATTACHMENT_HIDDEN => $isInlineAttachment || ($props[PR_ATTACHMENT_HIDDEN] ?? false),
 							PR_ATTACH_EXTENSION => $props[PR_ATTACH_EXTENSION] ?? '',
-							PR_ATTACH_FLAGS => $props[PR_ATTACH_FLAGS] ?? 0,
+							PR_ATTACH_FLAGS => ($props[PR_ATTACH_FLAGS] ?? 0) & ($isInlineAttachment ? ~0 : ~attRenderedInBody),
 						]);
 						$newstream = mapi_openproperty($new, PR_ATTACH_DATA_BIN, IID_IStream, 0, MAPI_CREATE | MAPI_MODIFY);
 						mapi_stream_setsize($newstream, $stat['cb']);
@@ -4812,6 +4822,71 @@ class Operations {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Content ids the HTML body of a message references.
+	 *
+	 * The client renders only src="cid:..." references (HTMLParser.cidToUrlRe,
+	 * IPMAttachmentRecord.isEmbeddedInBody); with $renderedOnly false any cid:
+	 * reference counts, e.g. background= in a newsletter, which the recipient
+	 * of a forward may still render. A reference may be percent-encoded and is
+	 * resolved ignoring case, like download_attachment does.
+	 *
+	 * @param resource $message      MAPI message
+	 * @param bool     $renderedOnly only the references the client renders
+	 *
+	 * @return array<string, true> lowercased content ids
+	 */
+	public function getBodyContentIds($message, $renderedOnly = true) {
+		try {
+			$body = readMapiPropStream($message, PR_HTML);
+		}
+		catch (MAPIException) {
+			return [];
+		}
+
+		$pattern = $renderedOnly ? '/src\s*=\s*["\']?cid:([^"\'\s>]+)/i' : '/cid:([^"\'\s<>()]+)/i';
+		$contentIds = [];
+		if (preg_match_all($pattern, (string) $body, $refs)) {
+			foreach ($refs[1] as $cid) {
+				$contentIds[strtolower($cid)] = true;
+				$contentIds[strtolower(rawurldecode($cid))] = true;
+			}
+		}
+
+		return $contentIds;
+	}
+
+	/**
+	 * Whether an attachment belongs to the body of its message rather than to
+	 * its attachment list.
+	 *
+	 * gromox flags every inline image of a MIME message attRenderedInBody, also
+	 * one the HTML body never references (Apple Mail sends photos that way), so
+	 * the flag and a content id are not enough: the attachment must be hidden
+	 * already or referenced by the body, else it would be visible nowhere.
+	 *
+	 * @param resource   $message      MAPI message the attachment belongs to
+	 * @param array      $props        PR_ATTACH_FLAGS, PR_ATTACH_CONTENT_ID and
+	 *                                 PR_ATTACHMENT_HIDDEN of the attachment
+	 * @param null|array $contentIds   getBodyContentIds() of $message, read
+	 *                                 into it on first use
+	 * @param bool       $renderedOnly see getBodyContentIds()
+	 *
+	 * @return bool
+	 */
+	public function isEmbeddedInBody($message, $props, &$contentIds = null, $renderedOnly = true) {
+		if (!(($props[PR_ATTACH_FLAGS] ?? 0) & attRenderedInBody) ||
+			(string) ($props[PR_ATTACH_CONTENT_ID] ?? '') === '') {
+			return false;
+		}
+		if (!empty($props[PR_ATTACHMENT_HIDDEN])) {
+			return true;
+		}
+		$contentIds ??= $this->getBodyContentIds($message, $renderedOnly);
+
+		return isset($contentIds[strtolower((string) $props[PR_ATTACH_CONTENT_ID])]);
 	}
 
 	/**
@@ -4831,6 +4906,7 @@ class Operations {
 				PR_ATTACH_FILENAME, PR_ATTACHMENT_HIDDEN, PR_DISPLAY_NAME, PR_ATTACH_METHOD,
 				PR_ATTACH_CONTENT_ID, PR_ATTACH_MIME_TAG, PR_ATTACH_FLAGS,
 				PR_ATTACHMENT_CONTACTPHOTO, PR_RECORD_KEY, PR_EC_WA_ATTACHMENT_ID, PR_OBJECT_TYPE, PR_ATTACH_EXTENSION, ]);
+			$contentIds = null;
 			foreach ($attachments as $attachmentRow) {
 				$props = [];
 
@@ -4867,8 +4943,8 @@ class Operations {
 					$props["cid"] = $attachmentRow[PR_ATTACH_CONTENT_ID];
 				}
 
-				$props["hidden"] = ($attachmentRow[PR_ATTACHMENT_HIDDEN] ?? false) ||
-					(isset($attachmentRow[PR_ATTACH_FLAGS], $attachmentRow[PR_ATTACH_CONTENT_ID]) && $attachmentRow[PR_ATTACH_FLAGS] & attRenderedInBody);
+				$props["hidden"] = !empty($attachmentRow[PR_ATTACHMENT_HIDDEN]) ||
+					$this->isEmbeddedInBody($message, $attachmentRow, $contentIds);
 
 				if ($excludeHidden && $props["hidden"]) {
 					continue;

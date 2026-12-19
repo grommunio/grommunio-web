@@ -600,8 +600,9 @@ class DownloadAttachment extends DownloadBase {
 	public function addAttachmentsToZipArchive($attachment_state, $zip) {
 		// Get all the attachments from message
 		$attachmentTable = mapi_message_getattachmenttable($this->message);
-		$attachments = mapi_table_queryallrows($attachmentTable, [PR_ATTACH_NUM, PR_ATTACH_METHOD, PR_ATTACHMENT_HIDDEN]);
+		$attachments = mapi_table_queryallrows($attachmentTable, [PR_ATTACH_NUM, PR_ATTACH_METHOD, PR_ATTACHMENT_HIDDEN, PR_ATTACH_FLAGS, PR_ATTACH_CONTENT_ID]);
 		$isSelection = !empty($this->selectedAttachNum);
+		$contentIds = null;
 
 		foreach ($attachments as $attachmentRow) {
 			$embedded = ($attachmentRow[PR_ATTACH_METHOD] ?? null) == ATTACH_EMBEDDED_MSG;
@@ -618,9 +619,9 @@ class DownloadAttachment extends DownloadBase {
 
 			$attachment = mapi_message_openattach($this->message, $attachmentRow[PR_ATTACH_NUM]);
 
-			// Keep inline attachments and contact photos out of an archive of everything
-			// only: this test is wider than the one the attachment list hides by.
-			if ($isSelection || (!$attachment_state->isInlineAttachment($attachment) && !$attachment_state->isContactPhoto($attachment))) {
+			// Keep the images the body shows and contact photos out of an archive of
+			// everything only, by the test the attachment list hides them by.
+			if ($isSelection || (!$GLOBALS['operations']->isEmbeddedInBody($this->message, $attachmentRow, $contentIds) && !$attachment_state->isContactPhoto($attachment))) {
 				$props = mapi_attach_getprops($attachment, [PR_ATTACH_LONG_FILENAME, PR_DISPLAY_NAME]);
 				$name = $props[PR_ATTACH_LONG_FILENAME] ?? $props[PR_DISPLAY_NAME] ?? _('Untitled');
 

@@ -182,6 +182,8 @@ class AttachmentState {
 
 	/**
 	 * Function which identifies whether an attachment is an inline or normal attachment.
+	 * This only reads its flags: whether the body really shows it is decided by
+	 * Operations::isEmbeddedInBody().
 	 *
 	 * @param resource $attachment MAPI attachment object
 	 *
