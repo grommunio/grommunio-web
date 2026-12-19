@@ -10,7 +10,7 @@
 		"phplintci": "phpmd server xml .phpmd.xml --ignore-violations-on-exit | python tools/violations_to_junit.py > phpmd.xml",
 		"build:pgp-vendor": "node tools/build-pgp-vendor.mjs",
 		"test:pgp-browser": "node plugins/pgp/test/testBrowserCrypto.cjs && node plugins/pgp/test/testBrowserTransport.cjs",
-		"test:timezone": "node --test client/grommunio/test/timezoneStructTest.js",
+		"test:timezone": "node --test client/test/timezoneStructTest.js",
 		"sync:images": "node tools/sync-images.js --extract",
 		"sync:images:report": "node tools/sync-images.js --report",
 		"bom": "node tools/build-bom.mjs"

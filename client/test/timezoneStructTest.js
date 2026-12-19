@@ -6,7 +6,7 @@
 /*
  * Focused regression coverage for Date.getTimezoneStruct().
  *
- * Run with: node --test client/grommunio/test/timezoneStructTest.js
+ * Run with: node --test client/test/timezoneStructTest.js
  *
  * The host timezone is not consulted. Each case installs an offset function.
  * Years are the current calendar year, because the original scan always walks
@@ -54,7 +54,7 @@ function loadDate() {
 	};
 	Date.DAY = 'd';
 
-	const source = fs.readFileSync(path.join(__dirname, '..', 'Date.js'), 'utf8');
+	const source = fs.readFileSync(path.join(__dirname, '..', 'grommunio', 'Date.js'), 'utf8');
 	vm.runInContext(source, context, {filename: 'Date.js'});
 
 	return context.Date;
