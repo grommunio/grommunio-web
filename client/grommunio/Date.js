@@ -727,6 +727,11 @@ Ext.apply(Date, {
 	 *
 	 * Note that this doesn't work for many strange DST changes, see
 	 * http://webexhibits.org/daylightsaving/g.html
+	 *
+	 * A calendar year with exactly one UTC offset change cannot be stored as a
+	 * daylight period. The structure then keeps the offset currently in effect
+	 * and clears the daylight fields. Occurrences on the other side of that
+	 * change can still be off by the offset difference.
 	 * @static
 	 */
 	getTimezoneStruct: function()
@@ -791,8 +796,22 @@ Ext.apply(Date, {
 
 			return tzStruct;
 		} else if(switchCount == 1) {
-			// This should be impossible unless DST started somewhere in the year 2000
-			// and ended more than a year later. This is an error.
+			// A single transition is not a yearly daylight period. Returning an
+			// empty structure left the timezone fields unset and produced
+			// incorrectly timed recurring appointments.
+			tzStruct = {
+				timezone : (new Date()).getTimezoneOffset(),
+				timezonedst : 0,
+				dststartday : 0,
+				dststartweek : 0,
+				dststartmonth : 0,
+				dststarthour : 0,
+				dstendday : 0,
+				dstendweek : 0,
+				dstendmonth : 0,
+				dstendhour : 0
+			};
+
 			return tzStruct;
 		} else if(switchCount == 2) {
 			if(tzswitch[0].offset < tzswitch[1].offset) {
