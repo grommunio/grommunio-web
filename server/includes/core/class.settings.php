@@ -9,6 +9,7 @@
 
 require __DIR__ . '/../exceptions/class.SettingsException.php';
 require_once __DIR__ . '/class.profilepicture.php';
+require_once __DIR__ . '/class.localfreebusy.php';
 
 /**
  * Generic settings class.
@@ -33,6 +34,14 @@ class Settings {
 	 * onto {@link self::SETTINGS_ROOT} by {@link #migrateLegacyRoot}.
 	 */
 	private const LEGACY_SETTINGS_ROOT = 'zarafa';
+
+	/**
+	 * The option which also removes the request mail when a meeting is answered
+	 * from the calendar. grommunio Sync follows it as well, so it is kept on the
+	 * LocalFreebusy message of the mailbox, see {@link LocalFreebusy}, and only
+	 * shows up in the settings tree for the client.
+	 */
+	private const REMOVE_REQUEST_PATH = 'grommunio/v1/contexts/calendar/remove_meetingrequest_on_calendar_response';
 
 	/**
 	 * User's default message store where we will be storing all the settings in a property.
@@ -111,6 +120,19 @@ class Settings {
 	 */
 	private $legacyRootMigrated;
 
+	/**
+	 * {@link self::REMOVE_REQUEST_PATH} as the LocalFreebusy message has it, null
+	 * when it has none.
+	 */
+	private $removeRequestStored;
+
+	/**
+	 * True when the loaded tree still carried {@link self::REMOVE_REQUEST_PATH}
+	 * from before the option moved to the LocalFreebusy message, so it has to
+	 * be written over once even if nothing else changed.
+	 */
+	private $removeRequestInBlob;
+
 	public function __construct() {
 		$this->settings = [];
 		$this->persistentSettings = [];
@@ -124,6 +146,8 @@ class Settings {
 		$this->settingsLoaded = false;
 		$this->persistentSettingsLoaded = false;
 		$this->legacyRootMigrated = false;
+		$this->removeRequestStored = null;
+		$this->removeRequestInBlob = false;
 	}
 
 	/**
@@ -163,8 +187,9 @@ class Settings {
 		}
 
 		// The tree is already migrated in memory, so every read is correct from
-		// here on. Write it back once so the legacy root leaves the store.
-		if ($this->init && $this->legacyRootMigrated) {
+		// here on. Write it back once so the legacy root leaves the store, and
+		// an option which moved out of the tree gets to its new place.
+		if ($this->init && ($this->legacyRootMigrated || $this->removeRequestInBlob)) {
 			$this->saveSettings();
 		}
 	}
@@ -405,6 +430,7 @@ class Settings {
 		$language = $storeProps[PR_EC_USER_LANGUAGE] ?? $_COOKIE['lang'] ?? null;
 
 		$settings = ["settings" => ["grommunio" => ["v1" => ["main" => []]]]];
+		$this->removeRequestInBlob = false;
 		// Check if property exists, if it does not exist then we can continue with empty set of settings
 		$settingsString = readMapiProp($this->store, PR_EC_WEBACCESS_SETTINGS_JSON, $storeProps);
 		if ($settingsString !== null) {
@@ -416,6 +442,7 @@ class Settings {
 					throw new SettingsException(_('Error retrieving existing settings'));
 				}
 				$settings['settings'] = $this->migrateLegacyRoot($settings['settings']);
+				$this->removeRequestInBlob = self::pathValue($settings['settings'], self::REMOVE_REQUEST_PATH) !== null;
 			}
 			if ($language !== null) {
 				$settings["settings"]["grommunio"]["v1"]["main"]["language"] = $language;
@@ -437,6 +464,13 @@ class Settings {
 			}
 			$sysadminSettings = $this->getDefaultSysAdminSettings();
 			$this->settings = array_replace_recursive($sysadminSettings, $settings['settings']);
+		}
+
+		// What the LocalFreebusy message has is the option in effect. A value the
+		// blob brought along stands in until Init() has it written over.
+		$this->removeRequestStored = LocalFreebusy::get($this->store, LocalFreebusy::REMOVE_REQUEST);
+		if ($this->removeRequestStored !== null) {
+			$this->setPathValue($this->settings, self::REMOVE_REQUEST_PATH, $this->removeRequestStored);
 		}
 	}
 
@@ -556,6 +590,25 @@ class Settings {
 	}
 
 	/**
+	 * Read one slash-separated path from a settings array.
+	 *
+	 * @param mixed $settings
+	 * @param mixed $path
+	 *
+	 * @return mixed the value, null when the path does not exist
+	 */
+	private static function pathValue($settings, $path) {
+		foreach (self::pathKeys($path) as $key) {
+			if (!is_array($settings) || !isset($settings[$key])) {
+				return null;
+			}
+			$settings = $settings[$key];
+		}
+
+		return $settings;
+	}
+
+	/**
 	 * Remove one slash-separated path from a settings array.
 	 *
 	 * @param mixed $settings
@@ -579,6 +632,35 @@ class Settings {
 			return false;
 		}
 		unset($pointer[$lastKey], $pointer);
+
+		return true;
+	}
+
+	/**
+	 * Remove one path from a settings array, along with the arrays below the
+	 * root which are empty without it.
+	 *
+	 * @param string[] $keys  the path as returned by {@link #pathKeys}
+	 * @param bool     $prune false for the root, which stays in any case
+	 *
+	 * @return bool true when the path existed
+	 */
+	private static function stripPathValue(array &$settings, array $keys, $prune = false) {
+		$key = array_shift($keys);
+		if ($key === null || !array_key_exists($key, $settings)) {
+			return false;
+		}
+		if ($keys === []) {
+			unset($settings[$key]);
+
+			return true;
+		}
+		if (!is_array($settings[$key]) || !self::stripPathValue($settings[$key], $keys, true)) {
+			return false;
+		}
+		if ($prune && $settings[$key] === []) {
+			unset($settings[$key]);
+		}
 
 		return true;
 	}
@@ -666,7 +748,7 @@ class Settings {
 
 			return;
 		}
-		if (empty($this->modified) && !$this->legacyRootMigrated) {
+		if (empty($this->modified) && !$this->legacyRootMigrated && !$this->removeRequestInBlob) {
 			return;
 		}
 
@@ -707,6 +789,13 @@ class Settings {
 
 		// Filter out the unchanged default sysadmin settings
 		$settings = $this->filterOutSettings($this->settings, $this->getDefaultSysAdminSettings());
+
+		// This one goes to the LocalFreebusy message. Should it not get there, it
+		// stays in the blob.
+		$removeRequestStored = $this->storeRemoveRequest();
+		if ($removeRequestStored) {
+			self::stripPathValue($settings, self::pathKeys(self::REMOVE_REQUEST_PATH));
+		}
 		$settings = json_encode(['settings' => $settings]);
 
 		// Check if the settings have been changed.
@@ -726,8 +815,37 @@ class Settings {
 			// Settings saved, update settings_string.
 			$this->settings_string = $settings;
 			$this->legacyRootMigrated = false;
+			if ($removeRequestStored) {
+				$this->removeRequestInBlob = false;
+			}
 		}
 		$this->modified = [];
+	}
+
+	/**
+	 * Bring {@link self::REMOVE_REQUEST_PATH} on the LocalFreebusy message in line
+	 * with the settings tree.
+	 *
+	 * @return bool false when the option could not be stored there
+	 */
+	private function storeRemoveRequest() {
+		$value = self::pathValue($this->settings, self::REMOVE_REQUEST_PATH);
+		if ($value !== null) {
+			$value = filter_var($value, FILTER_VALIDATE_BOOLEAN);
+		}
+		$default = filter_var(self::pathValue($this->getDefaultSysAdminSettings(), self::REMOVE_REQUEST_PATH), FILTER_VALIDATE_BOOLEAN);
+
+		// A value which is the default anyway is not stored, so a mailbox which
+		// never used the option keeps no trace of it.
+		if ($value === $this->removeRequestStored || ($this->removeRequestStored === null && $value === $default)) {
+			return true;
+		}
+		if (!LocalFreebusy::set($this->store, LocalFreebusy::REMOVE_REQUEST, $value)) {
+			return false;
+		}
+		$this->removeRequestStored = $value;
+
+		return true;
 	}
 
 	/**
