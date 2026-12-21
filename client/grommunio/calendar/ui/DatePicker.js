@@ -39,6 +39,22 @@ Grommunio.calendar.ui.DatePicker = Ext.extend(Ext.DatePicker, {
 	monthEnd: undefined,
 
 	/**
+	 * Start of the day which is marked as today
+	 * @property
+	 * @type Number
+	 * @private
+	 */
+	today: undefined,
+
+	/**
+	 * Id of the timer which waits for the next day
+	 * @property
+	 * @type Number
+	 * @private
+	 */
+	nextDayTimer: undefined,
+
+	/**
 	 * constructor
 	 * @param {Object} config Configuration object
 	 */
@@ -50,12 +66,34 @@ Grommunio.calendar.ui.DatePicker = Ext.extend(Ext.DatePicker, {
 		}
 		Grommunio.calendar.ui.DatePicker.superclass.constructor.call(this, config);
 
+		this.addEvents(
+			/**
+			 * @event daychange
+			 * Fires when a new day has started.
+			 * @param {Grommunio.calendar.ui.DatePicker} picker This date picker
+			 */
+			'daychange'
+		);
+
 		// When the component is destroyed, we have to destroy the store
 		this.on('destroy', this.store.destroy, this.store);
+
+		this.today = new Date().clearTime().getTime();
 
 		// Set timer to change highlighted date in date picker
 		// after date change during the session
 		this.setNextDayTimer();
+	},
+
+	/**
+	 * Stops the {@link #setNextDayTimer timer} when the component is destroyed.
+	 * @private
+	 * @override
+	 */
+	onDestroy: function()
+	{
+		clearTimeout(this.nextDayTimer);
+		Grommunio.calendar.ui.DatePicker.superclass.onDestroy.apply(this, arguments);
 	},
 
 	/**
@@ -209,19 +247,57 @@ Grommunio.calendar.ui.DatePicker = Ext.extend(Ext.DatePicker, {
 	 */
 	setNextDayTimer: function ()
 	{
-		var diff = Date.diff(Date.MILLISECONDS, new Date().clearTime().add(Date.DAY, 1), new Date());
-		Ext.defer(function () {
-			if (this.activeDate.getTime() !== new Date().clearTime().getTime()) {
-				this.activeDate = undefined;
-				var model = this.navigationContext.model;
-				var today = (new Date()).dateFormat(this.format);
-				this.todayBtn.setTooltip(String.format(this.todayTip, today));
-				model.setDate(new Date());
-				model.load();
+		var now = new Date();
+		// a timer which waits for midnight is late after the machine was suspended
+		var delay = Math.min(Date.diff(Date.MILLI, now.clearTime(true).add(Date.DAY, 1), now), 60000);
+
+		this.nextDayTimer = Ext.defer(this.onNextDayTimer, delay, this);
+	},
+
+	/**
+	 * Marks the new day once the day has changed and waits for the next one.
+	 * @private
+	 */
+	onNextDayTimer: function()
+	{
+		// a printed page goes away without destroying its date pickers
+		if (this.rendered && !this.el.dom.ownerDocument.defaultView) {
+			return;
+		}
+
+		this.setNextDayTimer();
+
+		var today = new Date().clearTime().getTime();
+		if (today !== this.today) {
+			this.today = today;
+			this.markToday();
+			this.fireEvent('daychange', this);
+		}
+	},
+
+	/**
+	 * Marks the cell of {@link #today}, and no other, as today.
+	 * @private
+	 */
+	markToday: function()
+	{
+		if (!this.rendered) {
+			return;
+		}
+
+		this.cells.each(function(cell) {
+			if (cell.dom.firstChild.dateValue === this.today && !cell.hasClass('x-date-disabled')) {
+				cell.addClass('x-date-today');
+				cell.dom.title = Ext.util.Format.htmlDecode(this.todayText);
+			} else if (cell.hasClass('x-date-today')) {
+				cell.removeClass('x-date-today');
+				cell.dom.title = '';
 			}
-			// Reset timer to refresh date picker
-			this.setNextDayTimer();
-		}, diff, this);
+		}, this);
+
+		if (this.todayBtn) {
+			this.todayBtn.setTooltip(String.format(this.todayTip, new Date(this.today).dateFormat(this.format)));
+		}
 	}
 });
 

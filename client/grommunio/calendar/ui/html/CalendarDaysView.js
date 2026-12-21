@@ -643,6 +643,7 @@ Grommunio.calendar.ui.html.CalendarDaysView = Ext.extend(Grommunio.calendar.ui.A
 
 			if (this.indicatorTask) {
 				Ext.TaskMgr.stop(this.indicatorTask);
+				delete this.indicatorTask;
 			}
 		}
 	},
