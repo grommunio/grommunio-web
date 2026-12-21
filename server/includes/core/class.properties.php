@@ -1419,6 +1419,7 @@ class Properties {
 			$properties["appointment_timezone_data"] = "PT_BINARY:PSETID_Appointment:" . PidLidTimeZoneStruct;
 			$properties["appointment_enddate_recurring"] = "PT_SYSTIME:PSETID_Appointment:" . PidLidClipEnd;
 			$properties["location"] = "PT_STRING8:PSETID_Appointment:" . PidLidLocation;
+			$properties["alldayevent"] = "PT_BOOLEAN:PSETID_Appointment:" . PidLidAppointmentSubType;
 
 			return getPropIdsFromStrings($this->store, $properties);
 		});

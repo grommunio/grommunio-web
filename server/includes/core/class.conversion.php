@@ -11,6 +11,9 @@
  * Conversion utility functions for converting various data types and structures.
  */
 class Conversion {
+	/* PidLidReminderDelta of an item which takes the default reminder of its reader */
+	private const REMINDER_DELTA_DEFAULT = 0x5AE980E1;
+
 	/**
 	 * Converts a COleDateTime binary string to an unix timestamp.
 	 *
@@ -195,6 +198,12 @@ class Conversion {
 				case PT_ACTIONS:
 					$value = Conversion::actions2json($value);
 					break;
+
+				case PT_LONG:
+					if ($name === 'reminder_minutes') {
+						$value = Conversion::reminderMinutes($value, isset($props['alldayevent']) && !empty($message_properties[$props['alldayevent']]));
+					}
+					break;
 			}
 
 			if (isset($idProps[$property])) {
@@ -211,6 +220,38 @@ class Conversion {
 		}
 
 		return $properties;
+	}
+
+	/**
+	 * Resolves the reminder of an item which asks for the default reminder.
+	 *
+	 * @param mixed $minutes PidLidReminderDelta of the item
+	 * @param bool  $allDay  the item lasts all day
+	 *
+	 * @return mixed minutes before the start of the item
+	 */
+	public static function reminderMinutes($minutes, $allDay = false) {
+		if ($minutes !== self::REMINDER_DELTA_DEFAULT) {
+			return $minutes;
+		}
+		$setting = $allDay ? 'default_allday_reminder_time' : 'default_reminder_time';
+		$default = $allDay ? 1080 : 15;
+		$settings = $GLOBALS['settings'] ?? null;
+
+		return $settings ? (int) $settings->get('grommunio/v1/contexts/calendar/' . $setting, $default) : $default;
+	}
+
+	/**
+	 * Tells whether the signal time follows a resolved default reminder. A snooze stays.
+	 *
+	 * @param int $signal stored signal time
+	 * @param int $start  stored start of the item
+	 * @param int $fit    start minus the resolved reminder
+	 *
+	 * @return bool
+	 */
+	public static function reminderSignalMoves($signal, $start, $fit) {
+		return $fit > 0 && $signal > $fit && ($fit > time() || $signal === $start);
 	}
 
 	/* JSON related functions */

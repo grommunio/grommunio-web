@@ -293,7 +293,9 @@ class ReminderListModule extends ListModule {
 				 * Add the reminder_minutes (default 15 minutes for calendar, 0 for tasks) to check over the gap between FlagDueBy and the start time of the
 				 * occurrence, if "now" would be in between these values.
 				 */
-				$remindertimeinseconds = (int) ($row[$this->properties["reminder_minutes"]] ?? 0) * 60;
+				// a session started before the upgrade has no all-day tag
+				$allDay = isset($this->properties["alldayevent"]) && !empty($row[$this->properties["alldayevent"]]);
+				$remindertimeinseconds = (int) Conversion::reminderMinutes($row[$this->properties["reminder_minutes"]] ?? 0, $allDay) * 60;
 				$flagDueBy = $row[$this->properties["flagdueby"]] ?? null;
 				if (!is_numeric($flagDueBy)) {
 					$flagDueBy = $row[$this->properties["reminder_time"]] ??
