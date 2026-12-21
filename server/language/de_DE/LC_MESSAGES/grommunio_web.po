@@ -500,6 +500,9 @@ msgstr "In dieser Liste gibt es keine Elemente anzuzeigen"
 msgid "Searching…"
 msgstr "Suche läuft…"
 
+msgid "The search failed, no items could be found."
+msgstr "Die Suche ist fehlgeschlagen, es konnten keine Elemente gefunden werden."
+
 msgid "Show Names from the"
 msgstr "Zeige Namen aus der"
 

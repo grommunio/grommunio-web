@@ -80,24 +80,51 @@ class AdvancedSearchListModule extends ListModule {
 							break;
 					}
 				}
-				catch (MAPIException $e) {
-					// This is a very nasty hack that makes sure that grommunio Web doesn't show an error message when
-					// search wants to throw an error. This is only done because a proper fix for this bug has not
-					// been found yet. When WA-9161 is really solved, this should be removed again.
-					if ($actionType !== 'search' && $actionType !== 'updatesearch' && $actionType !== 'stopsearch') {
-						$this->processException($e, $actionType);
+				catch (MAPIException|SearchException $e) {
+					if ($actionType === 'search' || $actionType === 'updatesearch') {
+						$this->sendSearchFailure($e, $action, $actionType);
+					}
+					elseif ($actionType === 'stopsearch') {
+						$e->setHandled();
+						$this->sendFeedback(true);
 					}
 					else {
-						if (DEBUG_LOADER === 0) {
-							// Log all info we can get about this error to the error log of the web server
-							error_log("Error in search: \n" . var_export($e, true) . "\n\n" . var_export(debug_backtrace(), true));
-						}
-						// Send success feedback without data, as if nothing strange happened...
-						$this->sendFeedback(true);
+						$this->processException($e, $actionType);
 					}
 				}
 			}
 		}
+	}
+
+	/**
+	 * Ends a failed search on the client with a message in the result list.
+	 *
+	 * @param MAPIException|SearchException $e          the error
+	 * @param array                         $action     the action data, sent by the client
+	 * @param string                        $actionType "search" or "updatesearch"
+	 */
+	private function sendSearchFailure($e, $action, $actionType) {
+		error_log(sprintf("Search failed (%s): %s (0x%08X) at %s:%d", $actionType, $e->getMessage(), $e->getCode(), $e->getFile(), $e->getLine()));
+		$e->setHandled();
+
+		$data = [
+			'item' => [],
+			'search_meta' => [
+				'search_store_entryid' => $action['store_entryid'] ?? null,
+				'searchstate' => 0,
+				'results' => 0,
+				'error' => $e instanceof SearchException ? $e->getDisplayMessage() : _("The search failed, no items could be found."),
+			],
+		];
+		if ($actionType === 'updatesearch') {
+			$data['search_meta']['searchfolder_entryid'] = $action['search_folder_entryid'] ?? null;
+		}
+		else {
+			$data['page'] = ['start' => 0, 'rowcount' => 0, 'totalrowcount' => 0];
+		}
+
+		$this->addActionData($actionType, $data);
+		$GLOBALS["bus"]->addData($this->getResponseData());
 	}
 
 	/**

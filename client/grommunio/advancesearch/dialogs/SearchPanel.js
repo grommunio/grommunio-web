@@ -353,6 +353,7 @@ Grommunio.advancesearch.dialogs.SearchPanel = Ext.extend(Ext.Panel, {
 	onModelSearchException: function(model, proxy, type, action, options, response, args)
 	{
 		var searchTextfield = this.searchToolbar.getAdvanceSearchField();
+		this.resetParentSearchField();
 		searchTextfield.hideMask();
 		searchTextfield.focus();
 	},
