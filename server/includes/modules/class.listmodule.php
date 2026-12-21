@@ -401,7 +401,8 @@ class ListModule extends Module {
 		 * for the client.
 		 */
 		mapi_table_getrowcount($table);
-		mapi_folder_getsearchcriteria($searchFolder);
+		// read before the rows: a search that ends while they are read is polled once more
+		$result = mapi_folder_getsearchcriteria($searchFolder);
 
 		// Get the table and merge the arrays
 		$table = $GLOBALS["operations"]->getTable($store, hex2bin((string) $searchFolderEntryId), $this->properties, $this->sort, $this->start);
@@ -423,8 +424,6 @@ class ListModule extends Module {
 			$this->sessionData['searchResults'] = [];
 		}
 		$this->sessionData['searchResults'][$searchFolderEntryId] = $searchResults;
-
-		$result = mapi_folder_getsearchcriteria($searchFolder);
 
 		$data["search_meta"] = [];
 		$data["search_meta"]["searchfolder_entryid"] = $searchFolderEntryId;

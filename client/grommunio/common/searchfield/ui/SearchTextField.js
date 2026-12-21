@@ -205,7 +205,7 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 			this.fireEvent('chipchange', this, this.getFilterChips());
 			var textValue = this.buildQuery().trim();
 			var specialCharsFilter = /[#$%^&*)(]/g;
-			if (Ext.isEmpty(textValue) || textValue.match(specialCharsFilter)) {
+			if ((Ext.isEmpty(textValue) && !this.hasVirtualTokens()) || textValue.match(specialCharsFilter)) {
 				this.stopSearch();
 			} else {
 				this.onTriggerClick();
@@ -337,10 +337,24 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 			var isVirtual = this.virtualFilterKeys.indexOf(t.key) !== -1;
 			var isBooleanEmpty = this.booleanFilterKeys.indexOf(t.key) !== -1 && !t.value;
 			if (isVirtual || isBooleanEmpty) {
-				result.push({ type: 'filter', key: t.key, value: t.value });
+				var prev = this.tokens[i - 1];
+				result.push({
+					type: 'filter',
+					key: t.key,
+					value: t.value,
+					negated: !!prev && prev.type === 'operator' && prev.key === 'NOT'
+				});
 			}
 		}
 		return result;
+	},
+
+	/**
+	 * @return {Boolean} True when the field holds a filter that restricts a search without text
+	 */
+	hasVirtualTokens: function()
+	{
+		return this.getVirtualTokens().length > 0;
 	},
 
 	/**
@@ -385,7 +399,9 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 
 			if (!found) {
 				var last = this.tokens.length > 0 ? this.tokens[this.tokens.length - 1] : null;
-				if (last && last.type !== 'operator') {
+				if (vt.negated) {
+					this.tokens.push({ type: 'operator', key: 'NOT' });
+				} else if (last && last.type !== 'operator') {
 					this.tokens.push({ type: 'operator', key: 'AND' });
 				}
 				this.tokens.push({ type: 'filter', key: vt.key, value: vt.value || '' });
@@ -923,6 +939,7 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 			} else if (typeof tokenIndex === 'number') {
 				self.tokens[tokenIndex].key = next;
 				self.syncHiddenInput();
+				self.fireEvent('chipchange', self, self.getFilterChips());
 			}
 		});
 
@@ -1251,7 +1268,13 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 			return;
 		}
 
-		this.tokens.splice(index, 1);
+		// the NOT in front of a term belongs to it and goes with it
+		var prev = this.tokens[index - 1];
+		if (this.tokens[index].type !== 'operator' && prev && prev.type === 'operator' && prev.key === 'NOT') {
+			this.tokens.splice(index - 1, 2);
+		} else {
+			this.tokens.splice(index, 1);
+		}
 
 		// Clean up orphaned operators: leading operators, trailing operators,
 		// and consecutive operators (keep the first one).
@@ -1279,8 +1302,14 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 	 */
 	cleanupOperators: function()
 	{
+		var tokens = this.tokens;
+		// a NOT in front of a chip or text negates it and is no orphan
+		var isNegation = function(i) {
+			return tokens[i].key === 'NOT' && i + 1 < tokens.length && tokens[i + 1].type !== 'operator';
+		};
+
 		// Remove leading operators
-		while (this.tokens.length > 0 && this.tokens[0].type === 'operator') {
+		while (this.tokens.length > 0 && this.tokens[0].type === 'operator' && !isNegation(0)) {
 			this.tokens.splice(0, 1);
 		}
 
@@ -1292,7 +1321,11 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 		// Remove consecutive operators (keep first)
 		for (var i = this.tokens.length - 1; i > 0; i--) {
 			if (this.tokens[i].type === 'operator' && this.tokens[i - 1].type === 'operator') {
-				this.tokens.splice(i, 1);
+				if (!isNegation(i)) {
+					this.tokens.splice(i, 1);
+				} else if (this.tokens[i - 1].key === 'NOT') {
+					this.tokens.splice(i - 1, 1);
+				}
 			}
 		}
 	},
@@ -1595,7 +1628,7 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 			this.fireEvent('chipchange', this, this.getFilterChips());
 			var textValue = this.buildQuery().trim();
 			var specialCharsFilter = /[#$%^&*)(]/g;
-			if (Ext.isEmpty(textValue) || textValue.match(specialCharsFilter)) {
+			if ((Ext.isEmpty(textValue) && !this.hasVirtualTokens()) || textValue.match(specialCharsFilter)) {
 				this.stopSearch();
 			} else {
 				this.onTriggerClick();
@@ -1963,7 +1996,7 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 	onTriggerClick: function()
 	{
 		if (this.fireEvent('beforestart', this) !== false) {
-			if (Ext.isEmpty(this.getValue())) {
+			if (Ext.isEmpty(this.getValue()) && !this.hasVirtualTokens()) {
 				this.focus();
 				return false;
 			}
@@ -1988,6 +2021,11 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 				);
 			}
 
+			// Set before the tab opens, the search panel clears it when it has nothing to search for
+			if (this.tokenWrapEl) {
+				this.tokenWrapEl.addClass(this.searchIndicatorClass);
+			}
+
 			if (!this.searchPanelRendered) {
 				var componentType = Grommunio.core.data.SharedComponentType['common.search'];
 				Grommunio.core.data.UIFactory.openLayerComponent(componentType, [], {
@@ -1998,9 +2036,6 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 				});
 			}
 
-			if (this.tokenWrapEl) {
-				this.tokenWrapEl.addClass(this.searchIndicatorClass);
-			}
 			this.searchedValue = this.getValue();
 			// Bound this late: the tab panel does not exist yet while the
 			// context toolbars render. The search tab's own field keeps its search.

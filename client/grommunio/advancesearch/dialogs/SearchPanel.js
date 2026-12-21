@@ -368,7 +368,6 @@ Grommunio.advancesearch.dialogs.SearchPanel = Ext.extend(Ext.Panel, {
 	onSearchStart: function(advanceSearchField)
 	{
 		var searchText = advanceSearchField.getValue();
-		this.searchContentPanel.searchText = searchText;
 		var searchField = this.searchToolbar.getAdvanceSearchField();
 
 		// Strip KQL field prefixes from the title for readability
@@ -376,14 +375,23 @@ Grommunio.advancesearch.dialogs.SearchPanel = Ext.extend(Ext.Panel, {
 			.replace(/["']/g, '')
 			.replace(/\b(AND|OR|NOT)\b/gi, '')
 			.replace(/\s+/g, ' ')
-			.trim() || searchText;
+			.trim() || searchText ||
+			Ext.util.Format.htmlDecode(searchField.dropdownPanel.buildDisplayString(searchField.tokens));
 		this.searchContentPanel.setTitle(displayTitle);
+		this.searchContentPanel.searchText = searchText || displayTitle;
+		this.searchText = searchText;
 
 		if(searchField.getValue() !== searchText) {
 			searchField.setValue(searchText);
 		}
 
 		var restriction = this.searchToolBox.createRestriction(searchText);
+		if (Ext.isEmpty(restriction)) {
+			this.resetParentSearchField();
+			searchField.stopSearch();
+			return;
+		}
+
 		var searchFolderCombo = this.searchToolbar.getSearchFolderCombo();
 		var folder = container.getHierarchyStore().getFolder(searchFolderCombo.getValue());
 
@@ -452,6 +460,8 @@ Grommunio.advancesearch.dialogs.SearchPanel = Ext.extend(Ext.Panel, {
 			store.load(data);
 			store.hasSearchResults = true;
 		} else {
+			// The tool box syncs with the chips on its own only after this layout
+			this.searchToolBox.onChipChange(searchField, searchField.getFilterChips());
 			// Trigger search operation.
 			searchField.onTriggerClick();
 		}
