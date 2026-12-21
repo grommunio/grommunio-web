@@ -157,6 +157,26 @@ if ($download->getAttachmentByAttachNum() !== 'attachment-2') {
 	throw new RuntimeException('A successful nested attachment lookup did not return its final attachment.');
 }
 
+$GLOBALS['attachmentCidTestRows'] = [];
+$GLOBALS['attachmentObjectResult'] = false;
+foreach ([
+	'An unknown content id' => ['missing-content-id', []],
+	'A content id in an attachment that holds no message' => ['missing-content-id', [1]],
+	'A content id below an attachment that holds no message' => ['missing-content-id', [1, 2]],
+	'An attachment below an attachment that holds no message' => [false, [1, 2]],
+] as $case => [$cid, $numbers]) {
+	$attachCid->setValue($download, $cid);
+	$attachNum->setValue($download, $numbers);
+	$message->setValue($download, 'outer-message');
+	http_response_code(200);
+	ob_start();
+	$download->download();
+	if (ob_get_clean() !== '' || http_response_code() !== 404) {
+		throw new RuntimeException("{$case} was not answered with 404.");
+	}
+}
+$GLOBALS['attachmentObjectResult'] = 'embedded-message';
+
 function notFoundDisplayMessage(DownloadBase $download) {
 	ob_start();
 	$download->handleSaveMessageException(new GrommunioException('not found', MAPI_E_NOT_FOUND));

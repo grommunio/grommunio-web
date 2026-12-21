@@ -693,7 +693,7 @@ class DownloadAttachment extends DownloadBase {
 			fpassthru($file);
 			fclose($file);
 		}
-		elseif ($fileinfo['sourcetype'] === 'icsfile') {
+		elseif (($fileinfo['sourcetype'] ?? null) === 'icsfile') {
 			// When "Send to" option used with calendar item. which create the new mail with
 			// ics file as an attachment and now user try to download the ics attachment before saving
 			// mail at that time this code is used to download the ics file successfully.
@@ -735,6 +735,9 @@ class DownloadAttachment extends DownloadBase {
 			foreach ($split as $s) {
 				echo $s;
 			}
+		}
+		else {
+			http_response_code(404);
 		}
 		$attachment_state->close();
 	}
@@ -1026,8 +1029,8 @@ class DownloadAttachment extends DownloadBase {
 				throw new GrommunioException(_("ZIP is not created successfully"));
 			}
 
-			// A selection that matched nothing must not become an empty archive on disk.
-			if (!empty($this->selectedAttachNum) && $zip->numFiles === 0) {
+			// Closing an archive without files leaves nothing on disk to send.
+			if ($zip->numFiles === 0) {
 				$zip->close();
 				if (is_file($randomZipName) && !@unlink($randomZipName)) {
 					error_log('Unable to remove empty attachment archive: ' . $randomZipName);
@@ -1050,12 +1053,19 @@ class DownloadAttachment extends DownloadBase {
 				// get the embedded message attachment
 				$attachment = $this->getAttachmentByAttachNum();
 				if ($attachment === false) {
+					http_response_code(404);
+
 					return;
 				}
 			}
 
 			// now get the actual attachment object that should be sent back to client
 			$attachment = $this->getAttachmentByAttachCid($attachment);
+			if ($attachment === false) {
+				http_response_code(404);
+
+				return;
+			}
 
 			// no need to return anything here function will echo all the output
 			$this->downloadSavedAttachment($attachment, true);
@@ -1082,7 +1092,8 @@ class DownloadAttachment extends DownloadBase {
 				$attachment = $this->getAttachmentByAttachNum();
 
 				if ($attachment === false) {
-					// something terrible happened and we can't continue
+					http_response_code(404);
+
 					return;
 				}
 
@@ -1112,5 +1123,9 @@ try {
 	$attachInstance->download();
 }
 catch (Exception $e) {
+	// an import is answered to the request queue of the client, which resends on any status but 200
+	if ($e->getCode() == MAPI_E_NOT_FOUND && empty($_GET['import'])) {
+		http_response_code(404);
+	}
 	$attachInstance->handleSaveMessageException($e);
 }
