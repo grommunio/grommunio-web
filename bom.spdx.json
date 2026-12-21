@@ -3,9 +3,9 @@
 	"dataLicense": "CC0-1.0",
 	"SPDXID": "SPDXRef-DOCUMENT",
 	"name": "grommunio-web-5.3",
-	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.3-72fe6b1925b905cc",
+	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.3-87f3a5fe655b17ac",
 	"creationInfo": {
-		"created": "2026-12-17T15:18:07Z",
+		"created": "2026-12-21T16:43:45Z",
 		"creators": [
 			"Tool: tools/build-bom.mjs",
 			"Organization: grommunio GmbH"
@@ -5293,16 +5293,6 @@
 			"copyrightText": "NOASSERTION"
 		},
 		{
-			"SPDXID": "SPDXRef-php-ext-sysvshm-NOASSERTION",
-			"name": "ext-sysvshm",
-			"versionInfo": "NOASSERTION",
-			"downloadLocation": "NOASSERTION",
-			"filesAnalyzed": false,
-			"licenseConcluded": "PHP-3.01",
-			"licenseDeclared": "PHP-3.01",
-			"copyrightText": "NOASSERTION"
-		},
-		{
 			"SPDXID": "SPDXRef-php-ext-xmlwriter-NOASSERTION",
 			"name": "ext-xmlwriter",
 			"versionInfo": "NOASSERTION",
@@ -7446,11 +7436,6 @@
 		},
 		{
 			"spdxElementId": "SPDXRef-php-ext-sqlite3-NOASSERTION",
-			"relationshipType": "RUNTIME_DEPENDENCY_OF",
-			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
-		},
-		{
-			"spdxElementId": "SPDXRef-php-ext-sysvshm-NOASSERTION",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},

@@ -52,27 +52,6 @@ else {
 // compress output
 ob_start("ob_gzhandler");
 
-/**
- * Convert the charset to UTF-8. If the source is an array, convert each item.
- *
- * @param array|false|string $source  input string, array of strings, or false
- * @param string             $charset original charset of the source string(s)
- *
- * @return array|false|string source data encoded with the new charset
- */
-function changeTranslationCharsetToUTF8($source, $charset) {
-	if (is_array($source)) {
-		$sourceCount = count($source);
-		for ($i = 0; $i < $sourceCount; ++$i) {
-			$source[$i] = iconv((string) $charset, 'UTF-8//TRANSLIT', (string) $source[$i]);
-		}
-	}
-	elseif (is_string($source)) {
-		$source = iconv((string) $charset, 'UTF-8//TRANSLIT', $source);
-	}
-
-	return $source;
-}
 ?>
 /**
  * Translations class
@@ -92,83 +71,26 @@ Translations.prototype.setTranslations = function()
 {
 	// BEGIN TRANSLATIONS
 <?php
-foreach ($translations as $domain => $translation_list) {
-	if (substr($domain, 0, 1) == '_') {
+// One JSON object literal per domain: properly escaped and fast to parse.
+$jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE;
+foreach ($translations as $domain => $messages) {
+	if (str_starts_with($domain, '_')) {
 		continue;
 	}
-	$pluralForms = false;
-	// Find the translation that contains the charset.
-	foreach ($translations[$domain] as $key => $translationdomain) {
-		$charset = 'UTF-8';
-		if ($translationdomain['msgid'] == '') {
-			preg_match('/charset=([a-zA-Z0-9_-]+)/', (string) $translationdomain['msgstr'], $matches);
-			if (count($matches) > 0 && isset($matches[1])) {
-				$charset = strtoupper($matches[1]);
-			}
-			preg_match('/Plural-Forms: ([^\n]+)/', (string) $translationdomain['msgstr'], $matches);
-			if (count($matches) > 0 && isset($matches[1])) {
-				$pluralForms = $matches[1];
-			}
-			break;
-		}
-	}
-	if ($pluralForms) {
+	$catalog = Language::clientCatalog($messages);
+	$jsonDomain = json_encode($domain, $jsonFlags);
+	if ($catalog['pluralForms'] !== false) {
 		?>
-	this.setPluralFormFunc('<?php echo $domain; ?>', '<?php echo $pluralForms; ?>');
+	this.setPluralFormFunc(<?php echo $jsonDomain; ?>, <?php echo json_encode($catalog['pluralForms'], $jsonFlags); ?>);
 <?php
 	}
 	else {
 		?>
-	this.setPluralFormFunc('<?php echo $domain; ?>');
+	this.setPluralFormFunc(<?php echo $jsonDomain; ?>);
 <?php
 	} ?>
-	this.translations["<?php echo $domain; ?>"] = new Object();
+	this.translations[<?php echo $jsonDomain; ?>] = <?php echo json_encode((object) $catalog['messages'], $jsonFlags); ?>;
 <?php
-	for ($i = 0; $i < count($translations[$domain]); ++$i) {
-		$translation = $translations[$domain][$i];
-		if ($translation['msgid'] == '') {
-			continue;
-		}
-
-		// Convert the charset to UTF-8 if that is not already the case
-		if ($charset != 'UTF-8') {
-			$translation['msgctxt'] = changeTranslationCharsetToUTF8($translation['msgctxt'], $charset);
-			$translation['msgid'] = changeTranslationCharsetToUTF8($translation['msgid'], $charset);
-			$translation['msgstr'] = changeTranslationCharsetToUTF8($translation['msgstr'], $charset);
-		}
-
-		// Escape the \n slash to prevent the translation file out breaking.
-		$msgid = str_replace("\n", "\\n", addslashes((string) $translation['msgid']));
-		// Prepare the $context to be glued together with the msgid together in JS
-		if ($translation['msgctxt'] !== false) {
-			// Escape the \n slash to prevent the translation file out breaking.
-			$context = str_replace("\n", "\\n", addslashes((string) $translation['msgctxt']));
-			// We cannot do it in PHP as this will cause an issue with the backslash
-			$context = '"' . $context . '\004"+';
-		}
-		else {
-			$context = '';
-		}
-
-		// If the translation is in plural form we have to set it as an array
-		if ($translation['msgid_plural'] === false) {
-			// Escape the \n slash to prevent the translation file out breaking.
-			$msgstr = str_replace("\n", "\\n", addslashes((string) $translation['msgstr'])); ?>
-	this.translations["<?php echo $domain; ?>"][<?php echo $context; ?>"<?php echo $msgid; ?>"] = "<?php echo $msgstr; ?>";
-<?php
-		}
-		else {
-			?>
-	this.translations["<?php echo $domain; ?>"][<?php echo $context; ?>"<?php echo $msgid; ?>"] = new Array();
-<?php
-			for ($j = 0; $j < count($translation['msgstr']); ++$j) {
-				// Escape the \n slash to prevent the translation file out breaking.
-				$msgstr = str_replace("\n", "\\n", addslashes((string) $translation['msgstr'][$j])); ?>
-	this.translations["<?php echo $domain; ?>"][<?php echo $context; ?>"<?php echo $msgid; ?>"][<?php echo $j; ?>] = "<?php echo $msgstr; ?>";
-<?php
-			}
-		}
-	}
 }
 ?>
 }

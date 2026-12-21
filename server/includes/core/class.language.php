@@ -66,14 +66,6 @@ class XpgLocale {
  * Language handling class.
  */
 class Language {
-	// Key and size of the shared memory segment the parsed translations live in.
-	// 0x950412DE is the gettext .mo magic, but it does not fit in a signed
-	// 32-bit key_t. PHP 8.6 throws ValueError from shm_attach() for that key,
-	// and @ does not suppress the exception. 0x150412DE keeps the magic with
-	// the sign bit cleared, which every key_t width PHP accepts can hold.
-	private const CACHE_KEY = 0x150412DE;
-	private const CACHE_SIZE = 32 * 1024 * 1024;
-
 	private $languages = ["en_US" => "English"];
 	private $lang;
 	private $loaded = false;
@@ -144,18 +136,12 @@ class Language {
 	/**
 	 * Attempt to set language.
 	 *
-	 * setLanguage attempts to set the language to the specified language. The language passed
-	 * is the name of the directory containing the language.
-	 *
-	 * For setLanguage() to succeed, the language has to have been loaded via loadLanguages() AND
-	 * the gettext system must 'know' the language specified.
+	 * Binds gettext for the server's own strings. No catalog is read: the client
+	 * gets its strings from translations.js.
 	 *
 	 * @param string $lang XPG locale identifier (eg nl_NL)
 	 */
 	public function setLanguage($lang) {
-		if (isset($GLOBALS['translations'])) {
-			return;
-		}
 		$lang = (empty($lang) || str_starts_with($lang, '.') || $lang == "C") ? LANG : $lang; // default language fix
 
 		$selected = $this->findLanguage($lang);
@@ -168,21 +154,6 @@ class Language {
 		$this->lang = $selected;
 		$this->translations = null;
 		$this->bindTextDomain($selected);
-		$tmp_translations = $this->getTranslations();
-		$translations = [];
-		foreach ($tmp_translations as $program => $resources) {
-			if (substr($program, 0, 1) == '_') {
-				continue;
-			}
-			$resourcesCount = count($resources);
-			for ($i = 0; $i < $resourcesCount; ++$i) {
-				$msgid = $resources[$i]['msgid'];
-				if (isset($msgid)) {
-					$translations[$msgid] = $resources[$i]['msgstr'];
-				}
-			}
-		}
-		$GLOBALS['translations'] = $translations;
 	}
 
 	/**
@@ -295,12 +266,15 @@ class Language {
 		putenv('LANGUAGE=');
 	}
 
+	/**
+	 * @deprecated use _()
+	 *
+	 * @param string $string
+	 *
+	 * @return string
+	 */
 	public static function getstring($string) {
-		if (isset($GLOBALS['translations'], $GLOBALS['translations'][$string])) {
-			return $GLOBALS['translations'][$string];
-		}
-
-		return $string;
+		return function_exists('_') ? _($string) : $string;
 	}
 
 	/**
@@ -356,181 +330,79 @@ class Language {
 	}
 
 	/**
-	 * Populate the shared memory segment with all translations and yield
-	 * the translations of the currently selected language.
+	 * The selected language's catalogs for translations.js, read from disk.
+	 *
+	 * @return array the translations per domain, and their fingerprint under '_etag'
 	 */
 	public function getTranslations() {
 		if ($this->translations === null) {
-			$this->translations = $this->readTranslations();
+			$this->translations = $this->selectedTranslations($this->parseLanguage((string) $this->getSelected()));
 		}
 
 		return $this->translations;
 	}
 
 	/**
-	 * @return string fingerprint of the selected language's translations, empty when
-	 *                there are none; a URL carrying it changes whenever they do
+	 * Fingerprint of the selected language's catalogs, from stat() alone. It
+	 * versions the URL of translations.js.
+	 *
+	 * @return string empty when there are no translations
 	 */
 	public function getTranslationsEtag() {
-		return $this->getTranslations()['_etag'] ?? '';
+		if ($this->translations !== null) {
+			return $this->translations['_etag'] ?? '';
+		}
+		$entry = (string) $this->getSelected();
+		$files = $this->catalogFiles($entry);
+
+		return $files === [] ? '' : $this->catalogEtag($entry, $files);
 	}
 
-	private function readTranslations() {
-		$selected_lang = (string) $this->getSelected();
-		// sysvshm is optional. A missing extension or a refused key still
-		// serves the selected catalog from disk; it only misses the shared cache.
-		$memid = $this->attachCache();
-		if ($memid !== false && @shm_has_var($memid, 0)) {
-			$cache_table = @shm_get_var($memid, 0);
-			// An empty array is a valid table: a host without compiled catalogs
-			// would otherwise destroy and rebuild the segment on every request.
-			if (is_array($cache_table)) {
-				if (!empty($cache_table[$selected_lang])) {
-					$translations = @shm_get_var($memid, $cache_table[$selected_lang]);
-					if (!empty($translations)) {
-						$this->detachCache($memid);
-
-						return $translations;
-					}
-
-					/*
-					 * The table promises a payload the segment does not hold, so the
-					 * write behind it failed unnoticed - running out of room in the
-					 * segment does that. Dropping only the table would leave every
-					 * payload allocated, so the rebuild would run out of room again
-					 * and again while still advertising its entries, and this language
-					 * would stay untranslated until the segment is removed by hand.
-					 */
-					$memid = $this->resetCache($memid);
-
-					return $this->buildTranslations($memid);
+	/**
+	 * @param string $entry name of the directory in LANGUAGE_DIR
+	 *
+	 * @return array<string, string> catalog file per domain, empty without
+	 *                               grommunio_web's
+	 */
+	private function catalogFiles($entry) {
+		if ($entry === '') {
+			return [];
+		}
+		$file = LANGUAGE_DIR . $entry . '/LC_MESSAGES/grommunio_web.mo';
+		if (!is_file($file)) {
+			return [];
+		}
+		$files = ['grommunio_web' => $file];
+		if (isset($GLOBALS['PluginManager'])) {
+			foreach ($GLOBALS['PluginManager']->getTranslationFilePaths() as $pluginname => $path) {
+				$pluginFile = $path . '/' . $entry . '/LC_MESSAGES/plugin_' . $pluginname . '.mo';
+				if (is_file($pluginFile)) {
+					$files['plugin_' . $pluginname] = $pluginFile;
 				}
-
-				/*
-				 * A usable table that simply does not list this language. Read it from
-				 * disk rather than rebuilding: a rebuild would write a second copy of
-				 * every other language into a segment that already holds them.
-				 */
-				$this->detachCache($memid);
-
-				return $this->selectedTranslations($this->parseLanguage($selected_lang));
 			}
-			// The table itself is unusable, for instance left behind by another PHP
-			// version, whose serialized data this one cannot read back.
-			$memid = $this->resetCache($memid);
 		}
 
-		return $this->buildTranslations($memid);
+		return $files;
 	}
 
 	/**
-	 * Discard the translation cache in its entirety and start a new one.
+	 * Derived from the files rather than the clock, so it changes only with them.
 	 *
-	 * shm_remove_var() frees a single variable, which is not enough once the segment
-	 * is in a state the code cannot read: the payloads stay allocated and the next
-	 * rebuild has nowhere to put its own. Removing the segment releases everything.
+	 * @param string                $entry name of the directory in LANGUAGE_DIR
+	 * @param array<string, string> $files the language's catalogFiles()
 	 *
-	 * @param SysvSharedMemory $memid the segment to discard
-	 *
-	 * @return false|SysvSharedMemory a fresh segment, or false without one
+	 * @return string
 	 */
-	private function resetCache($memid) {
-		if (!@shm_remove($memid)) {
-			error_log('Unable to remove the translation cache segment');
-		}
-		$this->detachCache($memid);
-
-		return $this->attachCache();
-	}
-
-	/**
-	 * Open the translation cache.
-	 *
-	 * sysvshm is optional. A missing extension, a key PHP refuses, or any other
-	 * failure means the catalogs are read from disk. shm_attach() throws
-	 * ValueError for a key outside key_t, and @ does not turn that into false.
-	 *
-	 * @return false|SysvSharedMemory
-	 */
-	private function attachCache() {
-		if (!function_exists('shm_attach')) {
-			return false;
-		}
-		try {
-			$memid = @shm_attach(self::CACHE_KEY, self::CACHE_SIZE, 0644);
-		} catch (\Throwable $e) {
-			error_log('Unable to attach the translation cache: ' . $e->getMessage());
-
-			return false;
-		}
-
-		return $memid instanceof SysvSharedMemory ? $memid : false;
-	}
-
-	/**
-	 * Detach a shared-memory translation cache and report cleanup failures.
-	 *
-	 * @param SysvSharedMemory $memid the segment to detach
-	 */
-	private function detachCache($memid) {
-		if (!@shm_detach($memid)) {
-			error_log('Unable to detach the translation cache segment');
-		}
-	}
-
-	/**
-	 * Read every installed language from disk, caching what fits in the segment.
-	 *
-	 * @param false|SysvSharedMemory $memid the segment to fill, or false to skip caching
-	 *
-	 * @return array the translations for the selected language
-	 */
-	private function buildTranslations($memid) {
-		$handle = opendir(LANGUAGE_DIR);
-		if ($handle === false) {
-			error_log(sprintf("Cannot read translations from '%s'", LANGUAGE_DIR));
-			if ($memid !== false) {
-				$this->detachCache($memid);
-			}
-
-			return ['grommunio_web' => []];
-		}
-		$last_id = 1;
-		$cache_table = [];
-		$ret_val = false;
-		while (false !== ($entry = readdir($handle))) {
-			if (strcmp($entry, ".") == 0 ||
-				strcmp($entry, "..") == 0) {
-				continue;
-			}
-			$translations = $this->parseLanguage($entry);
-			if ($translations === false) {
-				continue;
-			}
-			// Answer this request from what was just read, whether or not it caches.
-			if (strcmp($entry, (string) $this->getSelected()) == 0) {
-				$ret_val = $translations;
-			}
-			if ($memid === false) {
-				continue;
-			}
-			// Advertise only what the segment really holds. An entry pointing at a
-			// payload that failed to store makes every later request resolve it to
-			// nothing, which is served as an untranslated interface.
-			if (@shm_put_var($memid, $last_id, $translations)) {
-				$cache_table[$entry] = $last_id;
-				++$last_id;
+	private function catalogEtag($entry, $files) {
+		$etag = [$entry, @filemtime($files['grommunio_web']), @filesize($files['grommunio_web'])];
+		foreach ($files as $domain => $file) {
+			if ($domain !== 'grommunio_web') {
+				$mtime = @filemtime($file);
+				$etag[] = substr($domain, strlen('plugin_')) . '@' . ($mtime === false ? 0 : $mtime);
 			}
 		}
-		closedir($handle);
-		if ($memid !== false) {
-			if (!@shm_put_var($memid, 0, $cache_table)) {
-				error_log('Unable to write the translation cache index');
-			}
-			$this->detachCache($memid);
-		}
 
-		return $this->selectedTranslations($ret_val);
+		return 'M' . md5(implode('|', $etag));
 	}
 
 	/**
@@ -541,29 +413,18 @@ class Language {
 	 * @return array|bool the translations per domain, or false if there are none
 	 */
 	private function parseLanguage($entry) {
-		$file = LANGUAGE_DIR . $entry . '/LC_MESSAGES/grommunio_web.mo';
+		$files = $this->catalogFiles($entry);
 		$translations = [];
-		$translations['grommunio_web'] = $this->getTranslationsFromFile($file);
-		if (!$translations['grommunio_web']) {
-			return false;
-		}
-		$etag = [$entry, @filemtime($file), @filesize($file)];
-		if (isset($GLOBALS['PluginManager'])) {
-			// What we did above, we are also now going to do for each plugin that has translations.
-			$pluginTranslationPaths = $GLOBALS['PluginManager']->getTranslationFilePaths();
-			foreach ($pluginTranslationPaths as $pluginname => $path) {
-				$pluginFile = $path . '/' . $entry . '/LC_MESSAGES/plugin_' . $pluginname . '.mo';
-				$plugin_translations = $this->getTranslationsFromFile($pluginFile);
-				if ($plugin_translations) {
-					$translations['plugin_' . $pluginname] = $plugin_translations;
-					$pluginMtime = @filemtime($pluginFile);
-					$etag[] = $pluginname . '@' . ($pluginMtime === false ? 0 : $pluginMtime);
-				}
+		foreach ($files as $domain => $file) {
+			$parsed = $this->getTranslationsFromFile($file);
+			if ($parsed) {
+				$translations[$domain] = $parsed;
 			}
 		}
-		// Derived from the files rather than the clock, so a language served from
-		// disk keeps a stable Etag and clients can still revalidate with 304.
-		$translations['_etag'] = 'M' . md5(implode('|', $etag));
+		if (empty($translations['grommunio_web'])) {
+			return false;
+		}
+		$translations['_etag'] = $this->catalogEtag($entry, $files);
 
 		return $translations;
 	}
@@ -589,12 +450,55 @@ class Language {
 	}
 
 	/**
-	 * getTranslationsFromFile.
+	 * One domain's messages as the client's lookup table, in UTF-8, keyed by
+	 * msgid with any context and \004 in front. Untranslated messages are left
+	 * out, so the client shows the English text.
 	 *
-	 * This file reads the translations from the binary .mo file and returns
-	 * them in an array containing the original and the translation variant.
-	 * The .mo file format is described on the following URL.
-	 * http://www.gnu.org/software/gettext/manual/gettext.html#MO-Files
+	 * @param array $messages one domain's messages, see getTranslationsFromFile()
+	 *
+	 * @return array 'pluralForms' (string or false) and 'messages'
+	 */
+	public static function clientCatalog($messages) {
+		$charset = 'UTF-8';
+		$pluralForms = false;
+		foreach ($messages as $message) {
+			if ($message['msgid'] === '') {
+				if (preg_match('/charset=([a-zA-Z0-9_-]+)/', (string) $message['msgstr'], $matches)) {
+					$charset = strtoupper($matches[1]);
+				}
+				if (preg_match('/Plural-Forms: ([^\n]+)/', (string) $message['msgstr'], $matches)) {
+					$pluralForms = $matches[1];
+				}
+
+				break;
+			}
+		}
+		$toUtf8 = function ($text) use ($charset) {
+			if ($charset === 'UTF-8') {
+				return (string) $text;
+			}
+			$converted = @iconv($charset, 'UTF-8//TRANSLIT', (string) $text);
+
+			return $converted === false ? (string) $text : $converted;
+		};
+
+		$table = [];
+		foreach ($messages as $message) {
+			$forms = (array) $message['msgstr'];
+			if ($message['msgid'] === '' || implode('', $forms) === '') {
+				continue;
+			}
+			$key = $message['msgctxt'] === false ? $message['msgid'] : $message['msgctxt'] . "\004" . $message['msgid'];
+			$table[$toUtf8($key)] = $message['msgid_plural'] === false ? $toUtf8($message['msgstr']) : array_map($toUtf8, array_values($forms));
+		}
+
+		return ['pluralForms' => $pluralForms, 'messages' => $table];
+	}
+
+	/**
+	 * Read the messages of a compiled gettext catalog, in either byte order. A
+	 * catalog with tables or strings outside the file is refused as a whole.
+	 * Format: https://www.gnu.org/software/gettext/manual/gettext.html#MO-Files.
 	 *
 	 *          byte
 	 *               +------------------------------------------+
@@ -644,127 +548,66 @@ class Language {
 	 *               |                                          |
 	 *               +------------------------------------------+
 	 *
-	 * @param $filename string Name of the .mo file.
+	 * @param string $filename path of the .mo file
 	 *
-	 * @return array|bool false when file is missing otherwise array with
-	 *                    translations
+	 * @return array|bool the messages (msgctxt, msgid_plural, msgid, msgstr), or
+	 *                    false when the file is missing or no catalog
 	 */
 	public function getTranslationsFromFile($filename) {
 		if (!is_file($filename)) {
 			return false;
 		}
-
-		$fp = fopen($filename, 'r');
-		if (!$fp) {
+		$data = @file_get_contents($filename);
+		if ($data === false || strlen($data) < 28) {
 			return false;
 		}
+		$order = match (unpack('V', $data)[1]) {
+			0x950412DE => 'V',
+			0xDE120495 => 'N',
+			default => null,
+		};
+		if ($order === null) {
+			return false;
+		}
+		$header = unpack("{$order}revision/{$order}count/{$order}originals/{$order}translations", $data, 4);
+		// Major revision 1 only adds system-dependent strings, which are skipped.
+		if (($header['revision'] >> 16) > 1) {
+			return false;
+		}
+		$count = $header['count'];
+		if ($count === 0) {
+			return [];
+		}
+		$size = strlen($data);
+		if ($size < $header['originals'] + 8 * $count || $size < $header['translations'] + 8 * $count) {
+			return false;
+		}
+		// Length and offset of each string, keyed from 1
+		$originals = unpack($order . (2 * $count), $data, $header['originals']);
+		$translations = unpack($order . (2 * $count), $data, $header['translations']);
 
-		// Get number of strings in .mo file
-		fseek($fp, 8, SEEK_SET);
-		$num_of_str = unpack('Lnum', fread($fp, 4));
-		$num_of_str = $num_of_str['num'];
-
-		// Get offset to table with original strings
-		fseek($fp, 12, SEEK_SET);
-		$offset_orig_tbl = unpack('Loffset', fread($fp, 4));
-		$offset_orig_tbl = $offset_orig_tbl['offset'];
-
-		// Get offset to table with translation strings
-		fseek($fp, 16, SEEK_SET);
-		$offset_transl_tbl = unpack('Loffset', fread($fp, 4));
-		$offset_transl_tbl = $offset_transl_tbl['offset'];
-
-		// The following arrays will contain the length and offset of the strings
-		$data_orig_strs = [];
-		$data_transl_strs = [];
-
-		/*
-		 * Get the length and offset to the original strings by using the table
-		 * with original strings
-		 */
-		// Set pointer to start of orig string table
-		fseek($fp, $offset_orig_tbl, SEEK_SET);
-		for ($i = 0; $i < $num_of_str; ++$i) {
-			// Length 4 bytes followed by offset 4 bytes
-			$length = unpack('Llen', fread($fp, 4));
-			$offset = unpack('Loffset', fread($fp, 4));
-			$data_orig_strs[$i] = ['length' => $length['len'], 'offset' => $offset['offset']];
+		$messages = [];
+		for ($i = 1; $i < 2 * $count; $i += 2) {
+			if ($size < $originals[$i] + $originals[$i + 1] || $size < $translations[$i] + $translations[$i + 1]) {
+				return false;
+			}
+			$message = [
+				'msgctxt' => false,
+				'msgid_plural' => false,
+				'msgid' => substr($data, $originals[$i + 1], $originals[$i]),
+			];
+			if (str_contains($message['msgid'], "\004")) {
+				[$message['msgctxt'], $message['msgid']] = explode("\004", $message['msgid'], 2);
+			}
+			if (str_contains($message['msgid'], "\0")) {
+				[$message['msgid'], $message['msgid_plural']] = explode("\0", $message['msgid'], 2);
+			}
+			$msgstr = substr($data, $translations[$i + 1], $translations[$i]);
+			// Plural forms are NUL-separated; a single form is still a list.
+			$message['msgstr'] = $message['msgid_plural'] !== false && $msgstr !== '' ? explode("\0", $msgstr) : $msgstr;
+			$messages[] = $message;
 		}
 
-		/*
-		 * Get the length and offset to the translation strings by using the table
-		 * with translation strings
-		 */
-		// Set pointer to start of translations string table
-		fseek($fp, $offset_transl_tbl, SEEK_SET);
-		for ($i = 0; $i < $num_of_str; ++$i) {
-			// Length 4 bytes followed by offset 4 bytes
-			$length = unpack('Llen', fread($fp, 4));
-			$offset = unpack('Loffset', fread($fp, 4));
-			$data_transl_strs[$i] = ['length' => $length['len'], 'offset' => $offset['offset']];
-		}
-
-		// This array will contain the actual original and translation strings
-		$translation_data = [];
-
-		// Get the original strings using the length and offset
-		for ($i = 0, $len = count($data_orig_strs); $i < $len; ++$i) {
-			$translation_data[$i] = [];
-
-			// Set pointer to the offset of the string
-			fseek($fp, $data_orig_strs[$i]['offset'], SEEK_SET);
-
-			// Set default values for context and plural forms
-			$translation_data[$i]['msgctxt'] = false;
-			$translation_data[$i]['msgid_plural'] = false;
-
-			if ($data_orig_strs[$i]['length'] > 0) {	// fread does not accept length=0
-				$length = $data_orig_strs[$i]['length'];
-				$orig_str = unpack('a' . $length . 'str', fread($fp, $length));
-				$translation_data[$i]['msgid'] = $orig_str['str'];	// unpack converts to array :S
-
-				// Find context in the original string
-				if (str_contains((string) $translation_data[$i]['msgid'], "\004")) {
-					$contextSplit = explode("\004", (string) $translation_data[$i]['msgid']);
-					$translation_data[$i]['msgctxt'] = $contextSplit[0];
-					$translation_data[$i]['msgid'] = $contextSplit[1];
-				}
-				// Find plural forms in the original string
-				if (str_contains((string) $translation_data[$i]['msgid'], "\0")) {
-					$original = explode("\0", (string) $translation_data[$i]['msgid']);
-					$translation_data[$i]['msgid'] = $original[0];
-					$translation_data[$i]['msgid_plural'] = $original[1];
-				}
-			}
-			else {
-				$translation_data[$i]['msgid'] = '';
-			}
-		}
-
-		// Get the translation strings using the length and offset
-		for ($i = 0, $len = count($data_transl_strs); $i < $len; ++$i) {
-			// Set pointer to the offset of the string
-			fseek($fp, $data_transl_strs[$i]['offset'], SEEK_SET);
-			if ($data_transl_strs[$i]['length'] > 0) {	// fread does not accept length=0
-				$length = $data_transl_strs[$i]['length'];
-				$trans_str = unpack('a' . $length . 'str', fread($fp, $length));
-				$translation_data[$i]['msgstr'] = $trans_str['str'];	// unpack converts to array :S
-
-				// If there are plural forms in the source string,
-				// then the translated string must contain plural
-				// forms as well.  We cannot depend on a \0 being
-				// present at all times, because languages that
-				// have only one plural form won't have this
-				// (e.g. Japanese)
-				if ($translation_data[$i]['msgid_plural'] !== false) {
-					$translation_data[$i]['msgstr'] = explode("\0", (string) $translation_data[$i]['msgstr']);
-				}
-			}
-			else {
-				$translation_data[$i]['msgstr'] = '';
-			}
-		}
-
-		return $translation_data;
+		return $messages;
 	}
 }

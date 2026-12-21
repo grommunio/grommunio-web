@@ -62,8 +62,8 @@ Compatibility
 
 * PHP 8.2 or later, with the ``mapi`` extension provided by gromox
 * Required extensions: gettext, iconv, json, gd, dom, xmlwriter, mbstring,
-  zlib, session, sqlite3, openssl, curl, sodium, zip, fileinfo, posix and
-  sysvshm; the S/MIME plugin can use ldap and the Kendox plugin needs bcmath.
+  zlib, session, sqlite3, openssl, curl, sodium, zip, fileinfo and posix; the
+  S/MIME plugin can use ldap and the Kendox plugin needs bcmath.
   ``bom.json`` lists them with the rest of the runtime.
 * Required backend: gromox-zcore
 * Browsers as listed in ``.browserslistrc``
@@ -290,17 +290,17 @@ the ``nginx -t`` command and reload with ``systemctl reload nginx``.
 Translations
 ============
 
-For performance reasons, the languages are loaded into the shared memory of the
-running system. After changes to the translation files, re-generate the gettext
-strings (see ``Makefile``) and make sure you clear the shared memory segment
-for the cache:
+After changes to the translation files, re-generate the gettext catalogs (see
+``Makefile``) and restart php-fpm, whose workers keep loaded catalogs. Browsers
+fetch the new ``translations.js`` by themselves.
+
+Earlier versions cached the catalogs in System V shared memory. Free a leftover
+segment with:
 
 .. code-block:: sh
 
 	ipcrm -M 0x150412de
-
-A segment created before this key change used the gettext magic
-``0x950412de``. Remove that one the same way if it is still allocated.
+	ipcrm -M 0x950412de
 
 The translations are managed through a `Weblate project
 <https://hosted.weblate.org/projects/grommunio/grommunio-web/>`_. Contributions

@@ -8,6 +8,15 @@ Fixes:
   as words with "0" and "1"; such conditions and exceptions are now kept as
   they are unless another one is picked, and a mixed OR shows as an unknown
   condition
+* Translations: the cache in shared memory held only 62 of the 93
+  languages, and concurrent requests after an update could crash it and leave
+  every request reading all catalogues again; the cache is gone. Requests no
+  longer read a catalogue at all, and translations.js reads the selected one
+  from disk, faster than it came from the cache. A carriage return in a
+  translation no longer breaks the client's catalogue, and a damaged .mo file
+  is refused rather than exhausting the memory. The sysvshm extension is no
+  longer required; a segment left by an earlier version can be freed with
+  ipcrm -M 0x150412de
 
 Enhancements:
 
