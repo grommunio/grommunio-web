@@ -164,9 +164,62 @@ try {
 	checkCatalog(!isset($GLOBALS['translations']), 'A translation table was left in the globals.');
 	checkCatalog(Language::getstring('Hello') === (function_exists('_') ? _('Hello') : 'Hello'), 'getstring() does not forward to gettext.');
 
+	// Context, plural forms and both byte orders.
+	$messages = [
+		'' => "Content-Type: text/plain; charset=UTF-8\n",
+		"menu\004Open" => 'Öffnen',
+		"One file\0%d files" => "Eine Datei\0%d Dateien",
+		"mail\004One mail\0%d mails" => "Eine Mail\0%d Mails",
+		"One day\0%d days" => '一日',
+		"One week\0%d weeks" => '',
+	];
+	$expected = [
+		['msgctxt' => false, 'msgid_plural' => false, 'msgid' => '', 'msgstr' => "Content-Type: text/plain; charset=UTF-8\n"],
+		['msgctxt' => 'menu', 'msgid_plural' => false, 'msgid' => 'Open', 'msgstr' => 'Öffnen'],
+		['msgctxt' => false, 'msgid_plural' => '%d files', 'msgid' => 'One file', 'msgstr' => ['Eine Datei', '%d Dateien']],
+		['msgctxt' => 'mail', 'msgid_plural' => '%d mails', 'msgid' => 'One mail', 'msgstr' => ['Eine Mail', '%d Mails']],
+		['msgctxt' => false, 'msgid_plural' => '%d days', 'msgid' => 'One day', 'msgstr' => ['一日']],
+		['msgctxt' => false, 'msgid_plural' => '%d weeks', 'msgid' => 'One week', 'msgstr' => ''],
+	];
+	$parser = new Language();
+	foreach (['V' => 'little', 'N' => 'big'] as $order => $name) {
+		writeMo("{$base}/{$name}.mo", $messages, $order);
+		checkCatalog($parser->getTranslationsFromFile("{$base}/{$name}.mo") === $expected, "A {$name}-endian catalog was misread.");
+	}
+	writeMo("{$base}/empty.mo", []);
+	checkCatalog($parser->getTranslationsFromFile("{$base}/empty.mo") === [], 'An empty catalog was not read as empty.');
+
+	// Anything else is refused as a whole, without a warning.
+	$good = file_get_contents("{$base}/little.mo");
+	$broken = [
+		'missing' => null,
+		'short' => substr($good, 0, 20),
+		'not a catalog' => str_repeat('x', 200),
+		'cut off' => substr($good, 0, -10),
+		'table outside' => substr_replace($good, pack('V', strlen($good)), 12, 4),
+		'count too high' => substr_replace($good, pack('V', 1 << 28), 8, 4),
+		'string outside' => substr_replace($good, pack('V', strlen($good) + 1), 28 + 4, 4),
+		'unknown revision' => substr_replace($good, pack('V', 2 << 16), 4, 4),
+	];
+	foreach ($broken as $name => $contents) {
+		$file = "{$base}/broken.mo";
+		@unlink($file);
+		if ($contents !== null) {
+			file_put_contents($file, $contents);
+		}
+		checkCatalog($parser->getTranslationsFromFile($file) === false, "A catalog that is {$name} was not refused.");
+	}
+
 	checkCatalog($warnings === [], implode("\n", $warnings));
 	echo "languageCatalogTest: ok\n";
+}
+catch (Throwable $e) {
+	// error_log() goes to the test directory.
+	fwrite(STDERR, "languageCatalogTest: {$e}\n");
+	$failed = true;
 }
 finally {
 	exec('rm -rf ' . escapeshellarg($base));
 }
+
+exit(empty($failed) ? 0 : 1);

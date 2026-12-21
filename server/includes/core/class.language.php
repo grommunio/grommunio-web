@@ -450,12 +450,9 @@ class Language {
 	}
 
 	/**
-	 * getTranslationsFromFile.
-	 *
-	 * This file reads the translations from the binary .mo file and returns
-	 * them in an array containing the original and the translation variant.
-	 * The .mo file format is described on the following URL.
-	 * http://www.gnu.org/software/gettext/manual/gettext.html#MO-Files
+	 * Read the messages of a compiled gettext catalog, in either byte order. A
+	 * catalog with tables or strings outside the file is refused as a whole.
+	 * Format: https://www.gnu.org/software/gettext/manual/gettext.html#MO-Files.
 	 *
 	 *          byte
 	 *               +------------------------------------------+
@@ -505,127 +502,66 @@ class Language {
 	 *               |                                          |
 	 *               +------------------------------------------+
 	 *
-	 * @param $filename string Name of the .mo file.
+	 * @param string $filename path of the .mo file
 	 *
-	 * @return array|bool false when file is missing otherwise array with
-	 *                    translations
+	 * @return array|bool the messages (msgctxt, msgid_plural, msgid, msgstr), or
+	 *                    false when the file is missing or no catalog
 	 */
 	public function getTranslationsFromFile($filename) {
 		if (!is_file($filename)) {
 			return false;
 		}
-
-		$fp = fopen($filename, 'r');
-		if (!$fp) {
+		$data = @file_get_contents($filename);
+		if ($data === false || strlen($data) < 28) {
 			return false;
 		}
+		$order = match (unpack('V', $data)[1]) {
+			0x950412DE => 'V',
+			0xDE120495 => 'N',
+			default => null,
+		};
+		if ($order === null) {
+			return false;
+		}
+		$header = unpack("{$order}revision/{$order}count/{$order}originals/{$order}translations", $data, 4);
+		// Major revision 1 only adds system-dependent strings, which are skipped.
+		if (($header['revision'] >> 16) > 1) {
+			return false;
+		}
+		$count = $header['count'];
+		if ($count === 0) {
+			return [];
+		}
+		$size = strlen($data);
+		if ($size < $header['originals'] + 8 * $count || $size < $header['translations'] + 8 * $count) {
+			return false;
+		}
+		// Length and offset of each string, keyed from 1
+		$originals = unpack($order . (2 * $count), $data, $header['originals']);
+		$translations = unpack($order . (2 * $count), $data, $header['translations']);
 
-		// Get number of strings in .mo file
-		fseek($fp, 8, SEEK_SET);
-		$num_of_str = unpack('Lnum', fread($fp, 4));
-		$num_of_str = $num_of_str['num'];
-
-		// Get offset to table with original strings
-		fseek($fp, 12, SEEK_SET);
-		$offset_orig_tbl = unpack('Loffset', fread($fp, 4));
-		$offset_orig_tbl = $offset_orig_tbl['offset'];
-
-		// Get offset to table with translation strings
-		fseek($fp, 16, SEEK_SET);
-		$offset_transl_tbl = unpack('Loffset', fread($fp, 4));
-		$offset_transl_tbl = $offset_transl_tbl['offset'];
-
-		// The following arrays will contain the length and offset of the strings
-		$data_orig_strs = [];
-		$data_transl_strs = [];
-
-		/*
-		 * Get the length and offset to the original strings by using the table
-		 * with original strings
-		 */
-		// Set pointer to start of orig string table
-		fseek($fp, $offset_orig_tbl, SEEK_SET);
-		for ($i = 0; $i < $num_of_str; ++$i) {
-			// Length 4 bytes followed by offset 4 bytes
-			$length = unpack('Llen', fread($fp, 4));
-			$offset = unpack('Loffset', fread($fp, 4));
-			$data_orig_strs[$i] = ['length' => $length['len'], 'offset' => $offset['offset']];
+		$messages = [];
+		for ($i = 1; $i < 2 * $count; $i += 2) {
+			if ($size < $originals[$i] + $originals[$i + 1] || $size < $translations[$i] + $translations[$i + 1]) {
+				return false;
+			}
+			$message = [
+				'msgctxt' => false,
+				'msgid_plural' => false,
+				'msgid' => substr($data, $originals[$i + 1], $originals[$i]),
+			];
+			if (str_contains($message['msgid'], "\004")) {
+				[$message['msgctxt'], $message['msgid']] = explode("\004", $message['msgid'], 2);
+			}
+			if (str_contains($message['msgid'], "\0")) {
+				[$message['msgid'], $message['msgid_plural']] = explode("\0", $message['msgid'], 2);
+			}
+			$msgstr = substr($data, $translations[$i + 1], $translations[$i]);
+			// Plural forms are NUL-separated; a single form is still a list.
+			$message['msgstr'] = $message['msgid_plural'] !== false && $msgstr !== '' ? explode("\0", $msgstr) : $msgstr;
+			$messages[] = $message;
 		}
 
-		/*
-		 * Get the length and offset to the translation strings by using the table
-		 * with translation strings
-		 */
-		// Set pointer to start of translations string table
-		fseek($fp, $offset_transl_tbl, SEEK_SET);
-		for ($i = 0; $i < $num_of_str; ++$i) {
-			// Length 4 bytes followed by offset 4 bytes
-			$length = unpack('Llen', fread($fp, 4));
-			$offset = unpack('Loffset', fread($fp, 4));
-			$data_transl_strs[$i] = ['length' => $length['len'], 'offset' => $offset['offset']];
-		}
-
-		// This array will contain the actual original and translation strings
-		$translation_data = [];
-
-		// Get the original strings using the length and offset
-		for ($i = 0, $len = count($data_orig_strs); $i < $len; ++$i) {
-			$translation_data[$i] = [];
-
-			// Set pointer to the offset of the string
-			fseek($fp, $data_orig_strs[$i]['offset'], SEEK_SET);
-
-			// Set default values for context and plural forms
-			$translation_data[$i]['msgctxt'] = false;
-			$translation_data[$i]['msgid_plural'] = false;
-
-			if ($data_orig_strs[$i]['length'] > 0) {	// fread does not accept length=0
-				$length = $data_orig_strs[$i]['length'];
-				$orig_str = unpack('a' . $length . 'str', fread($fp, $length));
-				$translation_data[$i]['msgid'] = $orig_str['str'];	// unpack converts to array :S
-
-				// Find context in the original string
-				if (str_contains((string) $translation_data[$i]['msgid'], "\004")) {
-					$contextSplit = explode("\004", (string) $translation_data[$i]['msgid']);
-					$translation_data[$i]['msgctxt'] = $contextSplit[0];
-					$translation_data[$i]['msgid'] = $contextSplit[1];
-				}
-				// Find plural forms in the original string
-				if (str_contains((string) $translation_data[$i]['msgid'], "\0")) {
-					$original = explode("\0", (string) $translation_data[$i]['msgid']);
-					$translation_data[$i]['msgid'] = $original[0];
-					$translation_data[$i]['msgid_plural'] = $original[1];
-				}
-			}
-			else {
-				$translation_data[$i]['msgid'] = '';
-			}
-		}
-
-		// Get the translation strings using the length and offset
-		for ($i = 0, $len = count($data_transl_strs); $i < $len; ++$i) {
-			// Set pointer to the offset of the string
-			fseek($fp, $data_transl_strs[$i]['offset'], SEEK_SET);
-			if ($data_transl_strs[$i]['length'] > 0) {	// fread does not accept length=0
-				$length = $data_transl_strs[$i]['length'];
-				$trans_str = unpack('a' . $length . 'str', fread($fp, $length));
-				$translation_data[$i]['msgstr'] = $trans_str['str'];	// unpack converts to array :S
-
-				// If there are plural forms in the source string,
-				// then the translated string must contain plural
-				// forms as well.  We cannot depend on a \0 being
-				// present at all times, because languages that
-				// have only one plural form won't have this
-				// (e.g. Japanese)
-				if ($translation_data[$i]['msgid_plural'] !== false) {
-					$translation_data[$i]['msgstr'] = explode("\0", (string) $translation_data[$i]['msgstr']);
-				}
-			}
-			else {
-				$translation_data[$i]['msgstr'] = '';
-			}
-		}
-
-		return $translation_data;
+		return $messages;
 	}
 }
