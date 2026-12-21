@@ -44,6 +44,13 @@ Grommunio.common.ui.HtmlEditor = Ext.extend(Ext.ux.form.TinyMCETextArea, {
 	keepPastedStyles: false,
 
 	/**
+	 * @cfg {Boolean} openTextLinks True to open a URL written out in the text when it
+	 * is clicked: by a plain click while the editor is read-only, with Ctrl or Cmd
+	 * held otherwise.
+	 */
+	openTextLinks: false,
+
+	/**
 	 * Reference to the document inside the TinyMCE iframe for event cleanup.
 	 * @property
 	 * @type Document
@@ -707,13 +714,54 @@ Grommunio.common.ui.HtmlEditor = Ext.extend(Ext.ux.form.TinyMCETextArea, {
 			node = node.parentNode;
 		}
 
+		var href;
 		if (node && node.nodeName === 'A') {
-			var href = node.getAttribute('href');
-			if (href) {
-				if (event.preventDefault) {
-					event.preventDefault();
+			href = node.getAttribute('href');
+		} else if (this.openTextLinks && (event.ctrlKey || this.getEditor().mode.isReadOnly())) {
+			href = this.getTextLinkAt(event);
+		}
+
+		if (href) {
+			if (event.preventDefault) {
+				event.preventDefault();
+			}
+			this.getEditorOwnerWindow().open(href, '_blank', 'noopener');
+		}
+	},
+
+	/**
+	 * Find the URL written out in the text at the position of a click.
+	 * @param {Ext.EventObject} event The click event
+	 * @return {String} The URL to open, undefined when the click was not on one
+	 * @private
+	 */
+	getTextLinkAt: function(event)
+	{
+		// A drag selection ends in a click as well
+		if (!this.editorDoc.getSelection().isCollapsed) {
+			return;
+		}
+
+		var x = event.browserEvent.clientX;
+		var y = event.browserEvent.clientY;
+		var pattern = new RegExp(Grommunio.common.ui.messagepanel.MessageBody.prototype.linkPattern.source, 'gi');
+		var range = this.editorDoc.createRange();
+
+		for (var node = event.target.firstChild; node; node = node.nextSibling) {
+			if (node.nodeType !== 3) {
+				continue;
+			}
+
+			var match;
+			while ((match = pattern.exec(node.nodeValue)) !== null) {
+				range.setStart(node, match.index);
+				range.setEnd(node, pattern.lastIndex);
+				var rects = range.getClientRects();
+				for (var i = 0; i < rects.length; i++) {
+					if (Grommunio.core.Util.inside(rects[i], x, y)) {
+						return (/^(?:http|ftp)s?:\/\//i).test(match[0]) ? match[0] : 'http://' + match[0];
+					}
 				}
-				window.open(href, '_blank');
 			}
 		}
 	},

@@ -731,6 +731,7 @@ Grommunio.calendar.dialogs.AppointmentTab = Ext.extend(Ext.form.FormPanel, {
 				flex: 1,
 				useHtml: true,
 				readonly: false,
+				openTextLinks: true,
 				listeners: {
 					// Use the afterrender event to place the placeholder attribute
 					afterrender: function(){
