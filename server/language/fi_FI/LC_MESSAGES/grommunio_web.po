@@ -2876,6 +2876,9 @@ msgstr "on tärkeää…"
 msgid "has an attachment"
 msgstr "on liitetiedosto"
 
+msgid "is a meeting invitation or update"
+msgstr "on kokouskutsu tai sen päivitys"
+
 msgid "is sent to…"
 msgstr "lähetetään…"
 

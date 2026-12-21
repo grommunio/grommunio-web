@@ -2873,6 +2873,9 @@ msgstr "má dôležitosť…"
 msgid "has an attachment"
 msgstr "má prílohu"
 
+msgid "is a meeting invitation or update"
+msgstr "je pozvánka na stretnutie alebo jej aktualizácia"
+
 msgid "is sent to…"
 msgstr "je odoslaná príjemcovi…"
 

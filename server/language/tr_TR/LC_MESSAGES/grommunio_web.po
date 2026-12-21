@@ -2876,6 +2876,9 @@ msgstr "önemi vardır…"
 msgid "has an attachment"
 msgstr "ek var"
 
+msgid "is a meeting invitation or update"
+msgstr "toplantı daveti veya güncellemesi olan"
+
 msgid "is sent to…"
 msgstr "gönderilir…"
 

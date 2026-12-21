@@ -2873,6 +2873,9 @@ msgstr "turi svarbą…"
 msgid "has an attachment"
 msgstr "turi priedą"
 
+msgid "is a meeting invitation or update"
+msgstr "yra kvietimas į susirinkimą arba jo atnaujinimas"
+
 msgid "is sent to…"
 msgstr "išsiųstas gavėjui…"
 

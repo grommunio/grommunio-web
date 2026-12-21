@@ -2924,6 +2924,9 @@ msgstr "ima pomen…"
 msgid "has an attachment"
 msgstr "ima priponko"
 
+msgid "is a meeting invitation or update"
+msgstr "je povabilo na sestanek ali njegova posodobitev"
+
 msgid "is sent to…"
 msgstr "se pošlje na…"
 

@@ -2876,6 +2876,9 @@ msgstr "har viktighet…"
 msgid "has an attachment"
 msgstr "har et vedlegg"
 
+msgid "is a meeting invitation or update"
+msgstr "er en møteinnkallelse eller -oppdatering"
+
 msgid "is sent to…"
 msgstr "er sendt til…"
 

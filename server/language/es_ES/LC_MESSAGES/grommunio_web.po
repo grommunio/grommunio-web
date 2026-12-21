@@ -2879,6 +2879,9 @@ msgstr "tiene importancia…"
 msgid "has an attachment"
 msgstr "tiene un adjunto"
 
+msgid "is a meeting invitation or update"
+msgstr "es una invitación a una reunión o actualización"
+
 msgid "is sent to…"
 msgstr "se envía a…"
 

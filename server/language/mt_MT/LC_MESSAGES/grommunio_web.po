@@ -2922,6 +2922,9 @@ msgstr "għandu importanza…"
 msgid "has an attachment"
 msgstr "għandu anness"
 
+msgid "is a meeting invitation or update"
+msgstr "hija stedina għal laqgħa jew aġġornament"
+
 msgid "is sent to…"
 msgstr "huwa mibgħut lil…"
 

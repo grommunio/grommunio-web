@@ -2873,6 +2873,9 @@ msgstr "මෙම වැදගත්කම ඇත…"
 msgid "has an attachment"
 msgstr "ඇමුණුමක් ඇත"
 
+msgid "is a meeting invitation or update"
+msgstr "රැස්වීම් ආරාධනාවක් හෝ යාවත්කාලීනයකි"
+
 msgid "is sent to…"
 msgstr "මෙම පුද්ගලයින් වෙත යවා ඇත…"
 

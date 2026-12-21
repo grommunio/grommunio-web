@@ -2873,6 +2873,9 @@ msgstr "اہمیت کا حامل ہو…"
 msgid "has an attachment"
 msgstr "میں منسلکہ ہو"
 
+msgid "is a meeting invitation or update"
+msgstr "میٹنگ کی دعوت یا اپ ڈیٹ ہو"
+
 msgid "is sent to…"
 msgstr "بھیجا گیا ہو بنام…"
 

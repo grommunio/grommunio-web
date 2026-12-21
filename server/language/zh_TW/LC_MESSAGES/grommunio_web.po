@@ -2851,6 +2851,9 @@ msgstr "具有重要性…"
 msgid "has an attachment"
 msgstr "有附件"
 
+msgid "is a meeting invitation or update"
+msgstr "是會議邀請或更新"
+
 msgid "is sent to…"
 msgstr "被發送至…"
 

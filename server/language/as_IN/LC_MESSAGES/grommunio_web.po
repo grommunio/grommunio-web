@@ -2873,6 +2873,9 @@ msgstr "গুৰুত্ব আছে…"
 msgid "has an attachment"
 msgstr "এটা সংলগ্নক আছে"
 
+msgid "is a meeting invitation or update"
+msgstr "এটা সভাৰ আমন্ত্ৰণ বা আপডেট হয়"
+
 msgid "is sent to…"
 msgstr "ইয়ালৈ পঠিওৱা হয়…"
 

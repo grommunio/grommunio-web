@@ -2873,6 +2873,9 @@ msgstr "ina umuhimu…"
 msgid "has an attachment"
 msgstr "ina kiambatisho"
 
+msgid "is a meeting invitation or update"
+msgstr "ni mwaliko wa mkutano au sasisho"
+
 msgid "is sent to…"
 msgstr "inapelekwa kwa…"
 

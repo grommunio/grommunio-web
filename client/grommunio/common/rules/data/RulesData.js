@@ -90,6 +90,13 @@ Grommunio.common.rules.data.RulesData = {
 					restrictions.BMR_NEZ,
 					Grommunio.core.mapi.MessageFlags.MSGFLAG_HASATTACH);
 			},
+			[conditionFlags.MEETING_REQUEST]: function () {
+				var fuzzyLevel = restrictions.FL_PREFIX | restrictions.FL_IGNORECASE;
+				return restrictionFactory.createResOr([
+					restrictionFactory.dataResContent('PR_MESSAGE_CLASS', fuzzyLevel, 'IPM.Schedule.Meeting.Request'),
+					restrictionFactory.dataResContent('PR_MESSAGE_CLASS', fuzzyLevel, 'IPM.Schedule.Meeting.Canceled')
+				]);
+			},
 			[conditionFlags.IMPORTANCE]: function (options) {
 				// options.value should be type of {@link Grommunio.core.mapi.Importance}
 				if (!options || Grommunio.core.mapi.Importance.getDisplayName(options.value) === '') {

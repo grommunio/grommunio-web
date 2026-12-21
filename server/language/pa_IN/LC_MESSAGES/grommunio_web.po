@@ -2873,6 +2873,9 @@ msgstr "ਇਸ ਮਹੱਤਤਾ ਵਾਲਾ ਹੈ…"
 msgid "has an attachment"
 msgstr "ਅਟੈਚਮੈਂਟ ਵਾਲਾ ਹੈ"
 
+msgid "is a meeting invitation or update"
+msgstr "ਮੀਟਿੰਗ ਦਾ ਸੱਦਾ ਜਾਂ ਅੱਪਡੇਟ ਹੈ"
+
 msgid "is sent to…"
 msgstr "ਇਹਨਾਂ ਨੂੰ ਭੇਜਿਆ ਗਿਆ ਹੈ…"
 

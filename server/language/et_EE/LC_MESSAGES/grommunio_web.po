@@ -2881,6 +2881,9 @@ msgstr "on oluline…"
 msgid "has an attachment"
 msgstr "on kinnitus"
 
+msgid "is a meeting invitation or update"
+msgstr "on koosolekukutse või selle värskendus"
+
 msgid "is sent to…"
 msgstr "saadetakse…"
 

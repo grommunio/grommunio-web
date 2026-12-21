@@ -2873,6 +2873,9 @@ msgstr "ଗୁରୁତ୍ୱ ହେଉଛି…"
 msgid "has an attachment"
 msgstr "ସଂଲଗ୍ନକ ଅଛି"
 
+msgid "is a meeting invitation or update"
+msgstr "ମିଟିଂ ନିମନ୍ତ୍ରଣ କିମ୍ବା ଅଦ୍ୟତନ ଅଟେ"
+
 msgid "is sent to…"
 msgstr "ଏମାନଙ୍କୁ ପଠାଯାଇଛି…"
 

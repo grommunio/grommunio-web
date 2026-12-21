@@ -2874,6 +2874,9 @@ msgstr "may kahalagahan…"
 msgid "has an attachment"
 msgstr "may kalakip"
 
+msgid "is a meeting invitation or update"
+msgstr "ay imbitasyon sa pulong o pag-update nito"
+
 msgid "is sent to…"
 msgstr "ay ipinadala kay…"
 

@@ -2970,6 +2970,9 @@ msgstr "له أهمية…"
 msgid "has an attachment"
 msgstr "لديه مرفق"
 
+msgid "is a meeting invitation or update"
+msgstr "هي دعوة اجتماع أو تحديث"
+
 msgid "is sent to…"
 msgstr "يتم إرساله إلى…"
 

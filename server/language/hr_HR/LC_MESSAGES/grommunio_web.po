@@ -2901,6 +2901,9 @@ msgstr "ima važnost…"
 msgid "has an attachment"
 msgstr "sadrži privitak"
 
+msgid "is a meeting invitation or update"
+msgstr "je pozivnica za sastanak ili njezino ažuriranje"
+
 msgid "is sent to…"
 msgstr "šalje se na…"
 

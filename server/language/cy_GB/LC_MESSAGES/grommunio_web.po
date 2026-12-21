@@ -2873,6 +2873,9 @@ msgstr "â phwysigrwydd…"
 msgid "has an attachment"
 msgstr "ag atodiad"
 
+msgid "is a meeting invitation or update"
+msgstr "sy'n wahoddiad i gyfarfod neu'n ddiweddariad"
+
 msgid "is sent to…"
 msgstr "wedi'i hanfon at…"
 

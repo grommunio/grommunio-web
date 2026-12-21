@@ -2874,6 +2874,9 @@ msgstr "اهمیت دارد…"
 msgid "has an attachment"
 msgstr "یک پیوست دارد"
 
+msgid "is a meeting invitation or update"
+msgstr "دعوت به جلسه یا به‌روزرسانی آن است"
+
 msgid "is sent to…"
 msgstr "ارسال می شود به …"
 

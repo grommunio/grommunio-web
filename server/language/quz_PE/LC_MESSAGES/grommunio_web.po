@@ -2874,6 +2874,9 @@ msgstr "ancha kayniyuq…"
 msgid "has an attachment"
 msgstr "k'askachisqayuq"
 
+msgid "is a meeting invitation or update"
+msgstr "huñunakuyman waqyakuy utaq musuqyachiymi"
+
 msgid "is sent to…"
 msgstr "apachisqa kayman…"
 

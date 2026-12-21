@@ -2873,6 +2873,9 @@ msgstr "មានសារៈសំខាន់…"
 msgid "has an attachment"
 msgstr "មានឯកសារភ្ជាប់"
 
+msgid "is a meeting invitation or update"
+msgstr "ជាការអញ្ជើញចូលរួមកិច្ចប្រជុំ ឬបច្ចុប្បន្នភាព"
+
 msgid "is sent to…"
 msgstr "ត្រូវបានផ្ញើទៅ…"
 

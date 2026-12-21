@@ -2873,6 +2873,9 @@ msgstr "இந்த முக்கியத்துவம் கொண்ட�
 msgid "has an attachment"
 msgstr "இணைப்பைக் கொண்டிருந்தால்"
 
+msgid "is a meeting invitation or update"
+msgstr "கூட்ட அழைப்பிதழ் அல்லது புதுப்பிப்பாக இருந்தால்"
+
 msgid "is sent to…"
 msgstr "இவருக்கு அனுப்பப்பட்டால்…"
 

@@ -2900,6 +2900,9 @@ msgstr "má význam…"
 msgid "has an attachment"
 msgstr "má přílohu"
 
+msgid "is a meeting invitation or update"
+msgstr "je pozvánka na schůzku nebo její aktualizace"
+
 msgid "is sent to…"
 msgstr "je odeslána na…"
 

@@ -2900,6 +2900,9 @@ msgstr "має значення…"
 msgid "has an attachment"
 msgstr "має вкладення"
 
+msgid "is a meeting invitation or update"
+msgstr "є запрошенням на зустріч або оновленням"
+
 msgid "is sent to…"
 msgstr "надсилається до…"
 

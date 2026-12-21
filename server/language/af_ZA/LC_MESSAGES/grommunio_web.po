@@ -2873,6 +2873,9 @@ msgstr "het belangrikheid…"
 msgid "has an attachment"
 msgstr "het 'n aanhegsel"
 
+msgid "is a meeting invitation or update"
+msgstr "is 'n vergaderingsuitnodiging of -bywerking"
+
 msgid "is sent to…"
 msgstr "word gestuur aan…"
 

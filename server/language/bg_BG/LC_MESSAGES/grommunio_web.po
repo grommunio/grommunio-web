@@ -2873,6 +2873,9 @@ msgstr "е с важност…"
 msgid "has an attachment"
 msgstr "има прикачен файл"
 
+msgid "is a meeting invitation or update"
+msgstr "е покана за събрание или актуализация"
+
 msgid "is sent to…"
 msgstr "е изпратено до…"
 

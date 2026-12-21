@@ -2873,6 +2873,9 @@ msgstr "are importanță…"
 msgid "has an attachment"
 msgstr "are un atașament"
 
+msgid "is a meeting invitation or update"
+msgstr "este o invitație la întâlnire sau o actualizare"
+
 msgid "is sent to…"
 msgstr "este trimis către…"
 

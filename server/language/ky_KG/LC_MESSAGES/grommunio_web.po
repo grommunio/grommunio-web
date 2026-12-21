@@ -2873,6 +2873,9 @@ msgstr "маанилүүлүгү…"
 msgid "has an attachment"
 msgstr "тиркемеси бар"
 
+msgid "is a meeting invitation or update"
+msgstr "жыйынга чакыруу же анын жаңыртуусу"
+
 msgid "is sent to…"
 msgstr "төмөнкүгө жөнөтүлгөн…"
 

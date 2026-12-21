@@ -2873,6 +2873,9 @@ msgstr "маңыздылығы мынадай болса…"
 msgid "has an attachment"
 msgstr "тіркемесі болса"
 
+msgid "is a meeting invitation or update"
+msgstr "жиналысқа шақыру немесе жаңартуы болса"
+
 msgid "is sent to…"
 msgstr "мына алушыға жіберілсе…"
 
