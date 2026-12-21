@@ -338,45 +338,13 @@ class ListModule extends Module {
 			$subfolder_flag = RECURSIVE_SEARCH;
 		}
 
-		if (!is_array($entryid)) {
-			$entryids = [$entryid];
-		}
-		else {
-			$entryids = $entryid;
-		}
-
 		$searchFolderEntryId = $this->sessionData['searchFolderEntryId'];
 
-		// check if searchcriteria has changed
-		$restrictionCheck = md5(serialize($this->restriction) . $searchFolderEntryId . $subfolder_flag);
-
-		// check if there is need to set searchcriteria again
-		if (!isset($this->sessionData['searchCriteriaCheck']) || $restrictionCheck != $this->sessionData['searchCriteriaCheck']) {
-			if (!empty($this->sessionData['searchOriginalEntryids'])) {
-				// get entryids of original folders, and use it to set new search criteria
-				$entryids = [];
-				for ($index = 0, $len = count($this->sessionData['searchOriginalEntryids']); $index < $len; ++$index) {
-					$entryids[] = hex2bin((string) $this->sessionData['searchOriginalEntryids'][$index]);
-				}
-			}
-			else {
-				// store entryids of original folders, so that can be used for re-setting the search criteria if needed
-				$this->sessionData['searchOriginalEntryids'] = [];
-				for ($index = 0, $len = count($entryids); $index < $len; ++$index) {
-					$this->sessionData['searchOriginalEntryids'][] = bin2hex((string) $entryids[$index]);
-				}
-			}
-
-			mapi_folder_setsearchcriteria($searchFolder, $this->restriction, $entryids, $subfolder_flag);
+		// The session data is shared by all search tabs, so the check includes the scope
+		$restrictionCheck = md5(serialize($this->restriction) . $searchFolderEntryId . bin2hex($entryid) . $subfolder_flag);
+		if (($this->sessionData['searchCriteriaCheck'] ?? null) !== $restrictionCheck) {
+			mapi_folder_setsearchcriteria($searchFolder, $this->restriction, [$entryid], $subfolder_flag);
 			$this->sessionData['searchCriteriaCheck'] = $restrictionCheck;
-		}
-
-		if (isset($this->sessionData['searchCriteriaCheck']) || $restrictionCheck == $this->sessionData['searchCriteriaCheck']) {
-			$folderEntryid = bin2hex((string) $entryid);
-			if ($this->sessionData['searchOriginalEntryids'][0] !== $folderEntryid) {
-				$this->sessionData['searchOriginalEntryids'][0] = $folderEntryid;
-				mapi_folder_setsearchcriteria($searchFolder, $this->restriction, [$entryid], $subfolder_flag);
-			}
 		}
 
 		unset($action["restriction"]);
@@ -591,7 +559,7 @@ class ListModule extends Module {
 		}
 
 		// remove search result entryids stored in session
-		unset($this->sessionData['searchResults'][bin2hex($entryid)], $this->sessionData['searchCriteriaCheck'], $this->sessionData['searchFolderEntryId'], $this->sessionData['searchOriginalEntryids']);
+		unset($this->sessionData['searchResults'][bin2hex($entryid)], $this->sessionData['searchCriteriaCheck'], $this->sessionData['searchFolderEntryId']);
 
 		$searchFolder = mapi_msgstore_openentry($store, $entryid);
 		$searchResult = mapi_folder_getsearchcriteria($searchFolder);
