@@ -3,9 +3,9 @@
 	"dataLicense": "CC0-1.0",
 	"SPDXID": "SPDXRef-DOCUMENT",
 	"name": "grommunio-web-5.3",
-	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.3-f861dc012827e340",
+	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.3-516d0fb508c8ea8a",
 	"creationInfo": {
-		"created": "2026-12-22T01:42:05Z",
+		"created": "2026-12-22T01:42:27Z",
 		"creators": [
 			"Tool: tools/build-bom.mjs",
 			"Organization: grommunio GmbH"
@@ -57,9 +57,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-composer-phpseclib-phpseclib-4.0.4",
+			"SPDXID": "SPDXRef-composer-phpseclib-phpseclib-4.0.5",
 			"name": "phpseclib/phpseclib",
-			"versionInfo": "4.0.4",
+			"versionInfo": "4.0.5",
 			"downloadLocation": "https://phpseclib.com/",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -69,7 +69,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:composer/phpseclib/phpseclib@4.0.4"
+					"referenceLocator": "pkg:composer/phpseclib/phpseclib@4.0.5"
 				}
 			]
 		},
@@ -5899,7 +5899,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-composer-phpseclib-phpseclib-4.0.4",
+			"spdxElementId": "SPDXRef-composer-phpseclib-phpseclib-4.0.5",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
