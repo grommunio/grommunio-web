@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-// Searches run with any characters.
+// Searches run with any characters, and the query parser keeps them in the terms.
 $node = trim((string) shell_exec('command -v node 2>/dev/null'));
 if ($node === '') {
 	echo "Search special character checks skipped without node\n";
@@ -60,6 +60,33 @@ $script = <<<'JS'
 	}
 	assert.equal(submit('  '), false, 'nothing to search for stops the search');
 
+	const parser = load(`
+		var _ = function(s) { return s; };
+		var call = function(name) { return function() { return [name].concat([].slice.call(arguments)); }; };
+		var Grommunio = { advancesearch: {}, core: {
+			data: { RestrictionFactory: { createResAnd: call('AND'), createResOr: call('OR'), createResNot: call('NOT'), dataResContent: call('CONTENT') } },
+			mapi: { RecipientType: {}, Restrictions: {} }
+		} };
+		var Ext = {
+			namespace: function() {},
+			extend: function(base, proto) { var c = function() {}; c.prototype = Object.assign(Object.create(base.prototype), proto); return c; },
+			isArray: Array.isArray,
+			isObject: function(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); },
+			isDefined: function(v) { return v !== undefined; },
+			isEmpty: function(v) { return v == null || v === '' || (Array.isArray(v) && !v.length); },
+			each: function(a, fn, scope) { (a || []).forEach(fn.bind(scope)); }
+		};
+		var container = { getServerConfig: function() { return { getSearchKeywords: function() { return {}; } }; } };
+		window.Grommunio = Grommunio; window.Ext = Ext; window.container = container;
+	`, ['third-party/tokenizr/tokenizr.js', 'grommunio/advancesearch/KQLParser.js']);
+	const kql = vm.runInContext('Grommunio.advancesearch.KQLParser', parser);
+	const res = (q) => JSON.stringify(kql.createTokenRestriction(kql.tokenize(q), ['body']));
+	const word = (w) => '["CONTENT","body",0,' + JSON.stringify(w) + ']';
+	assert.equal(res('100€ OR a[1]'), '["OR",[' + word('100€') + ',' + word('a[1]') + ']]');
+	assert.equal(res('x OR 😀'), '["OR",[' + word('x') + ',' + word('😀') + ']]', 'an emoji keeps its OR');
+	assert.equal(res('§5 OR «a» OR a\\b OR a>b OR 50%'), '["OR",[' + ['§5', '«a»', 'a\\b', 'a>b', '50%'].map(word).join(',') + ']]');
+	assert.equal(res('subject:a[1]'), '["AND",[["CONTENT","subject",0,"a[1]"]]]');
+	assert.equal(res('(a OR b) -c'), '["AND",[["OR",[' + word('a') + ',' + word('b') + ']],["NOT",' + word('c') + ']]]', 'grouping and negation stay');
 	console.log('ok');
 JS;
 
