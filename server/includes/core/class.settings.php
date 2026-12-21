@@ -857,32 +857,6 @@ class Settings {
 	}
 
 	/**
-	 * Bring {@link self::REMOVE_REQUEST_PATH} on the LocalFreebusy message in line
-	 * with the settings tree.
-	 *
-	 * @return bool false when the option could not be stored there
-	 */
-	private function storeRemoveRequest() {
-		$value = self::pathValue($this->settings, self::REMOVE_REQUEST_PATH);
-		if ($value !== null) {
-			$value = filter_var($value, FILTER_VALIDATE_BOOLEAN);
-		}
-		$default = filter_var(self::pathValue($this->getDefaultSysAdminSettings(), self::REMOVE_REQUEST_PATH), FILTER_VALIDATE_BOOLEAN);
-
-		// A value which is the default anyway is not stored, so a mailbox which
-		// never used the option keeps no trace of it.
-		if ($value === $this->removeRequestStored || ($this->removeRequestStored === null && $value === $default)) {
-			return true;
-		}
-		if (!LocalFreebusy::set($this->store, LocalFreebusy::REMOVE_REQUEST, $value)) {
-			return false;
-		}
-		$this->removeRequestStored = $value;
-
-		return true;
-	}
-
-	/**
 	 * Save persistent settings to store.
 	 *
 	 * This function saves all persistent settings to the store's PR_EC_WEBAPP_PERSISTENT_SETTINGS_JSON property.
