@@ -417,6 +417,28 @@ Grommunio.core.data.JsonReader = Ext.extend(Ext.data.JsonReader, {
 	{
 		// Recursively call into update to update each record individually.
 		if (Array.isArray(record)) {
+			// each record of a batch is answered on its own, the answer finds its record by entryid
+			if (Array.isArray(data) && data.length !== record.length) {
+				var answered = false;
+				Ext.each(data, function(item) {
+					Ext.each(record, function(rec) {
+						if (item && Grommunio.core.EntryId.compareEntryIds(item.entryid, rec.get('entryid'))) {
+							this.update(rec, item);
+							answered = true;
+							return false;
+						}
+					}, this);
+				}, this);
+
+				// an answer without an item of the batch commits the records as they are
+				if (!answered) {
+					Ext.each(record, function(rec) {
+						this.update(rec);
+					}, this);
+				}
+				return;
+			}
+
 			for (var i = 0; i < record.length; i++) {
 				if(Array.isArray(data)) {
 					this.update(record[i], data[i]);
