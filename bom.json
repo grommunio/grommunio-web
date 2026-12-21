@@ -9422,35 +9422,6 @@
 			]
 		},
 		{
-			"bom-ref": "php:ext-sysvshm@NOASSERTION",
-			"type": "platform",
-			"name": "ext-sysvshm",
-			"version": "NOASSERTION",
-			"description": "PHP sysvshm extension, required at runtime",
-			"scope": "required",
-			"licenses": [
-				{
-					"license": {
-						"id": "PHP-3.01"
-					}
-				}
-			],
-			"properties": [
-				{
-					"name": "grommunio:dependencyScope",
-					"value": "runtime"
-				},
-				{
-					"name": "grommunio:ecosystem",
-					"value": "php"
-				},
-				{
-					"name": "grommunio:direct",
-					"value": "true"
-				}
-			]
-		},
-		{
 			"bom-ref": "php:ext-xmlwriter@NOASSERTION",
 			"type": "platform",
 			"name": "ext-xmlwriter",
@@ -11711,7 +11682,6 @@
 				"php:ext-session@NOASSERTION",
 				"php:ext-sodium@NOASSERTION",
 				"php:ext-sqlite3@NOASSERTION",
-				"php:ext-sysvshm@NOASSERTION",
 				"php:ext-xmlwriter@NOASSERTION",
 				"php:ext-zip@NOASSERTION",
 				"php:ext-zlib@NOASSERTION",

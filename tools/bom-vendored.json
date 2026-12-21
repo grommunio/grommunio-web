@@ -908,16 +908,6 @@
 		{
 			"type": "platform",
 			"ecosystem": "php",
-			"name": "ext-sysvshm",
-			"version": "NOASSERTION",
-			"license": "PHP-3.01",
-			"scope": "runtime",
-			"paths": [],
-			"description": "PHP sysvshm extension, required at runtime"
-		},
-		{
-			"type": "platform",
-			"ecosystem": "php",
 			"name": "ext-ldap",
 			"version": "NOASSERTION",
 			"license": "PHP-3.01",
