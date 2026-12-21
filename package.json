@@ -32,5 +32,9 @@
 		"postcss-svgo": "^9.1.0",
 		"svgo": "^4.1.0",
 		"terser": "^5.21.0"
+	},
+	"overrides": {
+		"css-select": "^7.0.0",
+		"css-what": "^8.1.0"
 	}
 }

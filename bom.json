@@ -4153,10 +4153,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/boolbase@1.0.0",
+			"bom-ref": "pkg:npm/boolbase@2.0.0",
 			"type": "library",
 			"name": "boolbase",
-			"version": "1.0.0",
+			"version": "2.0.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4165,7 +4165,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/boolbase@1.0.0",
+			"purl": "pkg:npm/boolbase@2.0.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4646,10 +4646,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/css-select@6.0.0",
+			"bom-ref": "pkg:npm/css-select@7.0.0",
 			"type": "library",
 			"name": "css-select",
-			"version": "6.0.0",
+			"version": "7.0.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4658,7 +4658,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/css-select@6.0.0",
+			"purl": "pkg:npm/css-select@7.0.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4733,10 +4733,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/css-what@7.0.0",
+			"bom-ref": "pkg:npm/css-what@8.1.0",
 			"type": "library",
 			"name": "css-what",
-			"version": "7.0.0",
+			"version": "8.1.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4745,7 +4745,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/css-what@7.0.0",
+			"purl": "pkg:npm/css-what@8.1.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4965,10 +4965,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/dom-serializer@2.0.0",
+			"bom-ref": "pkg:npm/dom-serializer@3.2.0",
 			"type": "library",
 			"name": "dom-serializer",
-			"version": "2.0.0",
+			"version": "3.2.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4977,7 +4977,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/dom-serializer@2.0.0",
+			"purl": "pkg:npm/dom-serializer@3.2.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4994,10 +4994,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/domelementtype@2.3.0",
+			"bom-ref": "pkg:npm/domelementtype@3.0.0",
 			"type": "library",
 			"name": "domelementtype",
-			"version": "2.3.0",
+			"version": "3.0.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5006,7 +5006,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/domelementtype@2.3.0",
+			"purl": "pkg:npm/domelementtype@3.0.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5023,10 +5023,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/domhandler@5.0.3",
+			"bom-ref": "pkg:npm/domhandler@6.0.1",
 			"type": "library",
 			"name": "domhandler",
-			"version": "5.0.3",
+			"version": "6.0.1",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5035,7 +5035,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/domhandler@5.0.3",
+			"purl": "pkg:npm/domhandler@6.0.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5052,10 +5052,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/domutils@3.2.2",
+			"bom-ref": "pkg:npm/domutils@4.1.2",
 			"type": "library",
 			"name": "domutils",
-			"version": "3.2.2",
+			"version": "4.1.2",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5064,7 +5064,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/domutils@3.2.2",
+			"purl": "pkg:npm/domutils@4.1.2",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5210,6 +5210,35 @@
 				}
 			],
 			"purl": "pkg:npm/entities@4.5.0",
+			"properties": [
+				{
+					"name": "grommunio:dependencyScope",
+					"value": "build"
+				},
+				{
+					"name": "grommunio:ecosystem",
+					"value": "npm"
+				},
+				{
+					"name": "grommunio:direct",
+					"value": "false"
+				}
+			]
+		},
+		{
+			"bom-ref": "pkg:npm/entities@9.0.0",
+			"type": "library",
+			"name": "entities",
+			"version": "9.0.0",
+			"scope": "excluded",
+			"licenses": [
+				{
+					"license": {
+						"id": "BSD-2-Clause"
+					}
+				}
+			],
+			"purl": "pkg:npm/entities@9.0.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -6691,10 +6720,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/nth-check@2.1.1",
+			"bom-ref": "pkg:npm/nth-check@3.0.1",
 			"type": "library",
 			"name": "nth-check",
-			"version": "2.1.1",
+			"version": "3.0.1",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -6703,7 +6732,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/nth-check@2.1.1",
+			"purl": "pkg:npm/nth-check@3.0.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",

@@ -3,9 +3,9 @@
 	"dataLicense": "CC0-1.0",
 	"SPDXID": "SPDXRef-DOCUMENT",
 	"name": "grommunio-web-5.3",
-	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.3-602359011f1c16ae",
+	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.3-0b7662417435c131",
 	"creationInfo": {
-		"created": "2026-12-22T01:41:15Z",
+		"created": "2026-12-22T01:41:17Z",
 		"creators": [
 			"Tool: tools/build-bom.mjs",
 			"Organization: grommunio GmbH"
@@ -2338,9 +2338,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-boolbase-1.0.0",
+			"SPDXID": "SPDXRef-npm-boolbase-2.0.0",
 			"name": "boolbase",
-			"versionInfo": "1.0.0",
+			"versionInfo": "2.0.0",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "ISC",
@@ -2350,7 +2350,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/boolbase@1.0.0"
+					"referenceLocator": "pkg:npm/boolbase@2.0.0"
 				}
 			]
 		},
@@ -2627,9 +2627,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-css-select-6.0.0",
+			"SPDXID": "SPDXRef-npm-css-select-7.0.0",
 			"name": "css-select",
-			"versionInfo": "6.0.0",
+			"versionInfo": "7.0.0",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "BSD-2-Clause",
@@ -2639,7 +2639,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/css-select@6.0.0"
+					"referenceLocator": "pkg:npm/css-select@7.0.0"
 				}
 			]
 		},
@@ -2678,9 +2678,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-css-what-7.0.0",
+			"SPDXID": "SPDXRef-npm-css-what-8.1.0",
 			"name": "css-what",
-			"versionInfo": "7.0.0",
+			"versionInfo": "8.1.0",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "BSD-2-Clause",
@@ -2690,7 +2690,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/css-what@7.0.0"
+					"referenceLocator": "pkg:npm/css-what@8.1.0"
 				}
 			]
 		},
@@ -2814,9 +2814,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-dom-serializer-2.0.0",
+			"SPDXID": "SPDXRef-npm-dom-serializer-3.2.0",
 			"name": "dom-serializer",
-			"versionInfo": "2.0.0",
+			"versionInfo": "3.2.0",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT",
@@ -2826,14 +2826,14 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/dom-serializer@2.0.0"
+					"referenceLocator": "pkg:npm/dom-serializer@3.2.0"
 				}
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-domelementtype-2.3.0",
+			"SPDXID": "SPDXRef-npm-domelementtype-3.0.0",
 			"name": "domelementtype",
-			"versionInfo": "2.3.0",
+			"versionInfo": "3.0.0",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "BSD-2-Clause",
@@ -2843,14 +2843,14 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/domelementtype@2.3.0"
+					"referenceLocator": "pkg:npm/domelementtype@3.0.0"
 				}
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-domhandler-5.0.3",
+			"SPDXID": "SPDXRef-npm-domhandler-6.0.1",
 			"name": "domhandler",
-			"versionInfo": "5.0.3",
+			"versionInfo": "6.0.1",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "BSD-2-Clause",
@@ -2860,14 +2860,14 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/domhandler@5.0.3"
+					"referenceLocator": "pkg:npm/domhandler@6.0.1"
 				}
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-domutils-3.2.2",
+			"SPDXID": "SPDXRef-npm-domutils-4.1.2",
 			"name": "domutils",
-			"versionInfo": "3.2.2",
+			"versionInfo": "4.1.2",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "BSD-2-Clause",
@@ -2877,7 +2877,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/domutils@3.2.2"
+					"referenceLocator": "pkg:npm/domutils@4.1.2"
 				}
 			]
 		},
@@ -2963,6 +2963,23 @@
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
 					"referenceLocator": "pkg:npm/entities@4.5.0"
+				}
+			]
+		},
+		{
+			"SPDXID": "SPDXRef-npm-entities-9.0.0",
+			"name": "entities",
+			"versionInfo": "9.0.0",
+			"downloadLocation": "NOASSERTION",
+			"filesAnalyzed": false,
+			"licenseConcluded": "BSD-2-Clause",
+			"licenseDeclared": "BSD-2-Clause",
+			"copyrightText": "NOASSERTION",
+			"externalRefs": [
+				{
+					"referenceCategory": "PACKAGE-MANAGER",
+					"referenceType": "purl",
+					"referenceLocator": "pkg:npm/entities@9.0.0"
 				}
 			]
 		},
@@ -3817,9 +3834,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-nth-check-2.1.1",
+			"SPDXID": "SPDXRef-npm-nth-check-3.0.1",
 			"name": "nth-check",
-			"versionInfo": "2.1.1",
+			"versionInfo": "3.0.1",
 			"downloadLocation": "NOASSERTION",
 			"filesAnalyzed": false,
 			"licenseConcluded": "BSD-2-Clause",
@@ -3829,7 +3846,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/nth-check@2.1.1"
+					"referenceLocator": "pkg:npm/nth-check@3.0.1"
 				}
 			]
 		},
@@ -6557,7 +6574,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-boolbase-1.0.0",
+			"spdxElementId": "SPDXRef-npm-boolbase-2.0.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6642,7 +6659,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-css-select-6.0.0",
+			"spdxElementId": "SPDXRef-npm-css-select-7.0.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6657,7 +6674,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-css-what-7.0.0",
+			"spdxElementId": "SPDXRef-npm-css-what-8.1.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6697,22 +6714,22 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-dom-serializer-2.0.0",
+			"spdxElementId": "SPDXRef-npm-dom-serializer-3.2.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-domelementtype-2.3.0",
+			"spdxElementId": "SPDXRef-npm-domelementtype-3.0.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-domhandler-5.0.3",
+			"spdxElementId": "SPDXRef-npm-domhandler-6.0.1",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-domutils-3.2.2",
+			"spdxElementId": "SPDXRef-npm-domutils-4.1.2",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6738,6 +6755,11 @@
 		},
 		{
 			"spdxElementId": "SPDXRef-npm-entities-4.5.0",
+			"relationshipType": "BUILD_TOOL_OF",
+			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
+		},
+		{
+			"spdxElementId": "SPDXRef-npm-entities-9.0.0",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
@@ -6992,7 +7014,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-nth-check-2.1.1",
+			"spdxElementId": "SPDXRef-npm-nth-check-3.0.1",
 			"relationshipType": "BUILD_TOOL_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
