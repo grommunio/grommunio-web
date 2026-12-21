@@ -23,6 +23,11 @@ Fixes:
   results
 * Search: including subfolders in a search of a public folder or of another
   user's folder searched the subfolders only, not the folder itself
+* Search: a search containing # $ % ^ & * ( or ) silently did nothing; such
+  searches run now, so parentheses group terms again, as in (a OR b). Queries
+  with operators or prefixes no longer drop characters such as € § « » [ ] \ >
+  and emoji from their terms, where subject:100€ searched for 100 and x OR 😀
+  for x alone
 
 Enhancements:
 
