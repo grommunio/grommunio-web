@@ -10,6 +10,7 @@
  */
 class UserDebugLog {
 	public const SETTING = 'grommunio/v1/main/troubleshooting/debugging_gweb';
+	private const TIMESTAMP_FORMAT = 'Y-m-d\TH:i:s\Z';
 	private static string $buffer = '';
 	private static bool $flushScheduled = false;
 
@@ -23,7 +24,7 @@ class UserDebugLog {
 		}
 
 		$jsonFlags = JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR | JSON_UNESCAPED_UNICODE;
-		self::$buffer .= gmdate('Y-m-d\TH:i:s\Z') . ' ';
+		self::$buffer .= gmdate(self::TIMESTAMP_FORMAT) . ' ';
 		foreach ($parts as $part) {
 			self::$buffer .= is_array($part) ?
 				json_encode($part, $jsonFlags) :
@@ -46,6 +47,7 @@ class UserDebugLog {
 				// A concurrent request may have turned logging off since collection started.
 				$GLOBALS['settings']->refreshSettings();
 				if ($GLOBALS['settings']->get(self::SETTING, false) === true) {
+					$data .= gmdate(self::TIMESTAMP_FORMAT) . ' -------- End' . PHP_EOL;
 					MapiDebugWriter::write($store, MapiDebugWriter::WEB_DEBUG, $data);
 				}
 			});
