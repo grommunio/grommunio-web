@@ -732,9 +732,10 @@ Grommunio.settings.SettingsModel = Ext.extend(Ext.util.Observable, {
 	 * @param {String} path the key path of the value.
 	 * @param {String} value value to set.
 	 * @param {Boolean} persistent whether to set a persistent setting
+	 * @param {Object} [options] server options for this individual setting change
 	 * @return {String} the value of the requested path, or undefined if it doesn't exist.
 	 */
-	set: function(path, value, persistent = false)
+	set: function(path, value, persistent = false, options)
 	{
 		path = this.getPath(path);
 
@@ -758,6 +759,9 @@ Grommunio.settings.SettingsModel = Ext.extend(Ext.util.Observable, {
 		}
 
 		if (!Ext.isEmpty(newSettings)) {
+			if (options && newSettings.length === 1) {
+				newSettings[0].options = options;
+			}
 			this.setSettings(newSettings);
 		}
 

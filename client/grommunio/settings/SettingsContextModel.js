@@ -222,7 +222,7 @@ Grommunio.settings.SettingsContextModel = Ext.extend(Grommunio.core.ContextModel
 				for (var i = 0, len = this.setlist.length; i < len; i++) {
 					var setting = this.setlist[i];
 					if (Ext.isDefined(setting['value'])) {
-						this.realModel.set(setting['path'], setting['value']);
+						this.realModel.set(setting.path, setting.value, false, setting.options);
 					}
 				}
 			}
