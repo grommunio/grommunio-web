@@ -172,6 +172,42 @@ Grommunio.common.ui.messagepanel.ExtraInfoLinks = Ext.extend(Ext.Container, {
 	responseRequiredString: pgettext('mail.previewpanel', 'Please respond.'),
 
 	/**
+	 * @cfg {String} meetingAcceptedInfoString string which must be displayed in the {@link #header}
+	 * if the meeting is accepted in the calendar.
+	 */
+	meetingAcceptedInfoString: pgettext('calendar.dialog', 'Accepted on {0}'),
+
+	/**
+	 * @cfg {String} meetingAcceptedDelegateInfoString string which must be displayed in the {@link #header}
+	 * if the meeting is accepted in the calendar and the name of the responder is known.
+	 */
+	meetingAcceptedDelegateInfoString: pgettext('calendar.dialog', 'Accepted by {0} on {1}'),
+
+	/**
+	 * @cfg {String} meetingTentativeInfoString string which must be displayed in the {@link #header}
+	 * if the meeting is tentatively accepted in the calendar.
+	 */
+	meetingTentativeInfoString: pgettext('calendar.dialog', 'Tentatively Accepted on {0}'),
+
+	/**
+	 * @cfg {String} meetingTentativeDelegateInfoString string which must be displayed in the {@link #header}
+	 * if the meeting is tentatively accepted in the calendar and the name of the responder is known.
+	 */
+	meetingTentativeDelegateInfoString: pgettext('calendar.dialog', 'Tentatively Accepted by {0} on {1}'),
+
+	/**
+	 * @cfg {String} meetingProposedInfoString string which must be displayed in the {@link #header}
+	 * if a new time was proposed for the meeting.
+	 */
+	meetingProposedInfoString: pgettext('calendar.dialog', 'You proposed a new time for this meeting on {0}'),
+
+	/**
+	 * @cfg {String} meetingProposedDelegateInfoString string which must be displayed in the {@link #header}
+	 * if a new time was proposed for the meeting and the name of the responder is known.
+	 */
+	meetingProposedDelegateInfoString: pgettext('calendar.dialog', '{0} proposed a new time for this meeting on {1}'),
+
+	/**
 	 * @cfg {String} meetingUpdatedString string which must be displayed in the dialog if the
 	 * {@link Grommunio.core.data.IPMRecord record} is an update of a previously sent meeting request.
 	 */
@@ -666,9 +702,12 @@ Grommunio.common.ui.messagepanel.ExtraInfoLinks = Ext.extend(Ext.Container, {
 					el.createChild({tag: 'div', html: this.elapsedTimeInfoString, cls: this.itemCls});
 					isVisible = true;
 				} else if(appNotFound !== true) {
-					// Meeting is in future, but not replied yet
-					el.createChild({tag: 'div', html: this.responseRequiredString, cls: this.itemCls});
-					isVisible = true;
+					// Meeting is in future, the response is known once the request is opened
+					var replyInfo = this.getMeetingReplyInfo() || (this.record.isOpened() ? this.responseRequiredString : '');
+					if(!Ext.isEmpty(replyInfo)) {
+						el.createChild({tag: 'div', html: replyInfo, cls: this.itemCls});
+						isVisible = true;
+					}
 				}
 
 				if(!Ext.isEmpty(meetingConflict)) {
@@ -685,6 +724,40 @@ Grommunio.common.ui.messagepanel.ExtraInfoLinks = Ext.extend(Ext.Container, {
 		}
 
 		return isVisible;
+	},
+
+	/**
+	 * @return {String} The response to the meeting as the calendar holds it, empty unless it is accepted.
+	 * @private
+	 */
+	getMeetingReplyInfo: function()
+	{
+		var responseStatus = this.record.get('appointment_responsestatus');
+		var isTentative = responseStatus === Grommunio.core.mapi.ResponseStatus.RESPONSE_TENTATIVE;
+
+		if(!isTentative && responseStatus !== Grommunio.core.mapi.ResponseStatus.RESPONSE_ACCEPTED) {
+			return '';
+		}
+
+		var replyTime = this.record.get('appointment_reply_time');
+		var replyName = Ext.util.Format.htmlEncode(this.record.get('appointment_reply_name'));
+
+		if(!Ext.isDate(replyTime)) {
+			return isTentative ? _('Tentatively accepted') : _('Accepted');
+		}
+
+		// # TRANSLATORS: See http://docs.sencha.com/extjs/3.4.0/#!/api/Date for the meaning of these formatting instructions
+		replyTime = replyTime.formatDefaultTime(_('jS F Y {0}'));
+
+		if(isTentative && this.record.get('appointment_counter_proposal')) {
+			return Ext.isEmpty(replyName) ? String.format(this.meetingProposedInfoString, replyTime) : String.format(this.meetingProposedDelegateInfoString, replyName, replyTime);
+		}
+
+		if(!Ext.isEmpty(replyName)) {
+			return String.format(isTentative ? this.meetingTentativeDelegateInfoString : this.meetingAcceptedDelegateInfoString, replyName, replyTime);
+		}
+
+		return String.format(isTentative ? this.meetingTentativeInfoString : this.meetingAcceptedInfoString, replyTime);
 	},
 
 	/**
