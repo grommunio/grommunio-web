@@ -378,6 +378,10 @@ Grommunio.calendar.ui.ToolTip = Ext.extend(Ext.ToolTip, {
 	 */
 	hide: function(delay)
 	{
+		if ( this.isDestroyed || this.destroying ){
+			return;
+		}
+
 		if ( !Ext.isDefined(this.hideTask) ){
 			this.hideTask = new Ext.util.DelayedTask(function(){
 				Grommunio.calendar.ui.ToolTip.superclass.hide.call(this);
@@ -386,6 +390,18 @@ Grommunio.calendar.ui.ToolTip = Ext.extend(Ext.ToolTip, {
 
 		delay = Ext.isDefined(delay) ? delay : 500;
 		this.hideTask.delay(delay);
+	},
+
+	/**
+	 * Drops a pending {@link #hide} with the tooltip.
+	 * @private
+	 */
+	onDestroy: function()
+	{
+		if ( Ext.isDefined(this.hideTask) ){
+			this.hideTask.cancel();
+		}
+		Grommunio.calendar.ui.ToolTip.superclass.onDestroy.call(this);
 	},
 
 	/**
