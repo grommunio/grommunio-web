@@ -53,7 +53,52 @@ class UserDebugLog {
 		}
 	}
 
-	/** Stop logging and dispose of this user's mailbox debug data. */
+	/**
+	 * Starts logging and records when the preference was enabled.
+	 */
+	public static function enable(): void {
+		try {
+			self::withStoreLock(static function ($store) {
+				$settings = $GLOBALS['settings'];
+				$settings->refreshSettings();
+				$previous = $settings->get(self::SETTING);
+				if ($previous === true) {
+					return;
+				}
+
+				$settings->set(self::SETTING, true);
+
+				try {
+					if (!$settings->saveSettings()) {
+						throw new RuntimeException('Cannot save the debugging preference.');
+					}
+					MapiDebugWriter::setEnableTime($store, MapiDebugWriter::WEB_DEBUG_ENABLE_TIME, time());
+				}
+				catch (MAPIException|RuntimeException|SettingsException $e) {
+					if ($previous === null) {
+						$settings->delete(self::SETTING);
+					}
+					else {
+						$settings->set(self::SETTING, $previous);
+					}
+					if (!$settings->saveSettings()) {
+						throw new RuntimeException('Cannot restore the debugging preference after failing to enable it.', 0, $e);
+					}
+
+					throw $e;
+				}
+			});
+		}
+		catch (MAPIException|RuntimeException $e) {
+			error_log('Cannot start the user debug log: ' . $e->getMessage());
+
+			throw new SettingsException(_('Could not enable grommunio-web debugging.'));
+		}
+	}
+
+	/**
+	 * Stops logging and dispose of this user's mailbox debug data.
+	 */
 	public static function disable(mixed $action): void {
 		if ($action !== 'email' && $action !== 'drop') {
 			throw new SettingsException(_('Invalid action for grommunio-web debug data.'));
