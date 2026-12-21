@@ -133,6 +133,13 @@ Grommunio.common.ui.PreviewPanelToolbarButtons = Ext.extend(Object, {
 				model: model,
 				handler: this.onEditAsNewMessage
 			}, {
+				xtype: 'grommunio.conditionalitem',
+				text: _('Reply with Meeting'),
+				iconCls: 'icon_new_meeting_request',
+				model: model,
+				beforeShow: this.onReplyWithMeetingBeforeShow,
+				handler: this.onReplyWithMeeting
+			}, {
 				text: _('Download'),
 				iconCls: 'icon_download',
 				ref: 'download',
@@ -227,6 +234,25 @@ Grommunio.common.ui.PreviewPanelToolbarButtons = Ext.extend(Object, {
 	onEditAsNewMessage: function()
 	{
 		Grommunio.mail.Actions.openCreateMailResponseContent(this.model.getSelectedRecords(), this.model, Grommunio.mail.data.ActionTypes.EDIT_AS_NEW);
+	},
+
+	/**
+	 * Shows the "Reply with Meeting" menuitem when the previewed record is a mail.
+	 * @param {Grommunio.core.ui.menu.ConditionalItem} item The item to show or hide
+	 * @private
+	 */
+	onReplyWithMeetingBeforeShow: function(item)
+	{
+		item.setVisible(Grommunio.calendar.Actions.canReplyWithMeeting(item.model.getPreviewRecord()));
+	},
+
+	/**
+	 * "Reply with Meeting" menuitem of more button handler
+	 * @private
+	 */
+	onReplyWithMeeting: function()
+	{
+		Grommunio.calendar.Actions.replyWithMeeting(this.model.getPreviewRecord());
 	},
 
 	/**

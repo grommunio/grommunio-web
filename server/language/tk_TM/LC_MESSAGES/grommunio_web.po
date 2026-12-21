@@ -647,6 +647,9 @@ msgstr "Jogap ber"
 msgid "Reply All"
 msgstr "Hemmelere jogap ber"
 
+msgid "Reply with Meeting"
+msgstr "Ýygnak bilen jogap ber"
+
 msgid "Forward"
 msgstr "Ugrat"
 

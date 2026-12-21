@@ -647,6 +647,9 @@ msgstr "Жауап беру"
 msgid "Reply All"
 msgstr "Барлығына жауап беру"
 
+msgid "Reply with Meeting"
+msgstr "Жиналыспен жауап беру"
+
 msgid "Forward"
 msgstr "Қайта жіберу"
 

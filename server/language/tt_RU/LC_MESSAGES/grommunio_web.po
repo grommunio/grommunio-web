@@ -638,6 +638,9 @@ msgstr "Җавап бирү"
 msgid "Reply All"
 msgstr "Барысына җавап бирү"
 
+msgid "Reply with Meeting"
+msgstr "Җыелыш белән җавап бирү"
+
 msgid "Forward"
 msgstr "Юнәлтү"
 

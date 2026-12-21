@@ -647,6 +647,9 @@ msgstr "Răspunde"
 msgid "Reply All"
 msgstr "Răspunde tuturor"
 
+msgid "Reply with Meeting"
+msgstr "Răspunde cu o întâlnire"
+
 msgid "Forward"
 msgstr "Redirecționează"
 

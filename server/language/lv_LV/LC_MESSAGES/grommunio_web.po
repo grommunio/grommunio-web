@@ -647,6 +647,9 @@ msgstr "Atbildēt"
 msgid "Reply All"
 msgstr "Atbildēt visiem"
 
+msgid "Reply with Meeting"
+msgstr "Atbildēt ar sanāksmi"
+
 msgid "Forward"
 msgstr "Pārsūtīt"
 

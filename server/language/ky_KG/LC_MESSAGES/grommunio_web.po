@@ -647,6 +647,9 @@ msgstr "Жооп берүү"
 msgid "Reply All"
 msgstr "Баарына жооп берүү"
 
+msgid "Reply with Meeting"
+msgstr "Жыйын менен жооп берүү"
+
 msgid "Forward"
 msgstr "Багыттоо"
 

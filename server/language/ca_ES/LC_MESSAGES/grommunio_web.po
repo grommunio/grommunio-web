@@ -649,6 +649,9 @@ msgstr "Responder"
 msgid "Reply All"
 msgstr "Responder a todos"
 
+msgid "Reply with Meeting"
+msgstr "Respon amb una reunió"
+
 msgid "Forward"
 msgstr "Reenviar"
 

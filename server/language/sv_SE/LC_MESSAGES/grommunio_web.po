@@ -653,6 +653,9 @@ msgstr "Svara"
 msgid "Reply All"
 msgstr "Svara alla"
 
+msgid "Reply with Meeting"
+msgstr "Svara med möte"
+
 msgid "Forward"
 msgstr "Vidarebefordra"
 

@@ -653,6 +653,9 @@ msgstr "Válasz"
 msgid "Reply All"
 msgstr "Válasz mindenkinek"
 
+msgid "Reply with Meeting"
+msgstr "Válasz értekezlettel"
+
 msgid "Forward"
 msgstr "Továbbítás"
 

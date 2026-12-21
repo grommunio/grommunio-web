@@ -647,6 +647,9 @@ msgstr "Jibu"
 msgid "Reply All"
 msgstr "Jibu wote"
 
+msgid "Reply with Meeting"
+msgstr "Jibu kwa mkutano"
+
 msgid "Forward"
 msgstr "Sambaza"
 

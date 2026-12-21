@@ -665,6 +665,9 @@ msgstr "Irrispondi"
 msgid "Reply All"
 msgstr "Irrispondi lil kulħadd"
 
+msgid "Reply with Meeting"
+msgstr "Irrispondi b'laqgħa"
+
 msgid "Forward"
 msgstr "Ibgħat 'il quddiem"
 

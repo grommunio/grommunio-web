@@ -674,6 +674,9 @@ msgstr "Freagair"
 msgid "Reply All"
 msgstr "Freagair Gach Duine"
 
+msgid "Reply with Meeting"
+msgstr "Freagair le Cruinniú"
+
 msgid "Forward"
 msgstr "Seol ar Aghaidh"
 

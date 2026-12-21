@@ -647,6 +647,9 @@ msgstr "Äntweren"
 msgid "Reply All"
 msgstr "Allen äntweren"
 
+msgid "Reply with Meeting"
+msgstr "Mat Reunioun äntweren"
+
 msgid "Forward"
 msgstr "Weiderleeden"
 

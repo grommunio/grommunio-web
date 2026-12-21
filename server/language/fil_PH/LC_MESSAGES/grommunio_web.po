@@ -647,6 +647,9 @@ msgstr "Tumugon"
 msgid "Reply All"
 msgstr "Tumugon sa Lahat"
 
+msgid "Reply with Meeting"
+msgstr "Tumugon nang may Pulong"
+
 msgid "Forward"
 msgstr "Ipasa"
 

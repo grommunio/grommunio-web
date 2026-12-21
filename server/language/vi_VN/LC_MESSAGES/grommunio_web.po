@@ -647,6 +647,9 @@ msgstr "Trả lời"
 msgid "Reply All"
 msgstr "Trả lời tất cả"
 
+msgid "Reply with Meeting"
+msgstr "Trả lời bằng cuộc họp"
+
 msgid "Forward"
 msgstr "Chuyển tiếp"
 

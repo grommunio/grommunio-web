@@ -654,6 +654,9 @@ msgstr "Beantwoord"
 msgid "Reply All"
 msgstr "Beantwoord Allen"
 
+msgid "Reply with Meeting"
+msgstr "Beantwoord met Vergadering"
+
 msgid "Forward"
 msgstr "Doorsturen"
 

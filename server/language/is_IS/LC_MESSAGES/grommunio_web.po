@@ -648,6 +648,9 @@ msgstr "Svara"
 msgid "Reply All"
 msgstr "Svara öllum"
 
+msgid "Reply with Meeting"
+msgstr "Svara með fundi"
+
 msgid "Forward"
 msgstr "Áframsenda"
 

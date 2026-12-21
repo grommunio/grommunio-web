@@ -647,6 +647,9 @@ msgstr "Պատասխանել"
 msgid "Reply All"
 msgstr "Պատասխանել բոլորին"
 
+msgid "Reply with Meeting"
+msgstr "Պատասխանել ժողովով"
+
 msgid "Forward"
 msgstr "Փոխանցել"
 

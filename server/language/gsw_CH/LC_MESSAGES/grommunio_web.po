@@ -655,6 +655,9 @@ msgstr "Antworte"
 msgid "Reply All"
 msgstr "Allne antworte"
 
+msgid "Reply with Meeting"
+msgstr "Mit Besprechig antworte"
+
 msgid "Forward"
 msgstr "Wyterleite"
 

@@ -647,6 +647,9 @@ msgstr "Atsakyti"
 msgid "Reply All"
 msgstr "Atsakyti visiems"
 
+msgid "Reply with Meeting"
+msgstr "Atsakyti susirinkimu"
+
 msgid "Forward"
 msgstr "Persiųsti"
 

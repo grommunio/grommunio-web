@@ -659,6 +659,9 @@ msgstr "Ответить"
 msgid "Reply All"
 msgstr "Ответить всем"
 
+msgid "Reply with Meeting"
+msgstr "Ответить приглашением на собрание"
+
 msgid "Forward"
 msgstr "Переслать"
 

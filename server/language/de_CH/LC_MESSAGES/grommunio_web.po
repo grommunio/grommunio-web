@@ -650,6 +650,9 @@ msgstr "Antworten"
 msgid "Reply All"
 msgstr "Allen antworten"
 
+msgid "Reply with Meeting"
+msgstr "Mit Besprechung antworten"
+
 msgid "Forward"
 msgstr "Weiterleiten"
 

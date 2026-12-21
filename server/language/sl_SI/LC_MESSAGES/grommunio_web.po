@@ -668,6 +668,9 @@ msgstr "Odgovor"
 msgid "Reply All"
 msgstr "Odgovori vsem"
 
+msgid "Reply with Meeting"
+msgstr "Odgovori s sestankom"
+
 msgid "Forward"
 msgstr "Posreduj"
 

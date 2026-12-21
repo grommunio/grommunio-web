@@ -647,6 +647,9 @@ msgstr "Erantzun"
 msgid "Reply All"
 msgstr "Erantzun guztiei"
 
+msgid "Reply with Meeting"
+msgstr "Erantzun bilera batekin"
+
 msgid "Forward"
 msgstr "Birbidali"
 

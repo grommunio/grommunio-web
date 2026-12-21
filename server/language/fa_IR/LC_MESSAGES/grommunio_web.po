@@ -648,6 +648,9 @@ msgstr "پاسخ دهید"
 msgid "Reply All"
 msgstr "پاسخ به همه"
 
+msgid "Reply with Meeting"
+msgstr "پاسخ با جلسه"
+
 msgid "Forward"
 msgstr "به جلو"
 

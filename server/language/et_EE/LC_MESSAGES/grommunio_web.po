@@ -651,6 +651,9 @@ msgstr "Vasta"
 msgid "Reply All"
 msgstr "Vasta kõigile"
 
+msgid "Reply with Meeting"
+msgstr "Vasta koosolekuga"
+
 msgid "Forward"
 msgstr "Edasta"
 

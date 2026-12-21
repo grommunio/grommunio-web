@@ -647,6 +647,9 @@ msgstr "ప్రత్యుత్తరం ఇవ్వండి"
 msgid "Reply All"
 msgstr "అందరికీ ప్రత్యుత్తరం ఇవ్వండి"
 
+msgid "Reply with Meeting"
+msgstr "సమావేశంతో ప్రత్యుత్తరం ఇవ్వండి"
+
 msgid "Forward"
 msgstr "ఫార్వర్డ్ చేయండి"
 

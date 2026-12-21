@@ -647,6 +647,9 @@ msgstr "መልስ"
 msgid "Reply All"
 msgstr "ለሁሉም መልስ"
 
+msgid "Reply with Meeting"
+msgstr "በስብሰባ መልስ"
+
 msgid "Forward"
 msgstr "አስተላልፍ"
 

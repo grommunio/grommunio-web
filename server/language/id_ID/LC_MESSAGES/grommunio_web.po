@@ -650,6 +650,9 @@ msgstr "Balas"
 msgid "Reply All"
 msgstr "Balas Semua"
 
+msgid "Reply with Meeting"
+msgstr "Balas dengan Rapat"
+
 msgid "Forward"
 msgstr "Teruskan"
 

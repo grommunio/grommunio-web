@@ -647,6 +647,9 @@ msgstr "Whakautu"
 msgid "Reply All"
 msgstr "Whakautu ki te katoa"
 
+msgid "Reply with Meeting"
+msgstr "Whakautu mā te hui"
+
 msgid "Forward"
 msgstr "Tuku whakamua"
 

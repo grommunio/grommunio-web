@@ -640,6 +640,9 @@ msgstr "回覆"
 msgid "Reply All"
 msgstr "回覆所有人"
 
+msgid "Reply with Meeting"
+msgstr "以會議回覆"
+
 msgid "Forward"
 msgstr "轉寄"
 
