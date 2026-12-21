@@ -644,10 +644,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/%40cacheable/memory@2.2.0",
+			"bom-ref": "pkg:npm/%40cacheable/memory@2.2.2",
 			"type": "library",
 			"name": "@cacheable/memory",
-			"version": "2.2.0",
+			"version": "2.2.2",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -656,7 +656,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/%40cacheable/memory@2.2.0",
+			"purl": "pkg:npm/%40cacheable/memory@2.2.2",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -673,10 +673,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/%40cacheable/utils@2.5.0",
+			"bom-ref": "pkg:npm/%40cacheable/utils@2.5.2",
 			"type": "library",
 			"name": "@cacheable/utils",
-			"version": "2.5.0",
+			"version": "2.5.2",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -685,7 +685,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/%40cacheable/utils@2.5.0",
+			"purl": "pkg:npm/%40cacheable/utils@2.5.2",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -702,10 +702,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/%40colordx/core@7.6.0",
+			"bom-ref": "pkg:npm/%40colordx/core@7.6.1",
 			"type": "library",
 			"name": "@colordx/core",
-			"version": "7.6.0",
+			"version": "7.6.1",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -714,7 +714,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/%40colordx/core@7.6.0",
+			"purl": "pkg:npm/%40colordx/core@7.6.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -3631,10 +3631,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+			"bom-ref": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.9",
 			"type": "library",
 			"name": "@isaacs/nonrecursive-glob-match",
-			"version": "1.1.0",
+			"version": "1.1.9",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -3643,7 +3643,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+			"purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.9",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4124,10 +4124,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/baseline-browser-mapping@2.11.44",
+			"bom-ref": "pkg:npm/baseline-browser-mapping@2.11.46",
 			"type": "library",
 			"name": "baseline-browser-mapping",
-			"version": "2.11.44",
+			"version": "2.11.46",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4136,7 +4136,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/baseline-browser-mapping@2.11.44",
+			"purl": "pkg:npm/baseline-browser-mapping@2.11.46",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4211,10 +4211,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/browserslist@4.29.6",
+			"bom-ref": "pkg:npm/browserslist@4.30.0",
 			"type": "library",
 			"name": "browserslist",
-			"version": "4.29.6",
+			"version": "4.30.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4223,7 +4223,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/browserslist@4.29.6",
+			"purl": "pkg:npm/browserslist@4.30.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4269,10 +4269,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/cacheable@2.5.0",
+			"bom-ref": "pkg:npm/cacheable@2.6.0",
 			"type": "library",
 			"name": "cacheable",
-			"version": "2.5.0",
+			"version": "2.6.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4281,7 +4281,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/cacheable@2.5.0",
+			"purl": "pkg:npm/cacheable@2.6.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -4820,10 +4820,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/cssnano@10.1.1",
+			"bom-ref": "pkg:npm/cssnano@10.2.0",
 			"type": "library",
 			"name": "cssnano",
-			"version": "10.1.1",
+			"version": "10.2.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -4832,7 +4832,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/cssnano@10.1.1",
+			"purl": "pkg:npm/cssnano@10.2.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5139,10 +5139,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/electron-to-chromium@1.5.511",
+			"bom-ref": "pkg:npm/electron-to-chromium@1.5.514",
 			"type": "library",
 			"name": "electron-to-chromium",
-			"version": "1.5.511",
+			"version": "1.5.514",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5151,7 +5151,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/electron-to-chromium@1.5.511",
+			"purl": "pkg:npm/electron-to-chromium@1.5.514",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5705,10 +5705,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/file-entry-cache@11.1.5",
+			"bom-ref": "pkg:npm/file-entry-cache@11.1.7",
 			"type": "library",
 			"name": "file-entry-cache",
-			"version": "11.1.5",
+			"version": "11.1.7",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5717,7 +5717,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/file-entry-cache@11.1.5",
+			"purl": "pkg:npm/file-entry-cache@11.1.7",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5763,10 +5763,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/flat-cache@6.1.23",
+			"bom-ref": "pkg:npm/flat-cache@6.1.25",
 			"type": "library",
 			"name": "flat-cache",
-			"version": "6.1.23",
+			"version": "6.1.25",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5775,7 +5775,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/flat-cache@6.1.23",
+			"purl": "pkg:npm/flat-cache@6.1.25",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5937,10 +5937,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/globals@17.15.0",
+			"bom-ref": "pkg:npm/globals@17.15.1",
 			"type": "library",
 			"name": "globals",
-			"version": "17.15.0",
+			"version": "17.15.1",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -5949,7 +5949,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/globals@17.15.0",
+			"purl": "pkg:npm/globals@17.15.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -5995,6 +5995,35 @@
 			]
 		},
 		{
+			"bom-ref": "pkg:npm/hashery@3.0.6",
+			"type": "library",
+			"name": "hashery",
+			"version": "3.0.6",
+			"scope": "excluded",
+			"licenses": [
+				{
+					"license": {
+						"id": "MIT"
+					}
+				}
+			],
+			"purl": "pkg:npm/hashery@3.0.6",
+			"properties": [
+				{
+					"name": "grommunio:dependencyScope",
+					"value": "build"
+				},
+				{
+					"name": "grommunio:ecosystem",
+					"value": "npm"
+				},
+				{
+					"name": "grommunio:direct",
+					"value": "false"
+				}
+			]
+		},
+		{
 			"bom-ref": "pkg:npm/hookified@1.15.1",
 			"type": "library",
 			"name": "hookified",
@@ -6024,10 +6053,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/hookified@2.2.0",
+			"bom-ref": "pkg:npm/hookified@3.3.0",
 			"type": "library",
 			"name": "hookified",
-			"version": "2.2.0",
+			"version": "3.3.0",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -6036,7 +6065,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/hookified@2.2.0",
+			"purl": "pkg:npm/hookified@3.3.0",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -6488,10 +6517,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/minimatch@11.0.13",
+			"bom-ref": "pkg:npm/minimatch@11.0.21",
 			"type": "library",
 			"name": "minimatch",
-			"version": "11.0.13",
+			"version": "11.0.21",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -6500,7 +6529,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/minimatch@11.0.13",
+			"purl": "pkg:npm/minimatch@11.0.21",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -6633,10 +6662,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/node-releases@2.0.69",
+			"bom-ref": "pkg:npm/node-releases@2.0.70",
 			"type": "library",
 			"name": "node-releases",
-			"version": "2.0.69",
+			"version": "2.0.70",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -6645,7 +6674,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/node-releases@2.0.69",
+			"purl": "pkg:npm/node-releases@2.0.70",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -7073,10 +7102,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/postcss-calc@11.3.0",
+			"bom-ref": "pkg:npm/postcss-calc@11.3.1",
 			"type": "library",
 			"name": "postcss-calc",
-			"version": "11.3.0",
+			"version": "11.3.1",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -7085,7 +7114,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/postcss-calc@11.3.0",
+			"purl": "pkg:npm/postcss-calc@11.3.1",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -8117,10 +8146,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/qified@0.10.1",
+			"bom-ref": "pkg:npm/qified@0.13.4",
 			"type": "library",
 			"name": "qified",
-			"version": "0.10.1",
+			"version": "0.13.4",
 			"scope": "excluded",
 			"licenses": [
 				{
@@ -8129,7 +8158,7 @@
 					}
 				}
 			],
-			"purl": "pkg:npm/qified@0.10.1",
+			"purl": "pkg:npm/qified@0.13.4",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -11653,11 +11682,11 @@
 				"external:gromox-php-mapi@NOASSERTION",
 				"external:mapi-header-php@2.5",
 				"pkg:npm/%40eslint/js@10.0.1",
-				"pkg:npm/cssnano@10.1.1",
+				"pkg:npm/cssnano@10.2.0",
 				"pkg:npm/esbuild@0.28.2",
 				"pkg:npm/eslint@10.17.0",
 				"pkg:npm/fflate@0.8.4",
-				"pkg:npm/globals@17.15.0",
+				"pkg:npm/globals@17.15.1",
 				"pkg:npm/html-minifier-terser@7.2.0",
 				"pkg:npm/openpgp@6.3.3",
 				"pkg:npm/postal-mime@4.2.1",
