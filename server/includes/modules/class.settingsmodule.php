@@ -190,8 +190,8 @@ class SettingsModule extends Module {
 					elseif ($setting['value'] === true && $setting['path'] === UserDebugLog::SETTING) {
 						UserDebugLog::enable();
 					}
-					elseif (isset($setting['options']['debugLogAction']) && $setting['path'] === UserDebugLog::SETTING && $setting['value'] === false) {
-						UserDebugLog::disable($setting['options']['debugLogAction']);
+					elseif ($setting['value'] === false && $setting['path'] === UserDebugLog::SETTING) {
+						UserDebugLog::disable($setting['options']['debugLogAction'] ?? null);
 					}
 					else {
 						$GLOBALS['settings']->set($setting['path'], $setting['value']);

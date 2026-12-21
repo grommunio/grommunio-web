@@ -97,16 +97,17 @@ class UserDebugLog {
 	}
 
 	/**
-	 * Stops logging and dispose of this user's mailbox debug data.
+	 * Stops logging and clears the enable time. Dispose of the log when requested.
 	 */
-	public static function disable(mixed $action): void {
-		if ($action !== 'email' && $action !== 'drop') {
+	public static function disable(mixed $action = null): void {
+		if ($action !== null && $action !== 'email' && $action !== 'drop') {
 			throw new SettingsException(_('Invalid action for grommunio-web debug data.'));
 		}
 
 		try {
 			self::withStoreLock(static function ($store) use ($action) {
-				MapiDebugWriter::consume($store, MapiDebugWriter::WEB_DEBUG, static function (?string $data, mixed $source) use ($store) {
+				$property = $action === null ? null : MapiDebugWriter::WEB_DEBUG;
+				MapiDebugWriter::consume($store, $property, static function (?string $data, mixed $source) use ($store) {
 					if ($data !== null && $data !== '') {
 						$session = $GLOBALS['mapisession'];
 						MapiDebugWriter::deliverToInbox(
@@ -128,7 +129,7 @@ class UserDebugLog {
 					if (!$GLOBALS['settings']->saveSettings()) {
 						throw new RuntimeException('Cannot save the debugging preference.');
 					}
-				}, readData: $action === 'email');
+				}, readData: $action === 'email', enableTimeProperty: MapiDebugWriter::WEB_DEBUG_ENABLE_TIME);
 			});
 		}
 		catch (MAPIException|RuntimeException $e) {
