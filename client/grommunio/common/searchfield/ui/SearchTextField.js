@@ -196,21 +196,7 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 
 		// Search submit button
 		this.submitBtnEl = this.tokenWrapEl.child('.k-search-submit-btn');
-		this.submitBtnEl.on('click', function() {
-			if (this.tailInputEl.dom.value.trim()) {
-				this.commitTailInput();
-			}
-			this.hideDropdown();
-			this.syncHiddenInput();
-			this.fireEvent('chipchange', this, this.getFilterChips());
-			var textValue = this.buildQuery().trim();
-			var specialCharsFilter = /[#$%^&*)(]/g;
-			if ((Ext.isEmpty(textValue) && !this.hasVirtualTokens()) || textValue.match(specialCharsFilter)) {
-				this.stopSearch();
-			} else {
-				this.onTriggerClick();
-			}
-		}, this);
+		this.submitBtnEl.on('click', this.submitSearch, this);
 		this.submitBtnEl.on('mousedown', function(e) { e.preventDefault(); }, this);
 		this.submitBtnEl.set({ 'tabindex': '0' });
 		this.submitBtnEl.on('keydown', function(e) {
@@ -1604,6 +1590,26 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 	},
 
 	/**
+	 * Commits the typed text and runs the search, or stops it when there is
+	 * nothing to search for.
+	 * @private
+	 */
+	submitSearch: function()
+	{
+		if (this.tailInputEl.dom.value.trim()) {
+			this.commitTailInput();
+		}
+		this.hideDropdown();
+		this.syncHiddenInput();
+		this.fireEvent('chipchange', this, this.getFilterChips());
+		if (Ext.isEmpty(this.buildQuery().trim()) && !this.hasVirtualTokens()) {
+			this.stopSearch();
+		} else {
+			this.onTriggerClick();
+		}
+	},
+
+	/**
 	 * Handles special keys in the tail input.
 	 * @private
 	 */
@@ -1619,20 +1625,7 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 				this.dropdownPanel.activateHighlightedOption();
 				return;
 			}
-			// Commit any uncommitted tail text first
-			if (this.tailInputEl.dom.value.trim()) {
-				this.commitTailInput();
-			}
-			this.hideDropdown();
-			this.syncHiddenInput();
-			this.fireEvent('chipchange', this, this.getFilterChips());
-			var textValue = this.buildQuery().trim();
-			var specialCharsFilter = /[#$%^&*)(]/g;
-			if ((Ext.isEmpty(textValue) && !this.hasVirtualTokens()) || textValue.match(specialCharsFilter)) {
-				this.stopSearch();
-			} else {
-				this.onTriggerClick();
-			}
+			this.submitSearch();
 		} else if (e.getKey() === Ext.EventObject.ESC) {
 			this.hideDropdown();
 		} else if (e.getKey() === Ext.EventObject.DOWN) {
