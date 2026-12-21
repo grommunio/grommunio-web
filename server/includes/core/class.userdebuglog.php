@@ -139,7 +139,28 @@ class UserDebugLog {
 		}
 	}
 
-	private static function withStoreLock(callable $callback): void {
+	/**
+	 * Returns the enable time when web debugging has been on for more than 24 hours.
+	 */
+	public static function getOverdueEnableTime(): ?int {
+		if ($GLOBALS['settings']->get(self::SETTING, false) !== true) {
+			return null;
+		}
+
+		try {
+			$store = self::getStore();
+			$enabledAt = MapiDebugWriter::getEnableTime($store, MapiDebugWriter::WEB_DEBUG_ENABLE_TIME);
+
+			return $enabledAt !== null && time() - $enabledAt > SECONDS_PER_DAY ? $enabledAt : null;
+		}
+		catch (Throwable $e) {
+			error_log('Cannot check the user debug log age: ' . $e->getMessage());
+
+			return null;
+		}
+	}
+
+	private static function getStore(): mixed {
 		$writer = UMAPI_PATH . '/class.mapidebugwriter.php';
 		if (!is_file($writer)) {
 			throw new RuntimeException('The shared MAPI debug writer is unavailable.');
@@ -150,6 +171,12 @@ class UserDebugLog {
 		if ($store === false) {
 			throw new RuntimeException('The default mailbox store is unavailable.');
 		}
+
+		return $store;
+	}
+
+	private static function withStoreLock(callable $callback): void {
+		$store = self::getStore();
 		$lock = State::forStore('user-debug-log');
 		if (!$lock->open()) {
 			throw new RuntimeException('Cannot lock the mailbox debug log.');
