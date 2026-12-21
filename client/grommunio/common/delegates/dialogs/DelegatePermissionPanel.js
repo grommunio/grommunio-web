@@ -124,7 +124,7 @@ Grommunio.common.delegates.dialogs.DelegatePermissionPanel = Ext.extend(Ext.form
 
 			var item = {
 				xtype: 'combo',
-				name: 'rights_' + key,
+				folderType: key,
 				boxMinWidth: 200,
 				anchor: '100%',
 				fieldLabel: value,
@@ -166,7 +166,31 @@ Grommunio.common.delegates.dialogs.DelegatePermissionPanel = Ext.extend(Ext.form
 
 		this.getForm().loadRecord(record);
 
+		Ext.each(this.findByType('combo'), this.loadProfile, this);
+
 		this.updateUI(record, contentReset);
+	},
+
+	/**
+	 * Shows the level which the rights of the delegate on a folder amount to.
+	 * @param {Ext.form.ComboBox} comboBox permission level combobox of the folder
+	 * @private
+	 */
+	loadProfile: function(comboBox)
+	{
+		var store = comboBox.getStore();
+		// free/busy rights come on top of every level of the calendar
+		var level = this.record.get('rights_' + comboBox.folderType) & ~Grommunio.core.mapi.Rights.RIGHTS_CAL_FBDETAILED;
+
+		// not a level to hand out, but one a delegate may already have
+		if (level === Grommunio.core.mapi.Rights.RIGHTS_OWNER && store.findExact('value', level) < 0) {
+			store.insert(0, new store.recordType({
+				name: Ext.util.Format.htmlDecode(_('Owner')),
+				value: level
+			}));
+		}
+
+		comboBox.setValue(level);
 	},
 
 	/**
@@ -177,12 +201,21 @@ Grommunio.common.delegates.dialogs.DelegatePermissionPanel = Ext.extend(Ext.form
 	updateUI: function(record, contentReset)
 	{
 		if(contentReset || record.isModifiedSinceLastUpdate('rights_calendar') || record.isModifiedSinceLastUpdate('has_meeting_rule')) {
-			var calendarRights = record.get('rights_calendar');
-			var lowRights = !calendarRights || calendarRights === Grommunio.core.mapi.Rights.RIGHTS_NONE || calendarRights === Grommunio.core.mapi.Rights.RIGHTS_READONLY;
+			var lowRights = !this.isCalendarEditor(record.get('rights_calendar'));
 
 			// a delegate who is already in the rule must be able to leave it
 			this.delegateMeetingRuleCheck.setDisabled(lowRights && !record.get('has_meeting_rule'));
 		}
+	},
+
+	/**
+	 * @param {Number} rights rights of the delegate on the calendar
+	 * @return {Boolean} True if the delegate can change all appointments, which Outlook requires for the meeting rule.
+	 * @private
+	 */
+	isCalendarEditor: function(rights)
+	{
+		return (rights & Grommunio.core.mapi.Rights.RIGHTS_EDITOR) === Grommunio.core.mapi.Rights.RIGHTS_EDITOR;
 	},
 
 	/**
@@ -205,17 +238,20 @@ Grommunio.common.delegates.dialogs.DelegatePermissionPanel = Ext.extend(Ext.form
 	 */
 	onProfileSelect: function(comboBox, record, index)
 	{
-		var type = comboBox.name;
+		var type = 'rights_' + comboBox.folderType;
+		var rights = record.get(comboBox.valueField);
+
+		if (type === 'rights_calendar' && rights !== Grommunio.core.mapi.Rights.RIGHTS_NONE) {
+			rights |= Grommunio.core.mapi.Rights.RIGHTS_CAL_FBDETAILED;
+		}
 
 		this.record.beginEdit();
 
 		// update the record data so we can use it in next function
-		this.record.set(type, record.get(comboBox.valueField));
+		this.record.set(type, rights);
 
 		if(type === 'rights_calendar') {
-			var calendarRights = this.record.get(type);
-
-			if (!calendarRights || calendarRights === Grommunio.core.mapi.Rights.RIGHTS_NONE || calendarRights === Grommunio.core.mapi.Rights.RIGHTS_READONLY) {
+			if (!this.isCalendarEditor(rights)) {
 				this.record.set('has_meeting_rule', false);
 			}
 
