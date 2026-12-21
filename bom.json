@@ -7058,10 +7058,10 @@
 			]
 		},
 		{
-			"bom-ref": "pkg:npm/postal-mime@4.2.1",
+			"bom-ref": "pkg:npm/postal-mime@4.2.2",
 			"type": "library",
 			"name": "postal-mime",
-			"version": "4.2.1",
+			"version": "4.2.2",
 			"scope": "required",
 			"licenses": [
 				{
@@ -7071,7 +7071,7 @@
 				}
 			],
 			"copyright": "Copyright (c) 2021 - 2025 Andris Reinman",
-			"purl": "pkg:npm/postal-mime@4.2.1",
+			"purl": "pkg:npm/postal-mime@4.2.2",
 			"properties": [
 				{
 					"name": "grommunio:dependencyScope",
@@ -11718,7 +11718,7 @@
 				"pkg:npm/globals@17.15.1",
 				"pkg:npm/html-minifier-terser@7.2.0",
 				"pkg:npm/openpgp@6.3.3",
-				"pkg:npm/postal-mime@4.2.1",
+				"pkg:npm/postal-mime@4.2.2",
 				"pkg:npm/postcss-cli@12.0.0",
 				"pkg:npm/postcss-preset-env@11.6.3",
 				"pkg:npm/postcss-svgo@9.1.0",

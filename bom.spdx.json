@@ -3,9 +3,9 @@
 	"dataLicense": "CC0-1.0",
 	"SPDXID": "SPDXRef-DOCUMENT",
 	"name": "grommunio-web-5.3",
-	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.3-aa57864a68aa7de1",
+	"documentNamespace": "https://github.com/grommunio/grommunio-web/spdx/5.3-f861dc012827e340",
 	"creationInfo": {
-		"created": "2026-12-22T01:41:30Z",
+		"created": "2026-12-22T01:42:05Z",
 		"creators": [
 			"Tool: tools/build-bom.mjs",
 			"Organization: grommunio GmbH"
@@ -4021,9 +4021,9 @@
 			]
 		},
 		{
-			"SPDXID": "SPDXRef-npm-postal-mime-4.2.1",
+			"SPDXID": "SPDXRef-npm-postal-mime-4.2.2",
 			"name": "postal-mime",
-			"versionInfo": "4.2.1",
+			"versionInfo": "4.2.2",
 			"downloadLocation": "https://github.com/postalsys/postal-mime",
 			"filesAnalyzed": false,
 			"licenseConcluded": "MIT-0",
@@ -4033,7 +4033,7 @@
 				{
 					"referenceCategory": "PACKAGE-MANAGER",
 					"referenceType": "purl",
-					"referenceLocator": "pkg:npm/postal-mime@4.2.1"
+					"referenceLocator": "pkg:npm/postal-mime@4.2.2"
 				}
 			]
 		},
@@ -7069,7 +7069,7 @@
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},
 		{
-			"spdxElementId": "SPDXRef-npm-postal-mime-4.2.1",
+			"spdxElementId": "SPDXRef-npm-postal-mime-4.2.2",
 			"relationshipType": "RUNTIME_DEPENDENCY_OF",
 			"relatedSpdxElement": "SPDXRef-Package-grommunio-web"
 		},

@@ -672,7 +672,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "postal-mime",
-			"version": "4.2.1",
+			"version": "4.2.2",
 			"license": "MIT-0",
 			"scope": "runtime",
 			"paths": [
@@ -680,7 +680,7 @@
 				"plugins/pgp/resources/vendor/postal-mime.LICENSE"
 			],
 			"copyright": "Copyright (c) 2021 - 2025 Andris Reinman",
-			"purl": "pkg:npm/postal-mime@4.2.1",
+			"purl": "pkg:npm/postal-mime@4.2.2",
 			"website": "https://github.com/postalsys/postal-mime"
 		},
 		{
