@@ -14,7 +14,8 @@ class UserDebugLog {
 	private static bool $flushScheduled = false;
 
 	/**
-	 * Append text and numbers as given, and arrays as JSON. Include any desired separators.
+	 * Appends a timestamped entry with text and numbers as given, and arrays as JSON.
+	 * Includes any desired separators between parts.
 	 */
 	public static function collect(mixed ...$parts): void {
 		if ($parts === [] || !isset($GLOBALS['settings']) || $GLOBALS['settings']->get(self::SETTING, false) !== true) {
@@ -22,6 +23,7 @@ class UserDebugLog {
 		}
 
 		$jsonFlags = JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR | JSON_UNESCAPED_UNICODE;
+		self::$buffer .= gmdate('Y-m-d\TH:i:s\Z') . ' ';
 		foreach ($parts as $part) {
 			self::$buffer .= is_array($part) ?
 				json_encode($part, $jsonFlags) :
