@@ -104,7 +104,7 @@ Grommunio.core.data.UIFactoryWindowLayer = Ext.extend(Grommunio.core.data.UIFact
 		// So we will set focus on that element after the window close
 		var activeElement = document.activeElement;
 		var window = new Ext.Window(windowCfg);
-		window.on('close', this.onWindowClose.createDelegate(this, [activeElement]));
+		window.on('close', this.onWindowClose.createDelegate(this, [activeElement, window]));
 
 		// Verify if window should open on main browser window then,
 		// Render it on main browser window first.
@@ -141,11 +141,12 @@ Grommunio.core.data.UIFactoryWindowLayer = Ext.extend(Grommunio.core.data.UIFact
 	 * Event handler for the close event of the {@link Ext.Window}
 	 * It will set the focus on element which was previously focused before window open
 	 * @param {Ext.Element} activeElement which was previously focused
+	 * @param {Ext.Window} window The window which is closed
    */
-	onWindowClose: function(activeElement)
+	onWindowClose: function(activeElement, window)
 	{
-		if (activeElement) {
-			activeElement.focus();
+		if (activeElement && !window.keepFocusOnClose) {
+			window.restoreFocus(activeElement);
 		}
 	}
 });

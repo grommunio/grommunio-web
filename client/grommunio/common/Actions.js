@@ -618,8 +618,10 @@ Grommunio.common.Actions = {
 
 			if(records.length > 0) {
 				// there are reminders to show, so give focus to existing reminder dialog
-				Grommunio.core.BrowserWindowMgr.getOwnerWindow(reminderDialog).focus();
-				reminderDialog.focus();
+				if (config.focusOnShow !== false) {
+					Grommunio.core.BrowserWindowMgr.getOwnerWindow(reminderDialog).focus();
+					reminderDialog.focus();
+				}
 			} else {
 				// no reminders to show, close existing dialog
 				reminderDialog.close();

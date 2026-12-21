@@ -108,7 +108,7 @@ Grommunio.common.reminder.dialogs.ReminderPanel = Ext.extend(Ext.Panel, {
 		// show event is not fired for the popped out reminder panel)
 		// defer the action 10ms because Ext does the same to focus the focus element
 		// of the dialog in its show event handler.
-		this.ownerCt.on('show', this.dismissAllButton.focus, this.dismissAllButton, {delay: 10});
+		this.ownerCt.on('show', this.focusDismissAll, this, {delay: 10});
 	},
 
 	/**
@@ -166,7 +166,8 @@ Grommunio.common.reminder.dialogs.ReminderPanel = Ext.extend(Ext.Panel, {
 				scope	: this,
 				listeners: {
 					// A listener to focus the button in a popped out panel
-					afterrender: function(btn){ btn.focus(); }
+					afterrender: this.focusDismissAll,
+					scope: this
 				}
 			},{
 				text	: _('Open Item'),
@@ -332,6 +333,17 @@ Grommunio.common.reminder.dialogs.ReminderPanel = Ext.extend(Ext.Panel, {
 		// if any reminder is present then show dismiss all button
 		// @FIXME this should be done on store events instead of here
 		this.dismissAllButton.setDisabled(reminderCount <= 0);
+	},
+
+	/**
+	 * Puts the focus on the 'Dismiss All' button, unless the dialog leaves the focus alone.
+	 * @private
+	 */
+	focusDismissAll: function()
+	{
+		if (this.dialog.focusOnShow !== false) {
+			this.dismissAllButton.focus();
+		}
 	},
 
 	/**

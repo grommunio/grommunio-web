@@ -240,7 +240,7 @@ Grommunio.common.reminder.data.ReminderStore = Ext.extend(Grommunio.core.data.Li
 						container.getNotifier().notify('info.reminder', _('Reminders'), notificationMessage);
 					}
 
-					Grommunio.common.Actions.openReminderContent(records);
+					Grommunio.common.Actions.openReminderContent(records, { focusOnShow: false });
 					this.lastChecksum = newChecksum;
 				}
 			}
