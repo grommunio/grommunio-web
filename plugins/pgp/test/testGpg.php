@@ -86,7 +86,9 @@ try {
 	check($import['fingerprints'] === [$bobKey['fingerprint']], 'import returns exact fingerprint');
 	check($alice->importKey($bobPublic)['fingerprints'] === [$bobKey['fingerprint']], 'unchanged existing public key reimport succeeds with its exact fingerprint');
 	$uidless = primaryPacket($rawGpg->invoke($alice, ['--dearmor'], $alicePublic)['output']);
-	check($mallory->inspectKey($uidless)[0]['uids'] === [], 'keyserver fixture has a real public primary packet but no user IDs');
+	// GnuPG 2.5 leaves keys without user IDs out of its key listings.
+	$packets = $rawGpg->invoke($mallory, ['--list-packets'], $uidless)['output'];
+	check(str_contains($packets, ':public key packet:') && !str_contains($packets, ':user ID packet:'), 'keyserver fixture has a real public primary packet but no user IDs');
 	rejects(fn () => $mallory->importKey($uidless), 'GnuPG successful exit with skipped UID-less key is not reported as an import');
 	check($mallory->listKeys() === [], 'skipped UID-less key leaves isolated keyring unchanged');
 	$bob->importKey($alicePublic);
