@@ -1023,11 +1023,12 @@ Grommunio.hierarchy.data.HierarchyStore = Ext.extend(Grommunio.core.data.IPFStor
 	/**
 	 * Send a <b>sharestoreupdate</b> request to make the backend check if there are unread emails
 	 * in one of the opened shared stores.
+	 * @param {Boolean} [initial] Whether this is the first refresh at login.
 	 * @private
 	 */
-	sendSharedStoreHierarchyUpdate: function()
+	sendSharedStoreHierarchyUpdate: function(initial)
 	{
-		this.sendSimpleActionToServer(Grommunio.core.Actions['sharedstoreupdate']);
+		this.sendSimpleActionToServer(Grommunio.core.Actions['sharedstoreupdate'], undefined, {initial: initial === true});
 	},
 
 	/**

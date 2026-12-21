@@ -1099,7 +1099,7 @@ Ext.apply(Grommunio, {
 		}
 
 		// Fetch shared stores state on login.
-		container.getHierarchyStore().sendSharedStoreHierarchyUpdate();
+		container.getHierarchyStore().sendSharedStoreHierarchyUpdate(true);
 
 		setInterval(function() {
 			container.getHierarchyStore().sendSharedStoreHierarchyUpdate();
@@ -1209,19 +1209,30 @@ Ext.apply(Grommunio, {
 	},
 
 	/**
-	 * Ask whether to keep grommunio-web debugging enabled at login.
+	 * Asks whether to keep grommunio-web debugging enabled.
+	 * @param {Number} [enabledAt] Enable time of an overdue log reported by the server.
+	 * @param {Boolean} [initial] Whether the server reported the log on the login refresh.
 	 * @private
 	 */
-	confirmDebuggingSetting: function()
+	confirmDebuggingSetting: function(enabledAt, initial)
 	{
 		var settingsModel = container.getSettingsModel();
 		var path = 'grommunio/v1/main/troubleshooting/debugging_gweb';
 		if (settingsModel.get(path) !== true) {
 			return;
 		}
+		if (enabledAt !== undefined) {
+			if (this.remindedDebuggingEnableTime === enabledAt) {
+				return;
+			}
+			this.remindedDebuggingEnableTime = enabledAt;
+			if (initial || this.debuggingConfirmation) {
+				return;
+			}
+		}
 
 		// Use a separate dialog because the Out of Office check uses Ext.MessageBox.
-		new Grommunio.common.dialogs.CustomMessageBox({
+		this.debuggingConfirmation = new Grommunio.common.dialogs.CustomMessageBox({
 			title: _('Troubleshooting'),
 			msg: _('grommunio-web debugging is enabled. Would you like to keep it enabled?'),
 			customButtons: [{
@@ -1237,6 +1248,9 @@ Ext.apply(Grommunio, {
 				}
 			}
 		});
+		this.debuggingConfirmation.on('destroy', function() {
+			this.debuggingConfirmation = undefined;
+		}, this);
 	},
 
 	/**
