@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+require_once 'test/smimeTest.php';
 require_once 'php/class.certificate.php';
 require_once 'php/util.php';
 
@@ -13,7 +14,7 @@ require_once 'php/util.php';
  *
  * @coversNothing
  */
-class OCSPCertificateTest extends PHPUnit_Framework_TestCase {
+class OCSPCertificateTest extends SMIMETest {
 	protected $cert;
 	protected $certdata;
 
