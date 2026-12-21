@@ -17,6 +17,12 @@ Fixes:
   is refused rather than exhausting the memory. The sysvshm extension is no
   longer required; a segment left by an earlier version can be freed with
   ipcrm -M 0x150412de
+* Search: while a search is still running and has found nothing yet, the
+  result list says "Searching…" instead of "There are no items to show in
+  this list", which now only appears once the search has finished without
+  results
+* Search: including subfolders in a search of a public folder or of another
+  user's folder searched the subfolders only, not the folder itself
 
 Enhancements:
 

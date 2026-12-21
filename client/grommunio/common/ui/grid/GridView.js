@@ -38,6 +38,11 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 	enableGrouping: false,
 
 	/**
+	 * @cfg {String} searchingText Shown instead of the emptyText while a search is running.
+	 */
+	searchingText: undefined,
+
+	/**
 	 * @constructor
 	 * @param {Object} config Configuration object
 	 */
@@ -49,6 +54,7 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 			disableScrollToTop: false,
 			deferEmptyText: true,
 			emptyText: '<div class="emptytext">' + _('There are no items to show in this list') + '</div>',
+			searchingText: '<div class="emptytext">' + _('Searching…') + '</div>',
 			forceFit: true,
 			autoFill: true,
 			showGroupName: false
@@ -89,12 +95,25 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 	{
 		if (this.ds) {
 			this.ds.un('exception', this.onException, this);
+			this.ds.un('stopsearch', this.onStopSearch, this);
 		}
 
 		Grommunio.common.ui.grid.GridView.superclass.initData.apply(this, arguments);
 
 		if (this.ds) {
 			this.ds.on('exception', this.onException, this);
+			this.ds.on('stopsearch', this.onStopSearch, this);
+		}
+	},
+
+	/**
+	 * Replaces the {@link #searchingText} of a stopped search.
+	 * @private
+	 */
+	onStopSearch: function()
+	{
+		if (this.mainBody) {
+			this.applyEmptyText();
 		}
 	},
 
@@ -262,15 +281,26 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 	},
 
 	/**
-	 * Displays the configured emptyText if there are currently no rows to display
+	 * Displays the configured emptyText, or {@link #searchingText} while a search
+	 * is running, if there are currently no rows to display
 	 * @private
 	 */
 	applyEmptyText: function()
 	{
+		var store = this.grid.store;
+		if (Ext.isFunction(store.isSearchRunning) && store.isSearchRunning()) {
+			// a running search has found nothing yet, which is not the same as nothing
+			if (!this.hasRows()) {
+				this.mainBody.update('<div class="x-grid-empty">' + this.searchingText + '</div>');
+			}
+
+			return;
+		}
+
 		// When we are reloading, do not apply the empty text, we do not
 		// want to confuse the user by indicating no items are found, while we in fact
 		// are still downloading the list of items.
-		if (!this.grid.store.isExecuting(Grommunio.core.Actions['list'])) {
+		if (!store.isExecuting(Grommunio.core.Actions['list'])) {
 			Grommunio.common.ui.grid.GridView.superclass.applyEmptyText.call(this);
 		}
 	},

@@ -153,11 +153,8 @@ class AdvancedSearchListModule extends ListModule {
 							}
 						}
 						$htable = mapi_folder_gethierarchytable($folder, $flags);
-						$rows = mapi_table_queryallrows($htable, [PR_ENTRYID]);
-					}
-					// The inbox itself is not the hierarchy list, add it to the begin.
-					if (!is_null($inboxEntryId)) {
-						array_unshift($rows, [PR_ENTRYID => $inboxEntryId]);
+						// the hierarchy table lists the subfolders only
+						$rows = [[PR_ENTRYID => $inboxEntryId ?? $entryid], ...mapi_table_queryallrows($htable, [PR_ENTRYID])];
 					}
 				}
 				$data['item'] = [];

@@ -497,6 +497,9 @@ msgstr "Nutzen Sie die Suchleiste, um Ergebnisse zu erhalten"
 msgid "There are no items to show in this list"
 msgstr "In dieser Liste gibt es keine Elemente anzuzeigen"
 
+msgid "Searching…"
+msgstr "Suche läuft…"
+
 msgid "Show Names from the"
 msgstr "Zeige Namen aus der"
 

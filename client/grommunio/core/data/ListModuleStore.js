@@ -878,6 +878,16 @@ myStore.reload(lastOptions);
 	},
 
 	/**
+	 * @return {Boolean} True while a search is still looking for results.
+	 */
+	isSearchRunning: function()
+	{
+		return this.searchResultsPartial ||
+			this.isExecuting(Grommunio.core.Actions['search']) ||
+			this.isExecuting(Grommunio.core.Actions['updatesearch']);
+	},
+
+	/**
 	 * Loads the records which are in the store again, from the first row
 	 * of the completed search folder.
 	 * @private
