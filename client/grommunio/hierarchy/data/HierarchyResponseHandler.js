@@ -75,5 +75,15 @@ Grommunio.hierarchy.data.HierarchyResponseHandler = Ext.extend(Grommunio.core.da
 	doEnsure: function (response)
 	{
 		this.receivedRecords = response;
+	},
+
+	/**
+	 * Shows the debugging confirmation for an overdue log.
+	 */
+	doDebuggingreminder: function(response)
+	{
+		if (Ext.isNumber(response.enabled_at)) {
+			Grommunio.confirmDebuggingSetting(response.enabled_at, this.options.params.initial);
+		}
 	}
 });

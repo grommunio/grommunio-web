@@ -187,6 +187,12 @@ class SettingsModule extends Module {
 					if ((bool) $persistent) {
 						$GLOBALS['settings']->setPersistent($setting['path'], $setting['value']);
 					}
+					elseif ($setting['value'] === true && $setting['path'] === UserDebugLog::SETTING) {
+						UserDebugLog::enable();
+					}
+					elseif ($setting['value'] === false && $setting['path'] === UserDebugLog::SETTING) {
+						UserDebugLog::disable($setting['options']['debugLogAction'] ?? null);
+					}
 					else {
 						$GLOBALS['settings']->set($setting['path'], $setting['value']);
 					}

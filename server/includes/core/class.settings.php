@@ -735,6 +735,8 @@ class Settings {
 	 *
 	 * This function saves all settings to the store's PR_EC_WEBACCESS_SETTINGS_JSON property, and to the
 	 * PR_EC_OUTOFOFFICE_* properties.
+	 *
+	 * @return bool whether the settings were saved or were already up to date
 	 */
 	public function saveSettings() {
 		if (!$this->init) {
@@ -746,10 +748,10 @@ class Settings {
 			$msg = "Settings::saveSettings() skipped: the settings of this store could not be read, saving would replace them.";
 			error_log($msg);
 
-			return;
+			return false;
 		}
 		if (empty($this->modified) && !$this->legacyRootMigrated && !$this->removeRequestInBlob) {
-			return;
+			return true;
 		}
 
 		$settingsState = State::forStore('settings-write');
@@ -759,7 +761,7 @@ class Settings {
 
 		try {
 			$this->reloadModifiedSettings();
-			$this->writeSettings();
+			return $this->writeSettings();
 		}
 		finally {
 			$settingsState->close();
@@ -769,7 +771,7 @@ class Settings {
 	/**
 	 * Write the merged regular settings.
 	 */
-	private function writeSettings() {
+	private function writeSettings(): bool {
 		if (isset($this->settings['grommunio']['v1'])) {
 			unset($this->settings['grommunio']['v1']['contexts']['mail']['outofoffice']);
 		}
@@ -797,6 +799,9 @@ class Settings {
 			self::stripPathValue($settings, self::pathKeys(self::REMOVE_REQUEST_PATH));
 		}
 		$settings = json_encode(['settings' => $settings]);
+		if ($settings === false) {
+			return false;
+		}
 
 		// Check if the settings have been changed.
 		if ($this->settings_string !== $settings) {
@@ -805,11 +810,12 @@ class Settings {
 			}
 
 			try {
-				writeMapiPropStream($this->store, PR_EC_WEBACCESS_SETTINGS_JSON, $settings);
-				mapi_savechanges($this->store);
+				if (!writeMapiPropStream($this->store, PR_EC_WEBACCESS_SETTINGS_JSON, $settings) || !mapi_savechanges($this->store)) {
+					return false;
+				}
 			}
 			catch (Exception) {
-				return;
+				return false;
 			}
 
 			// Settings saved, update settings_string.
@@ -820,6 +826,34 @@ class Settings {
 			}
 		}
 		$this->modified = [];
+
+		return true;
+	}
+
+	/**
+	 * Bring {@link self::REMOVE_REQUEST_PATH} on the LocalFreebusy message in line
+	 * with the settings tree.
+	 *
+	 * @return bool false when the option could not be stored there
+	 */
+	private function storeRemoveRequest() {
+		$value = self::pathValue($this->settings, self::REMOVE_REQUEST_PATH);
+		if ($value !== null) {
+			$value = filter_var($value, FILTER_VALIDATE_BOOLEAN);
+		}
+		$default = filter_var(self::pathValue($this->getDefaultSysAdminSettings(), self::REMOVE_REQUEST_PATH), FILTER_VALIDATE_BOOLEAN);
+
+		// A value which is the default anyway is not stored, so a mailbox which
+		// never used the option keeps no trace of it.
+		if ($value === $this->removeRequestStored || ($this->removeRequestStored === null && $value === $default)) {
+			return true;
+		}
+		if (!LocalFreebusy::set($this->store, LocalFreebusy::REMOVE_REQUEST, $value)) {
+			return false;
+		}
+		$this->removeRequestStored = $value;
+
+		return true;
 	}
 
 	/**

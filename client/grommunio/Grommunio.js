@@ -866,6 +866,8 @@ Ext.apply(Grommunio, {
 		var oofStore = container.getOutOfOfficeStore();
 		oofStore.on('load', this.onOofStoreLoad, this, { single: true });
 
+		this.confirmDebuggingSetting();
+
 		// Reminder polling
 		container.getReminderStore().initializeReminderInterval();
 
@@ -1097,7 +1099,7 @@ Ext.apply(Grommunio, {
 		}
 
 		// Fetch shared stores state on login.
-		container.getHierarchyStore().sendSharedStoreHierarchyUpdate();
+		container.getHierarchyStore().sendSharedStoreHierarchyUpdate(true);
 
 		setInterval(function() {
 			container.getHierarchyStore().sendSharedStoreHierarchyUpdate();
@@ -1204,6 +1206,93 @@ Ext.apply(Grommunio, {
 		newStyle.id = sheet.id;
 		newStyle.textContent = parts.join('\n');
 		sheet.parentNode.replaceChild(newStyle, sheet);
+	},
+
+	/**
+	 * Asks whether to keep grommunio-web debugging enabled.
+	 * @param {Number} [enabledAt] Enable time of an overdue log reported by the server.
+	 * @param {Boolean} [initial] Whether the server reported the log on the login refresh.
+	 * @private
+	 */
+	confirmDebuggingSetting: function(enabledAt, initial)
+	{
+		var settingsModel = container.getSettingsModel();
+		var path = 'grommunio/v1/main/troubleshooting/debugging_gweb';
+		if (settingsModel.get(path) !== true) {
+			return;
+		}
+		if (enabledAt !== undefined) {
+			if (this.remindedDebuggingEnableTime === enabledAt) {
+				return;
+			}
+			this.remindedDebuggingEnableTime = enabledAt;
+			if (initial || this.debuggingConfirmation) {
+				return;
+			}
+		}
+
+		// Use a separate dialog because the Out of Office check uses Ext.MessageBox.
+		this.showDebuggingConfirmation({
+			title: _('Troubleshooting'),
+			msg: _('grommunio-web debugging is enabled. Would you like to keep it enabled?'),
+			customButtons: [{
+				text: _('Keep enabled'),
+				cls: 'grommunio-action'
+			},{
+				name: 'disable',
+				text: _('Turn off')
+			}],
+			fn: function(button) {
+				if (button.name === 'disable') {
+					Grommunio.confirmDisableDebugging(function(action) {
+						settingsModel.set(path, false, false, {debugLogAction: action});
+					});
+				}
+			}
+		});
+	},
+
+	/**
+	 * Ask how to handle the collected data before stopping grommunio-web debugging.
+	 * @param {Function} onConfirm Called with the selected debug log action.
+	 */
+	confirmDisableDebugging: function(onConfirm)
+	{
+		this.showDebuggingConfirmation({
+			title: _('Stop grommunio-web debugging'),
+			msg: _('What would you like to do with the collected debug data?'),
+			customButtons: [{
+				name: 'email',
+				text: _('Retrieve by email'),
+				cls: 'grommunio-action'
+			},{
+				name: 'drop',
+				text: _('Drop debug data')
+			},{
+				name: 'cancel',
+				text: _('Cancel')
+			}],
+			fn: function(button) {
+				if (button.name === 'email' || button.name === 'drop') {
+					onConfirm(button.name);
+				}
+			}
+		});
+	},
+
+	/**
+	 * Track the active debugging dialog so the overdue reminder cannot open over it.
+	 * @param {Object} config The message box configuration.
+	 * @private
+	 */
+	showDebuggingConfirmation: function(config)
+	{
+		this.debuggingConfirmation = new Grommunio.common.dialogs.CustomMessageBox(config);
+		this.debuggingConfirmation.on('destroy', function(dialog) {
+			if (this.debuggingConfirmation === dialog) {
+				this.debuggingConfirmation = undefined;
+			}
+		}, this);
 	},
 
 	/**

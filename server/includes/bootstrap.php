@@ -86,6 +86,7 @@ require_once BASE_PATH . 'server/includes/core/class.operations.php';
 require_once BASE_PATH . 'server/includes/core/class.entryid.php';
 
 require_once BASE_PATH . 'server/includes/core/class.settings.php';
+require_once BASE_PATH . 'server/includes/core/class.userdebuglog.php';
 require_once BASE_PATH . 'server/includes/core/class.language.php';
 
 require_once BASE_PATH . 'server/includes/core/class.state.php';

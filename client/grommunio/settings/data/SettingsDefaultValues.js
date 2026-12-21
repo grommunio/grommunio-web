@@ -547,6 +547,16 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 								 * @type Boolean
 								 */
 								'enable': false
+							},
+
+							'troubleshooting': {
+								/**
+								 * grommunio/v1/main/troubleshooting/debugging_gweb
+								 * Whether the user has enabled grommunio-web debugging.
+								 * @property
+								 * @type Boolean
+								 */
+								'debugging_gweb': false
 							}
 						},
 

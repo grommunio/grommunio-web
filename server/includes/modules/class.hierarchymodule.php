@@ -156,6 +156,11 @@ class HierarchyModule extends Module {
 							$GLOBALS["bus"]->notify(REQUEST_ENTRYID, HIERARCHY_UPDATE, ['', 'public']);
 						}
 
+						$debugEnabledAt = UserDebugLog::getOverdueEnableTime();
+						if ($debugEnabledAt !== null) {
+							$this->addActionData('debuggingreminder', ['enabled_at' => $debugEnabledAt]);
+						}
+
 						$this->sendFeedback(true);
 						break;
 
