@@ -1232,7 +1232,7 @@ Ext.apply(Grommunio, {
 		}
 
 		// Use a separate dialog because the Out of Office check uses Ext.MessageBox.
-		this.debuggingConfirmation = new Grommunio.common.dialogs.CustomMessageBox({
+		this.showDebuggingConfirmation({
 			title: _('Troubleshooting'),
 			msg: _('grommunio-web debugging is enabled. Would you like to keep it enabled?'),
 			customButtons: [{
@@ -1244,12 +1244,54 @@ Ext.apply(Grommunio, {
 			}],
 			fn: function(button) {
 				if (button.name === 'disable') {
-					settingsModel.set(path, false);
+					Grommunio.confirmDisableDebugging(function(action) {
+						settingsModel.set(path, false, false, {debugLogAction: action});
+					});
 				}
 			}
 		});
-		this.debuggingConfirmation.on('destroy', function() {
-			this.debuggingConfirmation = undefined;
+	},
+
+	/**
+	 * Ask how to handle the collected data before stopping grommunio-web debugging.
+	 * @param {Function} onConfirm Called with the selected debug log action.
+	 */
+	confirmDisableDebugging: function(onConfirm)
+	{
+		this.showDebuggingConfirmation({
+			title: _('Stop grommunio-web debugging'),
+			msg: _('What would you like to do with the collected debug data?'),
+			customButtons: [{
+				name: 'email',
+				text: _('Retrieve by email'),
+				cls: 'grommunio-action'
+			},{
+				name: 'drop',
+				text: _('Drop debug data')
+			},{
+				name: 'cancel',
+				text: _('Cancel')
+			}],
+			fn: function(button) {
+				if (button.name === 'email' || button.name === 'drop') {
+					onConfirm(button.name);
+				}
+			}
+		});
+	},
+
+	/**
+	 * Track the active debugging dialog so the overdue reminder cannot open over it.
+	 * @param {Object} config The message box configuration.
+	 * @private
+	 */
+	showDebuggingConfirmation: function(config)
+	{
+		this.debuggingConfirmation = new Grommunio.common.dialogs.CustomMessageBox(config);
+		this.debuggingConfirmation.on('destroy', function(dialog) {
+			if (this.debuggingConfirmation === dialog) {
+				this.debuggingConfirmation = undefined;
+			}
 		}, this);
 	},
 

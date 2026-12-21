@@ -52,7 +52,12 @@ Grommunio.settings.ui.SettingsTroubleshootingWidget = Ext.extend(Grommunio.setti
 		}
 		if (!checked) {
 			field.setValue(true);
-			this.confirmDisableDebugging(model, field);
+			Grommunio.confirmDisableDebugging(function(action) {
+				if (!field.isDestroyed) {
+					model.set(field.name, false, false, {debugLogAction: action});
+					field.setValue(false);
+				}
+			});
 			return;
 		}
 
@@ -67,31 +72,6 @@ Grommunio.settings.ui.SettingsTroubleshootingWidget = Ext.extend(Grommunio.setti
 				if (button === 'yes' && !field.isDestroyed) {
 					model.set(field.name, true);
 					field.setValue(true);
-				}
-			}
-		});
-	},
-
-	confirmDisableDebugging: function(model, field)
-	{
-		new Grommunio.common.dialogs.CustomMessageBox({
-			title: _('Stop grommunio-web debugging'),
-			msg: _('What would you like to do with the collected debug data?'),
-			customButtons: [{
-				name: 'email',
-				text: _('Retrieve by email'),
-				cls: 'grommunio-action'
-			},{
-				name: 'drop',
-				text: _('Drop debug data')
-			},{
-				name: 'cancel',
-				text: _('Cancel')
-			}],
-			fn: function(button) {
-				if (!field.isDestroyed && (button.name === 'email' || button.name === 'drop')) {
-					model.set(field.name, false, false, {debugLogAction: button.name});
-					field.setValue(false);
 				}
 			}
 		});
