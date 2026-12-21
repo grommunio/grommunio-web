@@ -6,7 +6,8 @@
  */
 
 /*
- * Catalogs are read only for translations.js, never to select a language.
+ * Catalogs are read only for translations.js, never to select a language. The
+ * parser refuses broken files, and translations.js carries every string intact.
  */
 
 $base = sys_get_temp_dir() . '/languagecatalog-' . bin2hex(random_bytes(8));
@@ -83,6 +84,21 @@ function selectLanguage(string $lang): CountingLanguage {
 	$language->setLanguage($lang);
 
 	return $language;
+}
+
+/**
+ * @return string the translations.js the template produces for the language
+ */
+function renderTranslationsJs(Language $Language): string {
+	$level = ob_get_level();
+	ob_start();
+	include dirname(__DIR__) . '/includes/translations.js.php';
+	$parts = [];
+	while (ob_get_level() > $level) {
+		array_unshift($parts, ob_get_clean());
+	}
+
+	return implode('', $parts);
 }
 
 function takeLog(string $file): string {
@@ -209,6 +225,49 @@ try {
 		}
 		checkCatalog($parser->getTranslationsFromFile($file) === false, "A catalog that is {$name} was not refused.");
 	}
+
+	// Context in the key, plurals as lists, untranslated messages left out.
+	checkCatalog(Language::clientCatalog($expected) === [
+		'pluralForms' => false,
+		'messages' => [
+			"menu\004Open" => 'Öffnen',
+			'One file' => ['Eine Datei', '%d Dateien'],
+			"mail\004One mail" => ['Eine Mail', '%d Mails'],
+			'One day' => ['一日'],
+		],
+	], 'The client table is wrong.');
+	$latin1 = [
+		['msgctxt' => false, 'msgid_plural' => false, 'msgid' => '', 'msgstr' => "Content-Type: text/plain; charset=ISO-8859-1\nPlural-Forms: nplurals=2; plural=(n > 1);\n"],
+		['msgctxt' => false, 'msgid_plural' => false, 'msgid' => 'Summer', 'msgstr' => "\xE9t\xE9"],
+		['msgctxt' => false, 'msgid_plural' => '%d', 'msgid' => 'One', 'msgstr' => ['', '']],
+	];
+	checkCatalog(Language::clientCatalog($latin1) === ['pluralForms' => 'nplurals=2; plural=(n > 1);', 'messages' => ['Summer' => 'été']], 'A Latin-1 catalog was not converted.');
+
+	// translations.js carries every string intact.
+	$awkward = [
+		'' => "Content-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n",
+		'Quotes' => 'He said "hi", \ and \'bye\'',
+		'Lines' => "one\r\ntwo\u{2028}three\u{2029}four",
+		'Tag' => '</script><b>&amp;',
+		"ctx\004Open" => 'Öffnen',
+		"One item\0%d items" => "Ein Element\0%d Elemente",
+		'0' => 'Null',
+	];
+	writeMo(LANGUAGE_DIR . 'nl_NL/LC_MESSAGES/grommunio_web.mo', $awkward);
+	clearstatcache();
+	$js = renderTranslationsJs(selectLanguage('nl_NL'));
+	checkCatalog(str_contains($js, 'this.setPluralFormFunc("grommunio_web", "nplurals=2; plural=(n != 1);");'), 'translations.js lost the plural forms.');
+	checkCatalog(preg_match('/^\tthis\.translations\["grommunio_web"\] = (\{.*\});$/m', $js, $match) === 1, 'translations.js has no table for the domain.');
+	checkCatalog(json_decode($match[1], true) === [
+		'Quotes' => 'He said "hi", \ and \'bye\'',
+		'Lines' => "one\r\ntwo\u{2028}three\u{2029}four",
+		'Tag' => '</script><b>&amp;',
+		"ctx\004Open" => 'Öffnen',
+		'One item' => ['Ein Element', '%d Elemente'],
+		'0' => 'Null',
+	], 'translations.js does not carry the strings intact: ' . $match[1]);
+	// Raw U+2028/U+2029 end a string literal in older JavaScript.
+	checkCatalog(!str_contains($js, "\u{2028}") && !str_contains($js, "\u{2029}"), 'translations.js has raw line separators.');
 
 	checkCatalog($warnings === [], implode("\n", $warnings));
 	echo "languageCatalogTest: ok\n";

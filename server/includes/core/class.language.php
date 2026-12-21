@@ -450,6 +450,52 @@ class Language {
 	}
 
 	/**
+	 * One domain's messages as the client's lookup table, in UTF-8, keyed by
+	 * msgid with any context and \004 in front. Untranslated messages are left
+	 * out, so the client shows the English text.
+	 *
+	 * @param array $messages one domain's messages, see getTranslationsFromFile()
+	 *
+	 * @return array 'pluralForms' (string or false) and 'messages'
+	 */
+	public static function clientCatalog($messages) {
+		$charset = 'UTF-8';
+		$pluralForms = false;
+		foreach ($messages as $message) {
+			if ($message['msgid'] === '') {
+				if (preg_match('/charset=([a-zA-Z0-9_-]+)/', (string) $message['msgstr'], $matches)) {
+					$charset = strtoupper($matches[1]);
+				}
+				if (preg_match('/Plural-Forms: ([^\n]+)/', (string) $message['msgstr'], $matches)) {
+					$pluralForms = $matches[1];
+				}
+
+				break;
+			}
+		}
+		$toUtf8 = function ($text) use ($charset) {
+			if ($charset === 'UTF-8') {
+				return (string) $text;
+			}
+			$converted = @iconv($charset, 'UTF-8//TRANSLIT', (string) $text);
+
+			return $converted === false ? (string) $text : $converted;
+		};
+
+		$table = [];
+		foreach ($messages as $message) {
+			$forms = (array) $message['msgstr'];
+			if ($message['msgid'] === '' || implode('', $forms) === '') {
+				continue;
+			}
+			$key = $message['msgctxt'] === false ? $message['msgid'] : $message['msgctxt'] . "\004" . $message['msgid'];
+			$table[$toUtf8($key)] = $message['msgid_plural'] === false ? $toUtf8($message['msgstr']) : array_map($toUtf8, array_values($forms));
+		}
+
+		return ['pluralForms' => $pluralForms, 'messages' => $table];
+	}
+
+	/**
 	 * Read the messages of a compiled gettext catalog, in either byte order. A
 	 * catalog with tables or strings outside the file is refused as a whole.
 	 * Format: https://www.gnu.org/software/gettext/manual/gettext.html#MO-Files.
