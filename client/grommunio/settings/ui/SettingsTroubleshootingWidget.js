@@ -60,7 +60,7 @@ Grommunio.settings.ui.SettingsTroubleshootingWidget = Ext.extend(Grommunio.setti
 		field.setValue(false);
 		Ext.MessageBox.show({
 			title: _('Troubleshooting'),
-			msg: _('Debug logs may contain sensitive data. Do you want to enable grommunio-web debugging?'),
+			msg: _('Debug information may contain sensitive data and grow very large very fast. Do you want to enable grommunio-web debugging?'),
 			cls: Ext.MessageBox.WARNING_CLS,
 			buttons: Ext.MessageBox.YESNO,
 			fn: function(button) {
