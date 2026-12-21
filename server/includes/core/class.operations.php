@@ -1380,7 +1380,8 @@ class Operations {
 		$folder = mapi_msgstore_openentry($store, $entryid);
 
 		if ($folder) {
-			$flag = DEL_ASSOCIATED;
+			// associated messages hold rules and settings and stay
+			$flag = 0;
 
 			if ($hardDelete) {
 				$flag |= DELETE_HARD_DELETE;
