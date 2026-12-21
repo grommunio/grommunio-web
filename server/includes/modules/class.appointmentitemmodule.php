@@ -360,6 +360,13 @@ class AppointmentItemModule extends ItemModule {
 				// Get recipient information from the saved appointment to update client side
 				// according to the latest recipient related changes only if changes requested from client.
 				$savedAppointment = $GLOBALS['operations']->openMessage($store, $messageProps[PR_ENTRYID]);
+
+				// an item created in the dialog has no access rights on the client yet
+				$access = $savedAppointment ? (mapi_getprops($savedAppointment, [PR_ACCESS])[PR_ACCESS] ?? null) : null;
+				if ($access !== null) {
+					$data['props']['access'] = $access;
+				}
+
 				if (!empty($action['recipients'])) {
 					$recipients = $GLOBALS["operations"]->getRecipientsInfo($savedAppointment);
 					if (!empty($recipients)) {
