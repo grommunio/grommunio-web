@@ -93,7 +93,7 @@ The globals are `openpgp`, `PostalMime` and `fflate.{zipSync,unzipSync}`.
 - [OpenPGP.js 6.3.3](https://github.com/openpgpjs/openpgpjs/releases/tag/v6.3.3)
   (LGPL-3.0-or-later), including the fix for
   [CVE-2025-47934](https://github.com/openpgpjs/openpgpjs/security/advisories/GHSA-8qff-qr5q-5pr8).
-- [postal-mime 4.2.1](https://github.com/postalsys/postal-mime/releases/tag/v4.2.1)
+- [postal-mime 4.2.2](https://github.com/postalsys/postal-mime/releases/tag/v4.2.2)
   (MIT), for local body/attachment extraction, not cryptographic framing.
 - [fflate 0.8.4](https://github.com/101arrowz/fflate/releases/tag/v0.8.4) (MIT),
   for local attachment ZIP downloads.

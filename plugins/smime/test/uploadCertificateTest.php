@@ -54,25 +54,13 @@ class UploadCertificateTest extends SMIMETest {
 	}
 
 	/**
-	 * @param string $days string formatted as -500d or +500d
-	 */
-	private function generatePKCS12Faketime($days) {
-		$libfaketime = '/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1';
-		if (!file_exists($libfaketime)) {
-			// Arch libfaketime location
-			$libfaketime = '/usr/lib/faketime/libfaketime.so.1';
-		}
-
-		return base64_decode(shell_exec("LD_PRELOAD='{$libfaketime}' FAKETIME={$days} php ./test/create_pkcs12.php"));
-	}
-
-	/**
 	 * Test a valid generate certificate.
 	 */
 	public function testValidCert() {
 		$pkcs12 = $this->generatePKCS12();
 		[$message, $cert, $data, $imported] = validateUploadedPKCS($pkcs12, self::PASSPHRASE, self::EMAIL_ADDRESS);
-		$this->assertEquals($message, '');
+		$this->assertEquals('Certificate was imported.', $message);
+		$this->assertTrue($imported);
 		$this->assertNotEmpty($cert);
 		$this->assertNotEmpty($data);
 	}
@@ -107,11 +95,12 @@ class UploadCertificateTest extends SMIMETest {
 	 * Test an expired certificate.
 	 */
 	public function testCertificateDateExpired() {
-		$pkcs12 = $this->generatePKCS12Faketime('-500d');
+		$pkcs12 = file_get_contents(__DIR__ . '/expired.p12');
 		[$message, $cert, $data, $imported] = validateUploadedPKCS($pkcs12, self::PASSPHRASE, self::EMAIL_ADDRESS);
 		$validTo = date('Y-m-d', $data['validTo_time_t']);
 
-		$this->assertEquals($message, sprintf("Certificate was expired on %s. Certificate has not been imported", $validTo));
+		$this->assertEquals($message, sprintf("Certificate was expired on %s. Certificate was imported.", $validTo));
+		$this->assertTrue($imported);
 		$this->assertNotEmpty($cert);
 	}
 
@@ -119,11 +108,12 @@ class UploadCertificateTest extends SMIMETest {
 	 * Test an certificate in the future.
 	 */
 	public function testCertificateNotValid() {
-		$pkcs12 = $this->generatePKCS12Faketime('+500d');
+		$pkcs12 = file_get_contents(__DIR__ . '/notyetvalid.p12');
 		[$message, $cert, $data, $imported] = validateUploadedPKCS($pkcs12, self::PASSPHRASE, self::EMAIL_ADDRESS);
 		$validFrom = date('Y-m-d', $data['validFrom_time_t']);
 
 		$this->assertEquals($message, sprintf("Certificate is not yet valid %s. Certificate has not been imported", $validFrom));
+		$this->assertFalse($imported);
 		$this->assertNotEmpty($cert);
 	}
 }

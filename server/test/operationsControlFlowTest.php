@@ -145,6 +145,11 @@ class ControlFlowMapiSession {
 
 class ControlFlowRulesModule extends RulesModule {
 	public array $feedback = [];
+	public array $savedRules = [];
+
+	public function saveRules($store, $rulesData) {
+		$this->savedRules[] = $rulesData;
+	}
 
 	public function deleteRules($store) {}
 
@@ -343,7 +348,7 @@ $rulesBus = new ControlFlowBus();
 $GLOBALS['bus'] = $rulesBus;
 $executeRules = new ReflectionMethod(RulesModule::class, 'executeLocked');
 $executeRules->invoke($rulesModule);
-if ($rulesModule->feedback !== [] || count($rulesBus->data) !== 2 ||
+if ($rulesModule->feedback !== [] || $rulesModule->savedRules !== [[]] || count($rulesBus->data) !== 2 ||
 	($rulesBus->data[0]['controlflowrulesmodule'][1]['list']['item'] ?? false) !== [] ||
 	($rulesBus->data[1]['controlflowrulesmodule'][1]['update']['item'] ?? false) !== []) {
 	throw new RuntimeException('An empty rules list was reported as a failed operation.');

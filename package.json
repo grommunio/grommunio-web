@@ -25,12 +25,16 @@
 		"fflate": "0.8.4",
 		"html-minifier-terser": "^7.2.0",
 		"openpgp": "6.3.3",
-		"postal-mime": "4.2.1",
+		"postal-mime": "4.2.2",
 		"postcss": "^8.5.35",
 		"postcss-cli": "^12.0.0",
 		"postcss-preset-env": "^11.6.1",
 		"postcss-svgo": "^9.1.0",
 		"svgo": "^4.1.0",
 		"terser": "^5.21.0"
+	},
+	"overrides": {
+		"css-select": "^7.0.0",
+		"css-what": "^8.1.0"
 	}
 }

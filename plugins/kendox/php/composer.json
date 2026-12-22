@@ -5,7 +5,7 @@
         }
     },
     "require": {
-        "phpseclib/phpseclib": "^4.0.4",
+        "phpseclib/phpseclib": "^4.0.5",
         "symfony/polyfill-iconv": "^1.37"
     }
 }

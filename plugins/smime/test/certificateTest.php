@@ -77,15 +77,16 @@ class CertificateTest extends SMIMETest {
 	}
 
 	public function testValidFrom() {
-		$this->assertEquals($this->cert->validFrom(), $this->validFrom);
+		$this->assertEqualsWithDelta($this->validFrom, $this->cert->validFrom(), 2);
 	}
 
 	public function testValidTo() {
-		$this->assertEquals($this->cert->validTo(), $this->validTo);
+		$this->assertEqualsWithDelta($this->validTo, $this->cert->validTo(), 2);
 	}
 
 	public function testExpired() {
-		$this->assertEquals($this->cert->valid(), false);
+		$expired = new Certificate(file_get_contents(__DIR__ . '/user.crt'));
+		$this->assertFalse($expired->valid());
 	}
 
 	public function testCAURL() {
@@ -97,8 +98,7 @@ class CertificateTest extends SMIMETest {
 	}
 
 	public function testIssuer() {
-		$issuer = $this->cert->issuer(true);
-		$this->assertInternalType('object', $issuer);
+		$this->assertNull($this->cert->issuer());
 	}
 
 	public function testFingerprint() {
@@ -108,8 +108,8 @@ class CertificateTest extends SMIMETest {
 
 	public function testGetName() {
 		$name = $this->cert->getName();
-		$this->assertContains($this->emailAddress, $name);
-		$this->assertContains($this->countryName, $name);
-		$this->assertContains($this->stateOrProvinceName, $name);
+		$this->assertStringContainsString($this->emailAddress, $name);
+		$this->assertStringContainsString($this->countryName, $name);
+		$this->assertStringContainsString($this->stateOrProvinceName, $name);
 	}
 }

@@ -125,7 +125,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "dompurify",
-			"version": "3.5.1",
+			"version": "3.5.2",
 			"license": "Apache-2.0 OR MPL-2.0",
 			"scope": "runtime",
 			"paths": [
@@ -135,7 +135,7 @@
 				"client/dompurify/purify.min.js.map"
 			],
 			"copyright": "Copyright (c) Cure53 and other contributors",
-			"purl": "pkg:npm/dompurify@3.5.1",
+			"purl": "pkg:npm/dompurify@3.5.2",
 			"website": "https://github.com/cure53/DOMPurify"
 		},
 		{
@@ -672,7 +672,7 @@
 			"type": "library",
 			"ecosystem": "vendored",
 			"name": "postal-mime",
-			"version": "4.2.1",
+			"version": "4.2.2",
 			"license": "MIT-0",
 			"scope": "runtime",
 			"paths": [
@@ -680,7 +680,7 @@
 				"plugins/pgp/resources/vendor/postal-mime.LICENSE"
 			],
 			"copyright": "Copyright (c) 2021 - 2025 Andris Reinman",
-			"purl": "pkg:npm/postal-mime@4.2.1",
+			"purl": "pkg:npm/postal-mime@4.2.2",
 			"website": "https://github.com/postalsys/postal-mime"
 		},
 		{

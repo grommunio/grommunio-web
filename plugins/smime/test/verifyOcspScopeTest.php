@@ -5,6 +5,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+
 require_once 'test/smimeTest.php';
 
 class FakeOcspScopeCertificate {
@@ -74,11 +77,8 @@ class FakeOcspScopeCrlManager {
  * @coversNothing
  */
 class VerifyOcspScopeTest extends SMIMETest {
-	/**
-	 * @runInSeparateProcess
-	 *
-	 * @preserveGlobalState disabled
-	 */
+	#[RunInSeparateProcess]
+	#[PreserveGlobalState(false)]
 	public function testEveryNonRootCertificateStatusIsChecked() {
 		if (class_exists('Certificate', false) || function_exists('verifyOCSP')) {
 			$this->markTestSkipped('This regression test requires PHPUnit process isolation');
@@ -102,11 +102,8 @@ class VerifyOcspScopeTest extends SMIMETest {
 		], FakeOcspScopeCertificate::$verifyCalls);
 	}
 
-	/**
-	 * @runInSeparateProcess
-	 *
-	 * @preserveGlobalState disabled
-	 */
+	#[RunInSeparateProcess]
+	#[PreserveGlobalState(false)]
 	public function testCrlFallbackChecksEachCertificateWhoseOcspStatusIsUnavailable() {
 		if (class_exists('Certificate', false) || class_exists('CrlManager', false) || function_exists('verifyOCSP')) {
 			$this->markTestSkipped('This regression test requires PHPUnit process isolation');
@@ -142,11 +139,8 @@ class VerifyOcspScopeTest extends SMIMETest {
 		$this->assertSame(SMIME_SUCCESS, $message['info']);
 	}
 
-	/**
-	 * @runInSeparateProcess
-	 *
-	 * @preserveGlobalState disabled
-	 */
+	#[RunInSeparateProcess]
+	#[PreserveGlobalState(false)]
 	public function testCrlChecksEveryNonRootCertificateWhenOcspIsDisabled() {
 		if (class_exists('Certificate', false) || class_exists('CrlManager', false) || function_exists('verifyOCSP')) {
 			$this->markTestSkipped('This regression test requires PHPUnit process isolation');
