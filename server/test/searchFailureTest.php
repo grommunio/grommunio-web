@@ -15,6 +15,9 @@ if ($node === '') {
 
 $root = dirname(__DIR__, 2);
 $module = file_get_contents($root . '/server/includes/modules/class.advancedsearchlistmodule.php');
+if (!preg_match('/compareEntryIds\(.*\$todoListEntryId.*\{\s+parent::messageList\(\$store, \$entryid, \$action, "search"\);/', $module)) {
+	throw new RuntimeException('A search in the To-do list is not answered as a search');
+}
 foreach (['catch (MAPIException|SearchException $e)', '$this->sendSearchFailure($e, $action, $actionType);'] as $needle) {
 	if (!str_contains($module, $needle)) {
 		throw new RuntimeException("The search module does not report failures: {$needle}");

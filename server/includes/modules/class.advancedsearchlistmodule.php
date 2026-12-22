@@ -277,7 +277,7 @@ class AdvancedSearchListModule extends ListModule {
 		}
 		$todoListEntryId = TodoList::getEntryId();
 		if ($todoListEntryId !== false && $GLOBALS['entryid']->compareEntryIds(bin2hex($entryid), bin2hex($todoListEntryId))) {
-			parent::messageList($store, $entryid, $action, "list");
+			parent::messageList($store, $entryid, $action, "search");
 
 			return;
 		}
