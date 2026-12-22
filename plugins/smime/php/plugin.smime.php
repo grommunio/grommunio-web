@@ -10,7 +10,6 @@ require_once 'class.certificate.php';
 require_once 'class.cmsoperations.php';
 require_once 'class.crl.php';
 require_once 'class.smimecapabilities.php';
-require_once 'class.signedattributes.php';
 
 // Green, everything was good
 define('SMIME_STATUS_SUCCESS', 0);
@@ -1733,100 +1732,6 @@ class Pluginsmime extends Plugin {
 		}
 
 		return $result;
-	}
-
-	/**
-	 * Verify signing-time attribute from a signed message.
-	 *
-	 * Checks that the signing-time (if present) is within acceptable
-	 * clock skew of the current time.  Per RFC 8551, signing-time
-	 * SHOULD be checked.
-	 *
-	 * @param string $emlfile path to signed message file
-	 * @param int    $maxSkew maximum allowed clock skew in seconds (default 5 min)
-	 *
-	 * @return null|bool true = valid, false = excessive skew, null = no signing-time present
-	 */
-	public function verifySigningTime(string $emlfile, int $maxSkew = 300): ?bool {
-		if (!$this->cms->hasCmsCli()) {
-			return null;
-		}
-
-		// Use openssl cms -cmsout to dump the CMS structure
-		$cmd = sprintf(
-			'%s cms -cmsout -print -in %s -inform SMIME 2>/dev/null',
-			escapeshellarg($this->cms->getOpensslBin()),
-			escapeshellarg($emlfile)
-		);
-
-		$output = @shell_exec($cmd);
-		if (empty($output)) {
-			return null;
-		}
-
-		// Look for signingTime attribute in the output
-		if (preg_match('/signingTime.*?:\s*([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4}\s+\w+)/s', $output, $matches)) {
-			$signingTimeStr = trim($matches[1]);
-			$signingTime = @strtotime($signingTimeStr);
-			if ($signingTime === false) {
-				return null;
-			}
-
-			$now = time();
-			$skew = abs($now - $signingTime);
-
-			if ($skew > $maxSkew) {
-				error_log(sprintf("[smime] Signing-time skew of %d seconds exceeds maximum of %d", $skew, $maxSkew));
-
-				return false;
-			}
-
-			return true;
-		}
-
-		return null;
-	}
-
-	/**
-	 * Triple-wrap a message: sign → encrypt → sign (RFC 2634 Section 3.3).
-	 *
-	 * Produces a signed envelope where the inner content is encrypted,
-	 * and that encrypted content is itself signed.
-	 *
-	 * @param string $infile       original plain-text input file
-	 * @param string $outfile      output file for the triple-wrapped message
-	 * @param object $message      MAPI message object
-	 * @param object $signedAttach attachment for the signed message
-	 * @param array  $smimeProps   MAPI properties for the attachment
-	 *
-	 * @return bool true on success
-	 */
-	public function tripleWrap(&$infile, &$outfile, &$message, &$signedAttach, $smimeProps) {
-		$tmpSignedInner = $this->createTempFile('smime_tw_s1_');
-		$tmpEncrypted = $this->createTempFile('smime_tw_enc_');
-
-		// Step 1: Inner sign
-		$ok = $this->sign($infile, $tmpSignedInner, $message, $signedAttach, $smimeProps);
-		if (!$ok) {
-			$this->cleanupTempFiles([$tmpSignedInner, $tmpEncrypted]);
-
-			return false;
-		}
-
-		// Step 2: Encrypt the signed message
-		$ok = $this->encrypt($tmpSignedInner, $tmpEncrypted, $message, $signedAttach, $smimeProps);
-		if (!$ok) {
-			$this->cleanupTempFiles([$tmpSignedInner, $tmpEncrypted]);
-
-			return false;
-		}
-
-		// Step 3: Outer sign over the encrypted content
-		$ok = $this->sign($tmpEncrypted, $outfile, $message, $signedAttach, $smimeProps);
-
-		$this->cleanupTempFiles([$tmpSignedInner, $tmpEncrypted]);
-
-		return $ok;
 	}
 
 	/**

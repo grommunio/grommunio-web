@@ -92,13 +92,6 @@ class CmsOperations {
 	}
 
 	/**
-	 * Whether ECDSA/ECDH key types are available.
-	 */
-	public function supportsEc(): bool {
-		return defined('OPENSSL_KEYTYPE_EC');
-	}
-
-	/**
 	 * Whether the CMS API is available.
 	 */
 	public function hasCmsApi(): bool {
@@ -110,29 +103,6 @@ class CmsOperations {
 	 */
 	public function hasCmsCli(): bool {
 		return $this->hasCmsCli;
-	}
-
-	/**
-	 * Return list of available encryption ciphers.
-	 *
-	 * @return array cipher names
-	 */
-	public function getAvailableCiphers(): array {
-		$ciphers = ['aes-256-cbc', 'aes-128-cbc'];
-		if ($this->supportsAesGcm()) {
-			array_unshift($ciphers, 'aes-256-gcm', 'aes-128-gcm');
-		}
-
-		return $ciphers;
-	}
-
-	/**
-	 * Return list of available digest algorithms.
-	 *
-	 * @return array digest names
-	 */
-	public function getAvailableDigests(): array {
-		return ['sha256', 'sha384', 'sha512'];
 	}
 
 	// ----------------------------------------------------------------
@@ -459,28 +429,6 @@ class CmsOperations {
 		return $this->execCli($cmd);
 	}
 
-	/**
-	 * Decompress CMS CompressedData.
-	 *
-	 * @param string $infile  input file path
-	 * @param string $outfile output file path
-	 *
-	 * @return bool true on success
-	 */
-	public function decompress(string $infile, string $outfile): bool {
-		if (!$this->hasCmsCli) {
-			return false;
-		}
-		$cmd = sprintf(
-			'%s cms -uncompress -in %s -out %s',
-			escapeshellarg($this->opensslBin),
-			escapeshellarg($infile),
-			escapeshellarg($outfile)
-		);
-
-		return $this->execCli($cmd);
-	}
-
 	// ----------------------------------------------------------------
 	// Cipher / flag helpers
 	// ----------------------------------------------------------------
@@ -505,15 +453,6 @@ class CmsOperations {
 		}
 
 		return 'aes-256-cbc';
-	}
-
-	/**
-	 * Check whether a given cipher is a GCM (AEAD) cipher.
-	 *
-	 * @param string $cipher cipher name
-	 */
-	public function isGcmCipher(string $cipher): bool {
-		return str_contains(strtolower($cipher), 'gcm');
 	}
 
 	/**
@@ -657,80 +596,6 @@ class CmsOperations {
 				escapeshellarg($outfile),
 				escapeshellarg($tmpCert),
 				escapeshellarg($tmpKey)
-			);
-
-			return $this->execCli($cmd);
-		}
-		finally {
-			$this->removeTemporaryFiles($tmpFiles);
-		}
-	}
-
-	/**
-	 * Sign a message using RSASSA-PSS padding (RFC 4056).
-	 * Requires OpenSSL CLI with CMS support.
-	 *
-	 * @param string      $infile         input file
-	 * @param string      $outfile        output file
-	 * @param mixed       $certificate    signing certificate
-	 * @param mixed       $privateKey     private key (or [key, passphrase])
-	 * @param int         $flags          CMS/PKCS7 flags
-	 * @param null|string $extraCertsFile intermediate certificates
-	 * @param string      $digest         digest algorithm
-	 *
-	 * @return bool true on success
-	 */
-	public function signPss(
-		string $infile,
-		string $outfile,
-		$certificate,
-		$privateKey,
-		int $flags = PKCS7_DETACHED,
-		?string $extraCertsFile = null,
-		string $digest = 'sha256'
-	): bool {
-		if (!$this->hasCmsCli) {
-			error_log("[smime] RSASSA-PSS requires OpenSSL CLI");
-
-			return false;
-		}
-
-		$tmpFiles = [];
-
-		try {
-			$tmpCert = $this->createTemporaryFile('smime_pss_cert_');
-			if ($tmpCert === null) {
-				return false;
-			}
-			$tmpFiles[] = $tmpCert;
-			$tmpKey = $this->createTemporaryFile('smime_pss_key_');
-			if ($tmpKey === null) {
-				return false;
-			}
-			$tmpFiles[] = $tmpKey;
-			if (!$this->exportCertAndKey($certificate, $privateKey, $tmpCert, $tmpKey)) {
-				return false;
-			}
-
-			$extraArg = '';
-			if ($extraCertsFile !== null) {
-				$extraArg = sprintf(' -certfile %s', escapeshellarg($extraCertsFile));
-			}
-			$nodetach = '';
-			if (!($flags & PKCS7_DETACHED)) {
-				$nodetach = ' -nodetach';
-			}
-
-			$cmd = sprintf(
-				'%s cms -sign -in %s -out %s -signer %s -inkey %s -keyopt rsa_padding_mode:pss -md %s -outform SMIME%s%s 2>&1',
-				escapeshellarg($this->opensslBin),
-				escapeshellarg($infile),
-				escapeshellarg($outfile),
-				escapeshellarg($tmpCert),
-				escapeshellarg($tmpKey),
-				escapeshellarg($digest),
-				$extraArg,
-				$nodetach
 			);
 
 			return $this->execCli($cmd);

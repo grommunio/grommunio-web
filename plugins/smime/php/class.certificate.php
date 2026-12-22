@@ -42,10 +42,6 @@ class OCSPException extends Exception {
 		$this->certStatus = $certStatus;
 	}
 
-	public function setCertStatus(string $status): void {
-		$this->certStatus = $status;
-	}
-
 	/**
 	 * Return the normalized certificate status for an OCSP status exception.
 	 *
@@ -255,37 +251,6 @@ class Certificate {
 		}
 
 		return $this->data['extensions']['authorityInfoAccess'];
-	}
-
-	/**
-	 * Get key type information.
-	 *
-	 * @return array ['type' => string, 'bits' => int, 'curve' => string|null]
-	 */
-	public function keyType(): array {
-		return getKeyTypeInfo($this->cert);
-	}
-
-	/**
-	 * Get the number of bits in the key.
-	 *
-	 * @return int key size in bits
-	 */
-	public function keyBits(): int {
-		$info = $this->keyType();
-
-		return $info['bits'];
-	}
-
-	/**
-	 * Get the EC curve name (if applicable).
-	 *
-	 * @return null|string curve name or null for non-EC keys
-	 */
-	public function curveName(): ?string {
-		$info = $this->keyType();
-
-		return $info['curve'];
 	}
 
 	/**
