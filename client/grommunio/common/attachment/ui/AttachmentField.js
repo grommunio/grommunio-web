@@ -364,19 +364,6 @@ Grommunio.common.attachment.ui.AttachmentField = Ext.extend(Grommunio.common.ui.
 		}
 
 		Grommunio.common.attachment.ui.AttachmentField.superclass.onBoxRemove.apply(this, arguments);
-	},
-
-	/**
-	 * Callback function from {@link Grommunio.common.attachment.ui.AttachmentBox} which indicates that
-	 * the box is being removed by the user. This will fire the {@link #boxremove}
-	 * event only if the given attachment is gets uploaded in case of non-IE/Edge browser.
-	 * @param {Grommunio.common.ui.Box} box The box which called this function
-	 */
-	doBoxRemove: function(box)
-	{
-		if (box.record.isUploaded() || !(Ext.isIE || Ext.isEdge)) {
-			Grommunio.common.attachment.ui.AttachmentField.superclass.doBoxRemove.apply(this, arguments);
-		}
 	}
 });
 

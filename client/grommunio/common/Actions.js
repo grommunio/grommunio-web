@@ -2040,7 +2040,7 @@ Grommunio.common.Actions = {
 
 	/**
 	 * Helper function to check if given file is of eml type or not.
-	 * This is required as there is no file type available at all in case of IE11 and edge.
+	 * The browser reports no file type when the system does not know the extension.
 	 * @param {Object} file The file to be checked.
 	 * @return {Boolean} True if the file is of type eml. false otherwise.
 	 */
@@ -2059,7 +2059,7 @@ Grommunio.common.Actions = {
 
 	/**
 	 * Helper function to check if given file is of ics or vcs type or not.
-	 * This is required as there is no file type available at all in case of IE11 and edge.
+	 * The browser reports no file type when the system does not know the extension.
 	 * @param {Object} file The file to be checked.
 	 * @return {Boolean} True if the file is of type ics or vcs. false otherwise.
 	 */
@@ -2079,7 +2079,7 @@ Grommunio.common.Actions = {
 
 	/**
 	 * Helper function to check if given file is of vcf type or not.
-	 * This is required as there is no file type available at all in case of IE11 and edge.
+	 * The browser reports no file type when the system does not know the extension.
 	 *
 	 * @param {Object} file The file to be checked.
 	 * @return {Boolean} True if the file is of type vcf. false otherwise.

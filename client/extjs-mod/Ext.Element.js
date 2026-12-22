@@ -465,8 +465,7 @@
 		var supports = Ext.supports,
 			propCache = {},
 			camelRe = /(-[a-z])/gi,
-			view = document.defaultView,
-			opacityRe = /alpha\(opacity=(.*)\)/i;
+			view = document.defaultView;
 
 		// private
 		function camelFn(m, a) {
@@ -479,61 +478,38 @@
 
 		return {
 			/**
-			 * Normalizes currentStyle and computedStyle.
+			 * Returns the inline or else the computed style.
 			 * @param {String} property The style property whose value is returned.
 			 * @return {String} The current value of the style property for this element.
 			 */
-			getStyle: function () {
-				return view && view.getComputedStyle ?
-						function (prop) {
-							var el = this.dom,
-									v,
-									cs,
-									out,
-									display;
+			getStyle: function (prop) {
+				var el = this.dom,
+						v,
+						cs,
+						out,
+						display;
 
-							if (el == Grommunio.core.BrowserWindowMgr.getActive().document) {
-								return null;
-							}
-							prop = chkCache(prop);
-							out = (v = el.style[prop]) ? v :
-									(cs = view.getComputedStyle(el, "")) ? cs[prop] : null;
+				if (el == Grommunio.core.BrowserWindowMgr.getActive().document) {
+					return null;
+				}
+				prop = chkCache(prop);
+				out = (v = el.style[prop]) ? v :
+						(cs = view.getComputedStyle(el, "")) ? cs[prop] : null;
 
-							// Ignore cases when the margin is correctly reported as 0, the bug only shows
-							// numbers larger.
-							if (prop == 'marginRight' && out != '0px' && !supports.correctRightMargin) {
-								display = el.style.display;
-								el.style.display = 'inline-block';
-								out = view.getComputedStyle(el, '').marginRight;
-								el.style.display = display;
-							}
+				// Ignore cases when the margin is correctly reported as 0, the bug only shows
+				// numbers larger.
+				if (prop == 'marginRight' && out != '0px' && !supports.correctRightMargin) {
+					display = el.style.display;
+					el.style.display = 'inline-block';
+					out = view.getComputedStyle(el, '').marginRight;
+					el.style.display = display;
+				}
 
-							if (prop == 'backgroundColor' && out == 'rgba(0, 0, 0, 0)' && !supports.correctTransparentColor) {
-								out = 'transparent';
-							}
-							return out;
-						} :
-						function (prop) {
-							var el = this.dom,
-									m,
-									cs;
-
-							if (el == document) return null;
-							if (prop == 'opacity') {
-								if (el.style.filter.match) {
-									if (m = el.style.filter.match(opacityRe)) {
-										var fv = parseFloat(m[1]);
-										if (!isNaN(fv)) {
-											return fv ? fv / 100 : 0;
-										}
-									}
-								}
-								return 1;
-							}
-							prop = chkCache(prop);
-							return el.style[prop] || ((cs = el.currentStyle) ? cs[prop] : null);
-						};
-			}(),
+				if (prop == 'backgroundColor' && out == 'rgba(0, 0, 0, 0)' && !supports.correctTransparentColor) {
+					out = 'transparent';
+				}
+				return out;
+			},
 
 			/**
 			 * Wrapper for setting style properties, also takes single object parameter of multiple styles.

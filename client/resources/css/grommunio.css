@@ -2746,8 +2746,7 @@ body.scrollFavorites .grommunio-tree-ipm-subtree-favorites-container, .x-window 
   #grommunio-navigationpanel .grommunio-hierarchy-treepanel .grommunio-hierarchy-treepanel-tbar .x-toolbar .x-form-item {
     margin-bottom: 0; }
 
-/* Always show the favorites container when screen is at least 768 pixels height
-Note: Does not work in IE11 */
+/* Always show the favorites container when screen is at least 768 pixels height */
 @media (min-height: 768px) {
   .grommunio-tree-ipm-subtree-favorites-container {
     position: sticky;
@@ -4446,8 +4445,7 @@ span.preview-header-sender-image {
 
 /* The headers of the calendars */
 .grommunio-calendar-container-header .k-html-header-background {
-  display: grid;
-  display: -ms-grid; }
+  display: grid; }
   .grommunio-calendar-container-header .k-html-header-background.k-dark {
     color: #ffffff; }
   .grommunio-calendar-container-header .k-html-header-background .k-cal-header-title {
@@ -4474,8 +4472,7 @@ span.preview-header-sender-image {
   top: 0; }
 
 .grommunio-calendar-container-body .k-html-body-background {
-  display: grid;
-  display: -ms-grid; }
+  display: grid; }
   .grommunio-calendar-container-body .k-html-body-background > div {
     border-width: 0 1px 1px 0;
     border-style: solid;

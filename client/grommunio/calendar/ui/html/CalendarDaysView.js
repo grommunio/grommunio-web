@@ -336,8 +336,7 @@ Grommunio.calendar.ui.html.CalendarDaysView = Ext.extend(Grommunio.calendar.ui.A
 			return (100/dayPositions.length) + '% ';
 		}).join(' ');
 		this.headerBackgroundLayer.setStyle({
-			'grid-template-columns': gridTemplateColumns,
-			'msGridColumns': gridTemplateColumns
+			'grid-template-columns': gridTemplateColumns
 		});
 
 		// Create a new div (column) for every day
@@ -348,7 +347,6 @@ Grommunio.calendar.ui.html.CalendarDaysView = Ext.extend(Grommunio.calendar.ui.A
 			}
 			this.headerBackgroundLayer.createChild({
 				cls: className,
-				style: '-ms-grid-column: ' + (i+1),
 				html: '<div class="k-cal-header-title">' + this.getDayHeaderTitle(pos.date, pos.right - pos.left) + '</div>'
 			});
 		}, this);
@@ -391,13 +389,10 @@ Grommunio.calendar.ui.html.CalendarDaysView = Ext.extend(Grommunio.calendar.ui.A
 		}
 		this.bodyBackground.setStyle({
 			'grid-template-rows': rowColumns,
-			'grid-template-columns': templateColumns,
-			'msGridRows': rowColumns,
-			'msGridColumns': templateColumns
+			'grid-template-columns': templateColumns
 		});
 		this.bodyAppointment.setStyle({
-			'grid-template-columns': templateColumns,
-			'msGridColumns': templateColumns
+			'grid-template-columns': templateColumns
 		});
 
 		// draw the lines of the background
@@ -410,11 +405,7 @@ Grommunio.calendar.ui.html.CalendarDaysView = Ext.extend(Grommunio.calendar.ui.A
 				// Add a cell to the grid
 				var className = 'k-day-' + i + ' k-line-' + h + (dayPositions[i].today ? ' k-today' : '');
 				var style = 'grid-column: ' + (i+1) + ' / ' + (i+1) + '; ' +
-							'-ms-grid-column:' + (i+1) + ';' +
-							'-ms-grid-column-span: 1;' +
 							'grid-row:' + (h+1) + ' / ' + (h+1) + '; ' +
-							'-ms-grid-row:' + (h+1) + ';' +
-							'-ms-grid-row-span: 1;' +
 							'border-bottom-color:' + this.calendarColorScheme.linenormal + ';';
 
 				// Draw a border in active color around today

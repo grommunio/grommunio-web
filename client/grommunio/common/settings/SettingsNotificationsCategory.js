@@ -35,7 +35,6 @@ Grommunio.common.settings.SettingsNotificationsCategory = Ext.extend(Grommunio.s
 			categoryIndex: 9996,
 			xtype: 'grommunio.settingsnotificationscategory',
 			iconCls: 'grommunio-settings-category-notifications',
-			hidden: Ext.isIE,
 			items: [{
 					xtype: 'grommunio.settingsdesktopnotificationswidget',
 					settingsContext: config.settingsContext

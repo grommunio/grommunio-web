@@ -90,7 +90,7 @@
 	        }
 	        this.toFront();
 	        this.updateHandles();
-	        if(isAnim && (Ext.isIE || Ext.isWebKit)) {
+	        if(isAnim && Ext.isWebKit) {
 	            var sz = this.getSize();
 	            this.onResize(sz.width, sz.height);
 	        }

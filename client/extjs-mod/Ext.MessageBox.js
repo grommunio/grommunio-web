@@ -361,7 +361,7 @@ Ext.MessageBox = Ext.extend(Object, {
 		if(!this.dlg.isVisible() && !this.opt.width) {
 			this.dlg.setSize(this.maxWidth, 100); // resize first so content is never clipped from previous shows
 		}
-		// Append a space here for sizing. In IE, for some reason, it wraps text incorrectly without one in some cases
+		// Append a space here for sizing
 		this.msgEl.update(text ? text + ' ' : '&#160;');
 
 		var iw = this.iconCls != '' ? (this.iconEl.getWidth() + this.iconEl.getMargins('lr')) : 0,
@@ -378,9 +378,6 @@ Ext.MessageBox = Ext.extend(Object, {
 		}
 		if(this.opt.progress === true || this.opt.wait === true) {
 			this.progressBar.setSize(w-iw-fw-bw);
-		}
-		if(Ext.isIE9m && w == this.bwidth) {
-			w += 4; //Add offset when the content width is smaller than the buttons.
 		}
 		this.msgEl.update(text || '&#160;');
 		this.dlg.setSize(w, 'auto').center();

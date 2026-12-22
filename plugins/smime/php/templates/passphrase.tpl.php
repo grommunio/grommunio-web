@@ -16,7 +16,6 @@ $cssTemplate = "\t\t<link rel=\"stylesheet\" type=\"text/css\" href=\"{file}\">\
 
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
 		<?php
 			$extjsCssFiles = $loader->getExtjsCSSFiles(DEBUG_LOADER);

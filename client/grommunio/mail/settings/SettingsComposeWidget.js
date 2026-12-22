@@ -504,7 +504,7 @@ Grommunio.mail.settings.SettingsComposeWidget = Ext.extend(Grommunio.settings.ui
 	onAutoSaveCheckBoxChange: function(checkbox, check)
 	{
 		// Checkbox's check event doesn't fire change event on element in
-		// chrome and IE browser, so calling onFieldChange event manually.
+		// chrome, so calling onFieldChange event manually.
 		this.onFieldChange(checkbox, check);
 		this.autoSaveTimeSpinner.setDisabled(!check);
 		this.autoSaveEncryptedBox.setDisabled(!check);

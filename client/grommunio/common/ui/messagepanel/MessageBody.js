@@ -359,16 +359,6 @@ Grommunio.common.ui.messagepanel.MessageBody = Ext.extend(Ext.Container, {
 		var iframeWindow = this.getEl().dom.contentWindow;
 		var iframeDocument = iframeWindow.document;
 
-		if ( !iframeDocument.addEventListener ) {
-			// User is using a browser that does not support addEventListener.
-			// Probably IE<9 which we don't support.
-			// However there is no reason to create errors for IE<9
-			// Client timeout will still be handled by the backend though,
-			// but the message will only be shown to the user when he tries to
-			// connect to the backend after the session has timed out.
-			return;
-		}
-
 		var clickHandler = function(){
 			Grommunio.idleTime = 0;
 		};

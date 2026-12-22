@@ -512,12 +512,8 @@ Grommunio.core.data.IPMAttachmentStore = Ext.extend(Grommunio.core.data.MAPISubS
 		Grommunio.core.data.GrommunioCustomEventDispatcher.fireEvent('attachmentstorebeforeupload', this, files, form, isHidden, params, eventData);
 
 		for (var i = 0; i < files.length; i++) {
-			var file = files[i];
-			var originalName = file.name;
-
-			if (!(Ext.isIE || Ext.isEdge)) {
-				file = this.cloneFile(file);
-			}
+			var originalName = files[i].name;
+			var file = this.cloneFile(files[i]);
 
 			// check if file was already handled by any other plugin
 			if(eventData.handledfiles.indexOf(file) !== -1) {

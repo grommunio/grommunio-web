@@ -603,24 +603,6 @@ Grommunio.core.BrowserWindowMgr = Ext.extend(Ext.util.Observable, {
 
 		var cls = [];
 
-		if (Ext.isIE) {
-			// Only treat IE9 and less like IE in the css
-			if (!Ext.isIE10p) {
-				cls.push('ext-ie');
-			}
-			if (Ext.isIE6) {
-				cls.push('ext-ie6');
-			} else if (Ext.isIE7) {
-				cls.push('ext-ie7', 'ext-ie7m');
-			} else if (Ext.isIE8) {
-				cls.push('ext-ie8', 'ext-ie8m');
-			} else if (Ext.isIE9) {
-				cls.push('ext-ie9', 'ext-ie9m');
-			} else if (Ext.isIE10) {
-				cls.push('ext-ie10');
-			}
-		}
-
 		if (Ext.isGecko) {
 			if (Ext.isGecko2) {
 				cls.push('ext-gecko2');
@@ -650,22 +632,19 @@ Grommunio.core.BrowserWindowMgr = Ext.extend(Ext.util.Observable, {
 			cls.push("ext-linux");
 		}
 
-		// add to the parent to allow for selectors like ".ext-strict .ext-ie"
+		// add to the parent to allow for selectors like ".ext-strict .ext-webkit"
 		if (Ext.isStrict || Ext.isBorderBox) {
 			var p = body.parentNode;
 			if (p) {
 				if (!Ext.isStrict) {
 					Ext.fly(p, '_internal').addClass('x-quirks');
-					if (Ext.isIE9m && !Ext.isStrict) {
-						Ext.isIEQuirks = true;
-					}
 				}
-				Ext.fly(p, '_internal').addClass(((Ext.isStrict && Ext.isIE ) || (!Ext.enableForcedBoxModel && !Ext.isIE)) ? ' ext-strict' : ' ext-border-box');
+				Ext.fly(p, '_internal').addClass(Ext.enableForcedBoxModel ? ' ext-border-box' : ' ext-strict');
 			}
 		}
 		// Forced border box model class applied to all elements. Bypassing javascript based box model adjustments
-		// in favor of css. This is for non-IE browsers.
-		if (Ext.enableForcedBoxModel && !Ext.isIE) {
+		// in favor of css.
+		if (Ext.enableForcedBoxModel) {
 			Ext.isForcedBorderBox = true;
 			cls.push("ext-forced-border-box");
 		}

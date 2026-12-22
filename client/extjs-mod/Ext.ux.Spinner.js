@@ -56,7 +56,7 @@
 				cls: this.splitterClass,
 				style: 'width:13px; height:2px;'
 			});
-			this.splitter.setRight((Ext.isIE) ? 1 : 2).setTop(10).show();
+			this.splitter.setRight(2).setTop(10).show();
 
 			if(!Ext.isEmpty(f.boxLabel)) {
 				this.wrap.createChild({tag: 'label', htmlFor: this.el.id, cls: 'x-form-cb-label', html: f.boxLabel});
