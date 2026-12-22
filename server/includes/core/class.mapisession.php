@@ -311,21 +311,6 @@ class MAPISession {
 	}
 
 	/**
-	 * Get current session id.
-	 *
-	 * @deprecated 2.2.0 This function only exists for backward compatibility with
-	 * 		 older plugins that want to send the session id as a GET parameter with
-	 * 		 requests that they make to grommunio.php. The script grommunio.php does not
-	 * 		 expect this parameter anymore, but plugins that are not updated might
-	 * 		 still call this function.
-	 *
-	 * @return string Always empty
-	 */
-	public function getSessionID() {
-		return '';
-	}
-
-	/**
 	 * Get current user entryid.
 	 *
 	 * @return string Current user's entryid
@@ -842,40 +827,6 @@ class MAPISession {
 		}
 
 		return $otherUsersStores;
-	}
-
-	/**
-	 * Resolve the username strictly by opening that user's store and returning the
-	 * PR_MAILBOX_OWNER_ENTRYID. This can be used for resolving an username without the risk of
-	 * ambiguity since mapi_ab_resolve() does not strictly resolve on the username.
-	 *
-	 * @param string $username The username
-	 *
-	 * @return int|string user entry ID on success, otherwise the HRESULT error code
-	 */
-	public function resolveStrictUserName($username) {
-		$defaultStore = $this->getDefaultMessageStore();
-		if ($defaultStore === false) {
-			$error = mapi_last_hresult();
-
-			return $error === NOERROR ? MAPI_E_NOT_FOUND : $error;
-		}
-
-		$storeEntryid = mapi_msgstore_createentryid($defaultStore, $username);
-		if ($storeEntryid === false) {
-			$error = mapi_last_hresult();
-
-			return $error === NOERROR ? MAPI_E_NOT_FOUND : $error;
-		}
-		$store = $this->openMessageStore($storeEntryid, $username);
-		if ($store === false) {
-			$error = mapi_last_hresult();
-
-			return $error === NOERROR ? MAPI_E_NOT_FOUND : $error;
-		}
-		$storeProps = mapi_getprops($store, [PR_MAILBOX_OWNER_ENTRYID]);
-
-		return $storeProps[PR_MAILBOX_OWNER_ENTRYID] ?? MAPI_E_NOT_FOUND;
 	}
 
 	/**

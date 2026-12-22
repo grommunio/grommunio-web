@@ -651,40 +651,6 @@ class Operations {
 	}
 
 	/**
-	 * Function which checks whether given linked Message is faulty or not.
-	 * It will store faulty linked messages in given &$faultyLinkMsg array.
-	 * Returns true if linked message of favorite item is faulty.
-	 *
-	 * @param array  &$faultyLinkMsg   reference in which faulty linked messages will be stored
-	 * @param array  $allMessageStores Associative array with entryid -> mapistore of all open stores (private, public, delegate)
-	 * @param array  $linkedMessage    link message from the associated contents table of IPM_COMMON_VIEWS
-	 *
-	 * @return bool true when the favorite's linked message is faulty
-	 */
-	public function checkFaultyFavoritesLinkedFolder(&$faultyLinkMsg, $allMessageStores, $linkedMessage) {
-		// Find faulty link messages which does not linked to any message. if link message
-		// does not contains store entryid in which actual message is located then it consider as
-		// faulty link message.
-		if (isset($linkedMessage[PR_WLINK_STORE_ENTRYID]) && empty($linkedMessage[PR_WLINK_STORE_ENTRYID])) {
-			array_push($faultyLinkMsg, $linkedMessage[PR_ENTRYID]);
-
-			return true;
-		}
-
-		// Check if store of a favorite Item does not exist in Hierarchy then
-		// delete link message of that favorite item.
-		// i.e. If a user is unhooked then remove its favorite items.
-		$storeExist = array_key_exists($linkedMessage[PR_WLINK_STORE_ENTRYID], $allMessageStores);
-		if (!$storeExist) {
-			array_push($faultyLinkMsg, $linkedMessage[PR_ENTRYID]);
-
-			return true;
-		}
-
-		return false;
-	}
-
-	/**
 	 * Function which get the favorites marked folders from favorites link message
 	 * which belongs to associated contains table of IPM_COMMON_VIEWS folder.
 	 *
@@ -5294,32 +5260,6 @@ class Operations {
 
 				continue;
 			}
-		}
-
-		return false;
-	}
-
-	/**
-	 * Function which is use to check the contact item (distribution list / contact)
-	 * belongs to any external folder or not.
-	 *
-	 * @param string $entryid entryid of contact item
-	 *
-	 * @return bool true if contact item from external folder otherwise false.
-	 *
-	 * FIXME: this function is broken and returns true if the user is a contact in a shared store.
-	 * Also research if we cannot just extract the GUID and compare it with our own GUID.
-	 * FIXME This function should be renamed, because it's also meant for normal shared folder contacts.
-	 */
-	public function isExternalContactItem($entryid) {
-		try {
-			if (!$GLOBALS['entryid']->hasContactProviderGUID(bin2hex($entryid))) {
-				$entryid = hex2bin((string) $GLOBALS['entryid']->wrapABEntryIdObj(bin2hex($entryid), MAPI_DISTLIST));
-			}
-			mapi_ab_openentry($GLOBALS["mapisession"]->getAddressbook(), $entryid);
-		}
-		catch (MAPIException) {
-			return true;
 		}
 
 		return false;

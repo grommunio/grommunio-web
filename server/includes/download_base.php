@@ -152,44 +152,6 @@ abstract class DownloadBase {
 	}
 
 	/**
-	 * Function will return message type according to the MAPI message class
-	 * to display exception. so, user can easily understand the exception message.
-	 *
-	 * @param string $mapiMessageClass message type as defined in MAPI
-	 *
-	 * @return string $messageClass message type to prepare exception message
-	 */
-	public function getMessageType($mapiMessageClass) {
-		// Convert message class into human readable format, so user can easily understand the display message.
-		return match ($this->getTrimmedMessageClass($mapiMessageClass)) {
-			'Appointment' => _('Appointment'),
-			'StickyNote' => _('Sticky Note'),
-			'Contact' => _('Contact'),
-			'DistList' => _('Distribution list'),
-			'Task' => _('Task'),
-			'TaskRequest' => _('Task Request'),
-			default => $mapiMessageClass,
-		};
-	}
-
-	/**
-	 * Returns message-class removing technical prefix/postfix from
-	 * original/technical message class.
-	 *
-	 * @param string $mapiMessageClass message type as defined in MAPI
-	 *
-	 * @return string $messageClass message class without any prefix/postfix
-	 */
-	public function getTrimmedMessageClass($mapiMessageClass) {
-		// Here, we have technical message class, so we need to remove technical prefix/postfix, if any.
-		// Creates an array of strings by splitting the message class from dot(.)
-		$explodedMessageClass = explode(".", $mapiMessageClass);
-		$ipmIndex = array_search('IPM', $explodedMessageClass);
-
-		return $explodedMessageClass[$ipmIndex + 1];
-	}
-
-	/**
 	 * Function will encode all the necessary information about the exception
 	 * into JSON format and send the response back to client.
 	 *

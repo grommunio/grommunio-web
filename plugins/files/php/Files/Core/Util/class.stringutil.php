@@ -16,23 +16,6 @@ namespace Files\Core\Util;
 
 class StringUtil {
 	/**
-	 * Return size to human readable filesize.
-	 *
-	 * @static
-	 *
-	 * @param int   $decimals digits
-	 * @param mixed $bytes
-	 *
-	 * @return string human readable filesize
-	 */
-	public static function human_filesize($bytes, $decimals = 2) {
-		$sz = ' KMGTP';
-		$factor = (int) floor((strlen((string) $bytes) - 1) / 3);
-
-		return sprintf("%.{$decimals}f", $bytes / 1024 ** $factor) . " " . @$sz[$factor] . "B";
-	}
-
-	/**
 	 * check if a string starts with a specific char.
 	 *
 	 * @static
@@ -44,32 +27,6 @@ class StringUtil {
 	 */
 	public static function startsWith($haystack, $needle) {
 		return !strncmp($haystack, $needle, strlen($needle));
-	}
-
-	/**
-	 * Creates a random string.
-	 *
-	 * @static
-	 *
-	 * @param int $length the length of the random string
-	 *
-	 * @return string a random string
-	 */
-	public static function randomstring($length = 6) {
-		// $chars - all allowed characters
-		$chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
-
-		mt_srand((int) ((float) microtime() * 1000000));
-		$i = 0;
-		$pass = "";
-		while ($i < $length) {
-			$num = random_int(0, mt_getrandmax()) % strlen($chars);
-			$tmp = substr($chars, $num, 1);
-			$pass = $pass . $tmp;
-			++$i;
-		}
-
-		return $pass;
 	}
 
 	/**

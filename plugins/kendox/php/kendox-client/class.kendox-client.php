@@ -127,17 +127,6 @@ class Client {
 		return $this->uploadContent($content);
 	}
 
-	/**
-	 * Uploading a stream of data.
-	 *
-	 * @param resource $stream stream of content to upload
-	 */
-	public function uploadStream($stream) {
-		$content = stream_get_contents($stream);
-
-		return $this->uploadContent($content);
-	}
-
 	private function uploadContent($content) {
 		$base64 = base64_encode((string) $content);
 		$uploadParameters = [

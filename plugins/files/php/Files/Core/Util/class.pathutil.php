@@ -151,39 +151,6 @@ class PathUtil {
 	}
 
 	/**
-	 * Splits the foldername/path from the given path.
-	 *
-	 * @static
-	 *
-	 * @param string $path
-	 *
-	 * @return string foldername
-	 */
-	public static function getFolderNameFromPath($path) {
-		$tmp = explode("/", $path);
-		array_pop($tmp);
-		$folder = implode("/", $tmp);
-
-		return $folder == "" ? "/" : $folder;
-	}
-
-	/**
-	 * creates a security file, which is checked before downloading a file.
-	 *
-	 * @static
-	 *
-	 * @param string $basepath base directory for the security file
-	 * @param string $secid    random identifier
-	 */
-	public static function createSecIDFile($basepath, $secid) {
-		$lockFile = $basepath . DIRECTORY_SEPARATOR . "secid." . $secid;
-		$fh = fopen($lockFile, 'w') or exit("can't open secid file");
-		$stringData = date(DATE_RFC822);
-		fwrite($fh, $stringData);
-		fclose($fh);
-	}
-
-	/**
 	 * Sanitize a filename.
 	 * Currently removes all html tags
 	 * and replaces \, /, :, ", |, !, ?, <, > and *.

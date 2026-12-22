@@ -153,13 +153,6 @@ class Account {
 		return false;
 	}
 
-	public function setConfigValue($property, $value) {
-		if (!is_array($this->backendConfig)) {
-			$this->backendConfig = [];
-		}
-		$this->backendConfig[$property] = $value;
-	}
-
 	/**
 	 * This function is executed before the account gets deleted.
 	 */

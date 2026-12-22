@@ -158,29 +158,6 @@ class AttachmentState {
 	}
 
 	/**
-	 * Check if attachment file which belongs to the given $message_id
-	 * and is identified by the given $attachid is an embedded attachment.
-	 *
-	 * @param string $message_id The unique identifier for referencing the
-	 *                           attachments for a single message
-	 * @param string $attachid   The unique identifier for referencing the
-	 *                           attachment
-	 *
-	 * @return bool True if attachment is an embedded else false
-	 */
-	public function isEmbeddedAttachment($message_id, $attachid) {
-		$attach = $this->getAttachmentFile($message_id, $attachid);
-
-		if ($attach !== false) {
-			if ($attach['sourcetype'] === 'embedded') {
-				return true;
-			}
-		}
-
-		return false;
-	}
-
-	/**
 	 * Function which identifies whether an attachment is an inline or normal attachment.
 	 * This only reads its flags: whether the body really shows it is decided by
 	 * Operations::isEmbeddedInBody().

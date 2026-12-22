@@ -15,22 +15,6 @@ class Conversion {
 	private const REMINDER_DELTA_DEFAULT = 0x5AE980E1;
 
 	/**
-	 * Converts a COleDateTime binary string to an unix timestamp.
-	 *
-	 * The time component of the returned timestamp is 00:00:00
-	 *
-	 * @param int $cOleDateTime is a binary string which represents the number of
-	 *                          days since 30-12-1899
-	 *
-	 * @return int unix timestamp of given date
-	 */
-	public static function COleDateTimeToUnixTime($cOleDateTime) {
-		$days = unpack("d", $cOleDateTime);
-
-		return ($days[1] - 25569) * 24 * 60 * 60; // 25569 is the number of days between 30-12-1899 and 01-01-1970
-	}
-
-	/**
 	 * Converts an unix timestamp to a COleDateTime binary string.
 	 *
 	 * The time component of the unix timestamp is discarded before conversion
