@@ -126,6 +126,7 @@ class AddressbookListModule extends ListModule {
 				$sharedContactsFolder = mapi_msgstore_openentry($sharedStore, $entryid);
 				$table = mapi_folder_getcontentstable($sharedContactsFolder, MAPI_DEFERRED_ERRORS);
 				$this->properties = $GLOBALS['properties']->getContactProperties();
+				$this->getDelegateFolderInfo($sharedStore);
 			}
 			elseif ($entryid !== false) {
 				// GAB or other AB entry: open through the address book
@@ -217,8 +218,7 @@ class AddressbookListModule extends ListModule {
 						// AB list properties.
 						$item['is_contact_item'] = true;
 
-						// Do not display private items from shared folders
-						if ($isSharedFolder && isset($user_data[$this->properties['private']]) && $user_data[$this->properties['private']] === true) {
+						if ($isSharedFolder && !$this->storeRootOwner && ($user_data[$this->properties['private']] ?? null) === true) {
 							continue;
 						}
 

@@ -59,7 +59,6 @@ class AdvancedSearchListModule extends ListModule {
 					switch ($actionType) {
 						case "list":
 						case "updatelist":
-							$this->getDelegateFolderInfo($store);
 							$this->messageList($store, $entryid, $action, $actionType);
 							break;
 
@@ -227,6 +226,7 @@ class AdvancedSearchListModule extends ListModule {
 				}
 			}
 
+			$this->getDelegateFolderInfo($store);
 			$data = $this->filterPrivateItems($data);
 
 			// Allowing to hook in just before the data sent away to be sent to the client

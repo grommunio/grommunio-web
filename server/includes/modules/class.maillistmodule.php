@@ -98,7 +98,6 @@ class MailListModule extends ListModule {
 					switch ($actionType) {
 						case "list":
 						case "updatelist":
-							$this->getDelegateFolderInfo($this->store);
 							$this->messageList($this->store, $entryid, $action, $actionType);
 							break;
 
