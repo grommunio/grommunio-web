@@ -244,13 +244,13 @@ class AppointmentListModule extends ListModule {
 			$store = [$store[0]];
 		}
 
-		$this->getDelegateFolderInfo($store[0]);
-
 		// Get the table and merge the arrays
 		$data = [];
 		$items = [];
 		for ($i = 0, $c = count($entryid); $i < $c; ++$i) {
 			$newItems = $GLOBALS["operations"]->getTable($store[$i], $entryid[$i], $this->properties, $this->sort, $this->start, $limit, $this->restriction);
+			$this->getDelegateFolderInfo($store[$i]);
+			$newItems = $this->filterPrivateItems($newItems);
 			array_push($items, ...$newItems['item']);
 			if (isset($newItems['page']['totalrowcount']) && $newItems['page']['totalrowcount'] > $limit) {
 				$data['page'] = $newItems['page'];
@@ -282,10 +282,7 @@ class AppointmentListModule extends ListModule {
 			$data["folder"]["content_unread"] = $contentUnread;
 		}
 
-		$items = $this->filterPrivateItems(['item' => $items]);
-		// unset will remove the value but will not regenerate array keys, so we need to
-		// do it here
-		$data["item"] = array_values($items["item"]);
+		$data["item"] = $items;
 
 		for ($i = 0, $c = count($entryid); $i < $c; ++$i) {
 			// Allowing to hook in just before the data sent away to be sent to the client

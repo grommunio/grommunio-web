@@ -60,6 +60,11 @@ class ListModule extends Module {
 	public $storeProviderGuid;
 
 	/**
+	 * @var bool whether the current user has Owner permission at the top of the shared store
+	 */
+	protected $storeRootOwner = false;
+
+	/**
 	 * @var false|resource free/busy message the cached private-item permission was read from
 	 */
 	private $privateAccessMessage = false;
@@ -114,7 +119,6 @@ class ListModule extends Module {
 
 					switch ($actionType) {
 						case "list":
-							$this->getDelegateFolderInfo($store);
 							$this->messageList($store, $entryid, $action, $actionType);
 							break;
 
@@ -213,6 +217,7 @@ class ListModule extends Module {
 			}
 		}
 
+		$this->getDelegateFolderInfo($store);
 		$data = $this->filterPrivateItems($data);
 		$data = $this->addListItemData($store, $data, $action);
 
@@ -917,14 +922,14 @@ class ListModule extends Module {
 	}
 
 	/**
-	 * Function which gets the delegation details from localfreebusy message to use in
-	 * processPrivateItems function.
+	 * Loads the shared-store permissions used to filter private items.
 	 *
 	 * @param resource $store MAPI Message Store Object
 	 */
 	public function getDelegateFolderInfo($store) {
 		$this->localFreeBusyMessage = false;
 		$this->storeProviderGuid = false;
+		$this->storeRootOwner = false;
 
 		try {
 			$storeProperties = mapi_getprops($store, [PR_MDB_PROVIDER]);
@@ -939,16 +944,34 @@ class ListModule extends Module {
 				return;
 			}
 
-			// get localfreebusy message
-			$this->localFreeBusyMessage = FreeBusy::getLocalFreeBusyMessage($store);
+			$this->storeRootOwner = $this->hasStoreRootOwnerRights($store);
+			if (!$this->storeRootOwner) {
+				$this->localFreeBusyMessage = FreeBusy::getLocalFreeBusyMessage($store);
+			}
 		}
 		catch (MAPIException $e) {
-			// we got some error, but we don't care about that error instead just continue
 			$e->setHandled();
-
-			$this->localFreeBusyMessage = false;
-			$this->storeProviderGuid = false;
 		}
+	}
+
+	/**
+	 * @param resource $store delegated MAPI message store
+	 */
+	private function hasStoreRootOwnerRights($store): bool {
+		try {
+			$subtree = getSubTree($store, false);
+			if ($subtree !== false) {
+				$props = mapi_getprops($subtree, [PR_RIGHTS]);
+
+				// ecRightsFolderAccess is the MAPI folder-owner bit.
+				return (($props[PR_RIGHTS] ?? ecRightsNone) & ecRightsFolderAccess) !== 0;
+			}
+		}
+		catch (MAPIException $e) {
+			$e->setHandled();
+		}
+
+		return false;
 	}
 
 	/**
@@ -1009,11 +1032,7 @@ class ListModule extends Module {
 	}
 
 	/**
-	 * Function will be used check if any item is private or not and if it private then
-	 * we should process it as private, because you don't want to process private items in
-	 * user's default store.
-	 * This function will check we are dealing with delegate stores or not if it is then
-	 * the delegator has permission to see private items of delegate.
+	 * Determines whether shared-store permissions require hiding a private item.
 	 *
 	 * @param array $item item properties
 	 *
@@ -1026,8 +1045,8 @@ class ListModule extends Module {
 			return false;
 		}
 
-		// by default we should always hide the item if we are in delegate store
-		return $this->storeProviderGuid === ZARAFA_STORE_DELEGATE_GUID && !$this->delegateMaySeePrivate();
+		return $this->storeProviderGuid === ZARAFA_STORE_DELEGATE_GUID
+			&& !$this->storeRootOwner && !$this->delegateMaySeePrivate();
 	}
 
 	/**
