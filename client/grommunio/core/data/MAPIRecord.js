@@ -303,15 +303,6 @@ Grommunio.core.data.MAPIRecord = Ext.extend(Ext.data.Record, {
 	},
 
 	/**
-	 * Get the updateModifications tracking status
-	 * @return {Boolean} True when update Modifications tracking has been enabled..
-	 */
-	getUpdateModificationsTracking: function()
-	{
-		return this.trackUpdateModifications;
-	},
-
-	/**
 	 * @return {Ext.data.Store} data store this record belongs to.
 	 */
 	getStore: function()
@@ -542,24 +533,6 @@ Grommunio.core.data.MAPIRecord = Ext.extend(Ext.data.Record, {
 		} else {
 			subStore = this.getSubStore(subStore);
 			return (!Ext.isEmpty(subStore.modified) || !Ext.isEmpty(subStore.removed));
-		}
-	},
-
-	/**
-	 * Returns the list of all added/modified/deleted records inside the subStore since the last
-	 * {@link Ext.data.Store#update} event.
-	 * @param {String} subStore Name of the subStore
-	 * @return {Array} The array of the records which were changed since the last update.
-	 */
-	getSubStoreChangesSinceLastUpdate: function(subStore)
-	{
-		if (this.trackUpdateModifications === true) {
-			if (this.updateSubStoreModifications && this.updateSubStoreModifications[subStore]) {
-				return this.updateSubStoreModifications[subStore].changes;
-			}
-		} else {
-			subStore = this.getSubStore(subStore);
-			return [].concat(subStore.modified, subStore.removed);
 		}
 	},
 

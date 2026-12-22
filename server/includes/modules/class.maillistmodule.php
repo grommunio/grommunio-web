@@ -13,15 +13,6 @@ require_once __DIR__ . '/../hexutil.php';
  * Mail Module.
  */
 class MailListModule extends ListModule {
-	// Temporary var to store the inbox entryid of the processed store
-	private $_inboxEntryId;
-
-	private $_inbox;
-
-	private $_inboxTotal;
-
-	private $_inboxTotalUnread;
-
 	private $store;
 
 	private $currentActionData;
@@ -82,12 +73,6 @@ class MailListModule extends ListModule {
 						continue;
 					}
 
-					// Reset variables
-					$this->_inbox = null;
-					$this->_inboxEntryId = null;
-					$this->_inboxTotal = null;
-					$this->_inboxTotalUnread = null;
-
 					$this->currentActionData = [
 						'store' => $this->store,
 						'entryid' => $entryid,
@@ -134,88 +119,6 @@ class MailListModule extends ListModule {
 			}
 		}
 		$GLOBALS['PluginManager']->triggerHook("server.module.maillistmodule.execute.after", ['moduleObject' => &$this]);
-	}
-
-	/**
-	 * Returns the Inbox folder of the currently used store if found, NULL otherwise.
-	 *
-	 * @return resource The inbox folder of the currently used store
-	 */
-	public function getInbox() {
-		if ($this->_inbox === null) {
-			try {
-				$this->_inbox = mapi_msgstore_getreceivefolder($this->store);
-			}
-			catch (MAPIException $e) {
-				// don't propagate this error to parent handlers, if store doesn't support it
-				if ($e->getCode() === MAPI_E_NO_SUPPORT) {
-					$e->setHandled();
-
-					return null;
-				}
-			}
-		}
-
-		return $this->_inbox;
-	}
-
-	/**
-	 * Returns the entryid of the Inbox folder of the currently used store if found, false otherwise.
-	 *
-	 * @return false|string hexadecimal Inbox entry ID, or false when unavailable
-	 */
-	public function getInboxEntryId() {
-		if ($this->_inboxEntryId === null) {
-			$inbox = $this->getInbox();
-
-			try {
-				$inboxProps = mapi_getprops($inbox, [PR_ENTRYID]);
-				$this->_inboxEntryId = bin2hex((string) $inboxProps[PR_ENTRYID]);
-			}
-			catch (MAPIException $e) {
-				// don't propagate this error to parent handlers, if store doesn't support it
-				if ($e->getCode() === MAPI_E_NO_SUPPORT) {
-					$e->setHandled();
-
-					return false;
-				}
-			}
-		}
-
-		return $this->_inboxEntryId;
-	}
-
-	/**
-	 * Returns the total number of items in the Inbox of the currently used store.
-	 *
-	 * @param mixed $force
-	 *
-	 * @return int the number if items in the Inbox folder
-	 */
-	public function getInboxTotal($force = false) {
-		if ($this->_inboxTotal === null || $force) {
-			$inbox = $this->getInbox();
-			$contentcount = mapi_getprops($inbox, [PR_CONTENT_COUNT, PR_CONTENT_UNREAD]);
-			$this->_inboxTotal = $contentcount[PR_CONTENT_COUNT];
-			$this->_inboxTotalUnread = $contentcount[PR_CONTENT_UNREAD];
-		}
-
-		return $this->_inboxTotal;
-	}
-
-	/**
-	 * Returns the number of unread items in the Inbox of the currently used store.
-	 *
-	 * @param mixed $force
-	 *
-	 * @return int the number of unread items in the Inbox folder
-	 */
-	public function getInboxTotalUnread($force = false) {
-		if ($this->_inboxTotalUnread === null || $force) {
-			$this->getInboxTotal($force);
-		}
-
-		return $this->_inboxTotalUnread;
 	}
 
 	/**

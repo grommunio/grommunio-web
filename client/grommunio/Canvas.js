@@ -28,21 +28,6 @@ if (document.createElement('canvas').getContext)
 	};
 	
 	/**
-	 * Strokes a straight line between two points.
-	 * @param {Number} x1 horizontal component of the start point. 
-	 * @param {Number} y1 vertical component of the start point.
-	 * @param {Number} x2 horizontal component of the end point.
-	 * @param {Number} y2 vertical component of the end point.
-	 */
-	CanvasRenderingContext2D.prototype.strokeLine = function(x1, y1, x2, y2)
-	{
-		this.beginPath();
-		this.moveTo(x1, y1);
-		this.lineTo(x2, y2);
-		this.stroke();
-	};
-
-	/**
 	 * Gets the font size from CSS font specifier string. font property of canvas object contains font specification.
 	 * @return {Number} current font size of the text
 	 */
@@ -232,35 +217,5 @@ if (document.createElement('canvas').getContext)
 	CanvasRenderingContext2D.prototype.textWidth = function(text)
 	{
 		return this.measureText(text).width;
-	};
-	
-	/**
-	 * Converts the hexadecimal RGB notation (#FFAA00) to a decimal notation using the rgba 
-	 * function. It will output a string that can be used in defining colors and opacity in Canvas. 
-	 * By default it will return rgba(0,0,0,0) if no or incorrect values are passed. This is a black
-	 * and completely transparent rgba() value.
-	 * @param {String} str Hexadecimal RGB notation like #FFAA00. The '#' is optional, the rest of 
-	 * the strings needs to contain 6 characters.
-	 * @param {Number} opacity (Optional) Will set the opacity in the rgba function. Defaults to 1.
-	 * @return {String} The rgba() notation. 
-	 */
-	CanvasRenderingContext2D.prototype.convertHexRgbToDecRgba = function(str, opacity)
-	{
-		// The regex ensures that the input has at least 6 RGB characters and the preceding # is optional
-		if(Ext.isString(str) && str.search(/#?[A-F0-9]{6}/i) === 0){
-			if(!Ext.isNumber(opacity)){
-				opacity = 1;
-			}
-
-			var decRGB = [];
-			str = str.replace('#','');
-			decRGB[0] = parseInt(str.substr(0, 2), 16);
-			decRGB[1] = parseInt(str.substr(2, 2), 16);
-			decRGB[2] = parseInt(str.substr(4, 2), 16);
-			return 'rgba('+decRGB[0]+','+decRGB[1]+','+decRGB[2]+','+opacity+')';
-		}
-
-		// Will return a black, completely transparent rgba() value
-		return 'rgba(0,0,0,0)';
 	};
 }

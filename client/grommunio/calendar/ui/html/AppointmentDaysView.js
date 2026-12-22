@@ -98,7 +98,6 @@ Grommunio.calendar.ui.html.AppointmentDaysView = Ext.extend(Grommunio.calendar.u
 
 				if ( showStartTime === true && !this.isAllDay() ) {
 					var startTimeText = Ext.util.Format.htmlDecode(this.startTimeTextRenderer());
-					//drawTextObject.endTimeText = Ext.util.Format.htmlDecode(this.endTimeTextRenderer());
 					titleText = startTimeText + ' ' + titleText;
 				}
 			}

@@ -557,20 +557,6 @@ class EntryId {
 	}
 
 	/**
-	 * Creates a folder entryid with provided parameters.
-	 *
-	 * @param string $providerguid  provider guid
-	 * @param int    $foldertype    folder type flag
-	 * @param string $folderdbguid  folder db guid
-	 * @param string $foldercounter folder counter
-	 *
-	 * @return string folder entryid
-	 */
-	public function createFolderEntryId($providerguid, $foldertype, $folderdbguid, $foldercounter) {
-		return strtoupper('00000000' . $providerguid . $foldertype . $folderdbguid . $foldercounter . '0000');
-	}
-
-	/**
 	 * Creates an object that has split up all the components of a folder entryid.
 	 *
 	 * @param mixed $entryId folder entryid

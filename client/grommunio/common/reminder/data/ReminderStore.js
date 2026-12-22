@@ -189,25 +189,6 @@ Grommunio.common.reminder.data.ReminderStore = Ext.extend(Grommunio.core.data.Li
 	},
 
 	/**
-	 * Function will reset reminder request interval.
-	 * @private
-	 */
-	resetReminderInterval: function()
-	{
-		this.clearReminderInterval();
-		this.initializeReminderInterval();
-	},
-
-	/**
-	 * Function will clear reminder request interval.
-	 * @private
-	 */
-	clearReminderInterval: function()
-	{
-		Ext.TaskMgr.stop(this.pollTask);
-	},
-
-	/**
 	 * Function is used as a callback for 'read' action, we have overridden it to
 	 * support search also using same 'read' action instead of creating new action.
 	 * this will check that if action type is list then will do normal processing and

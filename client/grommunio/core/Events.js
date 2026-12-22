@@ -176,27 +176,6 @@ Grommunio.core.Events = {
 	},
 
 	/**
-	 * As Opera doesn't have the 'paste' browser event we are mimicking the behavior
-	 * here by having a global 'keyup' event handler. This event will simply check
-	 * if 'Ctrl-V has been pressed and will fire the event handler.
-	 *
-	 * This function is called in the scope of an {@link Ext.util.Observable}.
-	 *
-	 * @param {Number} key The key which was pressed
-	 * @param {Ext.EventObject} e The event object which fired the event
-	 * @private
-	 */
-	onPasteKeyUp: function(key, e)
-	{
-		// There are references online which indicate that Opera doesn't detect
-		// the Ctrl key properly and the keyCode is 0. But Opera 11 seems to
-		// behave correctly...
-		if (key.ctrlKey === true && key.keyCode === Ext.EventObject.V) {
-			this.fireEvent('paste');
-		}
-	},
-
-	/**
 	 * Event handler for the 'paste' event on the {@link #el input element}.
 	 * This will start the {@link #onPastePoll} function to wait for the contents
 	 * to be pasted so it can fire the event handler.

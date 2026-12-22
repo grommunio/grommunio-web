@@ -680,25 +680,6 @@ Grommunio.common.freebusy.ui.TimelineView = Ext.extend(Ext.BoxComponent,
 	},
 
 	/**
-	 * Get the template target that is used to add the blocks to.
-	 * @private
-	 */
-	getBlockTemplateTarget: function(){
-		// We return the container that is used for the freebusy blocks.
-
-		return this.bodyBlockContainer;
-	},
-
-	/**
-	 * Get the template target for the background days.
-	 * @private
-	 */
-	getBGTemplateTarget: function(){
-		// In this container the background days are rendered.
-		return this.bodyBackgroundElem;
-	},
-
-	/**
 	 * Get the HTML Element that functions as the container for the selector.
 	 * @return {HTMLElement} Selector container
 	 * @private

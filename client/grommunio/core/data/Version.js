@@ -60,14 +60,6 @@ Grommunio.core.data.Version = Ext.extend(Object, {
 	},
 
 	/**
-	 * @return {String} Return the cache buster string
-	 */
-	getCachebuster: function()
-	{
-		return this.meta.cachebuster;
-	},
-
-	/**
 	 * Compares two version strings.
 	 * @param {String} version1 The first version string for the comparison
 	 * @param {String} version2 The second version string for the comparison

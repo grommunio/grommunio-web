@@ -961,30 +961,6 @@ class DownloadAttachment extends DownloadBase {
 	}
 
 	/**
-	 * Check if the attached eml is corrupted or not.
-	 *
-	 * @param string $attachment content fetched from PR_ATTACH_DATA_BIN property of an attachment
-	 *
-	 * @return bool true if eml is broken, false otherwise
-	 */
-	public function isBroken($attachment) {
-		// Get header part to process further
-		$splittedContent = preg_split("/\r?\n\r?\n/", $attachment);
-
-		// Fetch raw header
-		if (preg_match_all('/([^:]+): ?.*\n/', $splittedContent[0], $matches)) {
-			$rawHeaders = $matches[1];
-		}
-
-		// Compare if necessary headers are present or not
-		if (isset($rawHeaders) && in_array('From', $rawHeaders) && in_array('Date', $rawHeaders)) {
-			return false;
-		}
-
-		return true;
-	}
-
-	/**
 	 * Generic function to check passed data and decide which type of attachment is requested.
 	 */
 	public function download() {

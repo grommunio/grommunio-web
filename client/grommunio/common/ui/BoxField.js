@@ -1102,15 +1102,6 @@ Grommunio.common.ui.BoxField = Ext.extend(Ext.form.ComboBox, {
 	},
 
 	/**
-	 * Remove the focus from the {@link #el} element.
-	 * @private
-	 */
-	inputBlur: function()
-	{
-		this.el.blur();
-	},
-
-	/**
 	 * Event handler which is fired when the user clicked anywhere
 	 * on the {@link #container}, but not on a specific {@link #items box}.
 	 * In this case, we redirect our focus to the input element.

@@ -76,37 +76,6 @@ Grommunio.core.Util =
 	},
 
 	/**
-	 * Comparison function for comparing two strings using case sensitive comparison.
-	 * This function can be used for sorting in for example the functions
-	 * {@link Ext.util.MixedCollection#sort} and {@link #sortArray}.
-	 *
-	 * @param {String} string1 The first object to compare
-	 * @param {String} string2 The second object to compare
-	 * @return {Number} A positive value when string1 is greater then string2.
-	 * A negative value when string2 is greater then string1. 0 when both objects are equal.
-	 */
-	caseSensitiveComparison: function(string1, string2)
-	{
-		return string1 > string2 ? 1 : (string1 < string2 ? -1 : 0);
-	},
-
-	/**
-	 * Comparison function for comparing two strings using case insensitive comparison.
-	 * This function can be used for sorting in for example the functions
-	 * {@link Ext.util.MixedCollection#sort} and {@link #sortArray}.
-	 *
-	 * @param {String} string1 The first object to compare
-	 * @param {String} string2 The second object to compare
-	 * @return {Number} A positive value when string1 is greater then string2.
-	 * A negative value when string2 is greater then string1. 0 when both objects are equal.
-	 */
-	caseInsensitiveComparison: function(string1, string2)
-	{
-		var v1 = String(string1).toUpperCase(), v2 = String(string2).toUpperCase();
-		return Grommunio.core.Util.caseSensitiveComparison(v1, v2);
-	},
-
-	/**
 	 * Remove all duplicate entries from an array of objects
 	 *
 	 * @param {Array} list The array of objects which must be filtered
@@ -380,51 +349,6 @@ Grommunio.core.Util =
 	inside: function(box, x, y)
 	{
 		return (x >= box.x && x < (box.x + box.width) && y >= box.y && y < (box.y + box.height));
-	},
-
-	/**
-	 * Restrict a box containing 'x', 'y', 'width' and 'height' properties,
-	 * to fall completely inside the given container box (which has the same properties).
-	 * This ensures that the position of the box left-top corner will always be inside
-	 * the container, and will attempt to move the x and y coordinates in such a way
-	 * that the full width and height will fit inside the container box.
-	 * @param {Object} container The container box
-	 * @param {Object} box The box
-	 * @return {Object} The updated box position
-	 */
-	restrictBox: function(container, box)
-	{
-		// Ensure we copy the box
-		box = Ext.apply({}, box);
-
-		// For all our calculations, we at least
-		// want the top-left position to be inside
-		// the container.
-		box.x = Math.max(container.x, box.x);
-		box.y = Math.max(container.y, box.y);
-
-		// We can only correct the x-coordinate
-		// if it doesn't equal are most-left position
-		if (box.x > container.x) {
-			var overflowX = Math.max(0, (box.x + box.width) - (container.x + container.width));
-			box.x -= overflowX;
-		}
-
-		// We can only correct the x-coordinate
-		// if it doesn't equal are most-upper position
-		if (box.y > container.y) {
-			var overflowY = Math.max(0, (box.y + box.height) - (container.y + container.height));
-			box.y -= overflowY;
-		}
-
-		// Technically we could have moved the boxed
-		// beyond our minimum top-left position. Fix
-		// that here, and just accept that we will
-		// overflow...
-		box.x = Math.max(container.x, box.x);
-		box.y = Math.max(container.y, box.y);
-
-		return box;
 	},
 
 	/**

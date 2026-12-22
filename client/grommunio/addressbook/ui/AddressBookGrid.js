@@ -108,8 +108,7 @@ Grommunio.addressbook.ui.AddressBookGrid = Ext.extend(Grommunio.common.ui.grid.G
 
 	/**
 	 * Event handler which is called when the {@link #store} has been loaded. This will
-	 * check what kind of folder has been loaded, and either loads the {@link Grommunio.addressbook.ui.GABColumnModel}
-	 * or {@link Grommunio.addressbook.ui.GABPersonalColumnModel} column model.
+	 * check what kind of folder has been loaded, and either loads the {@link Grommunio.addressbook.ui.GABColumnModel} column model.
 	 * Will also check if there is an error (currently only the listexceederror is implemented)
 	 * while loading and will show an error 'inline' in the grid.
 	 * @param {Ext.data.Store} store The store which was loaded
@@ -145,16 +144,6 @@ Grommunio.addressbook.ui.AddressBookGrid = Ext.extend(Grommunio.common.ui.grid.G
 		return new Grommunio.common.ui.grid.RowSelectionModel({
 			singleSelect: config.singleSelect
 		});
-	},
-
-	/**
-	 * Returns the currently selected {@link Ext.data.Record records}
-	 * from the {@link Ext.grid.GridPanel GridPanel}
-	 * @return {Ext.data.Record[]} The selected records
-	 */
-	getSelectedItems: function()
-	{
-		return this.getSelectionModel().getSelections();
 	},
 
 	/**

@@ -31,7 +31,6 @@ Grommunio.common.CommonContext = Ext.extend(Grommunio.core.Context, {
 		this.registerInsertionPoint('context.settings.categories', this.createDelegateSettingsCategory, this);
 		this.registerInsertionPoint('context.settings.categories', this.createSendAsSettingsCategory, this);
 		this.registerInsertionPoint('context.settings.categories', this.createRuleSettingsCategory, this);
-		//this.registerInsertionPoint('context.settings.categories', this.createNotificationSettingsCategory, this);
 
 		// Register common specific dialog types
 		Grommunio.core.data.SharedComponentType.addProperty('common.dialog.copymoverecords');
@@ -332,27 +331,6 @@ Grommunio.common.CommonContext = Ext.extend(Grommunio.core.Context, {
 			xtype: 'grommunio.settingsrulecategory',
 			settingsContext: settingsContext
 		};
-	},
-
-	/**
-	 * Create the Notification {@link Grommunio.settings.ui.SettingsCategory Settings Category}
-	 * to the {@link Grommunio.settings.SettingsContext}. This will create new
-	 * {@link Grommunio.settings.ui.SettingsCategoryTab tabs} for the
-	 * {@link Grommunio.common.settings.SettingsNotificationsCategory Notifications}
-	 * in the {@link Grommunio.settings.ui.SettingsCategoryWidgetPanel Widget Panel}.
-	 * @param {String} insertionName insertion point name that is currently populated
-	 * @param {Grommunio.settings.ui.SettingsMainPanel} settingsMainPanel settings main panel
-	 * which is populating this insertion point
-	 * @param {Grommunio.settings.SettingsContext} settingsContext settings context
-	 * @return {Array} configuration object for the categories to register
-	 * @private
-	 */
-	createNotificationSettingsCategory: function(insertionName, settingsMainPanel, settingsContext)
-	{
-		return {
-      xtype: 'grommunio.settingsnotificationscategory',
-      settingsContext: settingsContext
-    };
 	}
 });
 

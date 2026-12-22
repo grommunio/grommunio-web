@@ -512,16 +512,6 @@ Grommunio.calendar.AppointmentRecord = Ext.extend(Grommunio.core.data.MessageRec
 	},
 
 	/**
-	 * @return {Boolean} Returns true if the {@link Grommunio.core.data.AppointmentRecord AppointmentRecord} has
-	 * meeting status meeting received and canceled.
-	 */
-	isMeetingReceivedAndCanceled: function()
-	{
-		return this.get('meeting') === Grommunio.core.mapi.MeetingStatus.MEETING_RECEIVED_AND_CANCELED &&
-			   this.get('responsestatus') !== Grommunio.core.mapi.ResponseStatus.RESPONSE_ORGANIZED;
-	},
-
-	/**
 	 * @return {Boolean} Returns true when the organizer requires a response from the attendee
 	 */
 	isMeetingResponseRequired: function()

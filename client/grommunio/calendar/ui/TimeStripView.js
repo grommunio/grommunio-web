@@ -219,28 +219,5 @@ Grommunio.calendar.ui.TimeStripView = Ext.extend(Grommunio.core.ui.View, {
 		this.header.setBottom(0);
 
 		Grommunio.calendar.ui.TimeStripView.superclass.onLayout.call(this);
-	},
-
-	/**
-	 * Sets the time difference in hours between this strip's time zone and the local time zone.
-	 * For example if the local time zone is GMT +2:00, and you want to have a strip that shows the time in Mumbai
-	 * (GMT +5:30), the time difference is +3:30, or 3.5 hours.
-	 * @param {Number} timeDifference timeDifference difference in hours.
-	 */
-	setTimeDifference: function(timeDifference)
-	{
-		this.timeDifference = timeDifference;
-		this.generateText();
-		this.layout();
-	},
-
-	/**
-	 * Sets the name of the time strip. Auto-updates the text on screen.
-	 * @param {String} name name of the time strip
-	 */
-	setName: function(name)
-	{
-		this.name = name;
-		this.generateText();
 	}
 });

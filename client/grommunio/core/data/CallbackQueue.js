@@ -162,14 +162,6 @@ Grommunio.core.data.CallbackQueue = Ext.extend(Ext.util.Observable, {
 	},
 
 	/**
-	 * @returns {Boolean} True if the queue is currently running
-	 */
-	isRunning: function()
-	{
-		return this.running;
-	},
-
-	/**
 	 * Called to execute the task at the specified location in the {@link #queue}.
 	 * This will execute the callback function, and pass the {@link #onCompleteTask} function
 	 * as callback function.

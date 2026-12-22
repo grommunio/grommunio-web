@@ -365,20 +365,6 @@ Grommunio.common.restoreitem.dialogs.RestoreItemPanel = Ext.extend(Grommunio.com
 	/**
 	 * Event handler for the {@link Ext.data.Store#remove} event which is fired
 	 * by the {@link Ext.data.Store}.
-	 * This will update the value of {@link #statusMessage}.
-	 * @param {Ext.data.Store} store The store which fired the event
-	 * @param {Ext.data.Record} record The record which was updated
-	 * @param {Number} index The index from where the records were deleted
-	 * @private
-	 */
-	setStatusMessage: function(store, record, index)
-	{
-		this.statusMessage.setValue(String.format(ngettext('Total {0} recoverable item', 'Total {0} recoverable items', store.getCount()), store.getCount()));
-	},
-
-	/**
-	 * Event handler for the {@link Ext.data.Store#remove} event which is fired
-	 * by the {@link Ext.data.Store}.
 	 * This will activate/deactivate tool bar buttons for DeleteAll/RestoreAll accordingly.
 	 * @param {Ext.data.Store} store The store which fired the event
 	 * @param {Ext.data.Record} record The record which was updated

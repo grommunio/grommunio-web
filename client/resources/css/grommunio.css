@@ -5925,8 +5925,7 @@ body.grommunio-webclient > .ext-el-mask {
   transition: background-color 0.1s ease;
   user-select: none; }
   .k-search-history-row:hover,
-  .k-search-history-row:focus-visible,
-  .k-search-history-row.k-search-history-active {
+  .k-search-history-row:focus-visible {
     background-color: var(--ui-surface-3); }
   .k-search-history-row:focus-visible {
     outline: 2px solid var(--theme-primary-color);
@@ -5957,8 +5956,7 @@ body.grommunio-webclient > .ext-el-mask {
   cursor: pointer;
   opacity: 0;
   transition: opacity 0.1s ease, color 0.1s ease; }
-  .k-search-history-row:hover .k-search-history-remove,
-  .k-search-history-row.k-search-history-active .k-search-history-remove {
+  .k-search-history-row:hover .k-search-history-remove {
     opacity: 1; }
   .k-search-history-remove:hover {
     color: var(--color-error); }

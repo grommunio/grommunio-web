@@ -169,8 +169,8 @@ Grommunio.plugins.files.data.FilesRecordStore = Ext.extend(Grommunio.core.data.L
 
 		/*
 		 * these options can be passed in arguments, or it can be set by setter methods of
-		 * {@link Grommunio.core.data.ListModuleStore ListModuleStore}, like {@link #setRestriction}
-		 * and {@link #setActionType}, advantage of using setter methods would be that
+		 * {@link Grommunio.core.data.ListModuleStore ListModuleStore}, like {@link #setRestriction},
+		 * advantage of using setter methods would be that
 		 * all consecutive requestswill use that options if its not passed in arguments.
 		 * but load method doesn't store these options automatically (like in case of entryids), so
 		 * you have to call setter methods to actually set these options.

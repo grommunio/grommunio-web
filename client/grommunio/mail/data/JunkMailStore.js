@@ -269,17 +269,6 @@ Grommunio.mail.data.JunkMailStore = Ext.extend(Ext.util.Observable, {
 	},
 
 	/**
-	 * Add an entry to the blocked senders and save, loading first when needed.
-	 * @param {String} entry email address or @domain
-	 */
-	addBlockedSender: function(entry)
-	{
-		this.refreshAndApply(function() {
-			return this.addTo(this.blockedSenders, entry);
-		});
-	},
-
-	/**
 	 * @param {String} address sender email address
 	 * @return {Boolean} True when the address or its domain is a safe sender
 	 */

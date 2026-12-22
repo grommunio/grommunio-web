@@ -301,65 +301,6 @@ class Properties {
 	}
 
 	/**
-	 * Returns the properties for a meeting request.
-	 */
-	public function getMeetingrequestProperties() {
-		return $this->resolve('meeting', function () {
-			$properties = [];
-			$properties["goid"] = "PT_BINARY:PSETID_Meeting:0x3";
-			$properties["goid2"] = "PT_BINARY:PSETID_Meeting:0x23";
-			$properties["type"] = "PT_STRING8:PSETID_Meeting:0x24";
-			$properties["meetingrecurring"] = "PT_BOOLEAN:PSETID_Meeting:0x5";
-			$properties["attendee_critical_change"] = "PT_SYSTIME:PSETID_Meeting:0x1";
-			$properties["owner_critical_change"] = "PT_SYSTIME:PSETID_Meeting:0x1a";
-			$properties["meetingstatus"] = "PT_LONG:PSETID_Appointment:" . PidLidAppointmentStateFlags;
-			$properties["responsestatus"] = "PT_LONG:PSETID_Appointment:0x8218";
-			$properties["reply_time"] = "PT_SYSTIME:PSETID_Appointment:0x8220";
-			$properties["reply_name"] = "PT_STRING8:PSETID_Appointment:0x8230";
-			$properties["recurrence_data"] = "PT_BINARY:PSETID_Appointment:" . PidLidAppointmentRecur;
-			$properties["reminderminutes"] = "PT_LONG:PSETID_Common:" . PidLidReminderDelta;
-			$properties["reminderset"] = "PT_BOOLEAN:PSETID_Common:" . PidLidReminderSet;
-			$properties["flag_request"] = "PT_STRING8:PSETID_Common:" . PidLidFlagRequest;
-			$properties["flag_due_by"] = "PT_SYSTIME:PSETID_Common:" . PidLidReminderSignalTime;
-			$properties["updatecounter"] = "PT_LONG:PSETID_Appointment:" . PidLidAppointmentSequence;                                     // AppointmentSequenceNumber
-			$properties["last_updatecounter"] = "PT_LONG:PSETID_Appointment:0x8203";                        // AppointmentLastSequence
-			$properties["busystatus"] = "PT_LONG:PSETID_Appointment:" . PidLidBusyStatus;
-			$properties["intendedbusystatus"] = "PT_LONG:PSETID_Appointment:" . PidLidIntendedBusyStatus;
-			$properties["start"] = "PT_SYSTIME:PSETID_Appointment:" . PidLidAppointmentStartWhole;
-			$properties["responselocation"] = "PT_STRING8:PSETID_Meeting:0x2";
-			$properties["location"] = "PT_STRING8:PSETID_Appointment:" . PidLidLocation;
-			$properties["requestsent"] = "PT_BOOLEAN:PSETID_Appointment:0x8229";            // PidLidFInvited, MeetingRequestWasSent
-			$properties["startdate"] = "PT_SYSTIME:PSETID_Appointment:" . PidLidAppointmentStartWhole;
-			$properties["duedate"] = "PT_SYSTIME:PSETID_Appointment:" . PidLidAppointmentEndWhole;
-			$properties["commonstart"] = "PT_SYSTIME:PSETID_Common:0x8516";
-			$properties["commonend"] = "PT_SYSTIME:PSETID_Common:0x8517";
-			$properties["recurring"] = "PT_BOOLEAN:PSETID_Appointment:" . PidLidRecurring;
-			$properties["clipstart"] = "PT_SYSTIME:PSETID_Appointment:" . PidLidClipStart;
-			$properties["clipend"] = "PT_SYSTIME:PSETID_Appointment:" . PidLidClipEnd;
-			$properties["start_recur_date"] = "PT_LONG:PSETID_Meeting:0xD";                         // StartRecurTime
-			$properties["start_recur_time"] = "PT_LONG:PSETID_Meeting:0xE";                         // StartRecurTime
-			$properties["end_recur_date"] = "PT_LONG:PSETID_Meeting:0xF";                           // EndRecurDate
-			$properties["end_recur_time"] = "PT_LONG:PSETID_Meeting:0x10";                          // EndRecurTime
-			$properties["is_exception"] = "PT_BOOLEAN:PSETID_Meeting:0xA";                          // LID_IS_EXCEPTION
-			// Propose new time properties
-			$properties["proposed_start_whole"] = "PT_SYSTIME:PSETID_Appointment:" . PidLidAppointmentProposedStartWhole;
-			$properties["proposed_end_whole"] = "PT_SYSTIME:PSETID_Appointment:" . PidLidAppointmentProposedEndWhole;
-			$properties["proposed_duration"] = "PT_LONG:PSETID_Appointment:0x8256";
-			$properties["counter_proposal"] = "PT_BOOLEAN:PSETID_Appointment:" . PidLidAppointmentCounterProposal;
-			$properties["recurring_pattern"] = "PT_STRING8:PSETID_Appointment:" . PidLidRecurrencePattern;
-			$properties["basedate"] = "PT_SYSTIME:PSETID_Appointment:" . PidLidExceptionReplaceTime;
-			$properties["meetingtype"] = "PT_LONG:PSETID_Meeting:0x26";
-			$properties["timezone_data"] = "PT_BINARY:PSETID_Appointment:" . PidLidTimeZoneStruct;
-			$properties["timezone"] = "PT_STRING8:PSETID_Appointment:" . PidLidTimeZoneDescription;
-			$properties["tzdefstart"] = "PT_BINARY:PSETID_Appointment:" . PidLidAppointmentTimeZoneDefinitionStartDisplay;
-			$properties["tzdefend"] = "PT_BINARY:PSETID_Appointment:" . PidLidAppointmentTimeZoneDefinitionEndDisplay;
-			$properties["tzdefrecur"] = "PT_BINARY:PSETID_Appointment:" . PidLidAppointmentTimeZoneDefinitionRecur;
-
-			return getPropIdsFromStrings($this->store, $properties);
-		});
-	}
-
-	/**
 	 * Returns the properties for an appointment which is opened in a dialog.
 	 *
 	 * @return array properties for an appointment
@@ -706,55 +647,6 @@ class Properties {
 		unset($properties['members'], $properties['oneoff_members'], $properties['email_address_entryid_1'], $properties['email_address_display_name_1'], $properties['email_address_display_name_email_1'], $properties['email_address_type_1'], $properties['email_address_entryid_2'], $properties['email_address_display_name_2'], $properties['email_address_display_name_email_2'], $properties['email_address_type_2'], $properties['email_address_entryid_3'], $properties['email_address_display_name_3'], $properties['email_address_display_name_email_3'], $properties['email_address_type_3'], $properties['fax_1_address_type'], $properties['fax_1_email_address'], $properties['fax_1_original_display_name'], $properties['fax_1_original_entryid'], $properties['fax_2_address_type'], $properties['fax_2_email_address'], $properties['fax_2_original_display_name'], $properties['fax_2_original_entryid'], $properties['fax_3_address_type'], $properties['fax_3_email_address'], $properties['fax_3_original_display_name'], $properties['fax_3_original_entryid'], $properties['home_address_street'], $properties['home_address_city'], $properties['home_address_state'], $properties['home_address_postal_code'], $properties['home_address_country'], $properties['other_address_street'], $properties['other_address_city'], $properties['other_address_state'], $properties['other_address_postal_code'], $properties['other_address_country'], $properties['business_address_street'], $properties['business_address_city'], $properties['business_address_state'], $properties['business_address_postal_code'], $properties['business_address_country'], $properties['birthday_eventid'], $properties['anniversary_eventid']);
 
 		return $properties;
-	}
-
-	/**
-	 * Returns the properties for a contact in the addressbook.
-	 *
-	 * @return array properties for a contact
-	 */
-	public function getContactABListProperties() {
-		return $this->resolve('abcontact', function () {
-			$properties = [];
-			$properties["entryid"] = PR_ENTRYID;
-			$properties["parent_entryid"] = PR_PARENT_ENTRYID;
-			$properties["store_entryid"] = PR_STORE_ENTRYID;	// is this required ???
-			$properties["icon_index"] = PR_ICON_INDEX;
-			$properties["message_class"] = PR_MESSAGE_CLASS;
-			$properties["message_flags"] = PR_MESSAGE_FLAGS;
-			$properties["display_name"] = PR_DISPLAY_NAME;
-			$properties["smtp_address"] = PR_SMTP_ADDRESS;
-			$properties["object_type"] = PR_OBJECT_TYPE;
-			$properties["fileas"] = "PT_STRING8:PSETID_Address:0x8005";
-			$properties["email_address_1"] = "PT_STRING8:PSETID_Address:" . PidLidEmail1EmailAddress;
-			$properties["email_address_display_name_1"] = "PT_STRING8:PSETID_Address:" . PidLidEmail1DisplayName;
-			$properties["email_address_2"] = "PT_STRING8:PSETID_Address:" . PidLidEmail2EmailAddress;
-			$properties["email_address_display_name_2"] = "PT_STRING8:PSETID_Address:" . PidLidEmail2DisplayName;
-			$properties["email_address_3"] = "PT_STRING8:PSETID_Address:" . PidLidEmail3EmailAddress;
-			$properties["email_address_display_name_3"] = "PT_STRING8:PSETID_Address:" . PidLidEmail3DisplayName;
-			$properties["email_address_entryid_1"] = "PT_BINARY:PSETID_Address:0x8085";
-			$properties["email_address_entryid_2"] = "PT_BINARY:PSETID_Address:0x8095";
-			$properties["email_address_entryid_3"] = "PT_BINARY:PSETID_Address:0x80A5";
-			$properties["email_address_type_1"] = "PT_STRING8:PSETID_Address:" . PidLidEmail1AddressType;
-			$properties["email_address_type_2"] = "PT_STRING8:PSETID_Address:" . PidLidEmail2AddressType;
-			$properties["email_address_type_3"] = "PT_STRING8:PSETID_Address:" . PidLidEmail3AddressType;
-			$properties["address_book_mv"] = "PT_MV_LONG:PSETID_Address:0x8028";
-			$properties["address_book_long"] = "PT_LONG:PSETID_Address:0x8029";
-
-			// distlist items
-			$properties["subject"] = PR_SUBJECT;
-			$properties["address_type"] = PR_ADDRTYPE;
-			$properties["fileas_selection"] = "PT_LONG:PSETID_Address:0x8006";
-			$properties["dl_name"] = "PT_STRING8:PSETID_Address:0x8053";
-			$properties["oneoff_members"] = "PT_MV_BINARY:PSETID_Address:0x8054";
-			$properties["members"] = "PT_MV_BINARY:PSETID_Address:0x8055";
-			$properties["categories"] = "PT_MV_STRING8:PS_PUBLIC_STRINGS:Keywords";
-			$properties["sensitivity"] = PR_SENSITIVITY;
-			$properties["private"] = "PT_BOOLEAN:PSETID_Common:" . PidLidPrivate;
-			$properties["deleted_on"] = PR_DELETED_ON;
-
-			return getPropIdsFromStrings($this->store, $properties);
-		});
 	}
 
 	/**

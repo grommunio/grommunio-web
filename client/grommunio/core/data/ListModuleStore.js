@@ -227,16 +227,6 @@ Grommunio.core.data.ListModuleStore = Ext.extend(Grommunio.core.data.IPMStore, {
 	},
 
 	/**
-	 * Function will set action type.
-	 * @param {String} actionType action type that will be used for sending request to server,
-	 * valid values are defined in {@link Grommunio.core.Actions Actions}.
-	 */
-	setActionType: function(actionType)
-	{
-		this.actionType = actionType;
-	},
-
-	/**
 	 * Function will set folder entryid and store entryid.
 	 * @param {Grommunio.hierarchy.data.MAPIFolderRecord[]} mapiFolder mapi folder that should be used to load data.
 	 */
@@ -303,15 +293,6 @@ Grommunio.core.data.ListModuleStore = Ext.extend(Grommunio.core.data.IPMStore, {
 			// single store entryid
 			this.storeEntryId = storeEntryId;
 		}
-	},
-
-	/**
-	 * Function will get the entryid of mapi store.
-	 * @return {HexString} The entryid of the mapi store
-	 */
-	getStoreEntryId: function()
-	{
-		return this.storeEntryId;
 	},
 
 	/**
@@ -424,8 +405,8 @@ Grommunio.core.data.ListModuleStore = Ext.extend(Grommunio.core.data.IPMStore, {
 
 		/*
 		 * these options can be passed in arguments, or it can be set by setter methods of
-		 * {@link Grommunio.core.data.ListModuleStore ListModuleStore}, like {@link #setRestriction}
-		 * and {@link #setActionType}, advantage of using setter methods would be that
+		 * {@link Grommunio.core.data.ListModuleStore ListModuleStore}, like {@link #setRestriction},
+		 * advantage of using setter methods would be that
 		 * all consecutive requestswill use that options if its not passed in arguments.
 		 * but load method doesn't store these options automatically (like in case of entryids), so
 		 * you have to call setter methods to actually set these options.

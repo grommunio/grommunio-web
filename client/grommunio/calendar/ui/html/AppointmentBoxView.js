@@ -163,18 +163,5 @@ Grommunio.calendar.ui.html.AppointmentBoxView = Ext.extend(Grommunio.calendar.ui
 	startTimeTextRenderer: function()
 	{
 		return Ext.util.Format.htmlEncode(this.record.get('startdate').format(this.timeFormat));
-	},
-
-	/**
-	 * Body end time text renderer. This will return the start time in string which
-	 * must be displayed most prominently in the appointment when it has been rendered in the main contents
-	 * section of the calendar. This applies to non-all-day appointments and while calendar was
-	 * {@link Grommunio.calendar.data.DataModes#MONTH month view} mode.
-	 * @return {String} The end time text of appointment.
-	 * @private
-	 */
-	endTimeTextRenderer: function()
-	{
-		return Ext.util.Format.htmlEncode(this.record.get('duedate').format(this.timeFormat));
 	}
 });
