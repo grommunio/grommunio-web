@@ -116,6 +116,13 @@ Grommunio.core.data.ListModuleStore = Ext.extend(Grommunio.core.data.IPMStore, {
 	 */
 	searchResultsPartial: false,
 
+	/**
+	 * The message of a search which failed on the server.
+	 * @property
+	 * @type String
+	 */
+	searchError: undefined,
+
 	warned_about_twir: false,
 
 	/**
@@ -633,6 +640,7 @@ myStore.reload(lastOptions);
 		this.setUseSearchFolder(options.useSearchFolder);
 		this.setSubfolders(options.subfolders);
 		this.searchResultsPartial = false;
+		this.searchError = undefined;
 
 		if(this.useSearchFolder) {
 			Ext.apply(options, {
@@ -736,6 +744,7 @@ myStore.reload(lastOptions);
 		this.setSearchEntryId(undefined);
 		this.hasSearchResults = false;
 		this.searchResultsPartial = false;
+		this.searchError = undefined;
 
 		this.fireEvent('stopsearch', this, options);
 
@@ -816,6 +825,11 @@ myStore.reload(lastOptions);
 		}
 
 		Grommunio.core.data.ListModuleStore.superclass.loadRecords.apply(this, arguments);
+
+		// adding no records does not refresh the grid
+		if (this.searchError && options.add && this.getCount() === 0) {
+			this.fireEvent('datachanged', this);
+		}
 	},
 
 	/**
@@ -854,6 +868,12 @@ myStore.reload(lastOptions);
 					totalRowCount: parseInt(page.totalrowcount, 10)
 				}
 			});
+		}
+
+		this.searchError = searchResponse.error;
+		if (this.searchError) {
+			// there is nothing to load again
+			this.searchResultsPartial = false;
 		}
 
 		this.fireEvent('beforeupdatesearch', this, searchData);

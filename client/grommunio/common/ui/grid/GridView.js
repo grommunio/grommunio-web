@@ -297,6 +297,14 @@ Grommunio.common.ui.grid.GridView = Ext.extend(Ext.grid.GroupingView, {
 			return;
 		}
 
+		if (store.searchError) {
+			if (!this.hasRows()) {
+				this.mainBody.update('<div class="x-grid-empty"><div class="emptytext">' + Ext.util.Format.htmlEncode(store.searchError) + '</div></div>');
+			}
+
+			return;
+		}
+
 		// When we are reloading, do not apply the empty text, we do not
 		// want to confuse the user by indicating no items are found, while we in fact
 		// are still downloading the list of items.
