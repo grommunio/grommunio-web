@@ -161,25 +161,27 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 				'aria-label': _('Search')
 			},{
 				tag: 'span',
-				cls: 'k-search-submit-btn',
-				title: _('Search'),
-				role: 'button',
-				'aria-label': _('Search'),
-				html: '&#9166;'
+				cls: 'k-search-actions',
+				cn: [{
+					tag: 'span',
+					cls: 'k-search-submit-btn',
+					title: _('Search'),
+					role: 'button',
+					'aria-label': _('Search')
+				}]
 			}]
 		}, true);
 
 		this.tailInputEl = this.tokenWrapEl.child('.k-search-tail-input');
 
-		// Takes the place of the magnifier while the field has content
-		this.clearBtnEl = Ext.DomHelper.insertFirst(this.tokenWrapEl, {
+		this.actionsEl = this.tokenWrapEl.child('.k-search-actions');
+		this.clearBtnEl = Ext.DomHelper.insertFirst(this.actionsEl, {
 			tag: 'span',
 			cls: 'k-search-clear-btn',
 			role: 'button',
 			tabindex: '0',
 			title: _('Clear search'),
-			'aria-label': _('Clear search'),
-			html: '&times;'
+			'aria-label': _('Clear search')
 		}, true);
 		this.clearBtnEl.on('mousedown', function(e) { e.preventDefault(); });
 		this.clearBtnEl.on('click', function(e) {
@@ -584,14 +586,13 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 			return;
 		}
 
-		// Remove everything except the tail input and submit button
+		// Remove everything except the tail input and the buttons
 		var dom = this.tokenWrapEl.dom;
-		var submitDom = this.submitBtnEl ? this.submitBtnEl.dom : null;
-		var clearDom = this.clearBtnEl ? this.clearBtnEl.dom : null;
+		var actionsDom = this.actionsEl.dom;
 		var children = dom.childNodes;
 		var toRemove = [];
 		for (var i = 0; i < children.length; i++) {
-			if (children[i] !== this.tailInputEl.dom && children[i] !== submitDom && children[i] !== clearDom) {
+			if (children[i] !== this.tailInputEl.dom && children[i] !== actionsDom) {
 				toRemove.push(children[i]);
 			}
 		}
@@ -634,8 +635,7 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 	},
 
 	/**
-	 * Shows the clear button instead of the magnifier while there is
-	 * anything to clear.
+	 * Shows the clear and submit buttons while the field has content.
 	 * @private
 	 */
 	updateClearButton: function()
@@ -2065,13 +2065,20 @@ Grommunio.common.searchfield.ui.SearchTextField = Ext.extend(Ext.form.TextField,
 	},
 
 	/**
+	 * @property {Number} toolbarSpacing Room left for the margins of the field
+	 * and the gaps between the toolbar items.
+	 */
+	toolbarSpacing: 55,
+
+	/**
 	 * @override — propagate width to the visible token container.
 	 */
 	setWidth: function(w)
 	{
 		Grommunio.common.searchfield.ui.SearchTextField.superclass.setWidth.call(this, w);
 		if (this.tokenWrapEl) {
-			this.tokenWrapEl.setWidth(w);
+			// Not Element.setWidth(), which takes the padding off as well
+			this.tokenWrapEl.setStyle('width', Math.max(w - this.toolbarSpacing, 0) + 'px');
 		}
 		return this;
 	},

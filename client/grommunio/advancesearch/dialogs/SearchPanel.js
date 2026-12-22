@@ -69,6 +69,22 @@ Grommunio.advancesearch.dialogs.SearchPanel = Ext.extend(Ext.Panel, {
 	},
 
 	/**
+	 * Lays out the regions again when the chips take up another row.
+	 * @private
+	 */
+	syncToolbarHeight: function()
+	{
+		if (this.isDestroyed || !this.rendered) {
+			return;
+		}
+		var height = this.searchToolbar.getHeight();
+		if (height !== this.toolbarHeight) {
+			this.toolbarHeight = height;
+			this.doLayout(true);
+		}
+	},
+
+	/**
 	 * Function called by Extjs when the panel has been {@link #render rendered}.
 	 * At this time all events can be registered.
 	 * @private
@@ -124,6 +140,8 @@ Grommunio.advancesearch.dialogs.SearchPanel = Ext.extend(Ext.Panel, {
 			stop: this.onSearchStop,
 			scope: this
 		});
+		this.searchToolbar.mon(this.searchToolbar.getAdvanceSearchField(), 'chipchange', this.syncToolbarHeight, this, { buffer: 10 });
+		this.searchToolbar.mon(this.searchToolbar.getSearchFolderCombo(), 'scopechange', this.syncToolbarHeight, this, { buffer: 10 });
 
 		this.searchToolbar.mon(this.searchToolbar.getSearchFolderCombo(),{
 			render: this.onRenderSearchFolderCombo,

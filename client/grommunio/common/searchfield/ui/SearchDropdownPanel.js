@@ -678,12 +678,12 @@ Grommunio.common.searchfield.ui.SearchDropdownPanel = Ext.extend(Ext.Panel, {
 
 			if (value === 'other') {
 				html += '<div class="k-search-folder-option k-search-folder-other' + isActive + '" role="option" tabindex="-1"' + (isActive ? ' aria-selected="true"' : '') + ' data-folder-value="other">';
-				html += '<span class="k-search-folder-icon icon_folder_browse" aria-hidden="true"></span>';
+				html += '<span class="k-search-folder-icon" aria-hidden="true"></span>';
 				html += '<span>' + name + '</span>';
 				html += '</div>';
 			} else {
 				html += '<div class="k-search-folder-option' + isActive + '" role="option" tabindex="-1"' + (isActive ? ' aria-selected="true"' : '') + ' data-folder-value="' + Ext.util.Format.htmlEncode(value) + '">';
-				html += '<span class="k-search-folder-icon icon_folder_small" aria-hidden="true"></span>';
+				html += '<span class="k-search-folder-icon" aria-hidden="true"></span>';
 				html += '<span>' + name + '</span>';
 				if (isActive) {
 					html += '<span class="k-search-folder-check" aria-hidden="true">&#10003;</span>';
@@ -877,7 +877,7 @@ Grommunio.common.searchfield.ui.SearchDropdownPanel = Ext.extend(Ext.Panel, {
 		this.syncSize();
 
 		this.show();
-		this.el.alignTo(alignEl, 'tl-bl', [-4, 1]);
+		this.el.alignTo(alignEl, 'tl-bl', [0, 4]);
 		this.el.setStyle('z-index', '20000');
 
 		if (!this.resizeBound) {
@@ -900,7 +900,7 @@ Grommunio.common.searchfield.ui.SearchDropdownPanel = Ext.extend(Ext.Panel, {
 		if (!this.alignEl) {
 			return;
 		}
-		var width = this.alignEl.getWidth() + 3;
+		var width = this.alignEl.getWidth();
 		if (width > 280) {
 			this.setWidth(width);
 		}
@@ -917,7 +917,7 @@ Grommunio.common.searchfield.ui.SearchDropdownPanel = Ext.extend(Ext.Panel, {
 			return;
 		}
 		this.syncSize();
-		this.el.alignTo(this.alignEl, 'tl-bl', [-4, 1]);
+		this.el.alignTo(this.alignEl, 'tl-bl', [0, 4]);
 	},
 
 	/**
