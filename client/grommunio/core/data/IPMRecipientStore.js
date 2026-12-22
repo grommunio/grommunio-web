@@ -188,29 +188,6 @@ Grommunio.core.data.IPMRecipientStore = Ext.extend(Grommunio.core.data.MAPISubSt
 	},
 
 	/**
-	 * Obtain the list of currently {@link Grommunio.core.data.IPMRecipientRecord#isResolved resolved}
-	 * {@link Grommunio.core.data.IPMRecipientRecord recipients}.
-	 * @param {Grommunio.core.data.IPMRecipientRecord[]} records (optional) The list of records which
-	 * must be filtered. If not provided, {@link #getRange} is assumed.
-	 * @return {Grommunio.core.data.IPMRecipientRecord[]} The list of resolved recipients
-	 */
-	getResolvedRecipients: function(records)
-	{
-		var resolved = [];
-
-		records = records || this.data.items;
-
-		for (var i = 0, len = records.length; i < len; i++) {
-			var recipient = records[i];
-			if (recipient.isResolved()) {
-				resolved.push(recipient);
-			}
-		}
-
-		return resolved;
-	},
-
-	/**
 	 * Obtain the list of currently {@link Grommunio.core.data.IPMRecipientRecord#isResolved non-resolved}
 	 * {@link Grommunio.core.data.IPMRecipientRecord recipients}. We also filter the list with recipients
 	 * which have not yet been {@link Grommunio.core.data.IPMRecipientRecord#attemptedToResolve attempted}

@@ -178,16 +178,6 @@ Grommunio.core.ui.widget.Widget = Ext.extend(Ext.ux.Portlet, {
 	},
 
 	/**
-	 * Checks if this widget is currently visible. This returns true when
-	 * the widget itself is {@link #isVisible visible} and the {@link #widgetPanel}
-	 * is currently not {@link Ext.Panel#collapsed}.
-	 */
-	isWidgetVisible: function()
-	{
-		return this.isVisible() && !this.widgetPanel.collapsed;
-	},
-
-	/**
 	 * Called when the widget has been rendered.
 	 * This will initialize the {@link #widgetPanel}.
 	 */

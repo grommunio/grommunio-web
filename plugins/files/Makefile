@@ -11,7 +11,6 @@ JSFILES = js/FilesContext.js \
           js/data/AccountRecord.js \
           js/data/AccountStore.js \
           js/data/Actions.js \
-          js/data/AsyncFilesTreeNode.js \
           js/data/ComponentBox.js \
           js/data/DataModes.js \
           js/data/FileTypes.js \

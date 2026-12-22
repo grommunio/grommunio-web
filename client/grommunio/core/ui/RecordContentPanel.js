@@ -978,16 +978,6 @@ Grommunio.core.ui.RecordContentPanel = Ext.extend(Grommunio.core.ui.ContentPanel
 	},
 
 	/**
-	 * Function will remove sub action type to list of {@link internalActions} that will be used when
-	 * showing info mask.
-	 * @param {String} name name of the sub action type.
-	 */
-	deleteInternalAction: function(name)
-	{
-		this.internalActions.splice(this.internalActions.indexOf(name), 1);
-	},
-
-	/**
 	 * Function will return list of sub action types that will be used when showing info mask.
 	 * @return {Array} array of all internal actions.
 	 */

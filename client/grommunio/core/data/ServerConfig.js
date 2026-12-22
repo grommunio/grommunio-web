@@ -378,14 +378,6 @@ Grommunio.core.data.ServerConfig = Ext.extend(Object, {
 	},
 
 	/**
-	 * @return {Array} returns the powerpaste config defined in config.php.
-	 */
-	getPowerpasteConfig: function ()
-	{
-		return this.meta.powerpaste;
-	},
-
-	/**
 	 * @return {String} The CSS properties, separated by spaces, which are removed
 	 * from content pasted into the editor from outside of it.
 	 */

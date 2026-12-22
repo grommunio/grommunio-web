@@ -39,26 +39,6 @@ Grommunio.common.ui.htmleditor.Fonts = function(){
 		},
 
 		/**
-		 * Returns a space separated string of font sizes that can be used with
-		 * the html editor.
-		 * @return {String} a space separated string of font sizes
-		 */
-		getFontSizeString: function()
-		{
-			var fontSizes = this.getFonts();
-
-			// We must order the fontSizes alphabetically.
-			// Read the comment in #getFonts for more information.
-			var keys = Object.keys(fontSizes).sort();
-			var fontSizeString = '';
-			Ext.each(keys, function(key){
-				fontSizeString += fontSizes[key] + 'pt ';
-			});
-
-			return fontSizeString.trim();
-		},
-
-		/**
 		 * @return {String} string with font families
 		 */
 		getFontFamilies: function()

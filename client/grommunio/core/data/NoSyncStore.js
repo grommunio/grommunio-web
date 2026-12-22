@@ -273,24 +273,6 @@ Grommunio.core.data.NoSyncStore = Ext.extend(Ext.util.Observable, {
 	},
 
 	/**
-	 * Remove all Records for which the callback returns true
-	 * from the Store and fires the {@link #remove} event.
-	 *
-	 * @param {Function} callback The callback function which is used to determine
-	 * if a record must be removed. Function must accept a {@link Ext.data.Record}
-	 * as argument.
-	 * @param {Object} scope The scope which must be used for the callback function
-	 */
-	removeIf: function(callback, scope)
-	{
-		this.each(function(record) {
-			if (callback.call(scope || this, record)) {
-				this.remove(record);
-			}
-		}, this);
-	},
-
-	/**
 	 * Inserts Records into the Store at the given index and fires the {@link #add} event.
 	 * See also <code>{@link #add}</code>.
 	 * @param {Number} index The start index at which to insert the passed Records.

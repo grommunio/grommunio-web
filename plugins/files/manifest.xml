@@ -118,7 +118,6 @@
 					<clientfile load="source">js/data/NavigatorTreeLoader.js</clientfile>
 					<clientfile load="source">js/data/ResponseHandler.js</clientfile>
 					<clientfile load="source">js/data/Utils.js</clientfile>
-					<clientfile load="source">js/data/AsyncFilesTreeNode.js</clientfile>
 
 
 

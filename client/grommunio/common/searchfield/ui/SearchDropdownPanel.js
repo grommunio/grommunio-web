@@ -29,13 +29,6 @@ Grommunio.common.searchfield.ui.SearchDropdownPanel = Ext.extend(Ext.Panel, {
 	searchFolderCombo: undefined,
 
 	/**
-	 * The currently highlighted history row index (-1 = none).
-	 * @property
-	 * @type Number
-	 */
-	historyIndex: -1,
-
-	/**
 	 * @property {Number} optionIndex The index of the option highlighted with the
 	 * keyboard in {@link #getOptionElements}, -1 for none.
 	 */
@@ -383,7 +376,6 @@ Grommunio.common.searchfield.ui.SearchDropdownPanel = Ext.extend(Ext.Panel, {
 		}
 
 		var entries = this.getHistory();
-		this.historyIndex = -1;
 		this.optionIndex = -1;
 
 		if (!entries.length) {
@@ -407,60 +399,6 @@ Grommunio.common.searchfield.ui.SearchDropdownPanel = Ext.extend(Ext.Panel, {
 
 		listEl.update(html);
 		sectionEl.setDisplayed(true);
-	},
-
-	/**
-	 * Moves the keyboard highlight in the history list.
-	 * @param {Number} direction 1 for down, -1 for up
-	 * @return {Boolean} true if a row was highlighted
-	 */
-	moveHistoryHighlight: function(direction)
-	{
-		var listEl = Ext.get(this.getId() + '-history-list');
-		if (!listEl) {
-			return false;
-		}
-		var rows = listEl.dom.querySelectorAll('.k-search-history-row');
-		if (!rows.length) {
-			return false;
-		}
-
-		// Clear current highlight
-		if (this.historyIndex >= 0 && this.historyIndex < rows.length) {
-			Ext.fly(rows[this.historyIndex]).removeClass('k-search-history-active');
-		}
-
-		// Compute new index
-		var newIndex = this.historyIndex + direction;
-		if (newIndex < -1) {
-			newIndex = rows.length - 1; // wrap to bottom
-		} else if (newIndex >= rows.length) {
-			newIndex = -1; // wrap past top = deselect
-		}
-
-		this.historyIndex = newIndex;
-
-		if (this.historyIndex >= 0 && this.historyIndex < rows.length) {
-			var row = rows[this.historyIndex];
-			Ext.fly(row).addClass('k-search-history-active');
-			// Scroll into view if needed
-			row.scrollIntoView({ block: 'nearest' });
-			return true;
-		}
-		return false;
-	},
-
-	/**
-	 * Returns the currently highlighted history entry, or null.
-	 * @return {Object|null}
-	 */
-	getHighlightedEntry: function()
-	{
-		if (this.historyIndex < 0) {
-			return null;
-		}
-		var entries = this.getHistory();
-		return entries[this.historyIndex] || null;
 	},
 
 	/**
@@ -554,16 +492,6 @@ Grommunio.common.searchfield.ui.SearchDropdownPanel = Ext.extend(Ext.Panel, {
 	resetHistoryHighlight: function()
 	{
 		this.resetOptionHighlight();
-		if (this.historyIndex >= 0) {
-			var listEl = Ext.get(this.getId() + '-history-list');
-			if (listEl) {
-				var rows = listEl.dom.querySelectorAll('.k-search-history-row');
-				if (this.historyIndex < rows.length) {
-					Ext.fly(rows[this.historyIndex]).removeClass('k-search-history-active');
-				}
-			}
-		}
-		this.historyIndex = -1;
 	},
 
 	/**

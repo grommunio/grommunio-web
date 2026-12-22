@@ -498,28 +498,6 @@ Grommunio.calendar.ui.html.CalendarDaysView = Ext.extend(Grommunio.calendar.ui.A
 	},
 
 	/**
-	 * Tests if a given mouse event is over a header. Used to implement the functionality where the user clicks
-	 * on the header of a day strip zoom to that day.
-	 * @param {Ext.EventObject} event ExtJS event object
-	 * @return {Boolean} True iff the user clicked on the header area
-	 * @private
-	 */
-	eventInHeader: function(event)
-	{
-		// Calculate the x,y position of the mouse relative to the body layer.
-		var element = this.getHeaderActionLayer();
-		var x = event.getPageX() - element.getX();
-		var y = event.getPageY() - element.getY();
-
-		// If the y-position is out of range, return false.
-		if (y > this.parentView.headerTextHeight) {
-			return false;
-		}
-
-		return (!Ext.isEmpty(this.screenLocationToDate(x, y)));
-	},
-
-	/**
 	 * This will determine on which {@link Grommunio.core.data.IPMRecord record}
 	 * the event was fired.
 	 * @param {Ext.EventObject} event The event for which the selection must be updated.

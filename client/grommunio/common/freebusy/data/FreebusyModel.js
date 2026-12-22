@@ -421,15 +421,6 @@ Grommunio.common.freebusy.data.FreebusyModel = Ext.extend(Ext.util.Observable,
 	},
 
 	/**
-	 * This returns the number of users inside the {@link #userStore}.
-	 * @return {Number} The number of users inside the userStore.
-	 */
-	getUserCount: function()
-	{
-		return this.userStore.getCount();
-	},
-
-	/**
 	 * Adds user to the user list. The freebusy information is automatically requested when the user is resolved.
 	 * @param {String} name name of the user that will be resolved and added to the list
 	 * @param {Grommunio.core.mapi.RecipientType} type (optional) The recipientType for the user (defaults to MAPI_TO)
@@ -836,42 +827,6 @@ Grommunio.common.freebusy.data.FreebusyModel = Ext.extend(Ext.util.Observable,
 				sumBlockStore.add(newSumBlock);
 				lastBlock[busyStatus] = newSumBlock;
 			}
-		}, this);
-	},
-
-	/**
-	 * Walk through the {@link Ext.data.Record records} from the {@link #sumBlockStore}
-	 * to determine if any {@link Ext.data.Record records} overlap. If this is the
-	 * case the two {@link Ext.data.Record records} will be merged into a single block.
-	 * @param {Grommunio.common.freebusy.data.FreebusyBlockStore} sumBlockStore The store containing the sumblocks
-	 */
-	mergeSumBlocks: function(sumBlockStore)
-	{
-		var lastBlock = {};
-
-		// Start sorting the sumblocks based on their start date, they
-		// could not have been added sorted into the store, since we
-		// have been modifying the start/end values of the blocks after adding.
-		sumBlockStore.sort('start', 'ASC');
-
-		sumBlockStore.each(function(record) {
-			var prevRecord = lastBlock[record.get('status')];
-
-			// Check if the previous record and the current record overlap,
-			// if this is the case the records can be merged. The comparison
-			// is very simple since we only need to check if the end-time for
-			// the previous item is after the start-time of the current item.
-			if (Ext.isDefined(prevRecord)) {
-				if (prevRecord.get('end') >= record.get('start')) {
-					// Update the previous block
-					prevRecord.set('end', record.get('end'));
-					// And we don't need the new block anymore
-					sumBlockStore.remove(record);
-					return true;
-				}
-			}
-
-			lastBlock[record.get('status')] = record;
 		}, this);
 	},
 

@@ -102,28 +102,6 @@ Grommunio.core.mapi.Search = Grommunio.core.Enum.create({
 	BACKGROUND_SEARCH: 0x00000020,
 
 	/**
-	 * Convenience method to check if search is active or it has been stopped by user.
-	 * @param {Number} searchState value of searchState flag that is returned by GetSearchCriteria.
-	 * @return {Boolean} true if search is active or false.
-	 */
-	isSearchActive: function(searchState)
-	{
-		if(!Ext.isNumber(searchState)) {
-			searchState = parseInt(searchState, 10);
-		}
-
-		if(!Ext.isNumber(searchState)) {
-			return false;
-		}
-
-		if(searchState & this.SEARCH_RUNNING) {
-			return true;
-		}
-
-		return false;
-	},
-
-	/**
 	 * Convenience method to check if search is locating messages in folder containers for matching entries.
 	 * @param {Number} searchState value of searchState flag that is returned by GetSearchCriteria.
 	 * @return {Boolean} true if search is running or false.

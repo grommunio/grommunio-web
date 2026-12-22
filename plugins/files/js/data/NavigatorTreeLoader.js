@@ -422,15 +422,6 @@ Grommunio.plugins.files.data.NavigatorTreeLoader = Ext.extend(Ext.tree.TreeLoade
 	},
 
 	/**
-	 * Update the reload flag.
-	 *
-	 * @param reload
-	 */
-	setReload: function (reload) {
-		this.reload = reload;
-	},
-
-	/**
 	 * Destroys the TreeLoader
 	 */
 	destroy : function()

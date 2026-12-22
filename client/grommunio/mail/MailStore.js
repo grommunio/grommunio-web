@@ -786,28 +786,6 @@ Grommunio.mail.MailStore = Ext.extend(Grommunio.core.data.ListModuleStore, {
 	},
 
 	/**
-	 * Returns the number of conversations that are contained by the store
-	 *
-	 * @return {Number} Number of conversation in the store
-	 */
-	getConversationCount: function()
-	{
-		if (!this.containsConversations()) {
-			return 0;
-		}
-
-		var count = 0;
-		var items = this.snapshot ? this.snapshot.items : this.getRange();
-		items.forEach(function(item) {
-			if (item.get('depth') === 0) {
-				count++;
-			}
-		});
-
-		return count;
-	},
-
-	/**
 	 * Returns the number of items that have the store has
 	 * corresponds as a parent folder. (i.e. for conversations it will only
 	 * count the items from the Inbox folder and not the items from the Sent Items

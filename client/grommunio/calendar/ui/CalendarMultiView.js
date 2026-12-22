@@ -352,24 +352,6 @@ Grommunio.calendar.ui.CalendarMultiView = Ext.extend(Grommunio.core.ui.View, {
 	},
 
 	/**
-	 * Removes a time strip from the view.
-	 * @param {String} name Time strip name.
-	 */
-	removeTimeStrip: function(name)
-	{
-		for (var i=0, strip; (strip=this.timeStrips[i]); i++) {
-			if (strip.name==name) {
-				this.timeStrips.splice(i, 1);
-				this.removeChildView(strip, true);
-				break;
-			}
-		}
-
-		// do layout
-		this.layout();
-	},
-
-	/**
 	 * Obtain the singleton instance of the {@link Grommunio.calendar.ui.ToolTip Tooltip}.
 	 * @return {Grommunio.calendar.ui.ToolTip} The tooltip
 	 */

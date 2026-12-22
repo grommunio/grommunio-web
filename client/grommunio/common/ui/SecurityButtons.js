@@ -41,10 +41,6 @@ Grommunio.common.ui.SecurityButtons = {
 		var active = this.activeProvider(record);
 		return !!record && (!active || active.id === provider.id);
 	},
-	encryptionSelected: function(record)
-	{
-		return !!record && this.providers.some(function(provider) { return provider.isSelected(record, 'encrypt'); });
-	},
 	/**
 	 * Autosave would persist the plaintext of an encrypted message; only a provider
 	 * that opts in (suspendsAutoSave: true, e.g. OpenPGP) pauses it, S/MIME does not.

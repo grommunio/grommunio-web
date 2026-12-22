@@ -611,24 +611,6 @@ Grommunio.common.ui.grid.Renderers = {
 	},
 
 	/**
-	 * Render the duration field by only using the hours annotation.
-	 *
-	 * @param {Object} value The data value for the cell.
-	 * @param {Object} p An object with metadata
-	 * @param {Ext.data.record} record The {Ext.data.Record} from which the data was extracted.
-	 * @return {String} The formatted string
-	 */
-	durationHours: function(value, p, record)
-	{
-		p.css = 'mail_duration';
-		if ( !Ext.isDefined(value) ){
-			return '';
-		}
-
-		return String.format(ngettext('{0} hour', '{0} hours', value), value);
-	},
-
-	/**
 	 * Render the folder field (converts entryid into foldername).
 	 *
 	 * @param {Object} value The data value for the cell.

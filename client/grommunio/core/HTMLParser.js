@@ -688,25 +688,6 @@ Grommunio.core.HTMLParser = (function() {
 		},
 
 		/**
-		* Helper function which is used to figure out content has external image or not and performa
-		* action based on action handler.
-		*
-		* @param {String} data data that should be checked for external content.
-		* @param {Function} actionHandler actionHandler is callback function to perform an action.
-		* @returns {Mixed} actionHandler return data.
-		*/
-		handleExternalImage: function (data, actionHandler) {
-			var imgSrcs = [];
-			// @TODO more work needs for these regular expressions or else a dom based html parser
-			// check tags whose attributes are src or background
-
-			if (data.search(/(src|background|srcset)\s*=\s*(['"])*?\s*(https*:[^ '"]*)(['"])*/igm) !== -1) {
-				imgSrcs = data.match(/(src|background|srcset)\s*=\s*(['"])*?\s*(https*:[^ '"]*)(['"])*/igm);
-			}
-			return actionHandler(imgSrcs);
-		},
-
-		/**
 		 * Function will return translation table for HTML entities which can be used to
 		 * encode/decode HTML entities.
 		 * @param {String} tableType type of table to get, options are HTML_SPECIALCHARS or HTML_ENTITIES.

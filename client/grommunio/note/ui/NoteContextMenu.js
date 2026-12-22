@@ -130,16 +130,6 @@ Grommunio.note.ui.NoteContextMenu = Ext.extend(Grommunio.core.ui.menu.Conditiona
 	},
 
 	/**
-	 * Event handler which is called when the user selects the 'Email message'
-	 * item in the context menu. This will open a new mail dialog.
-	 * @private
-	 */
-	onContextItemEmail: function()
-	{
-		Grommunio.note.Actions.openNoteEmailContent(this.records);
-	},
-
-	/**
 	 * Event handler which is called when the user selects the 'Categories'
 	 * item in the context menu. This will open {@link Grommunio.common.categories.dialogs.CategoriesContentPanel CategoriesContentPanel}.
 	 * @private

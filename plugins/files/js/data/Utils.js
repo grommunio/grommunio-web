@@ -461,16 +461,6 @@ Grommunio.plugins.files.data.Utils = {
 		},
 
 		/**
-		 * Return the filename for the given path.
-		 *
-		 * @param path
-		 * @returns {String}
-		 */
-		getFileName: function (path) {
-			return path.replace(/^.*[\\\/]/, '');
-		},
-
-		/**
 		 * Return the parent foldername for the given path.
 		 *
 		 * @param path

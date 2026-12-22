@@ -314,21 +314,6 @@ Grommunio.calendar.ui.AbstractCalendarDaysView = Ext.extend(Grommunio.calendar.u
 	},
 
 	/**
-	 * Calculate the height of a time duration on a day column
-	 * @param {Number} time The duration
-	 * @private
-	 */
-	getRangeVerticalHeight: function(daterange)
-	{
-		// This is DST safe, as we render 24 hours regardless of the DST which might
-		// occur on this particular day.
-		var stripHeight = this.parentView.numHours * this.parentView.getHourHeight();
-		var duration = daterange.getDuration();
-		duration += Date.getDSTDiff(daterange.getStartDate(), daterange.getDueDate());
-		return (duration * stripHeight) / Date.dayInMillis;
-	},
-
-	/**
 	 * Converts a date range ([startDate, dueDate>) to zero or more (left, right, top, bottom) bounds objects.
 	 * This method is used to lay out appointments (and proxies) on the calendar body.
 	 * @param {Grommunio.core.DateRange} dateRange date range
