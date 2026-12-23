@@ -36,6 +36,7 @@ require_once __DIR__ . '/lib/class.anthropicprovider.php';
 require_once __DIR__ . '/lib/class.aimailreader.php';
 require_once __DIR__ . '/lib/class.aiprompts.php';
 require_once __DIR__ . '/lib/class.airequest.php';
+require_once __DIR__ . '/lib/class.aijob.php';
 
 // This endpoint performs authenticated, potentially billable work. Requiring
 // JSON prevents a foreign site from triggering it with a CORS-simple form POST.
@@ -75,6 +76,34 @@ if (!is_array($input)) {
 
 	exit;
 }
+// The outcome of an earlier request of this user, for an assistant window whose
+// stream broke; and a cancel, when the window was closed or asked again.
+$jobId = (string) ($input['job'] ?? '');
+if (!empty($input['poll']) || !empty($input['cancel'])) {
+	session_write_close();
+	while (ob_get_level() > 0) {
+		ob_end_clean();
+	}
+	if (!empty($input['cancel'])) {
+		AIJob::cancel((string) $mapisession->getUserName(), $jobId);
+		http_response_code(204);
+
+		exit;
+	}
+	$outcome = AIJob::read((string) $mapisession->getUserName(), $jobId);
+	header('Content-Type: application/json; charset=utf-8');
+	header('Cache-Control: no-store');
+	if ($outcome === null) {
+		http_response_code(404);
+		echo '{}';
+
+		exit;
+	}
+	echo json_encode($outcome, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+
+	exit;
+}
+
 // NOTE: this script runs in the global scope, so local names must not collide
 // with grommunio's globals. In particular `$entryid` would clobber the global
 // EntryId helper ($GLOBALS['entryid']) that MAPISession::openMessageStore() uses.
@@ -97,13 +126,50 @@ header('Cache-Control: no-cache, no-transform');
 header('Connection: keep-alive');
 header('X-Accel-Buffering: no');
 
+// The request goes on when the browser goes away, and its progress and outcome
+// are kept for the window to fetch (AIJob). Without an id (an older client) it
+// ends with the connection, as before.
+$jobSeconds = 150;
+try {
+	$jobSeconds = AIConfig::get()->timeout + 30;
+}
+catch (Throwable $e) {
+	// reported below, where the configuration is read again
+}
+$job = AIJob::start((string) $mapisession->getUserName(), $jobId, $feature, $jobSeconds);
+if ($job !== null) {
+	ignore_user_abort(true);
+	register_shutdown_function(static function () use ($job): void {
+		$job->close();
+	});
+}
+
 /**
  * Emit one SSE event and push it to the client.
  */
-$emit = static function (string $event, array $data): void {
+$emit = static function (string $event, array $data) use ($job): void {
+	$job?->record($event, $data);
 	echo 'event: ' . $event . "\n";
 	echo 'data: ' . json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n\n";
 	flush();
+};
+
+// A reasoning model sends no text while it thinks, and a request may wait in
+// the service's queue first: without traffic, nginx (fastcgi_read_timeout) or a
+// proxy on the way ends the quiet stream. An SSE comment every 5 s keeps it open.
+$keepAlive = time();
+// Checked at the same pace: once the window cancelled the request, every
+// further call to the model ends at once.
+$cancelled = false;
+AIProvider::$onProgress = static function () use (&$keepAlive, &$cancelled, $job): bool {
+	if (time() - $keepAlive >= 5) {
+		echo ": keep-alive\n\n";
+		flush();
+		$keepAlive = time();
+		$cancelled = $cancelled || ($job !== null && $job->cancelled());
+	}
+
+	return !$cancelled;
 };
 
 try {

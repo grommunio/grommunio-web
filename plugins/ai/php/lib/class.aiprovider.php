@@ -35,6 +35,15 @@ abstract class AIProvider {
 	/** Why the provider stopped generating; 'length' once the cap was reached. */
 	protected ?string $finishReason = null;
 
+	/**
+	 * Called about once a second while a request to the model is under way,
+	 * also while nothing arrives (a reasoning model thinking, a queued request).
+	 * Returning false ends the request.
+	 *
+	 * @var null|callable fn(): bool
+	 */
+	public static $onProgress = null;
+
 	public function __construct(protected readonly AIConfig $config) {}
 
 	/**
@@ -108,6 +117,10 @@ abstract class AIProvider {
 			CURLOPT_CONNECTTIMEOUT => 15,
 			CURLOPT_RETURNTRANSFER => true,
 		]);
+		if (self::$onProgress !== null) {
+			curl_setopt($ch, CURLOPT_NOPROGRESS, false);
+			curl_setopt($ch, CURLOPT_PROGRESSFUNCTION, static fn (): int => (AIProvider::$onProgress)() === false ? 1 : 0);
+		}
 
 		if ($stream) {
 			return $this->execStreaming($ch, $onDelta);
