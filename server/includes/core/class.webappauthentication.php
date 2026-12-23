@@ -53,6 +53,26 @@ class WebAppAuthentication {
 	private static $_sessionSaveSupport = false;
 
 	/**
+	 * Seconds after the last renewal when the Keycloak access token is renewed.
+	 */
+	private const KEYCLOAK_RENEW_AFTER = 280;
+
+	/**
+	 * Session key holding the start time of a running token renewal, and the
+	 * seconds during which such a claim keeps other requests from renewing.
+	 * A claim left by a request that died meanwhile expires after that time.
+	 */
+	private const KEYCLOAK_RENEWAL_CLAIM = '_keycloak_renewal';
+	private const KEYCLOAK_RENEWAL_CLAIM_TTL = 30;
+
+	/**
+	 * Microseconds between two looks at the session while a request waits for
+	 * the renewal another request is running (only when its own access token
+	 * has already expired).
+	 */
+	private const KEYCLOAK_RENEWAL_POLL = 200000;
+
+	/**
 	 * Initialize and return the PHP and MAPI session helpers.
 	 *
 	 * @return array{0: WebAppSession, 1: MAPISession}
@@ -166,57 +186,177 @@ class WebAppAuthentication {
 	 * Checks if keycloak features are enabled and regenerates
 	 * the access token before expiration.
 	 *
+	 * The renewal talks to Keycloak (refresh, else token introspection). The
+	 * PHP session lock is held only to claim the renewal and to store its
+	 * result, never during those HTTP calls: every other request of this
+	 * browser waits for that lock in session_start(), and service requests,
+	 * index.php and plugin endpoints run with the session open, so a slow or
+	 * unreachable Keycloak would otherwise stall all of them. While one
+	 * request renews, the others go on with the current token as long as it
+	 * is still valid (the renewal starts 280 s after the last one); most
+	 * requests only restore their saved MAPI session and do not use it. Once
+	 * the token has expired (e.g. a device that slept for some minutes wakes
+	 * up and sends several requests at once), they wait for the running
+	 * renewal instead: a sign-in to gromox with the expired token would fail
+	 * and end the session. A renewal stores its result only if its claim is
+	 * still the current one and nobody renewed meanwhile. The session is left
+	 * open or closed as the caller had it.
+	 *
 	 * @return bool false when the request must stop and reauthenticate
 	 */
 	public static function regenerate_access_token() {
-		if (isset($_SESSION['_keycloak_auth'])) {
-			$_keycloak_auth = $_SESSION['_keycloak_auth'];
-			if (time() - $_keycloak_auth->get_last_refresh_time() > 280) {
-				if (!$_keycloak_auth->refresh_grant_req() && !$_keycloak_auth->validate_grant()) {
-					$reopenedSession = false;
-					$sessionActive = session_status() === PHP_SESSION_ACTIVE;
-					if (!$sessionActive) {
-						$reopenedSession = session_start();
-						$sessionActive = $reopenedSession;
-					}
-					$keycloak = null;
-					if ($sessionActive) {
-						$keycloak = $_keycloak_auth instanceof WebAppKeyCloak
-							? $_keycloak_auth
-							: WebAppKeyCloak::getInstance();
-					}
-					if ($keycloak !== null) {
-						header('Location:' . $keycloak->login_url($keycloak->redirect_url));
-					}
+		if (!WebAppAuthentication::isKeycloakRenewalDue($_SESSION['_keycloak_auth'] ?? null)) {
+			return true;
+		}
 
-					// Do not let a later authentication path reuse either the invalid
-					// Keycloak object or its encrypted access-token credentials. Keep
-					// the newly generated OAuth state in this same session.
-					unset($_SESSION['_keycloak_auth']);
-					$_SESSION[EncryptionStore::_SESSION_KEY] = [];
-					if ($reopenedSession) {
-						session_write_close();
-					}
-					WebAppAuthentication::$_errorCode = MAPI_E_END_OF_SESSION;
+		// Read the stored session again under its lock: another request may
+		// have renewed the token, or be renewing it right now.
+		$wasActive = session_status() === PHP_SESSION_ACTIVE;
+		if (!$wasActive && !session_start()) {
+			error_log('Keycloak token renewal skipped: the PHP session cannot be opened');
 
-					return false;
+			return true;
+		}
+		while (true) {
+			$_keycloak_auth = $_SESSION['_keycloak_auth'] ?? null;
+			$claim = $_SESSION[self::KEYCLOAK_RENEWAL_CLAIM] ?? null;
+			$claimed = is_array($claim) && time() - (int) ($claim['time'] ?? 0) < self::KEYCLOAK_RENEWAL_CLAIM_TTL;
+			if (!WebAppAuthentication::isKeycloakRenewalDue($_keycloak_auth) ||
+				($claimed && !$_keycloak_auth->is_expired())) {
+				if (!$wasActive) {
+					session_write_close();
 				}
-				$token = $_keycloak_auth->access_token->get_payload();
-				$user = $_keycloak_auth->access_token->get_claims('email');
-				WebAppAuthentication::_storeCredentialsInSession($user, $token);
-				$_keycloak_auth->set_last_refresh_time(time());
-				// Persist the updated Keycloak auth to the session.
-				// After read_and_close the session is not active, so
-				// briefly reopen it for writing.
-				if (session_status() !== PHP_SESSION_ACTIVE) {
-					session_start();
-				}
-				$_SESSION['_keycloak_auth'] = $_keycloak_auth;
+
+				return true;
+			}
+			if (!$claimed) {
+				break;
+			}
+			// Another request is renewing and this one's token has expired:
+			// wait for that renewal (its claim ends with it, or expires).
+			session_write_close();
+			usleep(self::KEYCLOAK_RENEWAL_POLL);
+			if (!session_start()) {
+				error_log('Keycloak token renewal not awaited: the PHP session cannot be opened again');
+
+				return true;
+			}
+		}
+		$claimId = bin2hex(random_bytes(16));
+		$renewedBefore = $_keycloak_auth->get_last_refresh_time();
+		$_SESSION[self::KEYCLOAK_RENEWAL_CLAIM] = ['id' => $claimId, 'time' => time()];
+		session_write_close();
+
+		$renewed = false;
+		$finished = false;
+
+		try {
+			$renewed = $_keycloak_auth->refresh_grant_req() || $_keycloak_auth->validate_grant();
+			$finished = true;
+		}
+		finally {
+			$reopened = session_start();
+			$claim = $reopened ? ($_SESSION[self::KEYCLOAK_RENEWAL_CLAIM] ?? null) : null;
+			$ownClaim = is_array($claim) && ($claim['id'] ?? null) === $claimId;
+			if ($ownClaim) {
+				unset($_SESSION[self::KEYCLOAK_RENEWAL_CLAIM]);
+			}
+			if ($reopened && !$finished && !$wasActive) {
 				session_write_close();
 			}
 		}
+		if (!$reopened) {
+			error_log('Keycloak token renewal not stored: the PHP session cannot be opened again');
+
+			return true;
+		}
+		$stored = $_SESSION['_keycloak_auth'] ?? null;
+		if (!$ownClaim || !$stored instanceof KeyCloak || $stored->get_last_refresh_time() !== $renewedBefore) {
+			// Signed out, the session destroyed, or another request took over
+			// a stale claim meanwhile: keep what is stored, store nothing.
+			if (!$wasActive) {
+				session_write_close();
+			}
+
+			return true;
+		}
+		if (!$renewed) {
+			$keycloak = $_keycloak_auth instanceof WebAppKeyCloak
+				? $_keycloak_auth
+				: WebAppKeyCloak::getInstance();
+			if ($keycloak !== null) {
+				header('Location:' . $keycloak->login_url($keycloak->redirect_url));
+			}
+
+			// Do not let a later authentication path reuse either the invalid
+			// Keycloak object or its encrypted access-token credentials. Keep
+			// the newly generated OAuth state in this same session.
+			unset($_SESSION['_keycloak_auth']);
+			$_SESSION[EncryptionStore::_SESSION_KEY] = [];
+			if (!$wasActive) {
+				session_write_close();
+			}
+			WebAppAuthentication::$_errorCode = MAPI_E_END_OF_SESSION;
+
+			return false;
+		}
+		$token = $_keycloak_auth->access_token->get_payload();
+		$user = $_keycloak_auth->access_token->get_claims('email');
+		WebAppAuthentication::_storeCredentialsInSession($user, $token);
+		$_keycloak_auth->set_last_refresh_time(time());
+		$_SESSION['_keycloak_auth'] = $_keycloak_auth;
+		if (!$wasActive) {
+			session_write_close();
+		}
 
 		return true;
+	}
+
+	/**
+	 * Returns true if $keycloakAuth is a Keycloak login whose access token is
+	 * due for renewal.
+	 *
+	 * @param mixed $keycloakAuth the stored Keycloak login, if any
+	 *
+	 * @return bool
+	 */
+	private static function isKeycloakRenewalDue($keycloakAuth) {
+		return $keycloakAuth instanceof KeyCloak &&
+			time() - (int) $keycloakAuth->get_last_refresh_time() > self::KEYCLOAK_RENEW_AFTER;
+	}
+
+	/**
+	 * Runs $call, which talks to Keycloak and returns true on success,
+	 * without holding the PHP session lock. Other requests of this browser
+	 * wait for that lock in session_start() and must not wait for Keycloak
+	 * too. An open session is closed before and opened again after the call;
+	 * $_SESSION then carries what other requests stored meanwhile.
+	 *
+	 * @param callable $call the Keycloak request(s)
+	 *
+	 * @return bool false if $call failed, or if the session could not be
+	 *              opened again (nothing could be stored then)
+	 */
+	private static function withoutSessionLock(callable $call) {
+		if (session_status() !== PHP_SESSION_ACTIVE) {
+			return (bool) $call();
+		}
+		session_write_close();
+		$reopened = false;
+
+		try {
+			$result = (bool) $call();
+		}
+		finally {
+			$reopened = session_start();
+		}
+		if (!$reopened) {
+			error_log('Keycloak sign-in not completed: the PHP session cannot be opened again');
+
+			return false;
+		}
+
+		return $result;
 	}
 
 	/**
@@ -440,8 +580,11 @@ class WebAppAuthentication {
 	public static function authenticateWithAccessToken($code, $state = null) {
 		$keycloak = WebAppKeyCloak::getInstance();
 		if (!is_null($keycloak)) {
+			// With the session open (index.php), the state is consumed under the
+			// session lock, so a replayed callback fails; the code exchange then
+			// runs without the lock.
 			if (is_string($code) && $keycloak->consumeState($state) &&
-				$keycloak->client_credential_grant_req($code) && $keycloak->validate_grant()) {
+				WebAppAuthentication::withoutSessionLock(static fn () => $keycloak->client_credential_grant_req($code) && $keycloak->validate_grant())) {
 				$keycloak->set_last_refresh_time(time());
 				$_SESSION['_keycloak_auth'] = $keycloak;
 
