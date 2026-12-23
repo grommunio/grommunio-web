@@ -1,0 +1,82 @@
+{
+    "name": "spomky-labs/pki-framework",
+    "description": "A PHP framework for managing Public Key Infrastructures. It comprises X.509 public key certificates, attribute certificates, certification requests and certification path validation.",
+    "homepage": "https://github.com/spomky-labs/pki-framework",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "x509",
+        "x.509",
+        "certificate",
+        "attribute certificate",
+        "ac",
+        "certification request",
+        "csr",
+        "pem",
+        "public key",
+        "private key",
+        "certificate",
+        "cryptography",
+        "asn1",
+        "algorithm identifier",
+        "rsa",
+        "ec",
+        "public key",
+        "private key",
+        "signature",
+        "pkcs",
+        "cryptography",
+        "encrypt",
+        "decrypt",
+        "sign",
+        "verify",
+        "asn1",
+        "asn.1",
+        "x690",
+        "x.690",
+        "der"
+    ],
+    "authors": [
+        {
+            "name": "Joni Eskelinen",
+            "email": "jonieske@gmail.com",
+            "role": "Original developer"
+        },
+        {
+            "name": "Florent Morselli",
+            "email": "florent.morselli@spomky-labs.com",
+            "role": "Spomky-Labs PKI Framework developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "brick/math": "^0.10|^0.11|^0.12|^0.13|^0.14|^0.15|^0.16|^0.17|^0.18|^0.19|^0.20|^1.0"
+    },
+    "require-dev": {
+        "ext-gmp": "*",
+        "ext-openssl": "*",
+        "roave/security-advisories": "dev-latest",
+        "symfony/string": "^6.4|^7.0|^8.0",
+        "symfony/var-dumper": "^6.4|^7.0|^8.0"
+    },
+    "suggest": {
+        "ext-openssl": "For OpenSSL based cyphering",
+        "ext-sodium": "To verify Ed25519 signatures where the OpenSSL extension has no EdDSA",
+        "ext-gmp": "For better performance (or BCMath)",
+        "ext-bcmath": "For better performance (or GMP)"
+    },
+    "autoload": {
+        "psr-4": {
+            "SpomkyLabs\\Pki\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SpomkyLabs\\Pki\\Test\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "@composer exec -- phpunit-11 --configuration .ci-tools/phpunit.xml.dist"
+    }
+}
