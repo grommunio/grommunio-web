@@ -197,17 +197,17 @@ test('ordinary southern daylight time starts after the later transition', functi
 	});
 });
 
-test('a year with one offset increase returns the current offset and no daylight period', function() {
+test('a year with one offset increase returns the new offset and no daylight period', function() {
 	useZone(oneTransition(300, 360));
-	assertFixed(DateApi.getTimezoneStruct(), (new Date()).getTimezoneOffset());
+	assertFixed(DateApi.getTimezoneStruct(), 360);
 });
 
-test('a year with one offset decrease returns the current offset and no daylight period', function() {
+test('a year with one offset decrease returns the new offset and no daylight period', function() {
 	useZone(oneTransition(360, 300));
-	assertFixed(DateApi.getTimezoneStruct(), (new Date()).getTimezoneOffset());
+	assertFixed(DateApi.getTimezoneStruct(), 300);
 });
 
 test('a single fractional-hour transition is kept in minutes', function() {
 	useZone(oneTransition(-345, -285));
-	assertFixed(DateApi.getTimezoneStruct(), (new Date()).getTimezoneOffset());
+	assertFixed(DateApi.getTimezoneStruct(), -285);
 });
