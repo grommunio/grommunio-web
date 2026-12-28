@@ -32,6 +32,7 @@ Fixes:
   for x alone
 
 Enhancements:
+* Recipient suggestions: the user's own distribution lists are offered by name
 
 * AI assistant: an answer is no longer lost when the connection drops while the
   model is working; the window fetches it once the connection is back

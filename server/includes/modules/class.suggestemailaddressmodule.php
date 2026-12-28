@@ -159,6 +159,14 @@ class suggestEmailAddressModule extends Module {
 
 		$query = trim((string) ($action['query'] ?? ''));
 		$free = self::MAX_SUGGESTIONS - count($data['results']);
+		if ($free > 0 && mb_strlen($query) >= self::DIRECTORY_MIN_CHARS) {
+			foreach ($this->getPersonalDistLists($query, $free, $data['results']) as $recipient) {
+				$recipient['id'] = count($data['results']) + 1;
+				$data['results'][] = $recipient;
+			}
+		}
+
+		$free = self::MAX_SUGGESTIONS - count($data['results']);
 		if ($free > 0 && ENABLE_DIRECTORY_SUGGESTIONS && ($action['directory'] ?? true) !== false &&
 			mb_strlen($query) >= self::DIRECTORY_MIN_CHARS) {
 			$known = [];
@@ -171,24 +179,13 @@ class suggestEmailAddressModule extends Module {
 			}
 			$data['directory_searched'] = true;
 		}
-		// The user's own distribution lists have no e-mail address, so neither the
-		// history nor the directory lookup above can offer them by name.
-		$free = self::MAX_SUGGESTIONS - count($data['results']);
-		if ($free > 0 && mb_strlen($query) >= self::DIRECTORY_MIN_CHARS) {
-			foreach ($this->getPersonalDistLists($query, $free, $data['results']) as $recipient) {
-				$recipient['id'] = count($data['results']) + 1;
-				$data['results'][] = $recipient;
-			}
-		}
 
 		return $data;
 	}
 
 	/**
 	 * Personal distribution lists of the default contacts folder whose name contains
-	 * the query, as recipients the way the address book turns such a list into one
-	 * (MAPIPDL with the wrapped contact provider entryid), so that sending expands
-	 * them into their members.
+	 * the query, in the form the address book returns them.
 	 *
 	 * @param string $query   search text
 	 * @param int    $limit   maximum number of entries
