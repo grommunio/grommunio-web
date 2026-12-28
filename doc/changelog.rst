@@ -3,6 +3,8 @@ grommunio-web 5.3.x (development)
 
 Fixes:
 
+* Settings: saving a setting no longer resets the names of renamed default
+  folders; only choosing another language does
 * Calendar and tasks: the recurrence dialog no longer accepts an end date before
   the start. An appointment series without any occurrence is refused, and
   pasting a series with an end date keeps its length
