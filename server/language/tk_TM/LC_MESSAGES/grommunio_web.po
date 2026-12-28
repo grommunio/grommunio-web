@@ -3569,6 +3569,9 @@ msgstr "Iş salgysy"
 msgid "Other Address"
 msgstr "Başga salgy"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Iş telefony"
 

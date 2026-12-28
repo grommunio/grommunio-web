@@ -3566,6 +3566,9 @@ msgstr "Жұмыс мекенжайы"
 msgid "Other Address"
 msgstr "Басқа мекенжай"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Жұмыс телефоны"
 

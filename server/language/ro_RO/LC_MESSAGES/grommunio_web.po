@@ -3566,6 +3566,9 @@ msgstr "Adresă de serviciu"
 msgid "Other Address"
 msgstr "Altă adresă"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Telefon de serviciu"
 

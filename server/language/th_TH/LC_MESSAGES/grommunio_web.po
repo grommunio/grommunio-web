@@ -3566,6 +3566,9 @@ msgstr "ที่อยู่ที่ทำงาน"
 msgid "Other Address"
 msgstr "ที่อยู่อื่น"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "โทรศัพท์ที่ทำงาน"
 

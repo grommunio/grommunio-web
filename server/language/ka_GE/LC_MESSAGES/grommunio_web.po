@@ -3566,6 +3566,9 @@ msgstr "სამსახურის მისამართი"
 msgid "Other Address"
 msgstr "სხვა მისამართი"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "სამსახურის ტელეფონი"
 

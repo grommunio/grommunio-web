@@ -3569,6 +3569,9 @@ msgstr "Llamk'ay tiyana"
 msgid "Other Address"
 msgstr "Huk tiyana"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Llamk'ay karu rimana"
 

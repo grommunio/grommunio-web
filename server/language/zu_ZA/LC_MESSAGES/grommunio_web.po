@@ -3566,6 +3566,9 @@ msgstr "Ikheli lasemsebenzini"
 msgid "Other Address"
 msgstr "Elinye ikheli"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Ucingo lwasemsebenzini"
 

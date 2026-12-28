@@ -3566,6 +3566,9 @@ msgstr "Ish manzili"
 msgid "Other Address"
 msgstr "Boshqa manzil"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Ish telefoni"
 

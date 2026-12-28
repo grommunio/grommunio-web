@@ -3584,6 +3584,9 @@ msgstr "Üzleti cím"
 msgid "Other Address"
 msgstr "Egyéb cím"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Üzleti telefon"
 

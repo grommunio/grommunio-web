@@ -3566,6 +3566,9 @@ msgstr "የስራ አድራሻ"
 msgid "Other Address"
 msgstr "ሌላ አድራሻ"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "የስራ ስልክ"
 

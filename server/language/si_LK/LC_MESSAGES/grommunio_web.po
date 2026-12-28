@@ -3566,6 +3566,9 @@ msgstr "ව්‍යාපාරික ලිපිනය"
 msgid "Other Address"
 msgstr "වෙනත් ලිපිනය"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "ව්‍යාපාරික දුරකථනය"
 

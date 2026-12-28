@@ -3566,6 +3566,9 @@ msgstr "Laneko helbidea"
 msgid "Other Address"
 msgstr "Beste helbide bat"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Laneko telefonoa"
 

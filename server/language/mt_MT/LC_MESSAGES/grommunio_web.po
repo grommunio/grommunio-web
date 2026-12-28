@@ -3623,6 +3623,9 @@ msgstr "Indirizz tax-xogħol"
 msgid "Other Address"
 msgstr "Indirizz ieħor"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Telefon tax-xogħol"
 

@@ -3566,6 +3566,9 @@ msgstr "Besigheidsadres"
 msgid "Other Address"
 msgstr "Ander adres"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Besigheidstelefoon"
 

@@ -3566,6 +3566,9 @@ msgstr "Жумуш дареги"
 msgid "Other Address"
 msgstr "Башка дарек"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Жумуш телефону"
 

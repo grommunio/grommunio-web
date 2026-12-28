@@ -3567,6 +3567,9 @@ msgstr "آدرس کسب و کار"
 msgid "Other Address"
 msgstr "آدرس دیگر"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "تلفن کسب و کار"
 

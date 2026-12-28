@@ -3566,6 +3566,9 @@ msgstr "Anwani ya kazini"
 msgid "Other Address"
 msgstr "Anwani nyingine"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Simu ya kazini"
 

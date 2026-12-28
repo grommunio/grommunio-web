@@ -3566,6 +3566,9 @@ msgstr "Cyfeiriad busnes"
 msgid "Other Address"
 msgstr "Cyfeiriad arall"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Ffôn busnes"
 

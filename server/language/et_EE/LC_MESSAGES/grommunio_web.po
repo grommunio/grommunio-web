@@ -3574,6 +3574,9 @@ msgstr "Äriühingu aadress"
 msgid "Other Address"
 msgstr "Muu aadress"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Äritelefon"
 

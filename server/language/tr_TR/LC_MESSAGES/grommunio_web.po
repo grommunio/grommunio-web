@@ -3569,6 +3569,9 @@ msgstr "Iş Adresi"
 msgid "Other Address"
 msgstr "Diyer adres"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "İş Telefonu"
 

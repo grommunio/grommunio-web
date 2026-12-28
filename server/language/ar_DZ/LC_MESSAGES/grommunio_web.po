@@ -3675,6 +3675,9 @@ msgstr "عنوان العمل"
 msgid "Other Address"
 msgstr "عنوان آخر"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "هاتف العمل"
 

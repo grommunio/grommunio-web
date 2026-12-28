@@ -3567,6 +3567,9 @@ msgstr "Heimilisfang fyrirtækis"
 msgid "Other Address"
 msgstr "Annað heimilisfang"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Vinnusími"
 

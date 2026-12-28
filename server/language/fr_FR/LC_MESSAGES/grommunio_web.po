@@ -3569,6 +3569,9 @@ msgstr "Adresse professionnelle"
 msgid "Other Address"
 msgstr "Autre adresse"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Téléphone professionnel"
 

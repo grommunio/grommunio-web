@@ -3612,6 +3612,9 @@ msgstr "Arbetsadress"
 msgid "Other Address"
 msgstr "Övrig adress"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Arbetstelefon"
 
