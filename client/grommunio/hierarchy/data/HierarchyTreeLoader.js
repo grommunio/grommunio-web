@@ -311,7 +311,7 @@ Grommunio.hierarchy.data.HierarchyTreeLoader = Ext.extend(Ext.tree.TreeLoader, {
 
 				var treeNode = this.tree.getTreeNode(record);
 
-				if (!treeNode) {
+				if (!treeNode && this.isParentRendered(record)) {
 					var parentNode = this.getFilteredParentNode(record);
 					var nodeType = 'folder';
 
@@ -322,8 +322,11 @@ Grommunio.hierarchy.data.HierarchyTreeLoader = Ext.extend(Ext.tree.TreeLoader, {
 
 					var newNode = this.createNode(Ext.apply({ nodeType: nodeType, folder: record }, this.nodeConfig));
 					parentNode.appendChild(newNode);
-					parentNode.expand();
-					this.deferExpandNode = false;
+					// A refresh must not unfold the tree.
+					if (store.refreshing !== true) {
+						parentNode.expand();
+						this.deferExpandNode = false;
+					}
 				}
 			}
 		}
@@ -370,7 +373,9 @@ Grommunio.hierarchy.data.HierarchyTreeLoader = Ext.extend(Ext.tree.TreeLoader, {
 				newParentNode = this.tree.getRootNode();
 			}
 
-			if (curParentNode !== newParentNode) {
+			if (!this.isParentRendered(record)) {
+				treeNode.remove(true);
+			} else if (curParentNode !== newParentNode) {
 				// It doesn't matter if there is a parentNode or not,
 				// when we do appendChild, the parentNode will detect
 				// if this is a move or not.
@@ -597,6 +602,27 @@ Grommunio.hierarchy.data.HierarchyTreeLoader = Ext.extend(Ext.tree.TreeLoader, {
 		}
 
 		return node;
+	},
+
+	/**
+	 * Check if the node which must contain the given folder exists. It does not when one of
+	 * its own parents was never expanded, expanding that one will create all nodes below it.
+	 * @param {Grommunio.hierarchy.data.MAPIFolderRecord} folder The folder which is being checked
+	 * @return {Boolean} False when there is no node yet to which the folder can be added
+	 * @private
+	 */
+	isParentRendered: function(folder)
+	{
+		if (folder.isFavoritesFolder()) {
+			return true;
+		}
+
+		var parent = folder.getParentFolder();
+		while (parent && !this.tree.nodeFilter(parent)) {
+			parent = parent.getParentFolder();
+		}
+
+		return !parent || parent.isIPMSubTree() || !!this.tree.getNodeById(parent.get('entryid'));
 	},
 
 	/**

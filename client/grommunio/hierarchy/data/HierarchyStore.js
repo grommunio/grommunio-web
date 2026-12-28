@@ -50,6 +50,21 @@ Grommunio.hierarchy.data.HierarchyStore = Ext.extend(Grommunio.core.data.IPFStor
 	notificationSubjectLength: 128,
 
 	/**
+	 * The path of the settings with the opened shared stores.
+	 * @property
+	 * @type String
+	 * @private
+	 */
+	sharedStoresPath: 'grommunio/v1/contexts/hierarchy/shared_stores',
+
+	/**
+	 * @cfg {Array} refreshFields The folder fields which {@link #refresh} updates, the others
+	 * are not part of the hierarchy list.
+	 */
+	refreshFields: ['parent_entryid', 'display_name', 'container_class', 'folder_type', 'extended_flags', 'content_count',
+		'content_unread', 'assoc_content_count', 'has_subfolder', 'access', 'rights'],
+
+	/**
 	 * @constructor
 	 * @param {Object} config Configuration object
 	 */
@@ -1029,6 +1044,236 @@ Grommunio.hierarchy.data.HierarchyStore = Ext.extend(Grommunio.core.data.IPFStor
 	sendSharedStoreHierarchyUpdate: function(initial)
 	{
 		this.sendSimpleActionToServer(Grommunio.core.Actions['sharedstoreupdate'], undefined, {initial: initial === true});
+	},
+
+	/**
+	 * Fetch the opened stores with their folders and apply what has changed since they were loaded.
+	 * Unlike {@link #reload} this keeps the folder records, and with them the state of the trees.
+	 */
+	refresh: function()
+	{
+		var actions = Grommunio.core.Actions;
+		if (this.getCount() === 0 || this.proxy.isExecuting(actions['list']) || this.proxy.isExecuting('opensharedfolder')) {
+			return;
+		}
+
+		// The server does not know yet about a store which was just opened or closed here.
+		var settings = container.getSettingsModel();
+		var pending = settings.modified.concat(settings.deleted).some(function(setting) {
+			return (setting.path || setting).indexOf(this.sharedStoresPath) === 0;
+		}, this);
+		var opened = this.getSharedStoresState();
+
+		this.sendSimpleActionToServer(actions['list'], function(response, options, success) {
+			this.onRefreshResponse(response, success, !pending && opened === this.getSharedStoresState());
+		});
+	},
+
+	/**
+	 * @return {String} The shared stores which are opened according to the settings
+	 * @private
+	 */
+	getSharedStoresState: function()
+	{
+		return JSON.stringify(container.getSettingsModel().get(this.sharedStoresPath, true) || {});
+	},
+
+	/**
+	 * Callback for {@link #refresh}.
+	 * @param {Object} response The {@link Grommunio.hierarchy.data.MAPIStoreRecord stores} read by the reader
+	 * @param {Boolean} success True if the request was successful
+	 * @param {Boolean} syncStores True to open and close shared stores as well
+	 * @private
+	 */
+	onRefreshResponse: function(response, success, syncStores)
+	{
+		if (success === false || !response || !Array.isArray(response.records)) {
+			return;
+		}
+
+		this.refreshing = true;
+		try {
+			if (syncStores) {
+				this.closeMissingStores(response.records);
+			}
+			Ext.each(response.records, function(newStore) {
+				this.mergeStoreRecord(newStore, syncStores);
+			}, this);
+		} finally {
+			this.refreshing = false;
+		}
+	},
+
+	/**
+	 * Close the shared stores which are not opened anymore. The server knows that already,
+	 * so nothing is saved.
+	 * @param {Grommunio.hierarchy.data.MAPIStoreRecord[]} newStores The stores as read from the server
+	 * @private
+	 */
+	closeMissingStores: function(newStores)
+	{
+		var missing = this.getRange().filter(function(mapiStore) {
+			return mapiStore.isSharedStore() && !newStores.some(function(newStore) {
+				return this.idComparison(newStore.get('store_entryid'), mapiStore.get('store_entryid'));
+			}, this);
+		}, this);
+
+		Ext.each(missing, this.closeStoreRecord, this);
+	},
+
+	/**
+	 * Remove a shared store from the hierarchy without telling the server.
+	 * @param {Grommunio.hierarchy.data.MAPIStoreRecord} mapiStore The store to remove
+	 * @private
+	 */
+	closeStoreRecord: function(mapiStore)
+	{
+		this.remove(mapiStore, false);
+		this.removed.remove(mapiStore);
+
+		var settings = container.getSettingsModel();
+		settings.removeSettingsObject(this.getSharedStorePath(mapiStore), settings.settings);
+	},
+
+	/**
+	 * Add a store which was read from the server to the hierarchy.
+	 * @param {Grommunio.hierarchy.data.MAPIStoreRecord} newStore The store to add
+	 * @private
+	 */
+	openStoreRecord: function(newStore)
+	{
+		if (newStore.isSharedStore()) {
+			var settings = container.getSettingsModel();
+			Ext.each(this.getSharedFolderTypes(newStore), function(type) {
+				settings.applySettingsObject(this.getSharedStorePath(newStore) + '/' + type, { folder_type: type }, settings.settings);
+			}, this);
+		}
+
+		this.loadRecords({ records: [ newStore ] }, { add: true, actionType: Grommunio.core.Actions['list'] }, true);
+	},
+
+	/**
+	 * @param {Grommunio.hierarchy.data.MAPIStoreRecord} mapiStore The shared store
+	 * @return {String} The path of the settings of the store
+	 * @private
+	 */
+	getSharedStorePath: function(mapiStore)
+	{
+		return this.sharedStoresPath + '/' + Grommunio.core.Util.bin2hex(mapiStore.get('user_name').toLowerCase());
+	},
+
+	/**
+	 * @param {Grommunio.hierarchy.data.MAPIStoreRecord} mapiStore The shared store
+	 * @return {String[]} The types of the folders which are opened, 'all' for the entire store
+	 * @private
+	 */
+	getSharedFolderTypes: function(mapiStore)
+	{
+		return ['all', 'inbox', 'calendar', 'contact', 'note', 'task'].filter(function(type) {
+			return !Ext.isEmpty(mapiStore.get('shared_folder_' + type));
+		});
+	},
+
+	/**
+	 * Apply a freshly read store to the same store in the hierarchy.
+	 * @param {Grommunio.hierarchy.data.MAPIStoreRecord} newStore The store as read from the server
+	 * @param {Boolean} syncStores True to open and close shared stores as well
+	 * @private
+	 */
+	mergeStoreRecord: function(newStore, syncStores)
+	{
+		var mapiStore = this.getById(newStore.get('store_entryid'));
+		if (!mapiStore) {
+			if (syncStores) {
+				this.openStoreRecord(newStore);
+			}
+			return;
+		}
+
+		newStore.createSubStores();
+		var newFolders = newStore.getSubStore('folders');
+		var newFavorites = newStore.getSubStore('favorites');
+
+		// Other shared folders, or a store which became (un)available, need another tree.
+		var same = this.getSharedFolderTypes(newStore).join() === this.getSharedFolderTypes(mapiStore).join();
+		mapiStore.getSubStore('folders').each(function(folder) {
+			if (folder.isSharedFolder() || folder.isIPMSubTree()) {
+				var newFolder = newFolders.getById(folder.get('entryid'));
+				same = same && !!newFolder && newFolder.get('is_unavailable') === folder.get('is_unavailable');
+			}
+			return same;
+		});
+
+		if (!same && syncStores && mapiStore.isSharedStore()) {
+			this.closeStoreRecord(mapiStore);
+			this.openStoreRecord(newStore);
+			return;
+		}
+
+		if (same) {
+			this.mergeFolders(mapiStore.getSubStore('folders'), newFolders);
+			if (mapiStore.isDefaultStore() && mapiStore.getSubStore('favorites') && newFavorites) {
+				this.mergeFolders(mapiStore.getSubStore('favorites'), newFavorites);
+			}
+		}
+
+		Ext.destroy(newFolders, newFavorites);
+	},
+
+	/**
+	 * Add, update and remove the folders of a substore like the server notifications do.
+	 * @param {Grommunio.hierarchy.data.IPFSubStore} folders The substore to change
+	 * @param {Grommunio.hierarchy.data.IPFSubStore} newFolders The substore with the current folders
+	 * @private
+	 */
+	mergeFolders: function(folders, newFolders)
+	{
+		var added = [];
+		var changed = [];
+		var removed = [];
+
+		newFolders.each(function(newFolder) {
+			var folder = folders.getById(newFolder.get('entryid'));
+			if (!folder) {
+				added.push(newFolder.copy());
+			} else if (!folder.dirty) {
+				var values = {};
+				Ext.each(this.refreshFields, function(field) {
+					if (folder.get(field) !== newFolder.get(field)) {
+						values[field] = newFolder.get(field);
+					}
+				});
+				if (!Ext.isEmpty(Object.keys(values))) {
+					changed.push({ folder: folder, values: values });
+				}
+			}
+		}, this);
+
+		folders.each(function(folder) {
+			if (!folder.phantom && !newFolders.getById(folder.get('entryid'))) {
+				removed.push(folder);
+			}
+		});
+
+		// Folders can have been moved into added ones, or out of removed ones.
+		if (!Ext.isEmpty(added)) {
+			folders.onNotify(Grommunio.core.data.Notifications.objectCreated, null, added);
+		}
+
+		Ext.each(changed, function(change) {
+			change.folder.setEventPropagation(false);
+			change.folder.beginEdit();
+			for (var field in change.values) {
+				change.folder.set(field, change.values[field]);
+			}
+			change.folder.endEdit();
+			change.folder.commit();
+			change.folder.setEventPropagation(true);
+		});
+
+		if (!Ext.isEmpty(removed)) {
+			folders.onNotify(Grommunio.core.data.Notifications.objectDeleted, removed);
+		}
 	},
 
 	/**
