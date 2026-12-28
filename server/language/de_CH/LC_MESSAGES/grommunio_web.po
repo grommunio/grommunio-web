@@ -3573,7 +3573,7 @@ msgid "Other Address"
 msgstr "Weitere Adresse"
 
 msgid "This is the mailing address"
-msgstr ""
+msgstr "Dies ist die Postanschrift"
 
 msgid "Business Phone"
 msgstr "Telefon geschäftlich"
