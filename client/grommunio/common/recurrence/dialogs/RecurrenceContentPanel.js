@@ -166,6 +166,17 @@ Grommunio.common.recurrence.dialogs.RecurrenceContentPanel = Ext.extend(Grommuni
 	 */
 	onOk: function()
 	{
+		var error = this.record.get('recurring') ? this.recurrencePanel.getEndDateError() : '';
+		if (error) {
+			Ext.MessageBox.show({
+				title: _('Range of recurrence'),
+				msg: error,
+				cls: Ext.MessageBox.WARNING_CLS,
+				buttons: Ext.MessageBox.OK
+			});
+			return;
+		}
+
 		// When this was already an existing recurring series, then we must warn the user that all previously
 		// created exceptions will be discarded. When this is a new series, then we can directly start
 		// creating the new recurrence.

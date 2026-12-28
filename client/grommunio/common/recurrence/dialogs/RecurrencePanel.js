@@ -441,6 +441,20 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 	},
 
 	/**
+	 * Check that a series which ends by a date does not end before it starts.
+	 * @return {String} The error to show, or an empty string
+	 */
+	getEndDateError: function()
+	{
+		if (this.record.get('recurrence_term') !== Grommunio.common.recurrence.data.RecurrenceEnd.ON_DATE) {
+			return '';
+		}
+
+		this.endOnDateField.setMinValue(this.startDateField.getValue());
+		return this.endOnDateField.validate() ? '' : this.endOnDateField.getActiveError();
+	},
+
+	/**
 	 * Event handler which is fired when the duration field has been updated.
 	 * This will calculate the correct startocc and endocc values, and updates the record.
 	 * @param {Ext.form.Field} field The field which has changed
@@ -621,6 +635,7 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 			endDate = startDate.clone();
 		}
 		this.startDateField.setValue(startDate);
+		this.endOnDateField.setMinValue(startDate.clearTime(true));
 		if (!this.isTaskRecord(record)) {
 			var startOcc = record.get('recurrence_startocc');
 			var endOcc = record.get('recurrence_endocc');
@@ -667,7 +682,7 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 				if (contentReset === true || record.isModifiedSinceLastUpdate('recurrence_numoccur')) {
 					this.endOccurrencesSpinner.setValue(record.get('recurrence_numoccur'));
 				}
-				if (contentReset === true) {
+				if (contentReset === true || (record.isModifiedSinceLastUpdate('recurrence_start') && startDate > this.endOnDateField.getValue())) {
 					this.endOnDateField.setValue(startDate.clearTime(true));
 				}
 				break;
@@ -681,6 +696,7 @@ Grommunio.common.recurrence.dialogs.RecurrencePanel = Ext.extend(Ext.Panel, {
 				}
 				break;
 		}
+		this.endOnDateField.validate();
 
 		if (!this.isTaskRecord(record)) {
 			this.alldayCheckbox.setValue(record.get('alldayevent'));
