@@ -51,6 +51,17 @@ Grommunio.calendar.CalendarContextModel = Ext.extend(Grommunio.core.MultiFolderC
 	date: undefined,
 
 	/**
+	 * The value of the setting 'default_merge_state' by which the {@link #groupings}
+	 * were last arranged, see {@link #applyMergeSetting}.
+	 * When this context is {@link #stateful stateful}, this option will be
+	 * saved in the settings.
+	 * @property
+	 * @type Boolean
+	 * @private
+	 */
+	merge_applied: undefined,
+
+	/**
 	 * When searching, this property marks the {@link Grommunio.core.ContextModel#getCurrentDataMode datamode}
 	 * which was used before {@link #onSearchStart searching started} the datamode was switched to
 	 * {@link Grommunio.calendar.data.DataModes#SEARCH}.
@@ -137,6 +148,7 @@ Grommunio.calendar.CalendarContextModel = Ext.extend(Grommunio.core.MultiFolderC
 	enable: function(folder, suspended)
 	{
 		this.default_merge_state = container.getSettingsModel().get('grommunio/v1/contexts/calendar/default_merge_state');
+		this.applyMergeSetting();
 
 		// Enable the superclass with suspended enabled, so we can safely change the date
 		// after the superclass has been enabled.
@@ -148,6 +160,58 @@ Grommunio.calendar.CalendarContextModel = Ext.extend(Grommunio.core.MultiFolderC
 		if (suspended !== true) {
 			this.resumeLoading();
 		}
+	},
+
+	/**
+	 * Arrange the calendars shown when the setting "View multiple calendars in" has
+	 * changed: all in one group (overlay) or one group each (side-by-side).
+	 * @private
+	 */
+	applyMergeSetting: function()
+	{
+		var merge = this.default_merge_state === true;
+		if (this.merge_applied === merge) {
+			return;
+		}
+		// Without a remembered setting, groups may have been merged by hand
+		var keep = !merge && !Ext.isDefined(this.merge_applied);
+		this.merge_applied = merge;
+
+		var folders = [];
+		Ext.iterate(this.groupings, function(key, group) {
+			folders = Ext.unique(folders.concat(group.folders || []));
+		});
+
+		if (!keep && folders.length > 1) {
+			var current = this.groupings[this.active_group];
+			var active = current && current.active || folders[0];
+
+			this.groupings = {};
+			Ext.each(merge ? [ folders ] : folders, function(group) {
+				var groupId = Ext.id(null, 'group-');
+				group = [].concat(group);
+				var hasActive = group.indexOf(active) > -1;
+				this.groupings[groupId] = { folders: group, active: hasActive ? active : group[0] };
+				if (hasActive) {
+					this.active_group = groupId;
+				}
+			}, this);
+		}
+
+		this.saveState();
+	},
+
+	/**
+	 * When {@link #stateful} the State object which should be saved into the
+	 * {@link Ext.state.Manager}.
+	 * @return {Object} The state object
+	 * @protected
+	 */
+	getState: function()
+	{
+		var state = Grommunio.calendar.CalendarContextModel.superclass.getState.call(this) || {};
+
+		return Ext.apply(state, { merge_applied: this.merge_applied });
 	},
 
 	disable: function()
