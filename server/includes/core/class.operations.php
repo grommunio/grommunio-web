@@ -2314,6 +2314,56 @@ class Operations {
 	}
 
 	/**
+	 * Get the timezone rules a series is saved with. The client can only guess
+	 * them, so the definition of its timezone is preferred.
+	 *
+	 * @param array        $props properties sent by the client
+	 * @param false|string $tzdef binary timezone definition of $props['timezone_iana']
+	 *
+	 * @return array timezone rules for Recurrence::setRecurrence()
+	 */
+	private function getRecurrenceTimezone(array $props, $tzdef): array {
+		if ($tzdef !== false) {
+			$tz = TimezoneUtil::GetTzFromTimezoneDef(parseTimezoneDefinition($tzdef));
+			if ($this->isTimezoneCurrent($tz, $props['timezone_iana'])) {
+				return $tz;
+			}
+		}
+
+		$tz = [];
+		foreach (['timezone', 'timezonedst', 'dststartmonth', 'dststartweek', 'dststartday', 'dststarthour', 'dstendmonth', 'dstendweek', 'dstendday', 'dstendhour'] as $tzprop) {
+			$tz[$tzprop] = $props[$tzprop];
+		}
+
+		return $tz;
+	}
+
+	/**
+	 * Check timezone rules against the timezone database of PHP, as a
+	 * definition can be outdated.
+	 *
+	 * @param array  $tz   timezone rules
+	 * @param string $name IANA name of the timezone
+	 */
+	private function isTimezoneCurrent(array $tz, string $name): bool {
+		try {
+			$zone = new DateTimeZone($name);
+		}
+		catch (Exception) {
+			return false;
+		}
+
+		// now and half a year ahead, to see both standard and daylight time
+		foreach ([time(), time() + 182 * 86400] as $time) {
+			if ($zone->getOffset(new DateTime('@' . $time)) !== -60 * TimezoneUtil::GetBiasAtUtc($time, $tz)) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Save an appointment item.
 	 *
 	 * This is basically the same as saving any other type of message with the added complexity that
@@ -2364,6 +2414,7 @@ class Operations {
 		// Set PidLidAppointmentTimeZoneDefinitionStartDisplay and
 		// PidLidAppointmentTimeZoneDefinitionEndDisplay so that the allday
 		// events are displayed correctly
+		$tzdef = false;
 		if (!empty($action['props']['timezone_iana'])) {
 			$tzdef = TimezoneUtil::GetBinaryTZ($action['props']['timezone_iana']);
 			if ($tzdef !== false) {
@@ -2512,13 +2563,7 @@ class Operations {
 							}
 
 							if (!$removed && isset($action['props']['timezone'])) {
-								$tzprops = ['timezone', 'timezonedst', 'dststartmonth', 'dststartweek', 'dststartday', 'dststarthour', 'dstendmonth', 'dstendweek', 'dstendday', 'dstendhour'];
-
-								// Get timezone info
-								$tz = [];
-								foreach ($tzprops as $tzprop) {
-									$tz[$tzprop] = $action['props'][$tzprop];
-								}
+								$tz = $this->getRecurrenceTimezone($action['props'], $tzdef);
 							}
 
 							/**
@@ -2595,13 +2640,7 @@ class Operations {
 				$message = $this->saveMessage($store, $entryid, $parententryid, Conversion::mapXML2MAPI($properties, $action['props']), $messageProps, $recips ?: [], $action['attachments'] ?? [], [], $sourceRecord, $copyAttachments, $hasRecipient, false, false, false, $send);
 
 				if (isset($action['props']['timezone'])) {
-					$tzprops = ['timezone', 'timezonedst', 'dststartmonth', 'dststartweek', 'dststartday', 'dststarthour', 'dstendmonth', 'dstendweek', 'dstendday', 'dstendhour'];
-
-					// Get timezone info
-					$tz = [];
-					foreach ($tzprops as $tzprop) {
-						$tz[$tzprop] = $action['props'][$tzprop];
-					}
+					$tz = $this->getRecurrenceTimezone($action['props'], $tzdef);
 				}
 
 				// Set recurrence
