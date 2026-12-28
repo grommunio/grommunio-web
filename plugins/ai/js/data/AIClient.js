@@ -352,14 +352,6 @@ Grommunio.plugins.ai.AIClient = {
 				keepalive: true
 			}).catch(function() {});
 		};
-		if (!panel.cancelHooked) {
-			panel.cancelHooked = true;
-			panel.on('beforedestroy', function() {
-				if (panel.cancelRequest) {
-					panel.cancelRequest();
-				}
-			});
-		}
 
 		// Fall back to the buffered path only while nothing has streamed yet.
 		var fallback = function() {
@@ -396,9 +388,7 @@ Grommunio.plugins.ai.AIClient = {
 			}
 			self.resumeRequest(panel, state, function() {
 				// the server does not know the request: nothing there to cancel
-				if (panel.cancelRequest && !panel.isDestroyed) {
-					panel.cancelRequest = null;
-				}
+				panel.cancelRequest = null;
 				if (state.gotEvent) {
 					finalize();
 				} else {
@@ -503,13 +493,14 @@ Grommunio.plugins.ai.AIClient = {
 	 * fetches the outcome of a request whose stream broke: at once, every 3 s
 	 * while the page is visible (5 s while the server cannot be reached), and when the page comes back to the
 	 * foreground or online; until it is there, the window is closed, or the server does not know the request
-	 * (then unknown()).
+	 * or keeps failing (then unknown()).
 	 */
 	resumeRequest: function(panel, state, unknown)
 	{
 		var self = this;
 		var over = false;
 		var busy = false;
+		var failures = 0;
 		var timer = null;
 		var watch = null;
 		var finish = function() {
@@ -543,7 +534,11 @@ Grommunio.plugins.ai.AIClient = {
 				credentials: 'same-origin',
 				cache: 'no-store'
 			}).then(function(response) {
-				if (response.status >= 400 && response.status < 500) {
+				if (over) {
+					return undefined;
+				}
+				failures = response.status >= 500 ? failures + 1 : 0;
+				if (failures >= 5 || (response.status >= 400 && response.status < 500)) {
 					busy = false;
 					finish();
 					unknown();
@@ -628,6 +623,11 @@ Grommunio.plugins.ai.AIClient = {
 		try {
 			payload = dataStr ? JSON.parse(dataStr) : {};
 		} catch (e) {
+			return;
+		}
+
+		// a keep-alive comment carries no data
+		if (!dataStr) {
 			return;
 		}
 

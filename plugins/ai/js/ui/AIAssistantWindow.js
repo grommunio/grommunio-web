@@ -59,6 +59,24 @@ Grommunio.plugins.ai.ui.AIAssistantWindow = Ext.extend(Ext.Window, {
 		Grommunio.plugins.ai.ui.AIAssistantWindow.superclass.constructor.call(this, config);
 
 		this.aiPanel.on('chipclick', this.onChipClick, this);
+		this.on('hide', this.cancelRequest, this);
+		window.addEventListener('pagehide', function(event) {
+			// a persisted page may come back for its answer
+			if (!event.persisted) {
+				this.cancelRequest();
+			}
+		}.createDelegate(this));
+	},
+
+	/**
+	 * Cancel the streamed request still running for this window.
+	 * @private
+	 */
+	cancelRequest: function()
+	{
+		if (this.aiPanel.cancelRequest) {
+			this.aiPanel.cancelRequest();
+		}
 	},
 
 	/**
@@ -112,6 +130,7 @@ Grommunio.plugins.ai.ui.AIAssistantWindow = Ext.extend(Ext.Window, {
 	startFeature: function(options)
 	{
 		options = options || {};
+		this.cancelRequest();
 		this.runner = options.runner;
 		this.insertHandler = options.onInsert || null;
 		this.replaceHandler = options.onReplace || null;
@@ -237,6 +256,7 @@ Grommunio.plugins.ai.ui.AIAssistantWindow = Ext.extend(Ext.Window, {
 			// the regenerate is loading or after it errors (startFeature does this
 			// for a fresh run; Regenerate re-invokes the runner directly).
 			this.clearChips();
+			this.cancelRequest();
 			this.runner(this.aiPanel, this);
 		}
 	},

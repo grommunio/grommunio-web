@@ -19,7 +19,7 @@
  * the request and the cancel never write the same file.
  */
 final class AIJob {
-	public const KEEP = 86400;
+	public const KEEP = 7200;
 
 	/** Seconds a request may stay "running" past its time limit before it counts as dead. */
 	private const GRACE = 60;
@@ -93,8 +93,15 @@ final class AIJob {
 		$this->write();
 	}
 
-	/** At the end of stream.php: a request that ended without its outcome says so. */
+	/** At the end of stream.php: a request that ended without its outcome says so, nothing is kept of a cancelled one. */
 	public function close(): void {
+		$this->checked = 0;
+		if ($this->cancelled()) {
+			@unlink($this->file);
+			@unlink(substr($this->file, 0, -5) . '.cancel');
+
+			return;
+		}
 		if ($this->data['state'] === 'running') {
 			$this->record('error', ['message' => _('The AI request stopped on the server without an answer. Please try again.')]);
 		}
