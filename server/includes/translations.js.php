@@ -138,6 +138,44 @@ Translations.prototype.setPluralFormFunc = function(domain, pluralForm)
 }
 
 /**
+ * The formats which replace the translated ones when the user wants ISO 8601
+ * dates. Every translated format with a day and a month belongs here.
+ */
+Translations.prototype.isoFormats = {
+	'D d-m': 'D Y-m-d',
+	'D d-m G:i': 'D Y-m-d H:i',
+	'D d-m-Y': 'D Y-m-d',
+	'D, d-m-Y, {0}': 'D Y-m-d {0}',
+	'F Y': 'Y-m',
+	'M j': 'm-d',
+	'd F Y': 'Y-m-d',
+	'd F Y, H:i': 'Y-m-d H:i',
+	'd-m-Y': 'Y-m-d',
+	'd.m.Y G:i': 'Y-m-d H:i',
+	'd-m-Y G:i': 'Y-m-d H:i',
+	'd-m-Y {0}': 'Y-m-d {0}',
+	'd/m/Y': 'Y-m-d',
+	'd/m/y': 'Y-m-d',
+	'd/m/y {0}': 'Y-m-d {0}',
+	'j M {0}': 'Y-m-d {0}',
+	'jS F': 'Y-m-d',
+	'jS F Y': 'Y-m-d',
+	'jS F Y {0}': 'Y-m-d {0}',
+	'l d/m/Y': 'Y-m-d',
+	'l d/m/Y G:i': 'Y-m-d H:i',
+	'l d/m/Y {0}': 'Y-m-d {0}',
+	'l jS F': 'l Y-m-d',
+	'l jS F Y': 'l Y-m-d',
+	'l jS F Y {0}': 'l Y-m-d {0}',
+	'l jS M Y {0}': 'l Y-m-d {0}'
+};
+
+/**
+ * True to use {@link #isoFormats}, set by the page before the client loads.
+ */
+Translations.prototype.isoDates = false;
+
+/**
  * Get the translation.
  * @param domain {string} The Domain
  * @param msgctxt {string} The Context
@@ -151,6 +189,9 @@ Translations.prototype.getTranslation = function(domain, msgctxt, msgid, msgid_p
 		var translation, msgidcontext;
 		if(typeof msgid == "undefined") return '';
 		if(typeof domain != "string") domain = "grommunio_web";
+		if(this.isoDates && typeof msgctxt != "string" && Object.prototype.hasOwnProperty.call(this.isoFormats, msgid)) {
+			return this.isoFormats[msgid];
+		}
 
 		var plural = (typeof msgid_plural == "string");
 

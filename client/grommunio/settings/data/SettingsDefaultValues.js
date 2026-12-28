@@ -83,7 +83,7 @@ Grommunio.settings.data.SettingsDefaultValue = function(){
 							/**
 							 * grommunio/v1/main/datetime_display_format
 							 * Format to use when displaying a date and/or time in a grid.
-							 * Can be 'long' or 'short'
+							 * Can be 'long', 'short' or 'iso'. The latter applies to all dates.
 							 * @property
 							 * @type String
 							 */

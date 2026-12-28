@@ -37,8 +37,8 @@ Grommunio.plugins.pgp.settings.SettingsPgpWidget = Ext.extend(Grommunio.settings
 					else { status.push(key.trusted ? _('Fingerprint verified') : _('Not verified')); }
 					if (key.secret) { status.push(key.unlocked ? _('Unlocked') : _('Locked')); }
 					return utils.encode(status.join(' · '));
-				}}, {header: _('Expires'), dataIndex: 'expires', width: 90, renderer: function(value) {
-					return value ? utils.encode(new Date(Number(value) * 1000).toLocaleDateString()) : _('No expiry');
+				}}, {header: _('Expires'), dataIndex: 'expires', width: 120, renderer: function(value) {
+					return value ? utils.encode(new Date(Number(value) * 1000).format(_('d F Y'))) : _('No expiry');
 				}}],
 				tbar: [{text: _('Generate key'), cls: 'pgp-settings-button', iconCls: 'icon_pgp_key', handler: this.generateKey, scope: this},
 					{text: _('Import key'), cls: 'pgp-settings-button', handler: this.importKey, scope: this},

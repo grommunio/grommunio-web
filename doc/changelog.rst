@@ -43,6 +43,8 @@ Fixes:
   for x alone
 
 Enhancements:
+* Settings: ISO 8601 dates like 2026-09-16 07:36 can be chosen as date format
+  under Settings > General; they are used for all dates of the client
 * Recipient suggestions: the user's own distribution lists are offered by name
 
 * AI assistant: an answer is no longer lost when the connection drops while the
