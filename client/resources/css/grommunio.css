@@ -4283,6 +4283,12 @@ span.preview-header-sender-image {
     .grommunio-contactcreatepanel .grommunio-contactgeneraltab > .x-panel-bwrap > .x-panel-body .grommunio-clear,
     .grommunio-contactcreatepanel .grommunio-contactdetailtab > .x-panel-bwrap > .x-panel-body .grommunio-clear {
       padding-bottom: 18px; }
+  .grommunio-contactgeneraltab .contact-address-type .x-form-check-wrap {
+    margin-top: 6px;
+    white-space: normal; }
+  .grommunio-contactgeneraltab .contact-address-type .x-form-cb-label {
+    white-space: normal;
+    overflow-wrap: anywhere; }
   .grommunio-contactcreatepanel .grommunio-contactgeneraltab .contact_photo_box_ct {
     width: 94px !important;
     height: 94px !important;
