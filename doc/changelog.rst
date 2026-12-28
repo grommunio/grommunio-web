@@ -3,6 +3,8 @@ grommunio-web 5.3.x (development)
 
 Fixes:
 
+* Calendar: changing "View multiple calendars in" now rearranges the calendars
+  already shown, not only those opened later
 * Rules: saving a rule in its dialog dropped an exception the dialog could
   not show, and a condition that combines different kinds with OR was shown
   as words with "0" and "1"; such conditions and exceptions are now kept as

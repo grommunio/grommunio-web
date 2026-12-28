@@ -148,6 +148,7 @@ Grommunio.calendar.CalendarContextModel = Ext.extend(Grommunio.core.MultiFolderC
 	enable: function(folder, suspended)
 	{
 		this.default_merge_state = container.getSettingsModel().get('grommunio/v1/contexts/calendar/default_merge_state');
+		this.applyMergeSetting();
 
 		// Enable the superclass with suspended enabled, so we can safely change the date
 		// after the superclass has been enabled.
@@ -159,18 +160,11 @@ Grommunio.calendar.CalendarContextModel = Ext.extend(Grommunio.core.MultiFolderC
 		if (suspended !== true) {
 			this.resumeLoading();
 		}
-
-		this.applyMergeSetting();
 	},
 
 	/**
-	 * The setting "View multiple calendars in" (side-by-side or overlay mode) used to
-	 * reach only calendars opened after it was changed: the calendars already shown
-	 * kept their saved grouping. When the setting differs from the one the groups were
-	 * last arranged by ({@link #merge_applied}), arrange the calendars shown now by it:
-	 * all in one group (overlay) or one group each (side-by-side). Groupings saved
-	 * before this existed are merged when the setting is overlay mode, and otherwise
-	 * kept, as the user may have merged some calendars by hand.
+	 * Arrange the calendars shown when the setting "View multiple calendars in" has
+	 * changed: all in one group (overlay) or one group each (side-by-side).
 	 * @private
 	 */
 	applyMergeSetting: function()
@@ -179,44 +173,37 @@ Grommunio.calendar.CalendarContextModel = Ext.extend(Grommunio.core.MultiFolderC
 		if (this.merge_applied === merge) {
 			return;
 		}
-		var rearrange = Ext.isDefined(this.merge_applied) || merge;
+		// Without a remembered setting, groups may have been merged by hand
+		var keep = !merge && !Ext.isDefined(this.merge_applied);
 		this.merge_applied = merge;
 
 		var folders = [];
-		Ext.iterate(this.groupings || {}, function(key, group) {
-			Ext.each(group.folders || [], function(entryid) {
-				if (folders.indexOf(entryid) < 0) {
-					folders.push(entryid);
-				}
-			});
+		Ext.iterate(this.groupings, function(key, group) {
+			folders = Ext.unique(folders.concat(group.folders || []));
 		});
-		if (!rearrange || folders.length < 2) {
-			this.saveState();
-			return;
-		}
 
-		var current = this.groupings[this.active_group];
-		var active = current && current.active ? current.active : folders[0];
-		var groupings = {};
-		if (merge) {
-			this.active_group = Ext.id(null, 'group-');
-			groupings[this.active_group] = { folders: folders, active: active };
-		} else {
-			Ext.each(folders, function(entryid) {
+		if (!keep && folders.length > 1) {
+			var current = this.groupings[this.active_group];
+			var active = current && current.active || folders[0];
+
+			this.groupings = {};
+			Ext.each(merge ? [ folders ] : folders, function(group) {
 				var groupId = Ext.id(null, 'group-');
-				groupings[groupId] = { folders: [ entryid ], active: entryid };
-				if (entryid === active) {
+				group = [].concat(group);
+				var hasActive = group.indexOf(active) > -1;
+				this.groupings[groupId] = { folders: group, active: hasActive ? active : group[0] };
+				if (hasActive) {
 					this.active_group = groupId;
 				}
 			}, this);
 		}
-		this.groupings = groupings;
-		this.fireEvent('foldergroupingchanged', this, this.groupings, this.active_group);
+
+		this.saveState();
 	},
 
 	/**
 	 * When {@link #stateful} the State object which should be saved into the
-	 * {@link Ext.state.Manager}: also the merge setting the groups were last arranged by.
+	 * {@link Ext.state.Manager}.
 	 * @return {Object} The state object
 	 * @protected
 	 */
