@@ -133,6 +133,11 @@ class Settings {
 	 */
 	private $removeRequestInBlob;
 
+	/**
+	 * Language of the mailbox, null when it has none.
+	 */
+	private $storedLanguage;
+
 	public function __construct() {
 		$this->settings = [];
 		$this->persistentSettings = [];
@@ -148,6 +153,7 @@ class Settings {
 		$this->legacyRootMigrated = false;
 		$this->removeRequestStored = null;
 		$this->removeRequestInBlob = false;
+		$this->storedLanguage = null;
 	}
 
 	/**
@@ -427,7 +433,8 @@ class Settings {
 		// first check if property exist and we can open that using mapi_openproperty
 		$storeProps = mapi_getprops($this->store, [PR_EC_WEBACCESS_SETTINGS_JSON, PR_EC_USER_LANGUAGE]);
 
-		$language = $storeProps[PR_EC_USER_LANGUAGE] ?? $_COOKIE['lang'] ?? null;
+		$this->storedLanguage = $storeProps[PR_EC_USER_LANGUAGE] ?? null;
+		$language = $this->storedLanguage ?? $_COOKIE['lang'] ?? null;
 
 		$settings = ["settings" => ["grommunio" => ["v1" => ["main" => []]]]];
 		$this->removeRequestInBlob = false;
@@ -803,12 +810,15 @@ class Settings {
 			return false;
 		}
 
+		// Writing the language resets the names of the default folders.
+		$language = $this->settings['grommunio']['v1']['main']['language'] ?? null;
+		if ($language !== null && $language !== explode('.', (string) $this->storedLanguage)[0]) {
+			mapi_setprops($this->store, [PR_EC_USER_LANGUAGE => $language]);
+			$this->storedLanguage = $language;
+		}
+
 		// Check if the settings have been changed.
 		if ($this->settings_string !== $settings) {
-			if (isset($this->settings['grommunio']['v1']['main']['language'])) {
-				mapi_setprops($this->store, [PR_EC_USER_LANGUAGE => $this->settings['grommunio']['v1']['main']['language']]);
-			}
-
 			try {
 				if (!writeMapiPropStream($this->store, PR_EC_WEBACCESS_SETTINGS_JSON, $settings) || !mapi_savechanges($this->store)) {
 					return false;
