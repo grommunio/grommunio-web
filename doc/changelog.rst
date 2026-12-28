@@ -3,6 +3,8 @@ grommunio-web 5.3.x (development)
 
 Fixes:
 
+* Mail: adding a sender or domain to the blacklist again no longer creates
+  another rule, and existing copies of these rules are removed
 * Keycloak: a slow Keycloak server no longer blocks the other requests of the
   browser while the access token is renewed
 * Recipient suggestions: deleting a distribution list from the suggestions also
