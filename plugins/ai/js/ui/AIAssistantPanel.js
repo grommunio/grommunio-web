@@ -28,6 +28,11 @@ Grommunio.plugins.ai.ui.AIAssistantPanel = Ext.extend(Ext.Panel, {
 	 */
 	pendingHtml: null,
 
+	/**
+	 * @property {Function} cancels the streamed request of this panel, if any.
+	 */
+	cancelRequest: null,
+
 	constructor: function(config)
 	{
 		config = config || {};

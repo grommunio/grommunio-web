@@ -59,6 +59,9 @@ preset, which needs no key at all.
 - Because the outbound URL is fixed by the administrator (not user-supplied),
   there is no server-side request forgery surface.
 - Email bodies are truncated to `PLUGIN_AI_MAX_INPUT_CHARS` before sending.
+- The answer to a streamed request is kept below `TMP_PATH/ai-jobs` for about two
+  hours, readable by PHP only, so the window can fetch it after its connection
+  dropped. Expired answers are removed when the next request starts.
 
 ## Configuration (administrator)
 

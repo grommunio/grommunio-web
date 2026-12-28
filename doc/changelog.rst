@@ -31,6 +31,8 @@ Fixes:
 
 Enhancements:
 
+* AI assistant: an answer is no longer lost when the connection drops while the
+  model is working; the window fetches it once the connection is back
 * Activity Stream plugin (optional, contributed by WISE Group): moves
   newsletters, notifications and mailing-list mail out of the Inbox into an
   Activity Stream folder with one server rule, which the user turns on under
