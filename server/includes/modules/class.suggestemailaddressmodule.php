@@ -121,8 +121,10 @@ class suggestEmailAddressModule extends Module {
 			 * the array, because of the unsetting of elements
 			 * in that array.
 			 */
+			$smtpAddress = (string) $action['smtp_address'];
 			foreach ($recipient_history['recipients'] as $index => $recipient) {
-				if ($action['email_address'] == $recipient['email_address'] || $action['smtp_address'] == $recipient['smtp_address']) {
+				// personal distribution lists have no SMTP address
+				if ($action['email_address'] == $recipient['email_address'] || ($smtpAddress !== '' && $smtpAddress == $recipient['smtp_address'])) {
 					unset($recipient_history['recipients'][$index]);
 				}
 			}

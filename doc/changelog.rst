@@ -3,6 +3,8 @@ grommunio-web 5.3.x (development)
 
 Fixes:
 
+* Recipient suggestions: deleting a distribution list from the suggestions also
+  removed all other entries without an e-mail address
 * Calendar: changing "View multiple calendars in" now rearranges the calendars
   already shown, not only those opened later
 * Rules: saving a rule in its dialog dropped an exception the dialog could
