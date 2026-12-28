@@ -691,8 +691,9 @@ Grommunio.mail.ui.MailGridContextMenu = Ext.extend(Grommunio.core.ui.menu.Condit
 	},
 
 	/**
-	 * Create a rule which moves matching senders to Junk Mail. Rules are saved
-	 * through RulesStore so the request contains the complete existing rule set.
+	 * Create a rule which moves matching senders to Junk Mail, unless there is one.
+	 * Rules are saved through RulesStore so the request contains the complete
+	 * existing rule set.
 	 * @param {String} senderWord Sender email address or @domain match
 	 * @param {String} ruleName Name for the new rule
 	 * @private
@@ -731,10 +732,23 @@ Grommunio.mail.ui.MailGridContextMenu = Ext.extend(Grommunio.core.ui.menu.Condit
 					return;
 				}
 
-				rulesStore.add(ruleRecord);
-				rulesStore.on('save', function() {
-					container.getNotifier().notify('info.saved', _('Saved'), _('Blacklist rule created successfully'));
-				}, this, { single: true });
+				var existing = this.reduceJunkBlacklistRules(rulesStore, junkFolder)[senderWord.toUpperCase()];
+				var enabled = Grommunio.core.mapi.RuleStates.ST_ENABLED;
+				var blacklisted = existing && (existing.get('rule_state') & enabled) !== 0;
+				if (!existing) {
+					rulesStore.add(ruleRecord);
+				} else if (!blacklisted) {
+					existing.set('rule_state', existing.get('rule_state') | enabled);
+				}
+				if (blacklisted && Ext.isEmpty(rulesStore.removed)) {
+					return;
+				}
+
+				if (!blacklisted) {
+					rulesStore.on('save', function() {
+						container.getNotifier().notify('info.saved', _('Saved'), _('Blacklist rule created successfully'));
+					}, this, { single: true });
+				}
 				rulesStore.on('exception', onError, this, { single: true });
 
 				var batch = rulesStore.save();
@@ -744,6 +758,65 @@ Grommunio.mail.ui.MailGridContextMenu = Ext.extend(Grommunio.core.ui.menu.Condit
 			},
 			scope: this
 		});
+	},
+
+	/**
+	 * Remove the surplus copies of generated blacklist rules from a rules store.
+	 * @param {Grommunio.common.rules.data.RulesStore} rulesStore The loaded rules
+	 * @param {Grommunio.hierarchy.data.MAPIFolderRecord} junkFolder The Junk Mail folder
+	 * @return {Object} The remaining blacklist rules by their upper case sender word
+	 * @private
+	 */
+	reduceJunkBlacklistRules: function(rulesStore, junkFolder)
+	{
+		var enabled = Grommunio.core.mapi.RuleStates.ST_ENABLED;
+		var rules = {};
+
+		Ext.each(rulesStore.getRange(), function(rule) {
+			var word = this.getJunkBlacklistWord(rule, junkFolder);
+			if (!word) {
+				return;
+			}
+
+			var first = rules[word];
+			if (!first) {
+				rules[word] = rule;
+			} else if (/_tojunk$/.test(rule.get('rule_name'))) {
+				if ((rule.get('rule_state') & enabled) !== 0 && (first.get('rule_state') & enabled) === 0) {
+					first.set('rule_state', first.get('rule_state') | enabled);
+				}
+				rulesStore.remove(rule);
+			}
+		}, this);
+
+		return rules;
+	},
+
+	/**
+	 * Return the sender word of a rule which does nothing but move the messages
+	 * of one sender or domain to Junk Mail.
+	 * @param {Grommunio.common.rules.data.RulesRecord} rule The rule to check
+	 * @param {Grommunio.hierarchy.data.MAPIFolderRecord} junkFolder The Junk Mail folder
+	 * @return {String} The upper case sender word, or an empty string
+	 * @private
+	 */
+	getJunkBlacklistWord: function(rule, junkFolder)
+	{
+		var restrictions = Grommunio.core.mapi.Restrictions;
+		var condition = rule.get('rule_condition');
+		var actions = rule.get('rule_actions');
+
+		if ((rule.get('rule_state') & ~Grommunio.core.mapi.RuleStates.ST_ENABLED) !== 0 ||
+			!Ext.isArray(condition) || condition[0] !== restrictions.RES_CONTENT ||
+			condition[1][restrictions.ULPROPTAG] !== 'PR_SENDER_SEARCH_KEY' ||
+			!Ext.isArray(actions) || actions.length !== 1 ||
+			actions[0].action !== Grommunio.core.mapi.RuleActions.OP_MOVE ||
+			!Grommunio.core.EntryId.compareEntryIds(actions[0].folderentryid, junkFolder.get('entryid'))) {
+			return '';
+		}
+
+		var value = condition[1][restrictions.VALUE];
+		return Grommunio.core.Util.hexToString(value[Object.keys(value)[0]]).toUpperCase();
 	},
 
 	/**
