@@ -5,7 +5,7 @@ include ../shared.mk
 
 JSFILES = js/ParentNotificationPlugin.js
 
-COPYFILES = manifest.xml config.php
+COPYFILES = manifest.xml config.php $(wildcard php/*.php) 
 
 COPYFILESDEST = $(addprefix $(DESTDIR)/, $(COPYFILES))
 
