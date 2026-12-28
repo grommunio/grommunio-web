@@ -198,9 +198,9 @@ class WebAppAuthentication {
 	 * the token has expired (e.g. a device that slept for some minutes wakes
 	 * up and sends several requests at once), they wait for the running
 	 * renewal instead: a sign-in to gromox with the expired token would fail
-	 * and end the session. A renewal stores its result only if its claim is
-	 * still the current one and nobody renewed meanwhile. The session is left
-	 * open or closed as the caller had it.
+	 * and end the session. A new token is stored unless somebody else renewed
+	 * meanwhile; a failure signs out only while the claim is still the current
+	 * one. The session is left open or closed as the caller had it.
 	 *
 	 * @return bool false when the request must stop and reauthenticate
 	 */
@@ -271,9 +271,9 @@ class WebAppAuthentication {
 			return true;
 		}
 		$stored = $_SESSION['_keycloak_auth'] ?? null;
-		if (!$ownClaim || !$stored instanceof KeyCloak || $stored->get_last_refresh_time() !== $renewedBefore) {
-			// Signed out, the session destroyed, or another request took over
-			// a stale claim meanwhile: keep what is stored, store nothing.
+		if (!$stored instanceof KeyCloak || $stored->get_last_refresh_time() !== $renewedBefore || (!$renewed && !$ownClaim)) {
+			// Signed out or renewed by another request meanwhile, or this one
+			// failed after another request took over: keep what is stored.
 			if (!$wasActive) {
 				session_write_close();
 			}

@@ -3,6 +3,8 @@ grommunio-web 5.3.x (development)
 
 Fixes:
 
+* Keycloak: a slow Keycloak server no longer blocks the other requests of the
+  browser while the access token is renewed
 * Recipient suggestions: deleting a distribution list from the suggestions also
   removed all other entries without an e-mail address
 * Calendar: changing "View multiple calendars in" now rearranges the calendars

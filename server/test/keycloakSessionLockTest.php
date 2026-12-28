@@ -430,6 +430,19 @@ try {
 		lockCheck(($data['_keycloak_renewal']['id'] ?? null) === 'taker', 'The other request\'s claim is left alone.');
 	}
 
+	// 18: another request took over the claim but has no result yet: a late
+	// success is stored, a late failure does not sign out.
+	foreach ([true, false] as $succeeds) {
+		$id = newSession(300);
+		$worker = startWorker($id, 'renew', 'closed', ['delay' => 1, 'refresh' => $succeeds, 'validate' => $succeeds]);
+		usleep(500000);
+		lockWait($id, ['_keycloak_renewal' => ['id' => 'taker', 'time' => time()]]);
+		$report = finishWorker($worker);
+		$data = stored($id);
+		lockCheck($report['result'] === true && ($data['_keycloak_auth'] ?? null)?->access_token->get_payload() === ($succeeds ? 'token-2' : 'token-1'), 'A late ' . ($succeeds ? 'success is stored' : 'failure keeps the login') . ' while another request renews.');
+		lockCheck(($data['_keycloak_renewal']['id'] ?? null) === 'taker', 'The claim of the request that took over stays.');
+	}
+
 	// 12: Keycloak throws: claim removed, session as the caller had it, exception passed on.
 	foreach (['open', 'closed'] as $mode) {
 		$id = newSession(300);
