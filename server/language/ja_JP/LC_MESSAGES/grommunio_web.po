@@ -3304,6 +3304,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "外部コンテンツをブロックしました。読み込むと、このメッセージを開いたことと IP アドレスが送信者や第三者に伝わる可能性があります。画像をダウンロードするにはここをクリックしてください。"
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "このメッセージはテキスト形式で表示されています。元のメッセージを表示するにはここをクリックしてください。"
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "このような要素は、メッセージを開いたタイミングを送信者や第三者に知らせます。"
 
@@ -5164,6 +5168,9 @@ msgstr "{A}{B}秒後に自動的にメールを既読にする"
 
 msgid "View mail in this format"
 msgstr "このフォーマットでメールを見る"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "迷惑メールのメッセージをテキスト形式で表示する"
 
 msgid "Block potential tracking elements"
 msgstr "追跡の可能性がある要素をブロック"

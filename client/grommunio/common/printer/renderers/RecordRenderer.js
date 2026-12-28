@@ -65,7 +65,9 @@ Grommunio.common.printer.renderers.RecordRenderer = Ext.extend(Grommunio.common.
 	 * @return {String} The sanitized body with XTemplate tags neutralized
 	 */
 	getTemplateBody: function(record) {
-		var body = record.getBody(true) || '';
+		// print what the reading pane shows
+		var body = Ext.isFunction(record.isShownAsText) && record.isShownAsText() ?
+			Grommunio.core.HTMLParser.convertPlainToHTML(record.getTextBody()) : record.getBody(true) || '';
 		if (!Ext.isEmpty(body) && container.getServerConfig().getDOMPurifyEnabled()) {
 			body = DOMPurify.sanitize(body);
 		}

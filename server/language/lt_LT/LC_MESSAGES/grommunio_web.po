@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Išorinis turinys užblokuotas. Jį įkėlus siuntėjas ar trečioji šalis gali sužinoti, kad atidarėte šį laišką, ir iš kokio IP adreso. Spustelėkite čia, kad atsisiųstumėte paveikslėlius."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Šis laiškas rodomas kaip paprastas tekstas. Spustelėkite čia, kad būtų parodytas pradinis laiškas."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Tokie elementai praneša siuntėjui ar trečiajai šaliai, kada atidarote laišką."
 
@@ -5185,6 +5189,9 @@ msgstr "{A}Automatiškai pažymėti laišką kaip perskaitytą po {B} sekundės 
 
 msgid "View mail in this format"
 msgstr "Peržiūrėti laiškus šiuo formatu"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Rodyti aplanko „Šlamštas“ laiškus kaip paprastą tekstą"
 
 msgid "Block potential tracking elements"
 msgstr "Užblokuokite galimus sekimo elementus"

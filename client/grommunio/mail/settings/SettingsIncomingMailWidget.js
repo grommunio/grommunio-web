@@ -121,6 +121,16 @@ Grommunio.mail.settings.SettingsIncomingMailWidget = Ext.extend(Grommunio.settin
 				editable: false,
 				autoSelect: true
 			}, {
+				xtype: 'checkbox',
+				name: 'grommunio/v1/contexts/mail/junk_as_plain_text',
+				ref: 'junkTextCheckbox',
+				boxLabel: _('Show messages in Junk Email as plain text'),
+				hideLabel: true,
+				listeners: {
+					check: this.onFieldChange,
+					scope: this
+				}
+			}, {
 				xtype: 'combo',
 				name: 'grommunio/v1/contexts/mail/block_tracking_elements',
 				ref: 'trackingCombo',
@@ -171,6 +181,7 @@ Grommunio.mail.settings.SettingsIncomingMailWidget = Ext.extend(Grommunio.settin
 
 		var useHtml = settingsModel.get(this.incomingCombo.name);
 		this.incomingCombo.setValue(useHtml ? 'html' : 'plain');
+		this.junkTextCheckbox.setValue(settingsModel.get(this.junkTextCheckbox.name));
 		this.trackingCombo.setValue(settingsModel.get(this.trackingCombo.name));
 	},
 
@@ -187,6 +198,7 @@ Grommunio.mail.settings.SettingsIncomingMailWidget = Ext.extend(Grommunio.settin
 		settingsModel.set(this.readFlagTimeCheckbox.name, this.readFlagTimeCheckbox.getValue());
 		settingsModel.set(this.readFlagTimeSpinner.name, this.readFlagTimeSpinner.getValue());
 		settingsModel.set(this.incomingCombo.name, this.incomingCombo.getValue() === 'html');
+		settingsModel.set(this.junkTextCheckbox.name, this.junkTextCheckbox.getValue());
 		settingsModel.set(this.trackingCombo.name, this.trackingCombo.getValue());
 		settingsModel.endEdit();
 	},

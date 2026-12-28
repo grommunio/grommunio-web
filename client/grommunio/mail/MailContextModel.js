@@ -293,6 +293,11 @@ Grommunio.mail.MailContextModel = Ext.extend(Grommunio.core.ContextModel, {
 		// stale-false (e.g. a body-less notifier merged isHTML=false onto an
 		// already-opened record). The supplied candidate may be plain-text derived.
 		var rawHtmlBody = record.get('html_body') || '';
+		if (Ext.isFunction(record.isShownAsText) && record.isShownAsText()) {
+			// quote what the reading pane shows
+			rawHtmlBody = '';
+			htmlBody = Grommunio.core.HTMLParser.convertPlainToHTML(record.getTextBody());
+		}
 		if (!Ext.isEmpty(rawHtmlBody)) {
 			if (Ext.isFunction(record.inlineImgOutlookToGrommunio)) {
 				rawHtmlBody = record.inlineImgOutlookToGrommunio(rawHtmlBody);

@@ -5590,6 +5590,9 @@ msgstr "{A}Warteziit bevor d «gläse»-Markierig gsetzt wird: {B} Sekunde"
 msgid "View mail in this format"
 msgstr "E-Mail i däm Format aazeige"
 
+msgid "Show messages in Junk Email as plain text"
+msgstr "Nachrichte im Ordner «Spam» als Nume-Text aazeige"
+
 msgid "Block potential tracking elements"
 msgstr "Möglichi Tracking-Elemente blockiere"
 
@@ -10634,3 +10637,8 @@ msgstr "Unable to create a blacklist rule for this sender."
 #, php-format
 msgid "Some problem encountered when encoding/decoding JSON data: - %s"
 msgstr "Bim En-/Dekodiere vo JSON-Date isch es Problem ufträtte: - %s"
+
+msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Die Nachricht wird als Nume-Text aazeigt. Klick da, zum d Originalnachricht aazeige."
+

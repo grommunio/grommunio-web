@@ -480,7 +480,8 @@ Grommunio.common.ui.messagepanel.MessageBody = Ext.extend(Ext.Container, {
 			// If html_body is present, prefer rendering HTML to avoid incorrect
 			// fallback to plain text for HTML messages.
 			var hasHtmlBody = !Ext.isEmpty(record.get('html_body'));
-			var preferHtml = (record.get('isHTML') === true) || hasHtmlBody;
+			var showAsText = Ext.isFunction(record.isShownAsText) && record.isShownAsText();
+			var preferHtml = !showAsText && ((record.get('isHTML') === true) || hasHtmlBody);
 			var sanitizedBody = null;
 
 			// getSanitizedHtmlBody() internally relies on getBody(true), which in turn
@@ -488,7 +489,7 @@ Grommunio.common.ui.messagepanel.MessageBody = Ext.extend(Ext.Container, {
 			// available, that path can incorrectly sanitize/render plain text.
 			// Therefore only use cached/sanitized helper when record explicitly marks
 			// itself as HTML.
-			if (record.get('isHTML') === true && Ext.isFunction(record.getSanitizedHtmlBody) && !record.checkBlockStatus()) {
+			if (!showAsText && record.get('isHTML') === true && Ext.isFunction(record.getSanitizedHtmlBody) && !record.checkBlockStatus()) {
 				// Use a cached sanitized body when possible to avoid redundant DOMPurify work.
 				if (!Ext.isEmpty(record.sanitizedHTMLBody)) {
 					sanitizedBody = record.sanitizedHTMLBody;
@@ -528,7 +529,7 @@ Grommunio.common.ui.messagepanel.MessageBody = Ext.extend(Ext.Container, {
 
 				body = "<!DOCTYPE html>" + record.cleanupOutlookStyles(rawHtmlBody);
 			} else {
-				var plainBody = record.getBody(false) || '';
+				var plainBody = (showAsText ? record.getTextBody() : record.getBody(false)) || '';
 				if (Ext.isEmpty(plainBody)) {
 					body = '';
 				} else {
@@ -544,7 +545,7 @@ Grommunio.common.ui.messagepanel.MessageBody = Ext.extend(Ext.Container, {
 					});
 			}
 
-			if (html !== true && sameRecordAsBefore && this.currentRenderInfo.renderedHtml === true && !record.get('pgp')) {
+			if (html !== true && !showAsText && sameRecordAsBefore && this.currentRenderInfo.renderedHtml === true && !record.get('pgp')) {
 				// Keep the previously rendered HTML instead of flashing the plain-text fallback
 				// while the HTML body is still loading. Protected browser views are
 				// updated atomically: retaining their old HTML would leave decrypted

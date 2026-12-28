@@ -3395,6 +3395,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Ábhar seachtrach blocáilte. Má lódáiltear é, d'fhéadfadh sé a chur in iúl don seoltóir nó do thríú páirtí gur oscail tú an teachtaireacht seo, agus cén seoladh IP a d'úsáid tú. Cliceáil anseo chun pictiúir a íoslódáil."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Taispeántar an teachtaireacht seo mar ghnáth-théacs. Cliceáil anseo chun an teachtaireacht bhunaidh a thaispeáint."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Insíonn gnéithe den sórt sin don seoltóir nó do thríú páirtí cathain a osclaíonn tú teachtaireacht."
 
@@ -5287,6 +5291,9 @@ msgstr "{A}Marcáil ríomhphost go huathoibríoch mar léite tar éis {B} soicin
 
 msgid "View mail in this format"
 msgstr "Féach ar an bpost sa fhormáid seo"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Taispeáin teachtaireachtaí sa Ríomhphost Dramhála mar ghnáth-théacs"
 
 msgid "Block potential tracking elements"
 msgstr "Blocáil eilimintí rianaithe féideartha"

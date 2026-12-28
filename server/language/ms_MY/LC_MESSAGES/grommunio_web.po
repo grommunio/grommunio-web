@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Kandungan luaran disekat. Memuatkannya boleh memberitahu pengirim atau pihak ketiga bahawa anda telah membuka mesej ini, dan dari alamat IP mana. Klik di sini untuk memuat turun gambar."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Mesej ini dipaparkan sebagai teks biasa. Klik di sini untuk memaparkan mesej asal."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Elemen sedemikian memberitahu pengirim atau pihak ketiga bila anda membuka mesej."
 
@@ -5185,6 +5189,9 @@ msgstr "{A}Tandakan secara automatik e-mel sebagai telah dibaca selepas {B} saat
 
 msgid "View mail in this format"
 msgstr "Lihat mel dalam format ini"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Paparkan mesej dalam E-mel Sarap sebagai teks biasa"
 
 msgid "Block potential tracking elements"
 msgstr "Blok elemen penjejakan berpotensi"

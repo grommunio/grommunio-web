@@ -3320,6 +3320,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Daşarky mazmun petiklendi. Ony ýüklemek iberijä ýa-da üçünji tarapa bu haty açandygyňyzy we haýsy IP salgysyndan açandygyňyzy bildirip biler. Suratlary göçürip almak üçin şu ýere basyň."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Bu hat ýönekeý tekst hökmünde görkezilýär. Asyl haty görkezmek üçin şu ýere basyň."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Şeýle elementler haty haçan açanyňyzy iberijä ýa-da üçünji tarapa habar berýär."
 
@@ -5188,6 +5192,9 @@ msgstr "{A} {B} sekunt soň haty awtomatik okaýan hökmünde belläň"
 
 msgid "View mail in this format"
 msgstr "Bu formatda haty görmek"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Spam hatlar bukjasyndaky hatlary ýönekeý tekst hökmünde görkez"
 
 msgid "Block potential tracking elements"
 msgstr "Mümkin bolan yzarlanyş elementlerini bloklaň"

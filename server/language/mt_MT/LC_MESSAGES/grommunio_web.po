@@ -3370,6 +3370,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Il-kontenut estern ġie mblukkat. Jekk jitgħabba, il-mittent jew parti terza jistgħu jsiru jafu li fetaħt dan il-messaġġ, u minn liema indirizz IP. Ikklikkja hawn biex tniżżel l-immaġini."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Dan il-messaġġ jintwera bħala test sempliċi. Ikklikkja hawn biex turi l-messaġġ oriġinali."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Dawn l-elementi jgħarrfu lill-mittent jew lil parti terza meta tiftaħ messaġġ."
 
@@ -5254,6 +5258,9 @@ msgstr "{A}Awtomatikament immarka l-imejl bħala mqrajja wara {B} sekonda(i)"
 
 msgid "View mail in this format"
 msgstr "Ara l-email f'dan il-format"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Uri l-messaġġi f'Posta Skart bħala test sempliċi"
 
 msgid "Block potential tracking elements"
 msgstr "Iblokka elementi potenzjali ta' traċċar"

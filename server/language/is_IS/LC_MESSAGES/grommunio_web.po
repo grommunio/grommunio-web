@@ -3318,6 +3318,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Ytra efni lokað. Ef það er sótt getur sendandinn eða þriðji aðili séð að þú opnaðir þessi skilaboð, og frá hvaða IP-tölu. Smelltu hér til að hlaða niður myndum."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Þessi skilaboð eru sýnd sem hreinn texti. Smelltu hér til að sýna upprunalegu skilaboðin."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Slík atriði láta sendandann eða þriðja aðila vita hvenær þú opnar skilaboð."
 
@@ -5186,6 +5190,9 @@ msgstr "{A}Sjálfkrafa merkja póst sem lesinn eftir {B} sekúndu(r)"
 
 msgid "View mail in this format"
 msgstr "Skoðaðu póst á þessu formi"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Sýna skilaboð í Ruslpósti sem hreinan texta"
 
 msgid "Block potential tracking elements"
 msgstr "Loka á möguleg rakningaratriði"

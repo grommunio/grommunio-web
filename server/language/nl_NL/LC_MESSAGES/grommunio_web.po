@@ -3325,6 +3325,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Externe inhoud geblokkeerd. Het laden ervan kan de afzender of een derde laten weten dat u dit bericht hebt geopend, en vanaf welk IP-adres. Klik hier om afbeeldingen te downloaden."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Dit bericht wordt als platte tekst weergegeven. Klik hier om het oorspronkelijke bericht weer te geven."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Zulke elementen laten de afzender of een derde weten wanneer u een bericht opent."
 
@@ -5193,6 +5197,9 @@ msgstr "{A}E-mail automatisch als gelezen markeren na {B} seconde(n)"
 
 msgid "View mail in this format"
 msgstr "Bekijk mail in dit formaat"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Berichten in Ongewenste Email als platte tekst weergeven"
 
 msgid "Block potential tracking elements"
 msgstr "Mogelijke trackingelementen blokkeren"

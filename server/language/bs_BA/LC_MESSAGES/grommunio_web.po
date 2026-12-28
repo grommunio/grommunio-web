@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Vanjski sadržaj je blokiran. Njegovo učitavanje može pošiljaocu ili trećoj strani otkriti da ste otvorili ovu poruku i s koje IP adrese. Kliknite ovdje da preuzmete slike."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Ova poruka je prikazana kao obični tekst. Kliknite ovdje da prikažete originalnu poruku."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Takvi elementi obavještavaju pošiljaoca ili treću stranu kada otvorite poruku."
 
@@ -5185,6 +5189,9 @@ msgstr "{A}Automatski označite poštu kao pročitanu nakon {B} sekundi"
 
 msgid "View mail in this format"
 msgstr "Pregledajte e-poštu u ovom formatu"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Prikaži poruke u fascikli Neželjena pošta kao obični tekst"
 
 msgid "Block potential tracking elements"
 msgstr "Blokirajte potencijalne elemente za praćenje"

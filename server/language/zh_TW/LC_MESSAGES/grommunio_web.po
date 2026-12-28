@@ -3294,6 +3294,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "已封鎖外部內容。載入這些內容可能會讓寄件者或第三方得知您開啟了此訊息以及您的 IP 位址。點擊此處下載圖片。"
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "此郵件以純文字顯示。點擊此處顯示原始郵件。"
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "此類元素會告知寄件者或第三方您何時開啟訊息。"
 
@@ -5154,6 +5158,9 @@ msgstr "{A}在{B}秒後自動標示已讀取"
 
 msgid "View mail in this format"
 msgstr "檢視此格式的郵件"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "以純文字顯示垃圾郵件中的郵件"
 
 msgid "Block potential tracking elements"
 msgstr "封鎖潛在的追蹤元素"

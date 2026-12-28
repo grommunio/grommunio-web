@@ -3320,6 +3320,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Blokado ang panlabas na nilalaman. Ang paglo-load nito ay maaaring ipaalam sa nagpadala o sa ikatlong partido na binuksan mo ang mensaheng ito, at kung mula saang IP address. I-click dito upang i-download ang mga larawan."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Ipinapakita ang mensaheng ito bilang simpleng teksto. I-click dito upang ipakita ang orihinal na mensahe."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Ang mga ganitong elemento ay nagsasabi sa nagpadala o sa ikatlong partido kapag binuksan mo ang mensahe."
 
@@ -5188,6 +5192,9 @@ msgstr "{A}Awtomatikong markahan ang mail bilang nabasa pagkatapos ng {B} segund
 
 msgid "View mail in this format"
 msgstr "Tingnan ang mail sa format na ito"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Ipakita ang mga mensahe sa Junk na Email bilang simpleng teksto"
 
 msgid "Block potential tracking elements"
 msgstr "Harangan ang mga potensyal na elemento ng pagsubaybay"

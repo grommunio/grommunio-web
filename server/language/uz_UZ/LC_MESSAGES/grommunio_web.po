@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Tashqi kontent bloklandi. Uni yuklash yuboruvchiga yoki uchinchi tomonga ushbu xabarni ochganingizni va qaysi IP-manzildan ochganingizni bildirishi mumkin. Rasmlarni yuklab olish uchun shu yerni bosing."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Bu xabar oddiy matn sifatida koʻrsatilgan. Asl xabarni koʻrsatish uchun shu yerni bosing."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Bunday elementlar xabarni ochganingizda yuboruvchiga yoki uchinchi tomonga ma'lumot beradi."
 
@@ -5185,6 +5189,9 @@ msgstr "{A} {B} soniya o'tgach xabarni avtomatik ravishda o'qilgan deb belgilash
 
 msgid "View mail in this format"
 msgstr "Xabarni ushbu formatda ko'rish"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Spam jildidagi xabarlarni oddiy matn sifatida koʻrsatish"
 
 msgid "Block potential tracking elements"
 msgstr "Potentsial kuzatuv elementlarini bloklang"

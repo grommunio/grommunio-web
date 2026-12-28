@@ -43,6 +43,9 @@ Fixes:
   for x alone
 
 Enhancements:
+* Mail: HTML messages in the Junk Email folder are shown as plain text, a click
+  on the notice above the message shows the original; this can be turned off
+  under Settings > Mail
 * Refresh: the Refresh button and F5 also update the folder tree of all opened
   mailboxes: folders created, renamed, moved or deleted elsewhere, unread
   counters, and shared mailboxes opened, closed or no longer accessible

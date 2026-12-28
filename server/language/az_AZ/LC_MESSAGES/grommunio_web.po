@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Xarici məzmun bloklanıb. Onu yükləmək göndərənə və ya üçüncü tərəfə bu mesajı açdığınızı və hansı IP ünvanından açdığınızı bildirə bilər. Şəkilləri endirmək üçün buraya klikləyin."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Bu mesaj sadə mətn kimi göstərilir. Orijinal mesajı göstərmək üçün buraya klikləyin."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Belə elementlər mesajı açdığınız zaman bunu göndərənə və ya üçüncü tərəfə bildirir."
 
@@ -5185,6 +5189,9 @@ msgstr "{A} {B} saniyə sonra e-poçtu avtomatik olaraq oxunmuş kimi işarələ
 
 msgid "View mail in this format"
 msgstr "Bu formatda məktubu baxın"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Lazımsız e-poçt qovluğundakı mesajları sadə mətn kimi göstər"
 
 msgid "Block potential tracking elements"
 msgstr "Potensial izləmə elementlərini bloklayın"

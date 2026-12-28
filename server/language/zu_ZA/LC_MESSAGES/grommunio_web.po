@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Okuqukethwe kwangaphandle kuvinjiwe. Ukukulayisha kungatshela umthumeli noma omunye umuntu ukuthi uvule lo mlayezo, nokuthi uwuvule kusuka kuliphi ikheli le-IP. Chofoza lapha ukuze ulande izithombe."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Lo mlayezo uboniswa njengombhalo olula. Chofoza lapha ukuze ubonise umlayezo wokuqala."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Izakhi ezinjalo zitshela umthumeli noma omunye umuntu ukuthi uvula nini umlayezo."
 
@@ -5185,6 +5189,9 @@ msgstr "{A}Phawula ngokuzenzakalelayo i-imeyili njengefufile ngemva kwemizuzwana
 
 msgid "View mail in this format"
 msgstr "Buka imeyili kulesi siklasi"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Bonisa imilayezo ekwi-imeyili engafuneki njengombhalo olula"
 
 msgid "Block potential tracking elements"
 msgstr "Vimba izingxenye zokulandelela ezingaba khona"

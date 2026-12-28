@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Nội dung bên ngoài đã bị chặn. Việc tải nội dung này có thể cho người gửi hoặc bên thứ ba biết rằng bạn đã mở thư này, cũng như từ địa chỉ IP nào. Nhấp vào đây để tải xuống hình ảnh."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Thư này được hiển thị dưới dạng văn bản thuần túy. Nhấp vào đây để hiển thị thư gốc."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Các phần tử như vậy cho người gửi hoặc bên thứ ba biết khi nào bạn mở thư."
 
@@ -5185,6 +5189,9 @@ msgstr "{A}Tự động đánh dấu thư là đã đọc sau {B} giây"
 
 msgid "View mail in this format"
 msgstr "Xem email ở định dạng này"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Hiển thị thư trong Thư rác dưới dạng văn bản thuần túy"
 
 msgid "Block potential tracking elements"
 msgstr "Chặn các yếu tố theo dõi tiềm ẩn"

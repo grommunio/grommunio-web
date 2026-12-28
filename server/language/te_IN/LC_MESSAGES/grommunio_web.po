@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "బాహ్య కంటెంట్ నిరోధించబడింది. దానిని లోడ్ చేయడం వలన మీరు ఈ సందేశాన్ని తెరిచారని, మరియు ఏ IP చిరునామా నుండి తెరిచారో పంపినవారికి లేదా మూడవ పక్షానికి తెలియవచ్చు. చిత్రాలను డౌన్‌లోడ్ చేయడానికి ఇక్కడ క్లిక్ చేయండి."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "ఈ సందేశం సాదా టెక్స్ట్‌గా చూపబడింది. అసలు సందేశాన్ని చూపడానికి ఇక్కడ క్లిక్ చేయండి."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "మీరు సందేశాన్ని ఎప్పుడు తెరిచారో ఇటువంటి ఎలిమెంట్‌లు పంపినవారికి లేదా మూడవ పక్షానికి తెలియజేస్తాయి."
 
@@ -5185,6 +5189,9 @@ msgstr "{A} {B} సెకన్ల తర్వాత మెయిల్‌న�
 
 msgid "View mail in this format"
 msgstr "ఈ ఫార్మాట్‌లో మెయిల్‌ను వీక్షించండి"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "జంక్ ఇమెయిల్‌లోని సందేశాలను సాదా టెక్స్ట్‌గా చూపించు"
 
 msgid "Block potential tracking elements"
 msgstr "సంభావ్య ట్రాకింగ్ అంశాలను నిరోధించండి"

@@ -3320,6 +3320,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Hawa kaqkunaqa hark'asqam. Chaykunata apamuspaqa apachiqman utaq huk runaman willakunman kay willakuyta kichasqaykita, mayqin IP tiyanamanta kichasqaykitapas. Rikch'akunata uraykachinapaq kaypi ñit'iy."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Kay willakuyqa qillqallapi rikuchisqam. Qallariy willakuyta rikuchinapaq kaypi ñit'iy."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Chhayna kaqkunaqa apachiqman utaq huk runaman willanku hayk'aq willakuyta kichasqaykita."
 
@@ -5188,6 +5192,9 @@ msgstr "{A} {B} segundo(kuna) qhipaman chaski kikinmanta ñawirisqa hina unancha
 
 msgid "View mail in this format"
 msgstr "Chaski qillqata kay rikch'aypi qhaway"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Q'upa chaskikunapi willakuykunata qillqallapi rikuchiy"
 
 msgid "Block potential tracking elements"
 msgstr "Qatipayta atiqkunata hark'ay"

@@ -3317,6 +3317,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "ውጫዊ ይዘት ታግዷል። እሱን መጫን ይህን መልእክት እንደከፈቱ እና ከየትኛው IP አድራሻ እንደከፈቱት ለላኪው ወይም ለሶስተኛ ወገን ሊያሳውቅ ይችላል። ምስሎችን ለማውረድ እዚህ ጠቅ ያድርጉ።"
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "ይህ መልእክት እንደ ግልጽ ጽሑፍ ይታያል። ዋናውን መልእክት ለማሳየት እዚህ ጠቅ ያድርጉ።"
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "እንደዚህ ያሉ አካላት መልእክትን ሲከፍቱ ለላኪው ወይም ለሶስተኛ ወገን ያሳውቃሉ።"
 
@@ -5185,6 +5189,9 @@ msgstr "{A}ኢሜይልን ከ{B} ሰከንድ በኋላ በራስ-ሰር እን
 
 msgid "View mail in this format"
 msgstr "ኢሜይልን በዚህ ቅርጸት አሳይ"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "በአይፈለጌ ኢሜይል ውስጥ ያሉ መልእክቶችን እንደ ግልጽ ጽሑፍ አሳይ"
 
 msgid "Block potential tracking elements"
 msgstr "ሊሆኑ የሚችሉ የመከታተያ ክፍሎችን አግድ"

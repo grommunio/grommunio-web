@@ -3320,6 +3320,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Το εξωτερικό περιεχόμενο αποκλείστηκε. Η φόρτωσή του μπορεί να αποκαλύψει στον αποστολέα ή σε τρίτους ότι ανοίξατε αυτό το μήνυμα και από ποια διεύθυνση IP. Κάντε κλικ εδώ για λήψη εικόνων."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Αυτό το μήνυμα εμφανίζεται ως απλό κείμενο. Κάντε κλικ εδώ για εμφάνιση του αρχικού μηνύματος."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Τέτοια στοιχεία ενημερώνουν τον αποστολέα ή τρίτους πότε ανοίγετε ένα μήνυμα."
 
@@ -5188,6 +5192,9 @@ msgstr "{A}Αυτόματη σήμανση αλληλογραφίας ως αν�
 
 msgid "View mail in this format"
 msgstr "Προβολή αλληλογραφίας σε αυτή τη μορφή"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Εμφάνιση μηνυμάτων στην Ανεπιθύμητη αλληλογραφία ως απλό κείμενο"
 
 msgid "Block potential tracking elements"
 msgstr "Αποκλεισμός πιθανών στοιχείων παρακολούθησης"

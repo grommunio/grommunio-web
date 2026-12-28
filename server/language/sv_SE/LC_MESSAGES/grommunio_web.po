@@ -3360,6 +3360,10 @@ msgid "External content blocked. Loading it can tell the sender or a third party
 msgstr "Externt innehåll blockerat. Att läsa in det kan avslöja för avsändaren eller en tredje part att du har öppnat meddelandet, och från vilken IP-adress. Klicka här för att ladda ner bilder."
 
 msgctxt "mail.previewpanel"
+msgid "This message is shown as plain text. Click here to show the original message."
+msgstr "Det här meddelandet visas som vanlig text. Klicka här för att visa det ursprungliga meddelandet."
+
+msgctxt "mail.previewpanel"
 msgid "Such elements tell the sender or a third party when you open a message."
 msgstr "Sådana element talar om för avsändaren eller en tredje part när du öppnar ett meddelande."
 
@@ -5240,6 +5244,9 @@ msgstr "{A}Markera e-post som läst automatiskt efter {B} sekund(er)"
 
 msgid "View mail in this format"
 msgstr "Visa e-post i detta format"
+
+msgid "Show messages in Junk Email as plain text"
+msgstr "Visa meddelanden i Skräppost som vanlig text"
 
 msgid "Block potential tracking elements"
 msgstr "Blockera möjliga spårningselement"
