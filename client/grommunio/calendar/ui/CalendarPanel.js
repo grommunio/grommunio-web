@@ -1153,10 +1153,17 @@ Grommunio.calendar.ui.CalendarPanel = Ext.extend(Ext.Panel, {
 			startOcc = (startDate.getHours() * 60) + startDate.getMinutes();
 		}
 
+		// A series which ends by a date keeps its length
+		var endDate = startDate;
+		if (copiedRecord.get('recurrence_term') === Grommunio.common.recurrence.data.RecurrenceEnd.ON_DATE) {
+			var length = copiedRecord.get('recurrence_end') - copiedRecord.get('recurrence_start');
+			endDate = startDate.add(Date.DAY, Math.max(0, Math.round(length / Date.dayInMillis)));
+		}
+
 		Ext.apply(record.data , {
 			'recurring': true,
 			'recurrence_start': startDate,
-			'recurrence_end': startDate,
+			'recurrence_end': endDate,
 			'recurrence_endocc': startOcc + record.get('duration'),
 			'recurrence_startocc': startOcc,
 			'recurrence_subtype': copiedRecord.get('recurrence_subtype'),

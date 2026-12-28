@@ -2339,6 +2339,43 @@ class Operations {
 	}
 
 	/**
+	 * Refuse a series which ends by a date before its first occurrence. It
+	 * would not show up in any calendar.
+	 *
+	 * @param array       $props appointment properties sent by the client
+	 * @param bool|string $tzdef timezone definition or false
+	 */
+	private function checkRecurrenceEnd(array $props, $tzdef) {
+		if (empty($props['recurring']) || !isset($props['type'], $props['start'], $props['end']) ||
+			((int) ($props['term'] ?? 0) & 0xFF) !== 0x21) {
+			return;
+		}
+
+		// Storing moves the start to the first occurrence, so ask a message which is never saved.
+		$store = $GLOBALS['mapisession']->getDefaultMessageStore();
+		$folder = mapi_msgstore_getreceivefolder($store);
+		$message = mapi_folder_createmessage($folder);
+		mapi_setprops($message, [PR_MESSAGE_CLASS => 'IPM.Appointment']);
+		$tz = isset($props['timezone']) ? $this->getRecurrenceTimezone($props, $tzdef) : false;
+		(new Recurrence($store, $message))->setRecurrence($tz, $props);
+		$recur = new Recurrence($store, $message);
+		if (empty($recur->recur)) {
+			return;
+		}
+
+		$from = (int) $props['start'] - 86400 * 2;
+		if ($props['end'] >= $props['start'] && !empty($recur->getItems($from, 0x7FF00000, 1))) {
+			return;
+		}
+
+		$recur->recur['end'] = 0x7FF00000;
+		$first = $recur->getItems($from, 0x7FF00000, 1)[0]['basedate'] ?? $props['start'];
+		$text = str_replace('{0}', gmdate(_('d/m/Y'), (int) $first), _('The date in this field must be equal to or after {0}'));
+
+		throw new MAPIException('Recurrence ends before its first occurrence', MAPI_E_INVALID_PARAMETER, null, _('Recurring End Date') . ': ' . $text);
+	}
+
+	/**
 	 * Check timezone rules against the timezone database of PHP, as a
 	 * definition can be outdated.
 	 *
@@ -2425,6 +2462,17 @@ class Operations {
 					$action['props']['tzdefrecur'] = bin2hex($tzdefrecur !== false ? $tzdefrecur : $tzdef);
 				}
 			}
+		}
+
+		if (!$delete && empty($action['basedate']) && (!$entryid || !empty($action['props']['recurring_reset']))) {
+			$pattern = $action['props'] ?? [];
+			// the client sends changed properties only
+			if ($entryid && ($pattern['recurring'] ?? true)) {
+				$pattern += (new Recurrence($store, $this->openMessage($store, $entryid)))->getRecurrence() ?? [];
+				$pattern['recurring'] = true;
+				unset($pattern['changed_occurrences'], $pattern['deleted_occurrences']);
+			}
+			$this->checkRecurrenceEnd($pattern, $tzdef);
 		}
 
 		if ($parententryid) {

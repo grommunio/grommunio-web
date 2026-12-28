@@ -3,6 +3,9 @@ grommunio-web 5.3.x (development)
 
 Fixes:
 
+* Calendar and tasks: the recurrence dialog no longer accepts an end date before
+  the start. An appointment series without any occurrence is refused, and
+  pasting a series with an end date keeps its length
 * Mail: adding a sender or domain to the blacklist again no longer creates
   another rule, and existing copies of these rules are removed
 * Keycloak: a slow Keycloak server no longer blocks the other requests of the
