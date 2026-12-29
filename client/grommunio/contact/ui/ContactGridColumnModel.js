@@ -193,7 +193,7 @@ Grommunio.contact.ui.ContactGridColumnModel = Ext.extend(Grommunio.common.ui.gri
 			tooltip: _('Sort by: Office Address'),
 			renderer: Ext.util.Format.htmlEncode
 		},{
-			dataIndex: 'mailing_address',
+			dataIndex: 'postal_address',
 			header: _('Mailing Address'),
 			hidden: true,
 			tooltip: _('Sort by: Mailing Address'),
