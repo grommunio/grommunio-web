@@ -28,6 +28,7 @@ foreach ([
 	define($constant, $index + 100);
 }
 define('DELETE_HARD_DELETE', 16);
+define('EMS_AB_ADDRESS_LOOKUP', 1);
 define('MSGFLAG_READ', 1);
 define('MSGFLAG_UNSENT', 8);
 define('ZARAFA_STORE_PUBLIC_GUID', 'public');
@@ -180,6 +181,9 @@ function mapi_message_submitmessage($message) {
 }
 
 function mapi_ab_openentry($ab, $entryid) {
+	if ($entryid === 'stale-id') {
+		throw new MAPIException('Not found', 0x8004010f);
+	}
 	// gromox lists the primary address first among the proxies
 	$props = [PR_DISPLAY_NAME => 'Test identity', PR_EMAIL_ADDRESS => 'alice@example.test', PR_SEARCH_KEY => $entryid];
 	if ($entryid === 'alice-id') {
@@ -196,6 +200,20 @@ function mapi_ab_openentry($ab, $entryid) {
 	}
 
 	return (object) ['props' => $props];
+}
+
+function mapi_ab_resolvename($ab, $names, $flags) {
+	foreach (['alice-id', 'bob-id'] as $id) {
+		$props = mapi_ab_openentry($ab, $id)->props;
+		if (in_array(strtolower('SMTP:' . $names[0][PR_DISPLAY_NAME]), array_map('strtolower', $props[PR_EMS_AB_PROXY_ADDRESSES]), true)) {
+			return [[PR_ENTRYID => $id]];
+		}
+	}
+	throw new MAPIException('Not found', 0x8004010f);
+}
+
+function mapi_deleteprops($message, $tags) {
+	$message->props = array_diff_key($message->props, array_flip($tags));
 }
 
 function parse_smime($store, $message) {}
@@ -388,6 +406,40 @@ foreach ([
 	if (($outgoing[PR_SENT_REPRESENTING_ADDRTYPE] ?? '') !== $addrtype || ($outgoing[PR_SENT_REPRESENTING_EMAIL_ADDRESS] ?? '') !== $email ||
 		($outgoing[PR_SENT_REPRESENTING_SMTP_ADDRESS] ?? '') !== $address) {
 		throw new RuntimeException("{$address}: sent as {$outgoing[PR_SENT_REPRESENTING_ADDRTYPE]} {$outgoing[PR_SENT_REPRESENTING_EMAIL_ADDRESS]}.");
+	}
+}
+
+// A representing entry that no longer exists must not fail the send: it is looked up
+// by its address, or the unknown identity stays as it is for the checks before and
+// during the submit. An identity that only the draft carries, that nobody knows and
+// that has no SMTP address is dropped.
+$draftFrom = [
+	PR_SENT_REPRESENTING_NAME => 'Former me', PR_SENT_REPRESENTING_EMAIL_ADDRESS => '/o=old/cn=alice',
+	PR_SENT_REPRESENTING_ADDRTYPE => 'EX', PR_SENT_REPRESENTING_ENTRYID => 'stale-id', PR_SENDER_EMAIL_ADDRESS => 'alice@example.test',
+];
+$staleFrom = fn ($address) => [
+	PR_SENT_REPRESENTING_NAME => 'Test identity', PR_SENT_REPRESENTING_EMAIL_ADDRESS => $address, PR_SENT_REPRESENTING_SMTP_ADDRESS => $address,
+	PR_SENT_REPRESENTING_ADDRTYPE => 'SMTP', PR_SENT_REPRESENTING_ENTRYID => 'stale-id', PR_SENDER_EMAIL_ADDRESS => 'alice@example.test',
+];
+foreach ([
+	'own alias' => [[], $staleFrom('sales@example.test'), 'SMTP', 'sales@example.test'],
+	'address of another mailbox' => [[], $staleFrom('bob@example.test'), 'EX', 'bob@example.test'],
+	'unknown address' => [[], $staleFrom('nobody@example.test'), 'SMTP', 'nobody@example.test'],
+	'unknown entry in the draft' => [$draftFrom, [], null, null],
+	'unknown entry with an SMTP address in the draft' => [$draftFrom + [PR_SENT_REPRESENTING_SMTP_ADDRESS => 'alice@example.test'], [], 'EX', '/o=old/cn=alice'],
+] as $case => [$draft, $request, $addrtype, $email]) {
+	$GLOBALS['submitEvents'] = [];
+	$GLOBALS['submitMessages'] = ['draft-id' => (object) ['props' => $draft + [
+		PR_ENTRYID => 'draft-id', PR_PARENT_ENTRYID => 'drafts-id', PR_MESSAGE_CLASS => 'IPM.Note',
+		PR_BODY => 'original plaintext', PR_NATIVE_BODY_INFO => 3, PR_MESSAGE_FLAGS => MSGFLAG_UNSENT,
+	]]];
+	$messageProps = [];
+	$result = (new ProtectedSubmitOperations())->submitMessage('store', 'draft-id', $request, $messageProps);
+	$outgoing = $GLOBALS['submitMessages']['outgoing-id']->props;
+	if ($result !== false || !in_array('submit', $GLOBALS['submitEvents'], true) ||
+		($outgoing[PR_SENT_REPRESENTING_ADDRTYPE] ?? null) !== $addrtype || ($outgoing[PR_SENT_REPRESENTING_EMAIL_ADDRESS] ?? null) !== $email ||
+		isset($outgoing[PR_SENT_REPRESENTING_ENTRYID]) !== ($email !== null)) {
+		throw new RuntimeException("{$case}: result " . var_export($result, true) . ', sent as ' . ($outgoing[PR_SENT_REPRESENTING_EMAIL_ADDRESS] ?? 'the user') . '.');
 	}
 }
 
