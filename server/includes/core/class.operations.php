@@ -1488,12 +1488,9 @@ class Operations {
 			mapi_table_restrict($table, $restriction, TBL_BATCH);
 		}
 
-		/*
-		 * Read the row count while it still counts items. A multi-instance sort
-		 * (see below) makes the table report one row per value instead, which
-		 * would tell the client there are more items than it can ever be shown.
-		 */
-		$totalrowcount = mapi_table_getrowcount($table);
+		// Only a multi-instance sort (see below) changes the row count. Counting before
+		// any other sort would make the server load the unsorted table as well.
+		$totalrowcount = self::isMultiInstanceSort($sort) ? mapi_table_getrowcount($table) : null;
 
 		if (is_array($sort) && !empty($sort)) {
 			/*
@@ -1568,7 +1565,7 @@ class Operations {
 		$data["page"] = [];
 		$data["page"]["start"] = $start;
 		$data["page"]["rowcount"] = $rowcount;
-		$data["page"]["totalrowcount"] = $totalrowcount;
+		$data["page"]["totalrowcount"] = $totalrowcount ?? mapi_table_getrowcount($table);
 
 		return $data;
 	}
