@@ -1489,11 +1489,13 @@ class Operations {
 		}
 
 		/*
-		 * Read the row count while it still counts items. A multi-instance sort
-		 * (see below) makes the table report one row per value instead, which
-		 * would tell the client there are more items than it can ever be shown.
+		 * A multi-instance sort (see below) makes the table report one row per
+		 * value, which would tell the client there are more items than it can
+		 * ever be shown. Read the row count while it still counts items then.
+		 * Any other sort does not change the count, so it is read at the end:
+		 * reading it here makes zcore load the whole unsorted table first.
 		 */
-		$totalrowcount = mapi_table_getrowcount($table);
+		$totalrowcount = self::isMultiInstanceSort($sort) ? mapi_table_getrowcount($table) : null;
 
 		if (is_array($sort) && !empty($sort)) {
 			/*
@@ -1568,7 +1570,7 @@ class Operations {
 		$data["page"] = [];
 		$data["page"]["start"] = $start;
 		$data["page"]["rowcount"] = $rowcount;
-		$data["page"]["totalrowcount"] = $totalrowcount;
+		$data["page"]["totalrowcount"] = $totalrowcount ?? mapi_table_getrowcount($table);
 
 		return $data;
 	}
