@@ -3001,6 +3001,40 @@ class Operations {
 	}
 
 	/**
+	 * Read the address book entry of a representing identity. The entryid may
+	 * point to an entry that no longer exists, e.g. in an old draft. The entry is
+	 * looked up by its address then.
+	 *
+	 * @param string $entryid entryid of the representing identity
+	 * @param mixed  $address its email address
+	 *
+	 * @return array the properties of the entry, empty when there is none
+	 */
+	private function getRepresentingEntryProps($entryid, $address) {
+		$ab = $GLOBALS['mapisession']->getAddressbook();
+		$tags = [PR_DISPLAY_NAME, PR_EMAIL_ADDRESS, PR_SMTP_ADDRESS, PR_SEARCH_KEY, PR_EMS_AB_PROXY_ADDRESSES];
+
+		try {
+			return mapi_getprops(mapi_ab_openentry($ab, $entryid), $tags);
+		}
+		catch (MAPIException $e) {
+			$e->setHandled();
+		}
+
+		try {
+			$found = mapi_ab_resolvename($ab, [[PR_DISPLAY_NAME => (string) $address]], EMS_AB_ADDRESS_LOOKUP);
+			if (!empty($found[0][PR_ENTRYID])) {
+				return mapi_getprops(mapi_ab_openentry($ab, $found[0][PR_ENTRYID]), $tags);
+			}
+		}
+		catch (MAPIException $e) {
+			$e->setHandled();
+		}
+
+		return [];
+	}
+
+	/**
 	 * Check raw compose protection intent before mapping optional plugin fields.
 	 * An unloaded plugin must never silently turn a protected send into plaintext.
 	 */
@@ -3669,7 +3703,7 @@ class Operations {
 			// freshly mapi_copyto'd $newmessage is unreliable and the delegate enrichment below
 			// would be skipped whenever the copy did not carry these props. Fall back to the
 			// values read from the message only when the request did not supply them.
-			$reprProps = mapi_getprops($newmessage, [PR_SENT_REPRESENTING_EMAIL_ADDRESS, PR_SENDER_EMAIL_ADDRESS, PR_SENT_REPRESENTING_ENTRYID]);
+			$reprProps = mapi_getprops($newmessage, [PR_SENT_REPRESENTING_EMAIL_ADDRESS, PR_SENDER_EMAIL_ADDRESS, PR_SENT_REPRESENTING_ENTRYID, PR_SENT_REPRESENTING_SMTP_ADDRESS]);
 			$reprEmail = $props[PR_SENT_REPRESENTING_EMAIL_ADDRESS] ?? $reprProps[PR_SENT_REPRESENTING_EMAIL_ADDRESS] ?? null;
 			$reprEntryid = $props[PR_SENT_REPRESENTING_ENTRYID] ?? $reprProps[PR_SENT_REPRESENTING_ENTRYID] ?? null;
 			$reprSender = $props[PR_SENDER_EMAIL_ADDRESS] ?? $reprProps[PR_SENDER_EMAIL_ADDRESS] ?? null;
@@ -3679,9 +3713,20 @@ class Operations {
 			if ($reprEmail !== null && $reprEntryid !== null && $reprSender !== null &&
 				strcasecmp((string) $reprEmail, (string) $reprSender) != 0 &&
 				!$this->isOwnIdentity($reprEmail)) {
-				$ab = $GLOBALS['mapisession']->getAddressbook();
-				$abitem = mapi_ab_openentry($ab, $reprEntryid);
-				$abitemprops = mapi_getprops($abitem, [PR_DISPLAY_NAME, PR_EMAIL_ADDRESS, PR_SMTP_ADDRESS, PR_SEARCH_KEY, PR_EMS_AB_PROXY_ADDRESSES]);
+				$abitemprops = $this->getRepresentingEntryProps($reprEntryid, $reprEmail);
+				if (empty($abitemprops) && $requestedSendAsAddress === '' && empty($reprProps[PR_SENT_REPRESENTING_SMTP_ADDRESS])) {
+					// The draft carries an identity nobody knows and the client did not
+					// ask for one, e.g. the user's own entry on a former mail system in
+					// a migrated draft. gromox refuses such a message, so send it as
+					// the user.
+					$staleProps = [
+						PR_SENT_REPRESENTING_ENTRYID, PR_SENT_REPRESENTING_NAME, PR_SENT_REPRESENTING_EMAIL_ADDRESS,
+						PR_SENT_REPRESENTING_ADDRTYPE, PR_SENT_REPRESENTING_SEARCH_KEY,
+					];
+					mapi_deleteprops($newmessage, $staleProps);
+					mapi_savechanges($newmessage);
+					$props = array_diff_key($props, array_flip($staleProps));
+				}
 				$proxies = array_map('strtolower', (array) ($abitemprops[PR_EMS_AB_PROXY_ADDRESSES] ?? []));
 
 				// An alias of the entry stays the SMTP identity: gromox resolves it to
