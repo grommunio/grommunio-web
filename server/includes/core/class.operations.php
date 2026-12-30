@@ -1810,6 +1810,7 @@ class Operations {
 			$smtpprops = mapi_getprops($message, [
 				PR_SENT_REPRESENTING_ENTRYID, PR_RECEIVED_BY_ENTRYID, PR_SENDER_ENTRYID,
 				PR_SENT_REPRESENTING_SMTP_ADDRESS, PR_SENDER_SMTP_ADDRESS, PR_RECEIVED_BY_SMTP_ADDRESS,
+				PR_MESSAGE_CLASS, PR_MESSAGE_FLAGS,
 			]);
 
 			if (isset($smtpprops[PR_SENT_REPRESENTING_ENTRYID])) {
@@ -1846,6 +1847,12 @@ class Operations {
 					if (!empty($smtpAddr)) {
 						$props["props"]["sent_representing_email_address"] = $smtpAddr;
 						$props["props"]["sent_representing_address_type"] = 'SMTP';
+					}
+					elseif ((($smtpprops[PR_MESSAGE_FLAGS] ?? 0) & MSGFLAG_UNSENT) && class_match_prefix($smtpprops[PR_MESSAGE_CLASS] ?? '', 'IPM.Note')) {
+						// A From nobody knows cannot be sent, so do not offer it in the draft.
+						foreach (['name', 'email_address', 'address_type', 'entryid', 'search_key', 'username'] as $field) {
+							$props["props"]["sent_representing_" . $field] = '';
+						}
 					}
 				}
 			}

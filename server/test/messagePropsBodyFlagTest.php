@@ -121,4 +121,39 @@ if ($props['props']['isHTML'] !== false) {
 	throw new RuntimeException('A plain text body was reported as html.');
 }
 
+// A draft opens without a From that nobody knows. A received mail and an
+// appointment keep theirs, and so does a draft with a usable address.
+defined('MAPI_E_UNKNOWN_ENTRYID') || define('MAPI_E_UNKNOWN_ENTRYID', 1);
+defined('MSGFLAG_UNSENT') || define('MSGFLAG_UNSENT', 8);
+if (!function_exists('class_match_prefix')) {
+	function class_match_prefix($class, $prefix) {
+		return $class === $prefix || str_starts_with($class, $prefix . '.');
+	}
+}
+$from = ['name' => PR_SENT_REPRESENTING_NAME, 'email_address' => PR_SENT_REPRESENTING_EMAIL_ADDRESS, 'address_type' => PR_SENT_REPRESENTING_ADDRTYPE, 'search_key' => PR_SENT_REPRESENTING_SEARCH_KEY];
+foreach ([
+	'draft' => [[], ''],
+	'received mail' => [[PR_MESSAGE_FLAGS => 0], '/o=old/cn=alice'],
+	'appointment' => [[PR_MESSAGE_CLASS => 'IPM.Appointment'], '/o=old/cn=alice'],
+	'draft with an address' => [[PR_SENT_REPRESENTING_SMTP_ADDRESS => 'alice@example.test'], 'alice@example.test'],
+] as $case => [$changed, $expected]) {
+	$GLOBALS['bodyFlagProps'] = $changed + [
+		PR_MESSAGE_FLAGS => MSGFLAG_UNSENT, PR_MESSAGE_CLASS => 'IPM.Note', PR_SENT_REPRESENTING_ENTRYID => 'stale-id', PR_SENT_REPRESENTING_NAME => 'Alice',
+		PR_SENT_REPRESENTING_EMAIL_ADDRESS => '/o=old/cn=alice', PR_SENT_REPRESENTING_ADDRTYPE => 'EX', PR_SENT_REPRESENTING_SEARCH_KEY => 'EX:/O=OLD/CN=ALICE',
+	];
+	$names = [];
+	foreach ($from as $name => $tag) {
+		$names['sent_representing_' . $name] = $tag;
+	}
+	$staleOperations = new class extends Operations {
+		public function getEmailAddress($entryId, $searchKey = false) {
+			return '';
+		}
+	};
+	$props = $staleOperations->getMessageProps('store', 'message', $names)['props'];
+	if ($props['sent_representing_email_address'] !== $expected || ($props['sent_representing_name'] === '') !== ($expected === '')) {
+		throw new RuntimeException("{$case}: opened with the From '{$props['sent_representing_email_address']}'.");
+	}
+}
+
 echo "Message property body flag checks passed\n";
