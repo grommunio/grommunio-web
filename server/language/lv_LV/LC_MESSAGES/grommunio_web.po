@@ -3566,6 +3566,9 @@ msgstr "Darba adrese"
 msgid "Other Address"
 msgstr "Cita adrese"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Darba tālrunis"
 

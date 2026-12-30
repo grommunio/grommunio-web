@@ -3567,6 +3567,9 @@ msgstr "כתובת העסק"
 msgid "Other Address"
 msgstr "כתובת אחרת"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "טלפון בעסק"
 

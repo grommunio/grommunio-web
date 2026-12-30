@@ -3566,6 +3566,9 @@ msgstr "ڪاروباري پتو"
 msgid "Other Address"
 msgstr "ٻيو پتو"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "ڪاروباري فون"
 

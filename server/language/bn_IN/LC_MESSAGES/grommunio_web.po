@@ -3566,6 +3566,9 @@ msgstr "অফিসের ঠিকানা"
 msgid "Other Address"
 msgstr "অন্যান্য ঠিকানা"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "অফিসের ফোন"
 

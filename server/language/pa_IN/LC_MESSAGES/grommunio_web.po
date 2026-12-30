@@ -3566,6 +3566,9 @@ msgstr "ਕਾਰੋਬਾਰੀ ਪਤਾ"
 msgid "Other Address"
 msgstr "ਹੋਰ ਪਤਾ"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "ਕਾਰੋਬਾਰੀ ਫੋਨ"
 

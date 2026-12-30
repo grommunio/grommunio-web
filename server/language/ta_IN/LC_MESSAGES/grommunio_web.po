@@ -3566,6 +3566,9 @@ msgstr "அலுவலக முகவரி"
 msgid "Other Address"
 msgstr "பிற முகவரி"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "அலுவலகத் தொலைபேசி"
 

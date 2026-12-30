@@ -3855,6 +3855,9 @@ msgstr "Gschäftsadrässe"
 msgid "Other Address"
 msgstr "Wyteri Adrässe"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Telefon gschäftlich"
 

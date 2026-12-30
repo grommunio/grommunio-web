@@ -3551,6 +3551,9 @@ msgstr "職場の住所"
 msgid "Other Address"
 msgstr "他の住所"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "職場の電話番号"
 

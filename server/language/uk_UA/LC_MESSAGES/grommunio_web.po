@@ -3596,6 +3596,9 @@ msgstr "Робоча адреса"
 msgid "Other Address"
 msgstr "Інша адреса"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Робочий телефон"
 

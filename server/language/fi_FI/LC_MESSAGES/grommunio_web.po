@@ -3569,6 +3569,9 @@ msgstr "Työosoite"
 msgid "Other Address"
 msgstr "Muu osoite"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Työpuhelin"
 

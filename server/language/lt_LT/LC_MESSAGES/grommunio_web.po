@@ -3566,6 +3566,9 @@ msgstr "Darbo adresas"
 msgid "Other Address"
 msgstr "Kitas adresas"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Darbo telefonas"
 

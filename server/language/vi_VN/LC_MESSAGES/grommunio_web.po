@@ -3566,6 +3566,9 @@ msgstr "Địa chỉ cơ quan"
 msgid "Other Address"
 msgstr "Địa chỉ khác"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Điện thoại cơ quan"
 

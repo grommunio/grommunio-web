@@ -3569,6 +3569,9 @@ msgstr "Διεύθυνση"
 msgid "Other Address"
 msgstr "Άλλη διεύθυνση"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Επαγγελματικό τηλέφωνο"
 

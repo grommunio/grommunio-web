@@ -87,6 +87,7 @@ Grommunio.contact.ContactRecordFields = [
 	{name: 'other_address_country'},
 
 	{name: 'mailing_address', type: 'int'},
+	{name: 'postal_address'},
 
 	// telephone
 	{name: 'home_telephone_number'},

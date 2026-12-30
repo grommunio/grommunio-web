@@ -3541,6 +3541,9 @@ msgstr "사업장 주소"
 msgid "Other Address"
 msgstr "기타 주소"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "비즈니스 전화"
 

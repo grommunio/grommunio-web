@@ -3599,6 +3599,9 @@ msgstr "Adres firmowy"
 msgid "Other Address"
 msgstr "Inne adresy"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Telefon firmowy"
 

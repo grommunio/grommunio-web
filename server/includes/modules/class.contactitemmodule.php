@@ -189,7 +189,7 @@ class ContactItemModule extends ItemModule {
 			}
 			else {
 				$isCopyGABToContact = ($action["message_action"]["action_type"] ?? null) === "copyToContact";
-				$props = $this->prepareContactProps($store, $action, $isCopyGABToContact, $propertiesToDelete);
+				$props = $this->prepareContactProps($store, $action, $isCopyGABToContact, $propertiesToDelete, $entryid);
 			}
 
 			$messageProps = [];
@@ -267,10 +267,11 @@ class ContactItemModule extends ItemModule {
 	 * @param array    $action             action data sent by the client
 	 * @param bool     $isCopyGABToContact whether the contact is copied from the address book
 	 * @param array    $propertiesToDelete receives the properties to remove
+	 * @param mixed    $entryid            binary entry ID for existing contacts
 	 *
 	 * @return array MAPI properties to save
 	 */
-	private function prepareContactProps($store, $action, $isCopyGABToContact, &$propertiesToDelete) {
+	private function prepareContactProps($store, $action, $isCopyGABToContact, &$propertiesToDelete, $entryid = false) {
 		if ($isCopyGABToContact) {
 			$this->copyGABRecordProps($action);
 		}
@@ -315,7 +316,66 @@ class ContactItemModule extends ItemModule {
 			}
 		}
 
+		$this->syncMailingAddress($store, $entryid, $action['props'], $propertiesToDelete);
+
 		return Conversion::mapXML2MAPI($this->properties, $action['props']);
+	}
+
+	/**
+	 * Mirrors the selected physical address into the mailing properties (MS-OXOCNTC 2.2.1.3.9).
+	 * Updates can contain just the selection or a subset of the physical address.
+	 *
+	 * @param resource $store              MAPI message store
+	 * @param mixed    $entryid            binary entry ID for existing contacts
+	 * @param array    $props              properties sent by the client
+	 * @param array    $propertiesToDelete receives the properties to remove
+	 */
+	private function syncMailingAddress($store, $entryid, &$props, &$propertiesToDelete) {
+		$addresses = [1 => 'home_address', 2 => 'business_address', 3 => 'other_address'];
+		$fields = ['postal_address', 'street', 'city', 'state', 'postal_code', 'post_office_box', 'country', 'country_code'];
+		$names = ['mailing_address' => true];
+		$sources = [];
+		foreach ($addresses as $id => $address) {
+			foreach ($fields as $field) {
+				$name = $field === 'postal_address' ? $address : $address . '_' . $field;
+				$sources[$id][$field] = $name;
+				$names[$name] = true;
+			}
+		}
+
+		if (!array_intersect_key($props, $names)) {
+			return;
+		}
+
+		$values = $props;
+		if ($entryid) {
+			$message = $GLOBALS['operations']->openMessage($store, $entryid);
+			if (!$message) {
+				throw new RuntimeException('Unable to open contact for mailing address update');
+			}
+			$tags = array_intersect_key($this->properties, $names);
+			$values += $GLOBALS['operations']->getProps($message, $tags)['props'] ?? [];
+		}
+
+		$id = (int) ($values['mailing_address'] ?? 0);
+		$source = $sources[$id] ?? [];
+		if (!isset($props['mailing_address']) && !array_intersect_key($props, array_flip($source))) {
+			return;
+		}
+		if (!$source) {
+			$props['mailing_address'] = 0;
+		}
+
+		foreach ($fields as $field) {
+			$value = $source ? ($values[$source[$field]] ?? null) : null;
+			if ($value === null || $value === '') {
+				unset($props[$field]);
+				$propertiesToDelete[] = $this->properties[$field];
+			}
+			else {
+				$props[$field] = $value;
+			}
+		}
 	}
 
 	/**

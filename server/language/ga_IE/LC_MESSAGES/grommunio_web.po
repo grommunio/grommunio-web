@@ -3650,6 +3650,9 @@ msgstr "Seoladh Gnó"
 msgid "Other Address"
 msgstr "Seoladh Eile"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Fón Gnó"
 

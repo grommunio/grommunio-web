@@ -3566,6 +3566,9 @@ msgstr "کاروباری پتہ"
 msgid "Other Address"
 msgstr "دوسرا پتہ"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "کاروباری فون"
 

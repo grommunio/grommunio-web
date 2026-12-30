@@ -3623,6 +3623,9 @@ msgstr "Poslovni naslov"
 msgid "Other Address"
 msgstr "Drugi naslov"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Poslovni telefon"
 

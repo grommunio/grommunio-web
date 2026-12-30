@@ -3566,6 +3566,9 @@ msgstr "Poslovna adresa"
 msgid "Other Address"
 msgstr "Druga adresa"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Poslovni telefon"
 

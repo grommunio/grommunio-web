@@ -3571,6 +3571,9 @@ msgstr "Indirizzo lavoro"
 msgid "Other Address"
 msgstr "Altro indirizzo"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Telefono lavoro"
 

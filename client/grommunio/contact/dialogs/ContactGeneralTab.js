@@ -367,53 +367,130 @@ Grommunio.contact.dialogs.ContactGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	{
 		return {
 			title: _('Addresses'),
+			ref: 'addressFieldset',
 			defaultType: 'grommunio.compositefield',
 			defaults: {
 				hideLabel: true,
 				anchor: '99%'
 			},
+			items: [
+				this.createAddressRow(config.labelWidth - 1, 'business_address'),
+				this.createAddressRow(config.labelWidth - 1, 'home_address')
+			]
+		};
+	},
+
+	// MS-OXOCNTC 2.2.1.3.9 (PidLidPostalAddressId).
+	postalAddressIds: {
+		home_address: 1,
+		business_address: 2,
+		other_address: 3
+	},
+
+	createAddressRow: function(width, name)
+	{
+		var labels = {
+			home_address: _('Home'),
+			business_address: _('Business'),
+			other_address: _('Other')
+		};
+		var group = Ext.id();
+		return {
 			items: [{
+				xtype: 'container',
+				cls: 'contact-address-type',
+				width: width,
 				items: [{
 					xtype: 'splitbutton',
-					width: config.labelWidth-1,
-					text: _('Business'),
-					handler: this.handleAddressButtonClick,
+					width: width,
+					text: labels[name],
 					scope: this,
-					menu: this.initAddressButtonMenu('business_address', 'business_address')
-					// @TODO add checkbox for email address selection
-				},{
-					xtype: 'textarea',
-					flex: 1,
-					name: 'business_address',
-					fieldLabel: _('Business'),
-					height: 100,
+					handler: function(button) {
+						var row = button.findParentByType('grommunio.compositefield');
+						this.showDetailedAddressContent(row.findByType('textarea')[0].getName());
+					},
+					menu: {
+						xtype: 'menu',
+						listeners: {
+							click: this.onAddressTypeSelection,
+							scope: this
+						},
+						items: Object.keys(labels).map(function(type) {
+							return {
+								xtype: 'menucheckitem',
+								group: group,
+								text: labels[type],
+								name: type,
+								checked: type === name
+							};
+						})
+					}
+				}, {
+					xtype: 'checkbox',
+					boxLabel: _('This is the mailing address'),
 					listeners: {
 						scope: this,
-						change: this.onAddressChange
+						check: this.onMailingAddressCheck
 					}
 				}]
-			},{
-				items: [{
-					xtype: 'splitbutton',
-					width: config.labelWidth-1,
-					text: _('Home'),
-					handler: this.handleAddressButtonClick,
+			}, {
+				xtype: 'textarea',
+				flex: 1,
+				name: name,
+				fieldLabel: labels[name],
+				height: 100,
+				listeners: {
 					scope: this,
-					menu: this.initAddressButtonMenu('home_address', 'home_address')
-					// @TODO add checkbox for email address selection
-				},{
-					xtype: 'textarea',
-					flex: 1,
-					name: 'home_address',
-					fieldLabel: _('Home'),
-					height: 100,
-					listeners: {
-						scope: this,
-						change: this.onAddressChange
-					}
-				}]
+					change: this.onAddressChange
+				}
 			}]
 		};
+	},
+
+	onAddressTypeSelection: function(menu, item)
+	{
+		if (!item) {
+			return;
+		}
+		var row = menu.findParentByType('grommunio.compositefield');
+		var previous = row.findByType('textarea')[0].getName();
+		if (previous === item.name) {
+			return;
+		}
+
+		// Swap rows when the requested address is already visible.
+		this.addressFieldset.items.each(function(other) {
+			if (other !== row && other.findByType('textarea')[0].getName() === item.name) {
+				var otherMenu = other.findByType('splitbutton')[0].menu;
+				var replacement = otherMenu.items.find(function(entry) {
+					return entry.name === previous;
+				});
+				replacement.setChecked(true);
+				this.setMenuField(other, replacement);
+			}
+		}, this);
+		this.setMenuField(row, item);
+		this.updateMailingAddress();
+	},
+
+	onMailingAddressCheck: function(field, checked)
+	{
+		var row = field.findParentByType('grommunio.compositefield');
+		var name = row.findByType('textarea')[0].getName();
+		this.record.set('mailing_address', checked ? this.postalAddressIds[name] : 0);
+		this.updateMailingAddress();
+	},
+
+	updateMailingAddress: function()
+	{
+		var selected = this.record.get('mailing_address');
+		this.addressFieldset.items.each(function(row) {
+			var field = row.findByType('checkbox')[0];
+			var name = row.findByType('textarea')[0].getName();
+			field.suspendEvents();
+			field.setValue(this.postalAddressIds[name] === selected);
+			field.resumeEvents();
+		}, this);
 	},
 
 	/**
@@ -611,42 +688,6 @@ Grommunio.contact.dialogs.ContactGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	},
 
 	/**
-	 * Function will initialize button menu config object for the address button
-	 * @param {String} textFieldName name of the corresponding textfield
-	 * @param {String} property will be used to show default selection
-	 * @private
-	 */
-	initAddressButtonMenu: function(textFieldName, property)
-	{
-		return {
-			xtype: 'menu',
-			listeners: {
-				click: this.onMenuItemSelection,
-				scope: this
-			},
-			items: [{
-				xtype: 'menucheckitem',
-				group: textFieldName,
-				text: _('Home'),
-				name: 'home_address',
-				checked: property === 'home_address'
-			}, {
-				xtype: 'menucheckitem',
-				group: textFieldName,
-				text: _('Business'),
-				name: 'business_address',
-				checked: property === 'business_address'
-			}, {
-				xtype: 'menucheckitem',
-				group: textFieldName,
-				text: _('Other'),
-				name: 'other_address',
-				checked: property === 'other_address'
-			}]
-		};
-	},
-
-	/**
 	 * Function will initialize button menu config object for the email button.
 	 * group config option is used to group all checkbox items into a single select radio button group
 	 * and its name should be unique across all instances of menu button
@@ -694,18 +735,6 @@ Grommunio.contact.dialogs.ContactGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	handlePhoneButtonClick: function(buttonEl, eventObj)
 	{
 		this.showDetailedPhoneContent(buttonEl.ownerCt.findByType('textfield')[0].getName());
-	},
-
-	/**
-	 * Function that will be called when address button is clicked,
-	 * this function is used as wrapper to discard arguments passed with the handler
-	 * and it will call function that will open the {@link Grommunio.contact.dialogs.ContactAddressContent ContactAddressContent}.
-	 * @param {Ext.SplitButton} buttonEl split button element which was clicked.
-	 * @param {Ext.EventObject} eventObj event object for the click event.
-	 */
-	handleAddressButtonClick: function(buttonEl, eventObj)
-	{
-		this.showDetailedAddressContent(buttonEl.ownerCt.findByType('textarea')[0].getName());
 	},
 
 	/**
@@ -781,6 +810,7 @@ Grommunio.contact.dialogs.ContactGeneralTab = Ext.extend(Ext.form.FormPanel, {
 		this.editorField.setReadOnly(false);
 
 		this.getForm().loadRecord(record);
+		this.updateMailingAddress();
 
 		if (record.isOpened() && contentReset) {
 			this.updateContactPhoto();
@@ -1106,19 +1136,20 @@ Grommunio.contact.dialogs.ContactGeneralTab = Ext.extend(Ext.form.FormPanel, {
 	onMenuItemSelection: function(menu, menuItem, eventObj)
 	{
 		if(!Ext.isEmpty(menuItem)) {
-			var compositeField = menu.findParentByType('grommunio.compositefield');
-			var buttonField = compositeField.findByType('splitbutton')[0];
-			var textField = compositeField.findByType('textfield')[0];
+			this.setMenuField(menu.findParentByType('grommunio.compositefield'), menuItem);
+		}
+	},
 
-			if(!Ext.isEmpty(buttonField) && !Ext.isEmpty(textField)) {
-				// update text of button
-				buttonField.setText(menuItem.initialConfig.text);
+	setMenuField: function(compositeField, menuItem)
+	{
+		var buttonField = compositeField.findByType('splitbutton')[0];
+		var textField = compositeField.findByType('textfield')[0];
 
-				// update corresponding textfield with new value
-				textField.name = menuItem.name;
-				textField.el.dom.name = menuItem.name;
-				textField.setValue(this.record.get(menuItem.name));
-			}
+		if (!Ext.isEmpty(buttonField) && !Ext.isEmpty(textField)) {
+			buttonField.setText(menuItem.initialConfig.text);
+			textField.name = menuItem.name;
+			textField.el.dom.name = menuItem.name;
+			textField.setValue(this.record.get(menuItem.name));
 		}
 	},
 

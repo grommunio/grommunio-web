@@ -3566,6 +3566,9 @@ msgstr "Adresa e punës"
 msgid "Other Address"
 msgstr "Adresë tjetër"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Telefoni i punës"
 

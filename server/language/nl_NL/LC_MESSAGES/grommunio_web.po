@@ -3574,6 +3574,9 @@ msgstr "Werkadres"
 msgid "Other Address"
 msgstr "Overig Adres"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Werktelefoon"
 

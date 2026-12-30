@@ -3569,6 +3569,9 @@ msgstr "Wāhitau Pakihi"
 msgid "Other Address"
 msgstr "Wāhitau kē"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Waea Pakihi"
 

@@ -3542,6 +3542,9 @@ msgstr "Эш адресы"
 msgid "Other Address"
 msgstr "Башка адрес"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Эш телефоны"
 

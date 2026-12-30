@@ -609,20 +609,28 @@ class Properties {
 			$properties["home_address_state"] = PR_HOME_ADDRESS_STATE_OR_PROVINCE;
 			$properties["home_address_postal_code"] = PR_HOME_ADDRESS_POSTAL_CODE;
 			$properties["home_address_country"] = PR_HOME_ADDRESS_COUNTRY;
+			$properties["home_address_country_code"] = "PT_STRING8:PSETID_Address:0x80da";
+			$properties["home_address_post_office_box"] = PR_HOME_ADDRESS_POST_OFFICE_BOX;
 			// Other address
 			$properties["other_address_street"] = PR_OTHER_ADDRESS_STREET;
 			$properties["other_address_city"] = PR_OTHER_ADDRESS_CITY;
 			$properties["other_address_state"] = PR_OTHER_ADDRESS_STATE_OR_PROVINCE;
 			$properties["other_address_postal_code"] = PR_OTHER_ADDRESS_POSTAL_CODE;
 			$properties["other_address_country"] = PR_OTHER_ADDRESS_COUNTRY;
+			$properties["other_address_country_code"] = "PT_STRING8:PSETID_Address:0x80dc";
+			$properties["other_address_post_office_box"] = PR_OTHER_ADDRESS_POST_OFFICE_BOX;
 			// Business address
 			$properties["business_address_street"] = "PT_STRING8:PSETID_Address:" . PidLidWorkAddressStreet;
 			$properties["business_address_city"] = "PT_STRING8:PSETID_Address:" . PidLidWorkAddressCity;
 			$properties["business_address_state"] = "PT_STRING8:PSETID_Address:" . PidLidWorkAddressState;
 			$properties["business_address_postal_code"] = "PT_STRING8:PSETID_Address:" . PidLidWorkAddressPostalCode;
 			$properties["business_address_country"] = "PT_STRING8:PSETID_Address:" . PidLidWorkAddressCountry;
+			$properties["business_address_country_code"] = "PT_STRING8:PSETID_Address:0x80db";
+			$properties["business_address_post_office_box"] = "PT_STRING8:PSETID_Address:" . PidLidWorkAddressPostOfficeBox;
 			// Mailing address
 			$properties["country"] = PR_COUNTRY;
+			$properties["country_code"] = "PT_STRING8:PSETID_Address:0x80dd";
+			$properties["post_office_box"] = PR_POST_OFFICE_BOX;
 			$properties["city"] = PR_LOCALITY;
 			$properties["postal_address"] = PR_POSTAL_ADDRESS;
 			$properties["postal_code"] = PR_POSTAL_CODE;
@@ -645,6 +653,18 @@ class Properties {
 		$properties = $this->getContactProperties();
 
 		unset($properties['members'], $properties['oneoff_members'], $properties['email_address_entryid_1'], $properties['email_address_display_name_1'], $properties['email_address_display_name_email_1'], $properties['email_address_type_1'], $properties['email_address_entryid_2'], $properties['email_address_display_name_2'], $properties['email_address_display_name_email_2'], $properties['email_address_type_2'], $properties['email_address_entryid_3'], $properties['email_address_display_name_3'], $properties['email_address_display_name_email_3'], $properties['email_address_type_3'], $properties['fax_1_address_type'], $properties['fax_1_email_address'], $properties['fax_1_original_display_name'], $properties['fax_1_original_entryid'], $properties['fax_2_address_type'], $properties['fax_2_email_address'], $properties['fax_2_original_display_name'], $properties['fax_2_original_entryid'], $properties['fax_3_address_type'], $properties['fax_3_email_address'], $properties['fax_3_original_display_name'], $properties['fax_3_original_entryid'], $properties['home_address_street'], $properties['home_address_city'], $properties['home_address_state'], $properties['home_address_postal_code'], $properties['home_address_country'], $properties['other_address_street'], $properties['other_address_city'], $properties['other_address_state'], $properties['other_address_postal_code'], $properties['other_address_country'], $properties['business_address_street'], $properties['business_address_city'], $properties['business_address_state'], $properties['business_address_postal_code'], $properties['business_address_country'], $properties['birthday_eventid'], $properties['anniversary_eventid']);
+		// In the list view it's not possible to display a single property of address
+		foreach (['home_address_', 'business_address_', 'other_address_', ''] as $prefix) {
+			unset(
+				$properties[$prefix . 'street'],
+				$properties[$prefix . 'city'],
+				$properties[$prefix . 'state'],
+				$properties[$prefix . 'postal_code'],
+				$properties[$prefix . 'country'],
+				$properties[$prefix . 'country_code'],
+				$properties[$prefix . 'post_office_box'],
+			);
+		}
 
 		return $properties;
 	}

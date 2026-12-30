@@ -3566,6 +3566,9 @@ msgstr "Pracovná adresa"
 msgid "Other Address"
 msgstr "Iná adresa"
 
+msgid "This is the mailing address"
+msgstr ""
+
 msgid "Business Phone"
 msgstr "Pracovný telefón"
 
