@@ -751,8 +751,25 @@ Grommunio.settings.SettingsModel = Ext.extend(Ext.util.Observable, {
 			return;
 		}
 
+		var oldValues = {};
+		this.applySettingsObject(path, this.get(path, true), {}).forEach(function(setting) {
+			oldValues[setting.path] = JSON.stringify(setting.value);
+		});
+
 		var deleteSettings = this.removeSettingsObject(path, this.settings);
 		var newSettings = this.applySettingsObject(path, value, this.settings);
+
+		// The value can be an object with many settings, like the state of a context. Send only
+		// those which differ. Another client may have changed the others after this one loaded
+		// them, sending our copy would undo that.
+		var unchanged = {};
+		newSettings = newSettings.filter(function(setting) {
+			unchanged[setting.path] = Ext.isDefined(setting.value) && oldValues[setting.path] === JSON.stringify(setting.value);
+			return !unchanged[setting.path];
+		});
+		deleteSettings = deleteSettings.filter(function(key) {
+			return !unchanged[key];
+		});
 
 		if (!Ext.isEmpty(deleteSettings)) {
 			this.removeSettings(deleteSettings);
