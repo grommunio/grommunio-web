@@ -490,7 +490,11 @@ Grommunio.core.MultiFolderContextModel = Ext.extend(Grommunio.core.ContextModel,
 		if ( !Ext.isDefined(colorScheme) ){
 			// Derived from the entryid, so a shared calendar starts out the same for everyone
 			colorScheme = this.colorScheme[this.hashFolderId(folderId) % this.colorScheme.length];
-			this.setColorScheme(folderId, colorScheme);
+			// A view which is rendered before it has a folder asks for the color of an empty entryid.
+			// That must not be stored: the settings path of the entry would be the color map itself.
+			if ( !Ext.isEmpty(folderId) ){
+				this.setColorScheme(folderId, colorScheme);
+			}
 		}
 
 		return colorScheme;
