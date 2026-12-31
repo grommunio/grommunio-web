@@ -28,10 +28,16 @@ foreach ([
 	define($constant, $index + 100);
 }
 define('DELETE_HARD_DELETE', 16);
+define('EMS_AB_ADDRESS_LOOKUP', 1);
 define('MSGFLAG_READ', 1);
 define('MSGFLAG_UNSENT', 8);
 define('ZARAFA_STORE_PUBLIC_GUID', 'public');
 define('MAPI_E_NO_SUPPORT', 0x80040102);
+define('MAPI_E_NOT_FOUND', 0x8004010f);
+define('MAPI_E_UNKNOWN_ENTRYID', 0x80040201);
+define('MAPI_E_INVALID_PARAMETER', 0x80070057);
+define('MAPI_E_AMBIGUOUS_RECIP', 0x80040700);
+define('MAPI_E_NETWORK_ERROR', 0x80040115);
 
 class MAPIException extends Exception {
 	public function setHandled() {}
@@ -180,6 +186,12 @@ function mapi_message_submitmessage($message) {
 }
 
 function mapi_ab_openentry($ab, $entryid) {
+	if ($entryid === 'stale-id') {
+		throw new MAPIException('Not found', MAPI_E_NOT_FOUND);
+	}
+	if ($entryid === 'unreachable-id') {
+		throw new MAPIException('Network error', MAPI_E_NETWORK_ERROR);
+	}
 	// gromox lists the primary address first among the proxies
 	$props = [PR_DISPLAY_NAME => 'Test identity', PR_EMAIL_ADDRESS => 'alice@example.test', PR_SEARCH_KEY => $entryid];
 	if ($entryid === 'alice-id') {
@@ -196,6 +208,23 @@ function mapi_ab_openentry($ab, $entryid) {
 	}
 
 	return (object) ['props' => $props];
+}
+
+function mapi_ab_resolvename($ab, $names, $flags) {
+	foreach (['alice-id', 'bob-id'] as $id) {
+		$props = mapi_ab_openentry($ab, $id)->props;
+		// without the flag, gromox finds any part of an address
+		$proxies = strtolower(implode(' ', $props[PR_EMS_AB_PROXY_ADDRESSES]) . ' ');
+		$needle = strtolower($names[0][PR_DISPLAY_NAME]);
+		if (str_contains($proxies, $flags === EMS_AB_ADDRESS_LOOKUP ? "smtp:{$needle} " : $needle)) {
+			return [[PR_ENTRYID => $id] + $props];
+		}
+	}
+	throw new MAPIException('Not found', MAPI_E_NOT_FOUND);
+}
+
+function mapi_deleteprops($message, $tags) {
+	$message->props = array_diff_key($message->props, array_flip($tags));
 }
 
 function parse_smime($store, $message) {}
@@ -388,6 +417,58 @@ foreach ([
 	if (($outgoing[PR_SENT_REPRESENTING_ADDRTYPE] ?? '') !== $addrtype || ($outgoing[PR_SENT_REPRESENTING_EMAIL_ADDRESS] ?? '') !== $email ||
 		($outgoing[PR_SENT_REPRESENTING_SMTP_ADDRESS] ?? '') !== $address) {
 		throw new RuntimeException("{$address}: sent as {$outgoing[PR_SENT_REPRESENTING_ADDRTYPE]} {$outgoing[PR_SENT_REPRESENTING_EMAIL_ADDRESS]}.");
+	}
+}
+
+// A representing entry that no longer exists must not fail the send.
+$draftFrom = [
+	PR_SENT_REPRESENTING_NAME => 'Former me', PR_SENT_REPRESENTING_EMAIL_ADDRESS => '/o=old/cn=alice',
+	PR_SENT_REPRESENTING_ADDRTYPE => 'EX', PR_SENT_REPRESENTING_ENTRYID => 'stale-id', PR_SENDER_EMAIL_ADDRESS => 'alice@example.test',
+];
+$staleFrom = fn ($address) => [
+	PR_SENT_REPRESENTING_NAME => 'Test identity', PR_SENT_REPRESENTING_EMAIL_ADDRESS => $address, PR_SENT_REPRESENTING_SMTP_ADDRESS => $address,
+	PR_SENT_REPRESENTING_ADDRTYPE => 'SMTP', PR_SENT_REPRESENTING_ENTRYID => 'stale-id', PR_SENDER_EMAIL_ADDRESS => 'alice@example.test',
+];
+foreach ([
+	'own alias' => [[], $staleFrom('sales@example.test'), 'SMTP', 'sales@example.test'],
+	'address of another mailbox' => [[], $staleFrom('bob@example.test'), 'EX', 'bob@example.test'],
+	'unknown address' => [[], $staleFrom('nobody@example.test'), 'SMTP', 'nobody@example.test'],
+	'part of the address of another mailbox' => [[], $staleFrom('ob@example.test'), 'SMTP', 'ob@example.test'],
+	'part of the address of another mailbox in the draft' => [[PR_SENT_REPRESENTING_EMAIL_ADDRESS => 'bob'] + $draftFrom, [], null, null],
+	'unknown entry in the draft' => [$draftFrom, [], null, null],
+	'unknown entry in a draft without a sender' => [array_diff_key($draftFrom, [PR_SENDER_EMAIL_ADDRESS => 1]), [], null, null],
+	'unknown entry named by the client' => [[], $draftFrom, 'EX', '/o=old/cn=alice'],
+	'unknown entry with an SMTP address in the draft' => [$draftFrom + [PR_SENT_REPRESENTING_SMTP_ADDRESS => 'alice@example.test'], [], 'EX', '/o=old/cn=alice'],
+] as $case => [$draft, $request, $addrtype, $email]) {
+	$GLOBALS['submitEvents'] = [];
+	$GLOBALS['submitMessages'] = ['draft-id' => (object) ['props' => $draft + [
+		PR_ENTRYID => 'draft-id', PR_PARENT_ENTRYID => 'drafts-id', PR_MESSAGE_CLASS => 'IPM.Note',
+		PR_BODY => 'original plaintext', PR_NATIVE_BODY_INFO => 3, PR_MESSAGE_FLAGS => MSGFLAG_UNSENT,
+	]]];
+	$messageProps = [];
+	$result = (new ProtectedSubmitOperations())->submitMessage('store', 'draft-id', $request, $messageProps);
+	$outgoing = $GLOBALS['submitMessages']['outgoing-id']->props;
+	if ($result !== false || !in_array('submit', $GLOBALS['submitEvents'], true) ||
+		($outgoing[PR_SENT_REPRESENTING_ADDRTYPE] ?? null) !== $addrtype || ($outgoing[PR_SENT_REPRESENTING_EMAIL_ADDRESS] ?? null) !== $email ||
+		isset($outgoing[PR_SENT_REPRESENTING_ENTRYID]) !== ($email !== null)) {
+		throw new RuntimeException("{$case}: result " . var_export($result, true) . ', sent as ' . ($outgoing[PR_SENT_REPRESENTING_EMAIL_ADDRESS] ?? 'the user') . '.');
+	}
+}
+
+// An address book that cannot be read says nothing about the identity.
+$GLOBALS['submitMessages'] = ['draft-id' => (object) ['props' => [PR_SENT_REPRESENTING_ENTRYID => 'unreachable-id'] + $draftFrom + [
+	PR_ENTRYID => 'draft-id', PR_PARENT_ENTRYID => 'drafts-id', PR_MESSAGE_CLASS => 'IPM.Note',
+]]];
+$GLOBALS['submitEvents'] = [];
+
+try {
+	(new ProtectedSubmitOperations())->submitMessage('store', 'draft-id', [], $messageProps);
+
+	throw new RuntimeException('A draft was sent although its identity could not be looked up.');
+}
+catch (MAPIException $e) {
+	if ($e->getCode() !== MAPI_E_NETWORK_ERROR || in_array('submit', $GLOBALS['submitEvents'], true)) {
+		throw $e;
 	}
 }
 

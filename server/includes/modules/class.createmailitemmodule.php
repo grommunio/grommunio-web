@@ -661,7 +661,7 @@ class CreateMailItemModule extends ItemModule {
 			}
 
 			if (isset($props["props"]['sent_representing_entryid']) && !empty($props["props"]['sent_representing_entryid'])) {
-				$storeEntryid = $this->getSourceStoreEntryId($props);
+				$storeEntryid = $this->getSourceStoreEntryId($props) ?? $storeEntryid;
 			}
 
 			$metaData['source_message_info'] = $sourceMsgInfo;
@@ -680,14 +680,22 @@ class CreateMailItemModule extends ItemModule {
 	 *
 	 * @param array $props the $props data, which get from saved mail
 	 *
-	 * @return string source store entryid
+	 * @return null|string source store entryid, null when the identity has no opened store
 	 */
 	public function getSourceStoreEntryId($props) {
 		$sentRepresentingEntryid = $props['props']['sent_representing_entryid'];
-		$user = mapi_ab_openentry($GLOBALS['mapisession']->getAddressbook(), hex2bin((string) $sentRepresentingEntryid));
-		$userProps = mapi_getprops($user, [PR_EMAIL_ADDRESS]);
 
-		return $GLOBALS['mapisession']->getStoreEntryIdOfUser(strtolower((string) $userProps[PR_EMAIL_ADDRESS]));
+		try {
+			$user = mapi_ab_openentry($GLOBALS['mapisession']->getAddressbook(), hex2bin((string) $sentRepresentingEntryid));
+			$userProps = mapi_getprops($user, [PR_SMTP_ADDRESS]);
+		}
+		catch (MAPIException $e) {
+			$e->setHandled();
+
+			return null;
+		}
+
+		return $GLOBALS['mapisession']->getStoreEntryIdOfUser(strtolower((string) ($userProps[PR_SMTP_ADDRESS] ?? '')));
 	}
 
 	/**
