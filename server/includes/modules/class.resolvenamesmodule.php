@@ -110,10 +110,10 @@ class ResolveNamesModule extends Module {
 		if ($searchstr === '') {
 			return [];
 		}
-		// If the address_type is 'EX' then we are resolving something which must be found in
-		// the GAB as an exact match. So add the flag EMS_AB_ADDRESS_LOOKUP to ensure we will not
-		// get multiple results when multiple items have a partial match.
-		$flags = $query['address_type'] === 'EX' ? EMS_AB_ADDRESS_LOOKUP : 0;
+		// An EX entry and a complete address must match exactly, else an address resolves
+		// to somebody whose address merely contains it.
+		$isAddress = $GLOBALS['operations']->isEmailAddressLike($searchstr) && str_contains(strrchr($searchstr, '@'), '.');
+		$flags = $isAddress || ($query['address_type'] ?? '') === 'EX' ? EMS_AB_ADDRESS_LOOKUP : 0;
 
 		try {
 			// First, try an addressbook lookup
@@ -260,7 +260,7 @@ class ResolveNamesModule extends Module {
 					is_array($user_data[PR_EMS_AB_PROXY_ADDRESSES]) &&
 					in_array($searchstr, array_map('strtolower', $user_data[PR_EMS_AB_PROXY_ADDRESSES])) &&
 					!str_ends_with($searchstr, $user_data[PR_SMTP_ADDRESS]) &&
-					$flags === 0) {
+					($query['address_type'] ?? '') !== 'EX') {
 					$item['email_address'] = $item['smtp_address'] = substr($searchstr, 5);
 					$item['display_name'] .= ' <' . $item['smtp_address'] . '>';
 					$item['address_type'] = 'SMTP';
